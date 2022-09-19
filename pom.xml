@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>ca.ulaval.glo4003</groupId>
-    <artifactId>TelephonyWs</artifactId>
+    <artifactId>Sulvlo</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>jar</packaging>
 
@@ -12,7 +12,6 @@
     <properties>
         <java.version>17</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-
         <mockito.version>4.8.0</mockito.version>
         <jersey.version>3.1.0-M7</jersey.version>
         <junit-jupiter.version>5.9.0</junit-jupiter.version>
@@ -129,7 +128,7 @@
                         <manifest>
                             <addClasspath>true</addClasspath>
                             <classpathPrefix>lib/</classpathPrefix>
-                            <mainClass>ca.ulaval.glo4003.TelephonyWsMain</mainClass>
+                            <mainClass>ca.ulaval.glo4003.SulvloApp</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
