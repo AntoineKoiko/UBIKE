@@ -1,14 +1,12 @@
 package ca.ulaval.glo4003.health.api;
 
-import ca.ulaval.glo4003.health.api.response.HealthStatusDto;
-import ca.ulaval.glo4003.health.applicative.HealthService;
+import ca.ulaval.glo4003.health.service.HealthService;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
-
-import java.util.List;
+import jakarta.ws.rs.core.Response;
 
 @Path("/api/health")
 public class HealthCheckRessource {
@@ -25,7 +23,7 @@ public class HealthCheckRessource {
 	@GET
 	@Path("/persistence")
 	@Produces(MediaType.APPLICATION_JSON)
-	public List<HealthStatusDto> healthChecksPersistence() {
-		return healthAssembler.toDto(healthService.checkPersistence());
+	public Response healthChecksPersistence() {
+		return Response.ok(healthAssembler.toResponse(healthService.checkPersistence())).build();
 	}
 }

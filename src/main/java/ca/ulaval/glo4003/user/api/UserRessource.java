@@ -1,0 +1,32 @@
+package ca.ulaval.glo4003.user.api;
+
+import ca.ulaval.glo4003.user.api.request.UserCreationRequest;
+import ca.ulaval.glo4003.user.service.UserService;
+import jakarta.inject.Inject;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+
+@Path("/api/user")
+public class UserRessource {
+
+	private UserService userService;
+	private UserAssembler userAssembler;
+
+	@Inject
+	public UserRessource(UserService userService, UserAssembler userAssembler) {
+		this.userService = userService;
+		this.userAssembler = userAssembler;
+	}
+
+	@POST
+	@Path("/create")
+	@Produces(MediaType.APPLICATION_JSON)
+	public Response createUser(UserCreationRequest userCreationRequest) {
+		userService.createUser(userAssembler.toDto(userCreationRequest));
+		return Response.ok().build();
+	}
+
+}

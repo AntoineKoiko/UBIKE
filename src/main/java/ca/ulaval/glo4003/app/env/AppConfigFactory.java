@@ -19,13 +19,13 @@ public class AppConfigFactory {
 		this.defaultConfigProvider = defaultConfigProvider;
 	}
 
-	public AppConfigDto createAppConfig() {
-		Supplier<AppConfigDto> supplierArgConfig = systemConfigProvider::resolveEnvVariables;
-		AppConfigDto computedConfigDto = tryCreateConfig(supplierArgConfig);
+	public AppConfig createAppConfig() {
+		Supplier<AppConfig> supplierArgConfig = systemConfigProvider::resolveEnvVariables;
+		AppConfig computedConfigDto = tryCreateConfig(supplierArgConfig);
 		return Optional.ofNullable(computedConfigDto).orElseGet(defaultConfigProvider::resolveEnvVariables);
 	}
 
-	private AppConfigDto tryCreateConfig(Supplier<AppConfigDto> supplier) {
+	private AppConfig tryCreateConfig(Supplier<AppConfig> supplier) {
 		try {
 			return supplier.get();
 		} catch (InvalidParameterException invalidParameterException) {

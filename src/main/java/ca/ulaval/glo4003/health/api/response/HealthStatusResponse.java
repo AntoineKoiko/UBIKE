@@ -1,24 +1,22 @@
 package ca.ulaval.glo4003.health.api.response;
 
-import ca.ulaval.glo4003.health.domain.HealthStatus;
-
-public class HealthStatusDto {
-	private HealthStatus status;
+public class HealthStatusResponse {
+	private String status;
 	private String serviceName;
 
-	public HealthStatusDto() {
+	public HealthStatusResponse() {
 	}
 
-	public HealthStatusDto(HealthStatus status, String serviceName) {
+	public HealthStatusResponse(String status, String serviceName) {
 		this.status = status;
 		this.serviceName = serviceName;
 	}
 
-	public HealthStatus getStatus() {
+	public String getStatus() {
 		return status;
 	}
 
-	public void setStatus(HealthStatus status) {
+	public void setStatus(String status) {
 		this.status = status;
 	}
 

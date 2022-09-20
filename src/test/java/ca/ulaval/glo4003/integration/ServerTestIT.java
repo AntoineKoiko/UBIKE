@@ -1,7 +1,7 @@
 package ca.ulaval.glo4003.integration;
 
 import ca.ulaval.glo4003.SulvloApp;
-import ca.ulaval.glo4003.app.env.AppConfigDto;
+import ca.ulaval.glo4003.app.env.AppConfig;
 import ca.ulaval.glo4003.app.http.HttpConfigDto;
 import org.eclipse.jetty.server.Server;
 import org.junit.jupiter.api.AfterEach;
@@ -19,8 +19,8 @@ public abstract class ServerTestIT {
 		this.server = sulvloApp.getServer();
 	}
 
-	private AppConfigDto getAppConfig() {
-		return new AppConfigDto(new HttpConfigDto(PORT));
+	private AppConfig getAppConfig() {
+		return new AppConfig(new HttpConfigDto(PORT));
 	}
 
 	@AfterEach
