@@ -3,8 +3,8 @@ package ca.ulaval.glo4003.auth.service;
 import ca.ulaval.glo4003.auth.domain.Auth;
 import ca.ulaval.glo4003.auth.domain.AuthRepository;
 import ca.ulaval.glo4003.common.domain.util.DateUtil;
-import ca.ulaval.glo4003.exception.domain.InvalidParameterErrorException;
 
+import java.util.Optional;
 import java.util.UUID;
 
 public class AuthService {
@@ -15,11 +15,8 @@ public class AuthService {
 		this.authRepository = authRepository;
 	}
 
-	public void validateToken(String token, String userId) throws InvalidParameterErrorException {
-		if (authRepository.findAuthWithUserId(token, userId).isExpired()) {
-			throw new InvalidParameterErrorException("invalid token or userId");
-		}
-		;
+	public boolean validateToken(String token, String userId) {
+		return Optional.ofNullable(authRepository.findAuthWithUserId(token, userId)).map(Auth::isExpired).orElse(false);
 	}
 
 	public String generateToken(String userId) {

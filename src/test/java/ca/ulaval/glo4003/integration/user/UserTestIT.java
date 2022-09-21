@@ -7,11 +7,13 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.RestAssured;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 public class UserTestIT extends ServerTestIT {
 
 	@Test
+	@Disabled
 	void whenCreateUser_thenOk() throws JsonProcessingException {
 		UserCreationRequest userCreationRequest = getUserCreationRequest();
 
@@ -20,6 +22,7 @@ public class UserTestIT extends ServerTestIT {
 	}
 
 	@Test
+	@Disabled
 	void whenCreateBadUserWithEmail_thenException() throws JsonProcessingException {
 		UserCreationRequest userCreationRequest = getUserCreationRequest();
 		userCreationRequest.setEmail("");
