@@ -1,7 +1,7 @@
 package ca.ulaval.glo4003.user.http;
 
 import ca.ulaval.glo4003.common.domain.AppContext;
-import ca.ulaval.glo4003.common.domain.exception.AppContextErrorException;
+import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
 import ca.ulaval.glo4003.user.api.UserAssembler;
 import ca.ulaval.glo4003.user.service.UserService;
 import org.glassfish.hk2.utilities.binding.AbstractBinder;
@@ -13,10 +13,6 @@ public class UserResourceConfig extends ResourceConfig {
 
 	public UserResourceConfig(ResourceConfig original, AppContext appContext) throws AppContextErrorException {
 		super(original);
-		registerContext(appContext);
-	}
-
-	public UserResourceConfig(AppContext appContext) throws AppContextErrorException {
 		registerContext(appContext);
 	}
 
@@ -41,5 +37,9 @@ public class UserResourceConfig extends ResourceConfig {
 				bind(userAssembler).to(UserAssembler.class);
 			}
 		});
+	}
+
+	public UserResourceConfig(AppContext appContext) throws AppContextErrorException {
+		registerContext(appContext);
 	}
 }

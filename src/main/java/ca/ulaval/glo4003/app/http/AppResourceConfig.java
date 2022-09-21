@@ -1,8 +1,8 @@
 package ca.ulaval.glo4003.app.http;
 
-import ca.ulaval.glo4003.app.api.ErrorExceptionAssembler;
 import ca.ulaval.glo4003.common.domain.AppContext;
-import ca.ulaval.glo4003.common.domain.exception.AppContextErrorException;
+import ca.ulaval.glo4003.exception.api.ErrorExceptionAssembler;
+import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
 import org.glassfish.hk2.utilities.binding.AbstractBinder;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.server.ServerProperties;
@@ -15,7 +15,6 @@ public class AppResourceConfig extends ResourceConfig {
 		super(original);
 		this.property(ServerProperties.APPLICATION_NAME, APP_NAME);
 		this.packages(SRC_PACKAGE);
-		this.registerFilters();
 		this.registerExceptionMappers(appContext);
 		this.getResources();
 	}
@@ -28,9 +27,5 @@ public class AppResourceConfig extends ResourceConfig {
 				bind(errorExceptionAssembler).to(ErrorExceptionAssembler.class);
 			}
 		});
-	}
-
-	private void registerFilters() {
-		this.register(new CORSResponseFilter());
 	}
 }

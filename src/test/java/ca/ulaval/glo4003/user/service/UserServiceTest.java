@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.user.service;
 
-import ca.ulaval.glo4003.common.domain.exception.InvalidParameterErrorException;
+import ca.ulaval.glo4003.exception.domain.InvalidParameterErrorException;
 import ca.ulaval.glo4003.common.domain.Email;
 import ca.ulaval.glo4003.user.domain.Gender;
 import ca.ulaval.glo4003.user.domain.Identification;

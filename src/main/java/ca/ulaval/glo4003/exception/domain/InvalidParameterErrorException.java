@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.common.domain.exception;
+package ca.ulaval.glo4003.exception.domain;
 
 public class InvalidParameterErrorException extends ErrorException {
 	public InvalidParameterErrorException(String description) {

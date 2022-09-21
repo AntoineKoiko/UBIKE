@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.common.util;
+package ca.ulaval.glo4003.common.domain.util;
 
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;

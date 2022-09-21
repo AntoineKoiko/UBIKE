@@ -11,8 +11,8 @@ import jakarta.ws.rs.core.Response;
 @Path("/api/health")
 public class HealthRessource {
 
-	private HealthService healthService;
-	private HealthStatusAssembler healthAssembler;
+	private final HealthService healthService;
+	private final HealthStatusAssembler healthAssembler;
 
 	@Inject
 	public HealthRessource(HealthService healthService, HealthStatusAssembler healthAssembler) {

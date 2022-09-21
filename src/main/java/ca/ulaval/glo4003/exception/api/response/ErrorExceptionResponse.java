@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.app.api.response;
+package ca.ulaval.glo4003.exception.api.response;
 
 public class ErrorExceptionResponse {
 	private String code;

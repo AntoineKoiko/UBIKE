@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.integration.user;
 
-import ca.ulaval.glo4003.app.api.response.ErrorExceptionResponse;
+import ca.ulaval.glo4003.exception.api.response.ErrorExceptionResponse;
 import ca.ulaval.glo4003.integration.ServerTestIT;
 import ca.ulaval.glo4003.user.api.request.UserCreationRequest;
 import com.fasterxml.jackson.core.JsonProcessingException;

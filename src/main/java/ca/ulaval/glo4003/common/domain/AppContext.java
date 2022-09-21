@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.common.domain;
 
-import ca.ulaval.glo4003.common.domain.exception.AppContextErrorException;
+import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
 
 import java.util.List;
 
@@ -11,14 +11,6 @@ public class AppContext {
 		this.contextObjects = contextObjects;
 	}
 
-	public <E> List<E> fetchContextList(Class<E> target, boolean withItems) throws AppContextErrorException {
-		List<E> foundContextObjects = contextObjects.stream().filter(target::isInstance).map(target::cast).toList();
-		if (foundContextObjects.isEmpty() && withItems) {
-			throw new AppContextErrorException(String.format("expected to found %s, got no instances in %s", target.getName(), this.getClass().getName()));
-		}
-		return foundContextObjects;
-	}
-
 	public <E> E fetchContextSingleton(Class<E> target) throws AppContextErrorException {
 		List<E> foundContextObjects = fetchContextList(target, true);
 		if (foundContextObjects.size() > 1) {
@@ -26,6 +18,14 @@ public class AppContext {
 		} else {
 			return foundContextObjects.get(0);
 		}
+	}
+
+	public <E> List<E> fetchContextList(Class<E> target, boolean withItems) throws AppContextErrorException {
+		List<E> foundContextObjects = contextObjects.stream().filter(target::isInstance).map(target::cast).toList();
+		if (foundContextObjects.isEmpty() && withItems) {
+			throw new AppContextErrorException(String.format("expected to found %s, got no instances in %s", target.getName(), this.getClass().getName()));
+		}
+		return foundContextObjects;
 	}
 
 	public void addToContext(List<Object> objects) {

@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.user.api;
 
-import ca.ulaval.glo4003.common.domain.exception.InvalidParameterErrorException;
+import ca.ulaval.glo4003.exception.domain.InvalidParameterErrorException;
 import ca.ulaval.glo4003.user.api.request.UserCreationRequest;
 import ca.ulaval.glo4003.user.service.UserService;
 import jakarta.inject.Inject;
@@ -13,8 +13,8 @@ import jakarta.ws.rs.core.Response;
 @Path("/api/user")
 public class UserRessource {
 
-	private UserService userService;
-	private UserAssembler userAssembler;
+	private final UserService userService;
+	private final UserAssembler userAssembler;
 
 	@Inject
 	public UserRessource(UserService userService, UserAssembler userAssembler) {

@@ -1,21 +1,21 @@
 package ca.ulaval.glo4003;
 
+import ca.ulaval.glo4003.app.dependency.injection.AppContextFactory;
 import ca.ulaval.glo4003.app.dependency.injection.AssemblerFactory;
-import ca.ulaval.glo4003.app.dependency.injection.AppContextService;
 import ca.ulaval.glo4003.app.dependency.injection.RepositoryFactory;
 import ca.ulaval.glo4003.app.dependency.injection.ServiceFactory;
-import ca.ulaval.glo4003.common.domain.AppContext;
 import ca.ulaval.glo4003.app.env.AppConfig;
 import ca.ulaval.glo4003.app.env.AppConfigService;
 import ca.ulaval.glo4003.app.env.provider.DefaultConfigProvider;
 import ca.ulaval.glo4003.app.env.provider.SystemConfigProvider;
 import ca.ulaval.glo4003.app.http.AppResourceConfig;
 import ca.ulaval.glo4003.app.http.ServerFactory;
-import ca.ulaval.glo4003.common.domain.exception.AppContextErrorException;
+import ca.ulaval.glo4003.common.domain.AppContext;
+import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
+import ca.ulaval.glo4003.exception.http.ExceptionResourceConfig;
 import ca.ulaval.glo4003.health.http.HealthResourceConfig;
 import ca.ulaval.glo4003.user.http.UserResourceConfig;
 import org.eclipse.jetty.server.Server;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -39,8 +39,8 @@ public class SulvloApp implements Runnable {
 	@Override
 	public void run() {
 		try {
-			AppContext appContext = new AppContextService(new RepositoryFactory(), new ServiceFactory(), new AssemblerFactory()).createAppContext();
-			AppResourceConfig resourceConfig = new AppResourceConfig(new UserResourceConfig(new HealthResourceConfig(appContext), appContext), appContext);
+			AppContext appContext = new AppContextFactory(new RepositoryFactory(), new ServiceFactory(), new AssemblerFactory()).createAppContext();
+			AppResourceConfig resourceConfig = new AppResourceConfig(new ExceptionResourceConfig(new UserResourceConfig(new HealthResourceConfig(appContext), appContext), appContext), appContext);
 			server = new ServerFactory(resourceConfig).createLocalServer(appConfig.httpConfig());
 			shutdownHook(server);
 			if (joinThreads) {

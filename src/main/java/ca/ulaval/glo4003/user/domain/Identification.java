@@ -1,7 +1,7 @@
 package ca.ulaval.glo4003.user.domain;
 
-import ca.ulaval.glo4003.common.domain.exception.InvalidParameterErrorException;
-import ca.ulaval.glo4003.common.util.DateUtil;
+import ca.ulaval.glo4003.common.domain.util.DateUtil;
+import ca.ulaval.glo4003.exception.domain.InvalidParameterErrorException;
 
 import java.time.LocalDate;
 import java.time.Period;
@@ -9,10 +9,10 @@ import java.util.regex.Pattern;
 
 public class Identification {
 	private static final Pattern iDULValidator = Pattern.compile("[a-zA-Z]{5}\\d{0,3}");
-	private String firstName;
-	private String lastName;
+	private final String firstName;
+	private final String lastName;
 	private LocalDate birthDate;
-	private Gender gender;
+	private final Gender gender;
 	private String iDUL;
 
 	public Identification(String firstName, String lastName, LocalDate birthDate, Gender gender, String iDUL) throws InvalidParameterErrorException {

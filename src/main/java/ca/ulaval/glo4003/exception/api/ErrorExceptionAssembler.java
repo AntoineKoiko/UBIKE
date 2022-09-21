@@ -1,7 +1,7 @@
-package ca.ulaval.glo4003.app.api;
+package ca.ulaval.glo4003.exception.api;
 
-import ca.ulaval.glo4003.app.api.response.ErrorExceptionResponse;
-import ca.ulaval.glo4003.common.domain.exception.ErrorException;
+import ca.ulaval.glo4003.exception.api.response.ErrorExceptionResponse;
+import ca.ulaval.glo4003.exception.domain.ErrorException;
 
 public class ErrorExceptionAssembler {
 

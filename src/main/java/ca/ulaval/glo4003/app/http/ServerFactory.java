@@ -7,8 +7,8 @@ import org.glassfish.jersey.server.ResourceConfig;
 import java.net.URI;
 
 public class ServerFactory {
-	private final ResourceConfig resourceConfig;
 	private static final String LOCAL_HOST = "http://0.0.0.0:%s/";
+	private final ResourceConfig resourceConfig;
 
 	public ServerFactory(ResourceConfig resourceConfig) {
 		this.resourceConfig = resourceConfig;

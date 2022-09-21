@@ -1,8 +1,8 @@
 package ca.ulaval.glo4003.user.domain;
 
-import ca.ulaval.glo4003.common.domain.exception.InvalidParameterErrorException;
-import ca.ulaval.glo4003.common.util.DateUtil;
 import ca.ulaval.glo4003.common.domain.Email;
+import ca.ulaval.glo4003.common.domain.util.DateUtil;
+import ca.ulaval.glo4003.exception.domain.InvalidParameterErrorException;
 import ca.ulaval.glo4003.user.service.UserCreationDto;
 
 import java.time.LocalDate;
@@ -26,17 +26,17 @@ public class UserFactory {
 		return new User(loginInfo, identification);
 	}
 
-	private LocalDate validateBirthDay(LocalDate birthDate) throws InvalidParameterErrorException {
-		if (Period.between(birthDate, DateUtil.getUtcNow().toLocalDate()).getYears() < MINIMAL_AGE) {
-			throw new InvalidParameterErrorException(String.format("Failed to meet minimum age: %s years old", MINIMAL_AGE));
-		}
-		return birthDate;
-	}
-
 	private Email validateEmailDuplicate(Email email) throws InvalidParameterErrorException {
 		if (Objects.nonNull(userRepository.findByEmail(email))) {
 			throw new InvalidParameterErrorException(String.format("Email is already used: %s", email.toString()));
 		}
 		return email;
+	}
+
+	private LocalDate validateBirthDay(LocalDate birthDate) throws InvalidParameterErrorException {
+		if (Period.between(birthDate, DateUtil.getUtcNow().toLocalDate()).getYears() < MINIMAL_AGE) {
+			throw new InvalidParameterErrorException(String.format("Failed to meet minimum age: %s years old", MINIMAL_AGE));
+		}
+		return birthDate;
 	}
 }

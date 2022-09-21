@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.user.service;
 
-import ca.ulaval.glo4003.common.domain.exception.InvalidParameterErrorException;
+import ca.ulaval.glo4003.exception.domain.InvalidParameterErrorException;
 import ca.ulaval.glo4003.user.domain.User;
 import ca.ulaval.glo4003.user.domain.UserFactory;
 import ca.ulaval.glo4003.user.domain.UserRepository;

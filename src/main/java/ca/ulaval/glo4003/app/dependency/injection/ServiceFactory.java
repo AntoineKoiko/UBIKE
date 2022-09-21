@@ -1,7 +1,7 @@
 package ca.ulaval.glo4003.app.dependency.injection;
 
 import ca.ulaval.glo4003.common.domain.AppContext;
-import ca.ulaval.glo4003.common.domain.exception.AppContextErrorException;
+import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
 import ca.ulaval.glo4003.health.domain.HealthCheckablePersistence;
 import ca.ulaval.glo4003.health.service.HealthService;
 import ca.ulaval.glo4003.user.domain.UserFactory;

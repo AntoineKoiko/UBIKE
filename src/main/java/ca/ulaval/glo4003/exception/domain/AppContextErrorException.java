@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.common.domain.exception;
+package ca.ulaval.glo4003.exception.domain;
 
 public class AppContextErrorException extends ErrorException {
 	public AppContextErrorException(String description) {

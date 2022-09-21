@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.common.domain;
 
-import ca.ulaval.glo4003.common.domain.exception.InvalidParameterErrorException;
+import ca.ulaval.glo4003.exception.domain.InvalidParameterErrorException;
 import org.apache.commons.lang.builder.EqualsBuilder;
 import org.apache.commons.lang.builder.HashCodeBuilder;
 import org.apache.commons.validator.routines.EmailValidator;
@@ -18,8 +18,8 @@ public class Email {
 	}
 
 	@Override
-	public String toString() {
-		return emailString;
+	public int hashCode() {
+		return new HashCodeBuilder(17, 37).append(emailString).toHashCode();
 	}
 
 	@Override
@@ -35,7 +35,7 @@ public class Email {
 	}
 
 	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37).append(emailString).toHashCode();
+	public String toString() {
+		return emailString;
 	}
 }

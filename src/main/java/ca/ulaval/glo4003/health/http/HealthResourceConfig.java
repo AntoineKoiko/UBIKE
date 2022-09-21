@@ -1,7 +1,7 @@
 package ca.ulaval.glo4003.health.http;
 
 import ca.ulaval.glo4003.common.domain.AppContext;
-import ca.ulaval.glo4003.common.domain.exception.AppContextErrorException;
+import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
 import ca.ulaval.glo4003.health.api.HealthStatusAssembler;
 import ca.ulaval.glo4003.health.service.HealthService;
 import org.glassfish.hk2.utilities.binding.AbstractBinder;
@@ -12,10 +12,6 @@ public class HealthResourceConfig extends ResourceConfig {
 
 	public HealthResourceConfig(ResourceConfig original, AppContext appContext) throws AppContextErrorException {
 		super(original);
-		registerAppContext(appContext);
-	}
-
-	public HealthResourceConfig(AppContext appContext) throws AppContextErrorException {
 		registerAppContext(appContext);
 	}
 
@@ -40,5 +36,9 @@ public class HealthResourceConfig extends ResourceConfig {
 				bind(healthService).to(HealthService.class);
 			}
 		});
+	}
+
+	public HealthResourceConfig(AppContext appContext) throws AppContextErrorException {
+		registerAppContext(appContext);
 	}
 }

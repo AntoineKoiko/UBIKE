@@ -1,8 +1,8 @@
-package ca.ulaval.glo4003.app.api;
+package ca.ulaval.glo4003.exception.api;
 
 
-import ca.ulaval.glo4003.common.domain.exception.AppContextErrorException;
-import ca.ulaval.glo4003.common.domain.exception.ErrorType;
+import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
+import ca.ulaval.glo4003.exception.domain.ErrorType;
 
 import java.util.Arrays;
 
@@ -27,11 +27,11 @@ public enum ErrorCodeStatus {
 		}
 	}
 
-	public int getStatusCode() {
-		return statusCode;
-	}
-
 	public static ErrorCodeStatus mapToErrorStatus(ErrorType errorCodeName) {
 		return Arrays.stream(ErrorCodeStatus.values()).filter(errorCodeStatus -> errorCodeStatus.errorType.equals(errorCodeName)).findFirst().orElseThrow();
+	}
+
+	public int getStatusCode() {
+		return statusCode;
 	}
 }

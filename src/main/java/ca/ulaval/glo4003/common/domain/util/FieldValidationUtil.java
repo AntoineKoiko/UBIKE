@@ -1,6 +1,6 @@
-package ca.ulaval.glo4003.common.util;
+package ca.ulaval.glo4003.common.domain.util;
 
-import ca.ulaval.glo4003.common.domain.exception.InvalidParameterErrorException;
+import ca.ulaval.glo4003.exception.domain.InvalidParameterErrorException;
 import org.apache.commons.lang.StringUtils;
 
 import java.time.LocalDate;
@@ -14,13 +14,6 @@ public class FieldValidationUtil {
 	private FieldValidationUtil() {
 	}
 
-	public static String validateNotEmptyNotNullString(String value, String fieldName) throws InvalidParameterErrorException {
-		return Optional.ofNullable(value).filter(v -> !v.isBlank())
-				.orElseThrow(() ->
-						new InvalidParameterErrorException(
-								String.format("field '%s' is empty or null. Update your request.", fieldName)));
-	}
-
 	public static LocalDate validateDate(String value, String fieldName) throws InvalidParameterErrorException {
 		String stringValidatedValue = validateNotEmptyNotNullString(value, fieldName);
 		try {
@@ -29,6 +22,13 @@ public class FieldValidationUtil {
 			throw new InvalidParameterErrorException(String.format("field '%s' is not a valid date. Update your request to ISO format.", fieldName));
 		}
 
+	}
+
+	public static String validateNotEmptyNotNullString(String value, String fieldName) throws InvalidParameterErrorException {
+		return Optional.ofNullable(value).filter(v -> !v.isBlank())
+				.orElseThrow(() ->
+						new InvalidParameterErrorException(
+								String.format("field '%s' is empty or null. Update your request.", fieldName)));
 	}
 
 	public static <T extends Enum<T>> Enum<T> validateEnum(String value, String fieldName, Enum<T>[] enumValues) throws InvalidParameterErrorException {
