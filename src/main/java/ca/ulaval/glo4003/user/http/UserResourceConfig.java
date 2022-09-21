@@ -1,6 +1,7 @@
 package ca.ulaval.glo4003.user.http;
 
-import ca.ulaval.glo4003.common.dto.AppContextDto;
+import ca.ulaval.glo4003.common.domain.AppContext;
+import ca.ulaval.glo4003.common.domain.exception.AppContextErrorException;
 import ca.ulaval.glo4003.user.api.UserAssembler;
 import ca.ulaval.glo4003.user.service.UserService;
 import org.glassfish.hk2.utilities.binding.AbstractBinder;
@@ -10,22 +11,24 @@ public class UserResourceConfig extends ResourceConfig {
 	private static final String SRC_PACKAGE = "ca.ulaval.glo4003.user";
 
 
-	public UserResourceConfig(ResourceConfig original, AppContextDto appContextDto) {
+	public UserResourceConfig(ResourceConfig original, AppContext appContext) throws AppContextErrorException {
 		super(original);
+		registerContext(appContext);
+	}
+
+	public UserResourceConfig(AppContext appContext) throws AppContextErrorException {
+		registerContext(appContext);
+	}
+
+	private void registerContext(AppContext appContext) throws AppContextErrorException {
 		this.packages(SRC_PACKAGE);
-		this.registerUser(appContextDto);
+		this.registerUser(appContext);
 		this.getResources();
 	}
 
-	public UserResourceConfig(AppContextDto appContextDto) {
-		this.packages(SRC_PACKAGE);
-		this.registerUser(appContextDto);
-		this.getResources();
-	}
-
-	private void registerUser(AppContextDto appContextDto) {
-		UserAssembler userAssembler = appContextDto.fetchContextSingleton(UserAssembler.class);
-		UserService userService = appContextDto.fetchContextSingleton(UserService.class);
+	private void registerUser(AppContext appContext) throws AppContextErrorException {
+		UserAssembler userAssembler = appContext.fetchContextSingleton(UserAssembler.class);
+		UserService userService = appContext.fetchContextSingleton(UserService.class);
 		register(new AbstractBinder() {
 			@Override
 			protected void configure() {

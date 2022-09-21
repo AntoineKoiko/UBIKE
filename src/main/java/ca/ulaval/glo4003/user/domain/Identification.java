@@ -1,5 +1,6 @@
 package ca.ulaval.glo4003.user.domain;
 
+import ca.ulaval.glo4003.common.domain.exception.InvalidParameterErrorException;
 import ca.ulaval.glo4003.common.util.DateUtil;
 
 import java.time.LocalDate;
@@ -14,7 +15,7 @@ public class Identification {
 	private Gender gender;
 	private String iDUL;
 
-	public Identification(String firstName, String lastName, LocalDate birthDate, Gender gender, String iDUL) {
+	public Identification(String firstName, String lastName, LocalDate birthDate, Gender gender, String iDUL) throws InvalidParameterErrorException {
 		this.firstName = firstName;
 		this.lastName = lastName;
 		this.birthDate = birthDate;
@@ -23,17 +24,17 @@ public class Identification {
 		this.iDUL = iDUL;
 	}
 
-	private void validateIDUL(String iDUL) {
+	private void validateIDUL(String iDUL) throws InvalidParameterErrorException {
 		if (!iDULValidator.matcher(iDUL).matches()) {
-			throw new RuntimeException();
+			throw new InvalidParameterErrorException(String.format("Invalid IDUL use this format %s", iDULValidator.pattern()));
 		}
 	}
 
-	public String getiDUL() {
+	public String getIDUL() {
 		return iDUL;
 	}
 
-	public void setIDUL(String iDUL) {
+	public void setIDUL(String iDUL) throws InvalidParameterErrorException {
 		validateIDUL(iDUL);
 		this.iDUL = iDUL;
 	}

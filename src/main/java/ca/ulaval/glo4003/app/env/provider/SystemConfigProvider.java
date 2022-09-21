@@ -2,20 +2,19 @@ package ca.ulaval.glo4003.app.env.provider;
 
 import ca.ulaval.glo4003.app.env.AppConfig;
 import ca.ulaval.glo4003.app.http.HttpConfigDto;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.security.InvalidParameterException;
 import java.util.Optional;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 public class SystemConfigProvider {
 	private static final String PORT_VAR = "PORT";
-	private static final Logger LOGGER = Logger.getLogger(SystemConfigProvider.class.getName());
+	private static final Logger LOGGER = LoggerFactory.getLogger(SystemConfigProvider.class);
 
 	public AppConfig resolveEnvVariables() throws InvalidParameterException {
 		HttpConfigDto httpConfigDto = createHttpConfigDto();
-		LOGGER.log(Level.INFO, "Sys env. variables resolved - port:{0}",
-				new String[]{String.valueOf(httpConfigDto.port())});
+		LOGGER.info("Sys env. variables resolved - port:{}", httpConfigDto.port());
 		return new AppConfig(httpConfigDto);
 	}
 

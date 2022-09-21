@@ -1,15 +1,15 @@
 package ca.ulaval.glo4003.user.infra;
 
-import ca.ulaval.glo4003.common.data.object.Email;
+import ca.ulaval.glo4003.common.domain.Email;
 import ca.ulaval.glo4003.health.domain.HealthStatus;
 import ca.ulaval.glo4003.user.domain.User;
-import ca.ulaval.glo4003.user.domain.persitence.UserRepository;
+import ca.ulaval.glo4003.user.domain.UserRepository;
 
 import java.util.Map;
 
 public class UserRepositoryInMemoryImpl implements UserRepository {
 
-	private Map<String, User> users;
+	private final Map<String, User> users;
 
 	public UserRepositoryInMemoryImpl(Map<String, User> users) {
 		this.users = users;
@@ -17,7 +17,7 @@ public class UserRepositoryInMemoryImpl implements UserRepository {
 
 	@Override
 	public void save(User user) {
-		users.putIfAbsent(user.identification().getiDUL(), user);
+		users.putIfAbsent(user.identification().getIDUL(), user);
 	}
 
 	@Override

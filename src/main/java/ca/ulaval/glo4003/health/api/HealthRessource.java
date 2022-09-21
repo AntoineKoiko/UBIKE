@@ -9,13 +9,13 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
 @Path("/api/health")
-public class HealthCheckRessource {
+public class HealthRessource {
 
 	private HealthService healthService;
 	private HealthStatusAssembler healthAssembler;
 
 	@Inject
-	public HealthCheckRessource(HealthService healthService, HealthStatusAssembler healthAssembler) {
+	public HealthRessource(HealthService healthService, HealthStatusAssembler healthAssembler) {
 		this.healthService = healthService;
 		this.healthAssembler = healthAssembler;
 	}

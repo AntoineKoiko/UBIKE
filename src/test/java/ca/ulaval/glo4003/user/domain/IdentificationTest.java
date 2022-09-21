@@ -1,5 +1,6 @@
 package ca.ulaval.glo4003.user.domain;
 
+import ca.ulaval.glo4003.common.domain.exception.InvalidParameterErrorException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -16,7 +17,7 @@ class IdentificationTest {
 	private Identification identification;
 
 	@BeforeEach
-	void givenAnyIdentification() {
+	void givenAnyIdentification() throws InvalidParameterErrorException {
 		this.identification = new Identification("anyFirstName,",
 				"anyLastName", LocalDate.now(), Gender.MALE, "SEBEV12");
 
@@ -50,6 +51,6 @@ class IdentificationTest {
 		//when
 		Executable runnable = () -> identification.setIDUL(invalidIDUL);
 		//then
-		assertThrows(RuntimeException.class, runnable);
+		assertThrows(InvalidParameterErrorException.class, runnable);
 	}
 }

@@ -1,23 +1,24 @@
 package ca.ulaval.glo4003.user.api;
 
+import ca.ulaval.glo4003.common.domain.exception.InvalidParameterErrorException;
 import ca.ulaval.glo4003.user.api.request.UserCreationRequest;
-import ca.ulaval.glo4003.common.data.object.Email;
+import ca.ulaval.glo4003.common.domain.Email;
 import ca.ulaval.glo4003.user.domain.Gender;
 import ca.ulaval.glo4003.user.service.UserCreationDto;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.util.Optional;
+
+import static ca.ulaval.glo4003.common.util.FieldValidationUtil.*;
 
 public class UserAssembler {
-	public UserCreationDto toDto(UserCreationRequest userCreationRequest) {
-		LocalDate birthDate = Optional.ofNullable(userCreationRequest.getBirthDate()).map(value -> LocalDate.parse(value, DateTimeFormatter.ISO_LOCAL_DATE)).orElseThrow(RuntimeException::new);
-		String firstName = Optional.ofNullable(userCreationRequest.getFirstName()).filter(value -> !value.isBlank()).orElseThrow(RuntimeException::new);
-		String lastName = Optional.ofNullable(userCreationRequest.getLastName()).filter(value -> !value.isBlank()).orElseThrow(RuntimeException::new);
-		Gender gender = Optional.ofNullable(userCreationRequest.getGender()).map(Gender::valueOf).orElseThrow(RuntimeException::new);
-		String iDUL = Optional.ofNullable(userCreationRequest.getiDUL()).orElseThrow(RuntimeException::new);
-		Email email = Optional.ofNullable(userCreationRequest.getEmail()).map(Email::new).orElseThrow(RuntimeException::new);
-		String password = Optional.ofNullable(userCreationRequest.getPassword()).filter(value -> !value.isBlank()).orElseThrow(RuntimeException::new);
+	public UserCreationDto toDto(UserCreationRequest userCreationRequest) throws InvalidParameterErrorException {
+		LocalDate birthDate = validateDate(userCreationRequest.getBirthDate(), "birthDate");
+		String firstName = validateNotEmptyNotNullString(userCreationRequest.getFirstName(), "firstName");
+		String lastName = validateNotEmptyNotNullString(userCreationRequest.getLastName(), "lastName");
+		Gender gender = (Gender) validateEnum(userCreationRequest.getGender(), "gender", Gender.values());
+		String iDUL = validateNotEmptyNotNullString(userCreationRequest.getiDUL(), "iDUL");
+		Email email = new Email(validateNotEmptyNotNullString(userCreationRequest.getEmail(), "email"));
+		String password = validateNotEmptyNotNullString(userCreationRequest.getPassword(), "password");
 		return new UserCreationDto(firstName, lastName, birthDate, gender, iDUL, email, password);
 	}
 }

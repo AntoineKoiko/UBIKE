@@ -1,5 +1,6 @@
-package ca.ulaval.glo4003.common.data.object;
+package ca.ulaval.glo4003.common.domain;
 
+import ca.ulaval.glo4003.common.domain.exception.InvalidParameterErrorException;
 import org.apache.commons.lang.builder.EqualsBuilder;
 import org.apache.commons.lang.builder.HashCodeBuilder;
 import org.apache.commons.validator.routines.EmailValidator;
@@ -9,9 +10,9 @@ public class Email {
 	private static final EmailValidator emailValidator = EmailValidator.getInstance();
 	private final String emailString;
 
-	public Email(String emailString) {
+	public Email(String emailString) throws InvalidParameterErrorException {
 		if (!emailValidator.isValid(emailString)) {
-			throw new RuntimeException();
+			throw new InvalidParameterErrorException("invalid email format, use '{domain@host}'");
 		}
 		this.emailString = emailString;
 	}

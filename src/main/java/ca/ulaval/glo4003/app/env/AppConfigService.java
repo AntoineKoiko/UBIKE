@@ -6,15 +6,16 @@ import ca.ulaval.glo4003.app.env.provider.SystemConfigProvider;
 import java.security.InvalidParameterException;
 import java.util.Optional;
 import java.util.function.Supplier;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
-public class AppConfigFactory {
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class AppConfigService {
 	private final SystemConfigProvider systemConfigProvider;
 	private final DefaultConfigProvider defaultConfigProvider;
-	private static final Logger LOGGER = Logger.getLogger(AppConfigFactory.class.getName());
+	private static final Logger LOGGER = LoggerFactory.getLogger(AppConfigService.class);
 
-	public AppConfigFactory(SystemConfigProvider systemConfigProvider, DefaultConfigProvider defaultConfigProvider) {
+	public AppConfigService(SystemConfigProvider systemConfigProvider, DefaultConfigProvider defaultConfigProvider) {
 		this.systemConfigProvider = systemConfigProvider;
 		this.defaultConfigProvider = defaultConfigProvider;
 	}
@@ -29,7 +30,7 @@ public class AppConfigFactory {
 		try {
 			return supplier.get();
 		} catch (InvalidParameterException invalidParameterException) {
-			LOGGER.log(Level.WARNING, invalidParameterException.getMessage());
+			LOGGER.warn(invalidParameterException.getMessage());
 			return null;
 		}
 	}

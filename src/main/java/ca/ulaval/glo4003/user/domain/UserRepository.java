@@ -1,8 +1,7 @@
-package ca.ulaval.glo4003.user.domain.persitence;
+package ca.ulaval.glo4003.user.domain;
 
-import ca.ulaval.glo4003.common.data.object.Email;
+import ca.ulaval.glo4003.common.domain.Email;
 import ca.ulaval.glo4003.health.domain.HealthCheckablePersistence;
-import ca.ulaval.glo4003.user.domain.User;
 
 public interface UserRepository extends HealthCheckablePersistence {
 	void save(User user);

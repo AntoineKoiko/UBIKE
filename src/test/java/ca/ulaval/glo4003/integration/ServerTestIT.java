@@ -9,7 +9,7 @@ import org.junit.jupiter.api.BeforeEach;
 
 public abstract class ServerTestIT {
 	private Server server;
-	protected static final int PORT = 8181;
+	protected static final int IT_TEST_PORT = 8181;
 
 	@BeforeEach
 	void startServer() {
@@ -20,7 +20,7 @@ public abstract class ServerTestIT {
 	}
 
 	private AppConfig getAppConfig() {
-		return new AppConfig(new HttpConfigDto(PORT));
+		return new AppConfig(new HttpConfigDto(IT_TEST_PORT));
 	}
 
 	@AfterEach

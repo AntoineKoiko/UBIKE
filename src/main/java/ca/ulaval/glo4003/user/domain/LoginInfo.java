@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.user.domain;
 
-import ca.ulaval.glo4003.common.data.object.Email;
+import ca.ulaval.glo4003.common.domain.Email;
 
 public class LoginInfo {
 	private Email email;

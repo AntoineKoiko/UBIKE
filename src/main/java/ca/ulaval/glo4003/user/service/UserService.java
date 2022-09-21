@@ -1,8 +1,9 @@
 package ca.ulaval.glo4003.user.service;
 
+import ca.ulaval.glo4003.common.domain.exception.InvalidParameterErrorException;
 import ca.ulaval.glo4003.user.domain.User;
-import ca.ulaval.glo4003.user.domain.factory.UserFactory;
-import ca.ulaval.glo4003.user.domain.persitence.UserRepository;
+import ca.ulaval.glo4003.user.domain.UserFactory;
+import ca.ulaval.glo4003.user.domain.UserRepository;
 
 public class UserService {
 	private final UserFactory userFactory;
@@ -13,7 +14,7 @@ public class UserService {
 		this.userRepository = userRepository;
 	}
 
-	public void createUser(UserCreationDto userCreationRequest) {
+	public void createUser(UserCreationDto userCreationRequest) throws InvalidParameterErrorException {
 		User user = userFactory.createUser(userCreationRequest);
 		userRepository.save(user);
 	}

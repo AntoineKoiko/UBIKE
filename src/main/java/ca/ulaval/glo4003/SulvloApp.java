@@ -1,16 +1,17 @@
 package ca.ulaval.glo4003;
 
-import ca.ulaval.glo4003.app.api.AssemblerFactory;
-import ca.ulaval.glo4003.app.env.AppContextDtoFactory;
-import ca.ulaval.glo4003.app.infra.RepositoryFactory;
-import ca.ulaval.glo4003.app.service.ServiceFactory;
-import ca.ulaval.glo4003.common.dto.AppContextDto;
+import ca.ulaval.glo4003.app.dependency.injection.AssemblerFactory;
+import ca.ulaval.glo4003.app.dependency.injection.AppContextService;
+import ca.ulaval.glo4003.app.dependency.injection.RepositoryFactory;
+import ca.ulaval.glo4003.app.dependency.injection.ServiceFactory;
+import ca.ulaval.glo4003.common.domain.AppContext;
 import ca.ulaval.glo4003.app.env.AppConfig;
-import ca.ulaval.glo4003.app.env.AppConfigFactory;
+import ca.ulaval.glo4003.app.env.AppConfigService;
 import ca.ulaval.glo4003.app.env.provider.DefaultConfigProvider;
 import ca.ulaval.glo4003.app.env.provider.SystemConfigProvider;
-import ca.ulaval.glo4003.app.http.DefaultResourceConfig;
+import ca.ulaval.glo4003.app.http.AppResourceConfig;
 import ca.ulaval.glo4003.app.http.ServerFactory;
+import ca.ulaval.glo4003.common.domain.exception.AppContextErrorException;
 import ca.ulaval.glo4003.health.http.HealthResourceConfig;
 import ca.ulaval.glo4003.user.http.UserResourceConfig;
 import org.eclipse.jetty.server.Server;
@@ -31,15 +32,15 @@ public class SulvloApp implements Runnable {
 	}
 
 	public static void main(String[] args) {
-		AppConfigFactory appConfigFactory = new AppConfigFactory(new SystemConfigProvider(), new DefaultConfigProvider());
-		new SulvloApp(appConfigFactory.createAppConfig()).run();
+		AppConfigService appConfigService = new AppConfigService(new SystemConfigProvider(), new DefaultConfigProvider());
+		new SulvloApp(appConfigService.createAppConfig()).run();
 	}
 
 	@Override
 	public void run() {
 		try {
-			AppContextDto appContextDto = new AppContextDtoFactory(new RepositoryFactory(), new ServiceFactory(), new AssemblerFactory()).createAppContext();
-			DefaultResourceConfig resourceConfig = new DefaultResourceConfig(new UserResourceConfig(new HealthResourceConfig(appContextDto), appContextDto));
+			AppContext appContext = new AppContextService(new RepositoryFactory(), new ServiceFactory(), new AssemblerFactory()).createAppContext();
+			AppResourceConfig resourceConfig = new AppResourceConfig(new UserResourceConfig(new HealthResourceConfig(appContext), appContext), appContext);
 			server = new ServerFactory(resourceConfig).createLocalServer(appConfig.httpConfig());
 			shutdownHook(server);
 			if (joinThreads) {
@@ -47,6 +48,8 @@ public class SulvloApp implements Runnable {
 			}
 		} catch (InterruptedException e) {
 			LOGGER.error("Error starting up the server", e);
+		} catch (AppContextErrorException e) {
+			LOGGER.error("Error injecting dependencies", e);
 		}
 	}
 

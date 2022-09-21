@@ -21,6 +21,6 @@ public class HealthTestIT extends ServerTestIT {
 	}
 
 	public static io.restassured.response.Response checkHealth() {
-		return RestAssured.given().header("Content-Type", "application/json").port(PORT).basePath("/api/health/persistence").get();
+		return RestAssured.given().header("Content-Type", "application/json").port(IT_TEST_PORT).basePath("/api/health/persistence").get();
 	}
 }

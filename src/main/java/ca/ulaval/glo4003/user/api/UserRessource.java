@@ -1,5 +1,6 @@
 package ca.ulaval.glo4003.user.api;
 
+import ca.ulaval.glo4003.common.domain.exception.InvalidParameterErrorException;
 import ca.ulaval.glo4003.user.api.request.UserCreationRequest;
 import ca.ulaval.glo4003.user.service.UserService;
 import jakarta.inject.Inject;
@@ -24,7 +25,7 @@ public class UserRessource {
 	@POST
 	@Path("/create")
 	@Produces(MediaType.APPLICATION_JSON)
-	public Response createUser(UserCreationRequest userCreationRequest) {
+	public Response createUser(UserCreationRequest userCreationRequest) throws InvalidParameterErrorException {
 		userService.createUser(userAssembler.toDto(userCreationRequest));
 		return Response.ok().build();
 	}
