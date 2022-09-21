@@ -9,6 +9,7 @@ import java.util.regex.Pattern;
 
 public class Identification {
 	private static final Pattern iDULValidator = Pattern.compile("[a-zA-Z]{5}\\d{0,3}");
+	private static final Pattern nameValidator = Pattern.compile("^[a-z, .'-]+$", Pattern.CASE_INSENSITIVE);
 	private final String firstName;
 	private final String lastName;
 	private LocalDate birthDate;
@@ -16,12 +17,26 @@ public class Identification {
 	private String iDUL;
 
 	public Identification(String firstName, String lastName, LocalDate birthDate, Gender gender, String iDUL) throws InvalidParameterErrorException {
+		validateFirstName(firstName);
 		this.firstName = firstName;
+		validateLastName(lastName);
 		this.lastName = lastName;
 		this.birthDate = birthDate;
 		this.gender = gender;
 		validateIDUL(iDUL);
 		this.iDUL = iDUL;
+	}
+
+	private void validateFirstName(String firstName) throws InvalidParameterErrorException {
+		if (!nameValidator.matcher(firstName).matches()) {
+			throw new InvalidParameterErrorException(String.format("Invalid firstName use this format %s", nameValidator.pattern()));
+		}
+	}
+
+	private void validateLastName(String lastName) throws InvalidParameterErrorException {
+		if (!nameValidator.matcher(lastName).matches()) {
+			throw new InvalidParameterErrorException(String.format("Invalid lastName use this format %s", nameValidator.pattern()));
+		}
 	}
 
 	private void validateIDUL(String iDUL) throws InvalidParameterErrorException {
