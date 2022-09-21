@@ -14,7 +14,6 @@ import ca.ulaval.glo4003.auth.http.AuthResourceConfig;
 import ca.ulaval.glo4003.common.domain.AppContext;
 import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
 import ca.ulaval.glo4003.exception.http.ExceptionResourceConfig;
-import ca.ulaval.glo4003.health.http.HealthResourceConfig;
 import ca.ulaval.glo4003.user.http.UserResourceConfig;
 import org.eclipse.jetty.server.Server;
 import org.slf4j.Logger;
@@ -44,9 +43,7 @@ public class SulvloApp implements Runnable {
 			AppResourceConfig resourceConfig = new AppResourceConfig(
 					new AuthResourceConfig(
 							new ExceptionResourceConfig(
-									new UserResourceConfig(
-											new HealthResourceConfig(appContext),
-											appContext),
+									new UserResourceConfig(appContext),
 									appContext),
 							appContext),
 					appContext);

@@ -1,6 +1,7 @@
 package ca.ulaval.glo4003.auth.http;
 
 import ca.ulaval.glo4003.auth.service.AuthService;
+import com.google.common.collect.Lists;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.container.ContainerRequestContext;
 import jakarta.ws.rs.container.ContainerRequestFilter;
@@ -8,11 +9,14 @@ import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.Provider;
 
-import java.io.IOException;
+import java.util.List;
+import java.util.Optional;
 
 @Provider
 public class AuthRequestFilter implements ContainerRequestFilter {
+	private static final List<String> whitelistRelativePaths = Lists.newArrayList("api/user/create", "api/user/login");
 	private static final String USER_ID_HEADER = "USER_ID";
+	private static final String BEARER_TOKEN_SCHEME = "Bearer";
 	private AuthService authService;
 
 	@Inject
@@ -22,12 +26,14 @@ public class AuthRequestFilter implements ContainerRequestFilter {
 
 
 	@Override
-	public void filter(ContainerRequestContext requestContext) throws IOException {
+	public void filter(ContainerRequestContext requestContext) {
 		String token =
-				requestContext.getHeaderString(HttpHeaders.AUTHORIZATION);
+				Optional.ofNullable(requestContext.getHeaderString(HttpHeaders.AUTHORIZATION))
+						.map(value -> value.substring(BEARER_TOKEN_SCHEME.length()).trim())
+						.orElse("");
 		String userId =
 				requestContext.getHeaderString(USER_ID_HEADER);
-		if (!authService.validateToken(token, userId)) {
+		if (!whitelistRelativePaths.contains(requestContext.getUriInfo().getPath()) && !authService.validateToken(token, userId)) {
 			requestContext.abortWith(Response.status(Response.Status.UNAUTHORIZED)
 					.entity(String.format("Cannot access, check 'Authorization' and %s", USER_ID_HEADER))
 					.build());

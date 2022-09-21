@@ -7,13 +7,11 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.RestAssured;
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
-public class UserTestIT extends ServerTestIT {
+public class UserCreateTestIT extends ServerTestIT {
 
 	@Test
-	@Disabled
 	void whenCreateUser_thenOk() throws JsonProcessingException {
 		UserCreationRequest userCreationRequest = getUserCreationRequest();
 
@@ -22,7 +20,6 @@ public class UserTestIT extends ServerTestIT {
 	}
 
 	@Test
-	@Disabled
 	void whenCreateBadUserWithEmail_thenException() throws JsonProcessingException {
 		UserCreationRequest userCreationRequest = getUserCreationRequest();
 		userCreationRequest.setEmail("");
@@ -32,7 +29,7 @@ public class UserTestIT extends ServerTestIT {
 		Assertions.assertEquals("field 'email' is empty or null. Update your request.", errorException.getDescription());
 	}
 
-	private UserCreationRequest getUserCreationRequest() {
+	public static UserCreationRequest getUserCreationRequest() {
 		UserCreationRequest userCreationRequest = new UserCreationRequest();
 		userCreationRequest.setEmail("asdas@gmail.com");
 		userCreationRequest.setBirthDate("2000-12-25");

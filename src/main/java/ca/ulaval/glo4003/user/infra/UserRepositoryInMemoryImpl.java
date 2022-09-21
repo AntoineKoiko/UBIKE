@@ -1,7 +1,6 @@
 package ca.ulaval.glo4003.user.infra;
 
 import ca.ulaval.glo4003.common.domain.Email;
-import ca.ulaval.glo4003.health.domain.HealthStatus;
 import ca.ulaval.glo4003.user.domain.User;
 import ca.ulaval.glo4003.user.domain.UserRepository;
 
@@ -26,10 +25,5 @@ public class UserRepositoryInMemoryImpl implements UserRepository {
 				.stream()
 				.filter(user -> user.loginInfo().getEmail().equals(email))
 				.findFirst().orElse(null);
-	}
-
-	@Override
-	public HealthStatus checkStatus() {
-		return HealthStatus.UP;
 	}
 }

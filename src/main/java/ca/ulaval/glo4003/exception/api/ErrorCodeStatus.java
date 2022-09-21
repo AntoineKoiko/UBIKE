@@ -7,7 +7,7 @@ import ca.ulaval.glo4003.exception.domain.ErrorType;
 import java.util.Arrays;
 
 public enum ErrorCodeStatus {
-	INVALID_PARAMETER(ErrorType.INVALID_PARAMETER, 400),
+	INVALID_PARAMETER(ErrorType.INVALID_PARAMETER, 422),
 	INTERNAL_CONFIGURATION(ErrorType.INTERNAL_CONFIGURATION, 503),
 	UNHANDLED_USE_CASE(ErrorType.UNHANDLED_USE_CASE, 418);
 

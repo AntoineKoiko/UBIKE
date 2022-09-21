@@ -16,16 +16,11 @@ public class AuthRepositoryImplInMemory implements AuthRepository {
 
 	@Override
 	public void save(Auth auth) {
-		auths.putIfAbsent(auth.getToken(), auth);
-	}
-
-	@Override
-	public List<Auth> findExpiredToken(int minutes) {
-		return auths.values().stream().filter(Auth::isExpired).toList();
+		auths.putIfAbsent(auth.token(), auth);
 	}
 
 	@Override
 	public Auth findAuthWithUserId(String token, String userId) {
-		return Optional.ofNullable(auths.get(token)).filter(auth -> auth.getUserId().equals(userId)).orElse(null);
+		return Optional.ofNullable(auths.get(token)).filter(auth -> auth.userId().equals(userId)).orElse(null);
 	}
 }
