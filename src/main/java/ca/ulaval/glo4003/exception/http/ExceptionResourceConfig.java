@@ -17,7 +17,8 @@ public class ExceptionResourceConfig extends ResourceConfig {
 	}
 
 	private void registerExceptionMappers(AppContext appContext) throws AppContextErrorException {
-		ErrorExceptionAssembler errorExceptionAssembler = appContext.fetchContextSingleton(ErrorExceptionAssembler.class);
+		ErrorExceptionAssembler errorExceptionAssembler =
+				appContext.fetchContextSingleton(ErrorExceptionAssembler.class);
 		register(new AbstractBinder() {
 			@Override
 			protected void configure() {

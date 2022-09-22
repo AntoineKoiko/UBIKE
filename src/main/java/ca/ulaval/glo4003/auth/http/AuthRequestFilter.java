@@ -33,7 +33,8 @@ public class AuthRequestFilter implements ContainerRequestFilter {
 						.orElse("");
 		String userId =
 				requestContext.getHeaderString(USER_ID_HEADER);
-		if (!whitelistRelativePaths.contains(requestContext.getUriInfo().getPath()) && !authValidationService.validateToken(token, userId)) {
+		if (!whitelistRelativePaths.contains(requestContext.getUriInfo().getPath()) &&
+				!authValidationService.validateToken(token, userId)) {
 			requestContext.abortWith(Response.status(Response.Status.UNAUTHORIZED)
 					.entity(String.format("Cannot access, check 'Authorization' and %s", USER_ID_HEADER))
 					.build());

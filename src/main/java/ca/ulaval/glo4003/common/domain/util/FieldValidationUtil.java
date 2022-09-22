@@ -19,22 +19,25 @@ public class FieldValidationUtil {
 		try {
 			return LocalDate.parse(stringValidatedValue, DateTimeFormatter.ISO_LOCAL_DATE);
 		} catch (DateTimeParseException e) {
-			throw new InvalidParameterErrorException(String.format("field '%s' is not a valid date. Update your request to ISO format.", fieldName));
+			throw new InvalidParameterErrorException(
+					String.format("field '%s' is not a valid date. Update your request to ISO format.", fieldName));
 		}
 
 	}
 
-	public static String validateNotEmptyNotNullString(String value, String fieldName) throws InvalidParameterErrorException {
-		return Optional.ofNullable(value).filter(v -> !v.isBlank())
-				.orElseThrow(() ->
-						new InvalidParameterErrorException(
-								String.format("field '%s' is empty or null. Update your request.", fieldName)));
+	public static String validateNotEmptyNotNullString(String value, String fieldName)
+			throws InvalidParameterErrorException {
+		return Optional.ofNullable(value).filter(v -> !v.isBlank()).orElseThrow(
+				() -> new InvalidParameterErrorException(
+						String.format("field '%s' is empty or null. Update your request.", fieldName)));
 	}
 
-	public static <T extends Enum<T>> Enum<T> validateEnum(String value, String fieldName, Enum<T>[] enumValues) throws InvalidParameterErrorException {
+	public static <T extends Enum<T>> Enum<T> validateEnum(String value, String fieldName, Enum<T>[] enumValues)
+			throws InvalidParameterErrorException {
 		String stringValidatedValue = validateNotEmptyNotNullString(value, fieldName);
 		return Arrays.stream(enumValues).filter(enumValue -> enumValue.name().equals(stringValidatedValue)).findFirst()
 				.orElseThrow(() -> new InvalidParameterErrorException(
-						String.format("field '%s' value is not supported. Update your request with '%s'", fieldName, StringUtils.join(enumValues, ","))));
+						String.format("field '%s' value is not supported. Update your request with '%s'", fieldName,
+								StringUtils.join(enumValues, ","))));
 	}
 }

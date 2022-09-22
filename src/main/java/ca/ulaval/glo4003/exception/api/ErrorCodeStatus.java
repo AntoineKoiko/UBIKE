@@ -21,14 +21,18 @@ public enum ErrorCodeStatus {
 
 	public static void validateAllExceptionsAreMapped() throws AppContextErrorException {
 		boolean allExceptionsAreMapped = Arrays.stream(ErrorCodeStatus.values())
-				.allMatch(errorMapped -> Arrays.stream(ErrorType.values()).map(Enum::name).toList().contains(errorMapped.name()));
+				.allMatch(errorMapped -> Arrays.stream(ErrorType.values()).map(Enum::name).toList()
+						.contains(errorMapped.name()));
 		if (!allExceptionsAreMapped) {
-			throw new AppContextErrorException(String.format("All %s must be mapped to %s", ErrorCodeStatus.class.getName(), ErrorType.class.getName()));
+			throw new AppContextErrorException(
+					String.format("All %s must be mapped to %s", ErrorCodeStatus.class.getName(),
+							ErrorType.class.getName()));
 		}
 	}
 
 	public static ErrorCodeStatus mapToErrorStatus(ErrorType errorCodeName) {
-		return Arrays.stream(ErrorCodeStatus.values()).filter(errorCodeStatus -> errorCodeStatus.errorType.equals(errorCodeName)).findFirst().orElseThrow();
+		return Arrays.stream(ErrorCodeStatus.values())
+				.filter(errorCodeStatus -> errorCodeStatus.errorType.equals(errorCodeName)).findFirst().orElseThrow();
 	}
 
 	public int getStatusCode() {

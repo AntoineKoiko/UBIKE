@@ -32,21 +32,19 @@ public class SulvloApp implements Runnable {
 	}
 
 	public static void main(String[] args) {
-		AppConfigService appConfigService = new AppConfigService(new SystemConfigProvider(), new DefaultConfigProvider());
+		AppConfigService appConfigService =
+				new AppConfigService(new SystemConfigProvider(), new DefaultConfigProvider());
 		new SulvloApp(appConfigService.createAppConfig()).run();
 	}
 
 	@Override
 	public void run() {
 		try {
-			AppContext appContext = new AppContextFactory(new RepositoryFactory(), new ServiceFactory(), new AssemblerFactory()).createAppContext();
+			AppContext appContext = new AppContextFactory(new RepositoryFactory(), new ServiceFactory(),
+					new AssemblerFactory()).createAppContext();
 			AppResourceConfig resourceConfig = new AppResourceConfig(
-					new AuthResourceConfig(
-							new ExceptionResourceConfig(
-									new UserResourceConfig(appContext),
-									appContext),
-							appContext),
-					appContext);
+					new AuthResourceConfig(new ExceptionResourceConfig(new UserResourceConfig(appContext), appContext),
+							appContext), appContext);
 			server = new ServerFactory(resourceConfig).createLocalServer(appConfig.httpConfig());
 			shutdownHook(server);
 			if (joinThreads) {

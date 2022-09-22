@@ -26,6 +26,7 @@ public class UserService {
 	public String loginUser(UserLoginDto userLoginDto) throws InvalidParameterErrorException {
 		return Optional.ofNullable(userRepository.findByEmail(userLoginDto.getEmail()))
 				.filter(user -> user.loginInfo().checkPassword(userLoginDto.getPassword()))
-				.map(authTokenService::generateToken).orElseThrow(() -> new InvalidParameterErrorException("Failed to connect"));
+				.map(authTokenService::generateToken)
+				.orElseThrow(() -> new InvalidParameterErrorException("Failed to connect"));
 	}
 }

@@ -10,7 +10,8 @@ public class AppContextFactory {
 	private final ServiceFactory serviceFactory;
 	private final AssemblerFactory assemblerFactory;
 
-	public AppContextFactory(RepositoryFactory repositoryFactory, ServiceFactory serviceFactory, AssemblerFactory assemblerFactory) {
+	public AppContextFactory(RepositoryFactory repositoryFactory, ServiceFactory serviceFactory,
+	                         AssemblerFactory assemblerFactory) {
 		this.repositoryFactory = repositoryFactory;
 		this.serviceFactory = serviceFactory;
 		this.assemblerFactory = assemblerFactory;

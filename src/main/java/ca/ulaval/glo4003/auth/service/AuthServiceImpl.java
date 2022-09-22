@@ -23,7 +23,8 @@ public class AuthServiceImpl implements AuthTokenService, AuthValidationService 
 
 	public String generateToken(User user) {
 		String newToken = UUID.randomUUID().toString();
-		authRepository.save(new Auth(newToken, TOKEN_MAX_VALID_MINUTES, DateUtil.getUtcNow(), user.identification().getIDUL()));
+		authRepository.save(
+				new Auth(newToken, TOKEN_MAX_VALID_MINUTES, DateUtil.getUtcNow(), user.identification().getIDUL()));
 		return newToken;
 	}
 }

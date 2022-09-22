@@ -25,6 +25,7 @@ public class SystemConfigProvider {
 	}
 
 	private String fetchEnvVariable(String name) {
-		return Optional.ofNullable(System.getenv().get(name)).orElseThrow(() -> new InvalidParameterException("Failed to fetch sys env. variable: " + name));
+		return Optional.ofNullable(System.getenv().get(name))
+				.orElseThrow(() -> new InvalidParameterException("Failed to fetch sys env. variable: " + name));
 	}
 }

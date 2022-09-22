@@ -27,7 +27,8 @@ public class UserLoginTestIT extends ServerTestIT {
 				.assertThat().statusCode(200);
 	}
 
-	public static io.restassured.response.Response loginUser(UserLoginRequest userLoginRequest) throws JsonProcessingException {
+	public static io.restassured.response.Response loginUser(UserLoginRequest userLoginRequest)
+			throws JsonProcessingException {
 		return RestAssured.given()
 				.header("Content-Type", "application/json")
 				.port(IT_TEST_PORT)

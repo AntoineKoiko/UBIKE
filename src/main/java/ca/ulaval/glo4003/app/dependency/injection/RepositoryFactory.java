@@ -10,6 +10,7 @@ import java.util.List;
 public class RepositoryFactory {
 
 	public List<Object> createRepositories() {
-		return Lists.newArrayList(new UserRepositoryInMemoryImpl(new HashMap<>()), new AuthRepositoryImplInMemory(new HashMap<>()));
+		return Lists.newArrayList(new UserRepositoryInMemoryImpl(new HashMap<>()),
+				new AuthRepositoryImplInMemory(new HashMap<>()));
 	}
 }

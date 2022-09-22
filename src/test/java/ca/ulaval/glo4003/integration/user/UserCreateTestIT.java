@@ -31,7 +31,8 @@ public class UserCreateTestIT extends ServerTestIT {
 		return userCreationRequest;
 	}
 
-	public static io.restassured.response.Response createUser(UserCreationRequest userCreationRequest) throws JsonProcessingException {
+	public static io.restassured.response.Response createUser(UserCreationRequest userCreationRequest)
+			throws JsonProcessingException {
 		return RestAssured.given()
 				.header("Content-Type", "application/json")
 				.port(IT_TEST_PORT)
@@ -45,6 +46,7 @@ public class UserCreateTestIT extends ServerTestIT {
 
 		ErrorExceptionResponse errorException = createUser(userCreationRequest).as(ErrorExceptionResponse.class);
 
-		Assertions.assertEquals("field 'email' is empty or null. Update your request.", errorException.getDescription());
+		Assertions.assertEquals("field 'email' is empty or null. Update your request.",
+				errorException.getDescription());
 	}
 }

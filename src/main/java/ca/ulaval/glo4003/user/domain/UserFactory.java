@@ -35,7 +35,8 @@ public class UserFactory {
 
 	private LocalDate validateBirthDay(LocalDate birthDate) throws InvalidParameterErrorException {
 		if (Period.between(birthDate, DateUtil.getUtcNow().toLocalDate()).getYears() < MINIMAL_AGE) {
-			throw new InvalidParameterErrorException(String.format("Failed to meet minimum age: %s years old", MINIMAL_AGE));
+			throw new InvalidParameterErrorException(
+					String.format("Failed to meet minimum age: %s years old", MINIMAL_AGE));
 		}
 		return birthDate;
 	}
