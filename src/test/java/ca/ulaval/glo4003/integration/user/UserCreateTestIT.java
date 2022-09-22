@@ -19,16 +19,6 @@ public class UserCreateTestIT extends ServerTestIT {
 				.assertThat().statusCode(200);
 	}
 
-	@Test
-	void whenCreateBadUserWithEmail_thenException() throws JsonProcessingException {
-		UserCreationRequest userCreationRequest = getUserCreationRequest();
-		userCreationRequest.setEmail("");
-
-		ErrorExceptionResponse errorException = createUser(userCreationRequest).as(ErrorExceptionResponse.class);
-
-		Assertions.assertEquals("field 'email' is empty or null. Update your request.", errorException.getDescription());
-	}
-
 	public static UserCreationRequest getUserCreationRequest() {
 		UserCreationRequest userCreationRequest = new UserCreationRequest();
 		userCreationRequest.setEmail("asdas@gmail.com");
@@ -46,5 +36,15 @@ public class UserCreateTestIT extends ServerTestIT {
 				.header("Content-Type", "application/json")
 				.port(IT_TEST_PORT)
 				.body(new ObjectMapper().writeValueAsString(userCreationRequest)).post("/api/user/create");
+	}
+
+	@Test
+	void whenCreateBadUserWithEmail_thenException() throws JsonProcessingException {
+		UserCreationRequest userCreationRequest = getUserCreationRequest();
+		userCreationRequest.setEmail("");
+
+		ErrorExceptionResponse errorException = createUser(userCreationRequest).as(ErrorExceptionResponse.class);
+
+		Assertions.assertEquals("field 'email' is empty or null. Update your request.", errorException.getDescription());
 	}
 }

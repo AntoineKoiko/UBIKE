@@ -6,11 +6,8 @@ import ca.ulaval.glo4003.user.api.request.UserLoginRequest;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.RestAssured;
-import jakarta.ws.rs.core.HttpHeaders;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import java.util.UUID;
 
 import static ca.ulaval.glo4003.integration.user.UserCreateTestIT.createUser;
 import static ca.ulaval.glo4003.integration.user.UserCreateTestIT.getUserCreationRequest;
@@ -30,6 +27,13 @@ public class UserLoginTestIT extends ServerTestIT {
 				.assertThat().statusCode(200);
 	}
 
+	public static io.restassured.response.Response loginUser(UserLoginRequest userLoginRequest) throws JsonProcessingException {
+		return RestAssured.given()
+				.header("Content-Type", "application/json")
+				.port(IT_TEST_PORT)
+				.body(new ObjectMapper().writeValueAsString(userLoginRequest)).post("/api/user/login");
+	}
+
 	@Test
 	void whenLoginWithBadPassword_thenFail() throws JsonProcessingException {
 		loginUser(new UserLoginRequest(currentUser.getEmail(), "notPwd")).then()
@@ -40,12 +44,5 @@ public class UserLoginTestIT extends ServerTestIT {
 	void whenLoginWithBadEmail_thenFail() throws JsonProcessingException {
 		loginUser(new UserLoginRequest("not an email", currentUser.getPassword())).then()
 				.assertThat().statusCode(422);
-	}
-
-	public static io.restassured.response.Response loginUser(UserLoginRequest userLoginRequest) throws JsonProcessingException {
-		return RestAssured.given()
-				.header("Content-Type", "application/json")
-				.port(IT_TEST_PORT)
-				.body(new ObjectMapper().writeValueAsString(userLoginRequest)).post("/api/user/login");
 	}
 }

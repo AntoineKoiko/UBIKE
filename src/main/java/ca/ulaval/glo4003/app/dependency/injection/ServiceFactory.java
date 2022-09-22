@@ -1,7 +1,7 @@
 package ca.ulaval.glo4003.app.dependency.injection;
 
 import ca.ulaval.glo4003.auth.domain.AuthRepository;
-import ca.ulaval.glo4003.auth.service.AuthService;
+import ca.ulaval.glo4003.auth.service.AuthServiceImpl;
 import ca.ulaval.glo4003.common.domain.AppContext;
 import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
 import ca.ulaval.glo4003.user.domain.UserFactory;
@@ -17,9 +17,9 @@ public class ServiceFactory {
 		ArrayList<Object> services = new ArrayList<>();
 		UserRepository userRepository = appContext.fetchContextSingleton(UserRepository.class);
 		AuthRepository authRepository = appContext.fetchContextSingleton(AuthRepository.class);
-		AuthService authService = new AuthService(authRepository);
-		services.add(authService);
-		services.add(new UserService(new UserFactory(userRepository), userRepository, authService));
+		AuthServiceImpl authServiceImpl = new AuthServiceImpl(authRepository);
+		services.add(authServiceImpl);
+		services.add(new UserService(new UserFactory(userRepository), userRepository, authServiceImpl));
 		return services;
 	}
 }

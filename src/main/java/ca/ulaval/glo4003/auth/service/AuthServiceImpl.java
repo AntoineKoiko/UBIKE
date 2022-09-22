@@ -3,15 +3,17 @@ package ca.ulaval.glo4003.auth.service;
 import ca.ulaval.glo4003.auth.domain.Auth;
 import ca.ulaval.glo4003.auth.domain.AuthRepository;
 import ca.ulaval.glo4003.common.domain.util.DateUtil;
+import ca.ulaval.glo4003.user.domain.User;
+import ca.ulaval.glo4003.user.service.AuthTokenService;
 
 import java.util.Optional;
 import java.util.UUID;
 
-public class AuthService {
+public class AuthServiceImpl implements AuthTokenService, AuthValidationService {
 	private static final int TOKEN_MAX_VALID_MINUTES = 60;
 	private final AuthRepository authRepository;
 
-	public AuthService(AuthRepository authRepository) {
+	public AuthServiceImpl(AuthRepository authRepository) {
 		this.authRepository = authRepository;
 	}
 
@@ -19,9 +21,9 @@ public class AuthService {
 		return Optional.ofNullable(authRepository.findAuthWithUserId(token, userId)).map(Auth::isExpired).orElse(false);
 	}
 
-	public String generateToken(String userId) {
+	public String generateToken(User user) {
 		String newToken = UUID.randomUUID().toString();
-		authRepository.save(new Auth(newToken, TOKEN_MAX_VALID_MINUTES, DateUtil.getUtcNow(), userId));
+		authRepository.save(new Auth(newToken, TOKEN_MAX_VALID_MINUTES, DateUtil.getUtcNow(), user.identification().getIDUL()));
 		return newToken;
 	}
 }

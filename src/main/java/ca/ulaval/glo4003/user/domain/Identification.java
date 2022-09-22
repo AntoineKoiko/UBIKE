@@ -12,8 +12,8 @@ public class Identification {
 	private static final Pattern nameValidator = Pattern.compile("^[a-z, .'-]+$", Pattern.CASE_INSENSITIVE);
 	private final String firstName;
 	private final String lastName;
-	private LocalDate birthDate;
 	private final Gender gender;
+	private LocalDate birthDate;
 	private String iDUL;
 
 	public Identification(String firstName, String lastName, LocalDate birthDate, Gender gender, String iDUL) throws InvalidParameterErrorException {

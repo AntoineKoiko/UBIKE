@@ -3,8 +3,8 @@ package ca.ulaval.glo4003.user.domain;
 import ca.ulaval.glo4003.common.domain.Email;
 
 public class LoginInfo {
+	private final String password;
 	private Email email;
-	private String password;
 
 	public LoginInfo(Email email, String password) {
 		this.email = email;
@@ -23,7 +23,7 @@ public class LoginInfo {
 		return password;
 	}
 
-	public void setPassword(String password) {
-		this.password = password;
+	public boolean checkPassword(String otherPwd) {
+		return this.password.equals(otherPwd);
 	}
 }

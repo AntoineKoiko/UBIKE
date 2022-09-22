@@ -8,8 +8,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 
 public abstract class ServerTestIT {
-	private Server server;
 	protected static final int IT_TEST_PORT = 8181;
+	private Server server;
 
 	@BeforeEach
 	void startServer() {

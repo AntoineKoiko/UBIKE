@@ -3,7 +3,6 @@ package ca.ulaval.glo4003.auth.infra;
 import ca.ulaval.glo4003.auth.domain.Auth;
 import ca.ulaval.glo4003.auth.domain.AuthRepository;
 
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
