@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.app.http;
 
-import ca.ulaval.glo4003.common.domain.AppContext;
+import ca.ulaval.glo4003.common.domain.AppServiceLocator;
 import ca.ulaval.glo4003.exception.api.ErrorExceptionAssembler;
 import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
 import org.glassfish.hk2.utilities.binding.AbstractBinder;
@@ -11,17 +11,18 @@ public class AppResourceConfig extends ResourceConfig {
 	private static final String APP_NAME = "SULVLO";
 	private static final String SRC_PACKAGE = "ca.ulaval.glo4003.app";
 
-	public AppResourceConfig(ResourceConfig original, AppContext appContext) throws AppContextErrorException {
+	public AppResourceConfig(ResourceConfig original, AppServiceLocator appServiceLocator)
+			throws AppContextErrorException {
 		super(original);
 		this.property(ServerProperties.APPLICATION_NAME, APP_NAME);
 		this.packages(SRC_PACKAGE);
-		this.registerExceptionMappers(appContext);
+		this.registerExceptionMappers(appServiceLocator);
 		this.getResources();
 	}
 
-	private void registerExceptionMappers(AppContext appContext) throws AppContextErrorException {
+	private void registerExceptionMappers(AppServiceLocator appServiceLocator) throws AppContextErrorException {
 		ErrorExceptionAssembler errorExceptionAssembler =
-				appContext.fetchContextSingleton(ErrorExceptionAssembler.class);
+				appServiceLocator.fetchContextSingleton(ErrorExceptionAssembler.class);
 		register(new AbstractBinder() {
 			@Override
 			protected void configure() {
