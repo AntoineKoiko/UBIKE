@@ -4,10 +4,10 @@ import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
 
 import java.util.List;
 
-public class AppContext {
+public class AppServiceLocator {
 	private final List<Object> contextObjects;
 
-	public AppContext(List<Object> contextObjects) {
+	public AppServiceLocator(List<Object> contextObjects) {
 		this.contextObjects = contextObjects;
 	}
 
