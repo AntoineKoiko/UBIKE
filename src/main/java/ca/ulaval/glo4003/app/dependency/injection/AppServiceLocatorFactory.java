@@ -1,5 +1,9 @@
 package ca.ulaval.glo4003.app.dependency.injection;
 
+import ca.ulaval.glo4003.common.domain.AppServiceLocator;
+import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
+
+import java.util.ArrayList;
 import ca.ulaval.glo4003.app.dependency.injection.test.Autowire;
 import ca.ulaval.glo4003.app.dependency.injection.test.Component;
 import ca.ulaval.glo4003.app.dependency.injection.test.ReflectiveUtil;

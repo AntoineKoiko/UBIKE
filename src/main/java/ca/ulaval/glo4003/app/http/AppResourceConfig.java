@@ -16,6 +16,18 @@ public class AppResourceConfig extends ResourceConfig {
 		super(original);
 		this.property(ServerProperties.APPLICATION_NAME, APP_NAME);
 		this.packages(SRC_PACKAGE);
+		this.registerExceptionMappers(appServiceLocator);
 		this.getResources();
+	}
+
+	private void registerExceptionMappers(AppServiceLocator appServiceLocator) throws AppContextErrorException {
+		ErrorExceptionAssembler errorExceptionAssembler =
+				appServiceLocator.fetchContextSingleton(ErrorExceptionAssembler.class);
+		register(new AbstractBinder() {
+			@Override
+			protected void configure() {
+				bind(errorExceptionAssembler).to(ErrorExceptionAssembler.class);
+			}
+		});
 	}
 }

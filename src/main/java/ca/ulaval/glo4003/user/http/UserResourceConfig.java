@@ -15,6 +15,7 @@ public class UserResourceConfig extends ResourceConfig {
 			throws AppContextErrorException {
 		super(original);
 		registerContext(appServiceLocator);
+		registerContext(appServiceLocator);
 	}
 
 	public UserResourceConfig(AppServiceLocator appServiceLocator) throws AppContextErrorException {
@@ -43,6 +44,4 @@ public class UserResourceConfig extends ResourceConfig {
 			}
 		});
 	}
-
-
 }
