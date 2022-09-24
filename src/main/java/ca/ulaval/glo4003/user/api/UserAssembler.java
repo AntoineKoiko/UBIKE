@@ -2,7 +2,7 @@ package ca.ulaval.glo4003.user.api;
 
 import ca.ulaval.glo4003.common.domain.Email;
 import ca.ulaval.glo4003.exception.domain.InvalidParameterErrorException;
-import ca.ulaval.glo4003.injection.domain.Component;
+import ca.ulaval.glo4003.injection.domain.annotation.Component;
 import ca.ulaval.glo4003.user.api.request.UserCreationRequest;
 import ca.ulaval.glo4003.user.api.request.UserLoginRequest;
 import ca.ulaval.glo4003.user.domain.Gender;

@@ -1,25 +1,25 @@
 package ca.ulaval.glo4003.exception.http;
 
-import ca.ulaval.glo4003.injection.domain.AppServiceLocator;
 import ca.ulaval.glo4003.exception.api.ErrorExceptionAssembler;
 import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
+import ca.ulaval.glo4003.injection.domain.InjectionServiceLocator;
 import org.glassfish.hk2.utilities.binding.AbstractBinder;
 import org.glassfish.jersey.server.ResourceConfig;
 
 public class ExceptionResourceConfig extends ResourceConfig {
 	private static final String SRC_PACKAGE = "ca.ulaval.glo4003.exception";
 
-	public ExceptionResourceConfig(ResourceConfig original, AppServiceLocator appServiceLocator)
+	public ExceptionResourceConfig(ResourceConfig original, InjectionServiceLocator serviceLocator)
 			throws AppContextErrorException {
 		super(original);
 		this.packages(SRC_PACKAGE);
-		this.registerExceptionMappers(appServiceLocator);
+		this.registerExceptionMappers(serviceLocator);
 		this.getResources();
 	}
 
-	private void registerExceptionMappers(AppServiceLocator appServiceLocator) throws AppContextErrorException {
+	private void registerExceptionMappers(InjectionServiceLocator serviceLocator) throws AppContextErrorException {
 		ErrorExceptionAssembler errorExceptionAssembler =
-				appServiceLocator.fetchContextSingleton(ErrorExceptionAssembler.class);
+				serviceLocator.dependenciesFor(ErrorExceptionAssembler.class);
 		register(new AbstractBinder() {
 			@Override
 			protected void configure() {

@@ -3,8 +3,8 @@ package ca.ulaval.glo4003.user.domain;
 import ca.ulaval.glo4003.common.domain.Email;
 import ca.ulaval.glo4003.common.domain.util.DateUtil;
 import ca.ulaval.glo4003.exception.domain.InvalidParameterErrorException;
-import ca.ulaval.glo4003.injection.domain.Autowired;
-import ca.ulaval.glo4003.injection.domain.Component;
+import ca.ulaval.glo4003.injection.domain.annotation.Autowired;
+import ca.ulaval.glo4003.injection.domain.annotation.Component;
 import ca.ulaval.glo4003.user.service.UserCreationDto;
 
 import java.time.LocalDate;

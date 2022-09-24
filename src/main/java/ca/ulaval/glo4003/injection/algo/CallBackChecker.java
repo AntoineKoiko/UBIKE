@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.injection.domain;
+package ca.ulaval.glo4003.injection.algo;
 
 import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
 
@@ -24,5 +24,9 @@ public class CallBackChecker {
 				throw new AppContextErrorException(String.format("circular dep with %s and %s", newItem, lastItem));
 			}
 		}
+	}
+
+	public void clearCallBacks() {
+		callback.clear();
 	}
 }
