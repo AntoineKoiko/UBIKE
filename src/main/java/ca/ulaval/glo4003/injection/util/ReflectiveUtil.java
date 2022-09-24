@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.app.dependency.injection.test;
+package ca.ulaval.glo4003.injection.util;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;

@@ -1,7 +1,7 @@
 package ca.ulaval.glo4003.auth.http;
 
 import ca.ulaval.glo4003.auth.service.AuthValidationService;
-import ca.ulaval.glo4003.common.domain.AppServiceLocator;
+import ca.ulaval.glo4003.injection.domain.AppServiceLocator;
 import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
 import ca.ulaval.glo4003.user.service.AuthTokenService;
 import org.glassfish.hk2.utilities.binding.AbstractBinder;

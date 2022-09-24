@@ -3,14 +3,18 @@ package ca.ulaval.glo4003.auth.service;
 import ca.ulaval.glo4003.auth.domain.Auth;
 import ca.ulaval.glo4003.auth.domain.AuthRepository;
 import ca.ulaval.glo4003.common.domain.util.DateUtil;
+import ca.ulaval.glo4003.injection.domain.Autowired;
+import ca.ulaval.glo4003.injection.domain.Component;
 import ca.ulaval.glo4003.user.domain.User;
 import ca.ulaval.glo4003.user.service.AuthTokenService;
 
 import java.util.Optional;
 import java.util.UUID;
 
+@Component
 public class AuthServiceImpl implements AuthTokenService, AuthValidationService {
 	private static final int TOKEN_MAX_VALID_MINUTES = 60;
+	@Autowired
 	private final AuthRepository authRepository;
 
 	public AuthServiceImpl(AuthRepository authRepository) {

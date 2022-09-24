@@ -3,14 +3,18 @@ package ca.ulaval.glo4003.user.domain;
 import ca.ulaval.glo4003.common.domain.Email;
 import ca.ulaval.glo4003.common.domain.util.DateUtil;
 import ca.ulaval.glo4003.exception.domain.InvalidParameterErrorException;
+import ca.ulaval.glo4003.injection.domain.Autowired;
+import ca.ulaval.glo4003.injection.domain.Component;
 import ca.ulaval.glo4003.user.service.UserCreationDto;
 
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.Objects;
 
+@Component
 public class UserFactory {
 	private static final int MINIMAL_AGE = 1;
+	@Autowired
 	private final UserRepository userRepository;
 
 	public UserFactory(UserRepository userRepository) {

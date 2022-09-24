@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.user.http;
 
-import ca.ulaval.glo4003.common.domain.AppServiceLocator;
+import ca.ulaval.glo4003.injection.domain.AppServiceLocator;
 import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
 import ca.ulaval.glo4003.user.api.UserAssembler;
 import ca.ulaval.glo4003.user.service.UserService;

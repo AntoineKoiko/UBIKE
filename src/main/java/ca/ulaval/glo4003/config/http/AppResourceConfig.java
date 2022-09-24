@@ -1,6 +1,6 @@
-package ca.ulaval.glo4003.app.http;
+package ca.ulaval.glo4003.config.http;
 
-import ca.ulaval.glo4003.common.domain.AppServiceLocator;
+import ca.ulaval.glo4003.injection.domain.AppServiceLocator;
 import ca.ulaval.glo4003.exception.api.ErrorExceptionAssembler;
 import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
 import org.glassfish.hk2.utilities.binding.AbstractBinder;

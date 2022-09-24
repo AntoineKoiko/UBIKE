@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.common.domain;
+package ca.ulaval.glo4003.injection.domain;
 
 import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
 
@@ -33,5 +33,9 @@ public class AppServiceLocator {
 
 	public void addToContext(List<Object> objects) {
 		this.contextObjects.addAll(objects);
+	}
+
+	public List<Object> getContextObjects() {
+		return contextObjects;
 	}
 }
