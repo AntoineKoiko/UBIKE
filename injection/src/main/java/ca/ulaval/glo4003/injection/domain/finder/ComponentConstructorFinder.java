@@ -1,22 +1,18 @@
 package ca.ulaval.glo4003.injection.domain.finder;
 
-import ca.ulaval.glo4003.injection.domain.clazz.Component;
 import ca.ulaval.glo4003.injection.domain.clazz.PackageClazzes;
-import ca.ulaval.glo4003.injection.domain.clazz.TypeComponent;
+import ca.ulaval.glo4003.injection.domain.clazz.component.Component;
+import ca.ulaval.glo4003.injection.domain.clazz.component.TypeComponent;
 
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
-public class ComponentConstructorFinderStrategy implements ComponentFinderStrategy {
+public class ComponentConstructorFinder extends ComponentFinderTemplate {
 
 	@Override
-	public Set<Component> findComponents(PackageClazzes packageClazzes) {
-		List<Component> components = packageClazzes.findAnnotatedClazzes(
+	public List<Component> findComponentsList(PackageClazzes packageClazzes) {
+		return packageClazzes.findAnnotatedClazzes(
 						ca.ulaval.glo4003.injection.domain.annotation.Component.class).stream()
 				.map(this::toComponent).toList();
-		validateDuplicate(components);
-		return new HashSet<>(components);
 	}
 
 	private Component toComponent(Class<?> clazz) {

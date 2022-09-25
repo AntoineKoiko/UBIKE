@@ -1,5 +1,7 @@
 package ca.ulaval.glo4003.injection.domain.clazz;
 
+import ca.ulaval.glo4003.injection.domain.clazz.component.Component;
+
 import java.util.List;
 
 public class Autowired {

@@ -1,7 +1,7 @@
 package ca.ulaval.glo4003.injection.algo;
 
 import ca.ulaval.glo4003.injection.domain.algo.DependencySorter;
-import ca.ulaval.glo4003.injection.domain.clazz.Component;
+import ca.ulaval.glo4003.injection.domain.clazz.component.Component;
 
 import java.util.ArrayList;
 import java.util.List;

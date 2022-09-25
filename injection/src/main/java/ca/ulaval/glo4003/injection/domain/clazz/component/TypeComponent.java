@@ -1,5 +1,8 @@
-package ca.ulaval.glo4003.injection.domain.clazz;
+package ca.ulaval.glo4003.injection.domain.clazz.component;
 
+
+import ca.ulaval.glo4003.injection.domain.clazz.Autowired;
+import ca.ulaval.glo4003.injection.domain.clazz.ReflectiveClazz;
 
 import java.lang.reflect.Constructor;
 import java.util.Arrays;

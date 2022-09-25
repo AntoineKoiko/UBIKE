@@ -2,9 +2,9 @@ package ca.ulaval.glo4003.injection.service;
 
 import ca.ulaval.glo4003.injection.domain.InjectionServiceLocator;
 import ca.ulaval.glo4003.injection.domain.algo.DependencySorter;
-import ca.ulaval.glo4003.injection.domain.clazz.Component;
 import ca.ulaval.glo4003.injection.domain.clazz.PackageClazzes;
-import ca.ulaval.glo4003.injection.domain.finder.ComponentFinderStrategy;
+import ca.ulaval.glo4003.injection.domain.clazz.component.Component;
+import ca.ulaval.glo4003.injection.domain.finder.ComponentFinderTemplate;
 
 import java.io.IOException;
 import java.util.List;
@@ -12,9 +12,9 @@ import java.util.Set;
 
 public class InjectionServiceLocatorFactory {
 
-	private final List<ComponentFinderStrategy> generatedComponentStrategies;
+	private final List<ComponentFinderTemplate> generatedComponentStrategies;
 
-	public InjectionServiceLocatorFactory(List<ComponentFinderStrategy> generatedComponentStrategies) {
+	public InjectionServiceLocatorFactory(List<ComponentFinderTemplate> generatedComponentStrategies) {
 		this.generatedComponentStrategies = generatedComponentStrategies;
 	}
 

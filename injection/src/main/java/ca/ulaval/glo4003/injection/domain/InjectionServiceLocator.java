@@ -1,7 +1,7 @@
 package ca.ulaval.glo4003.injection.domain;
 
 import ca.ulaval.glo4003.injection.domain.algo.DependencySorter;
-import ca.ulaval.glo4003.injection.domain.clazz.Component;
+import ca.ulaval.glo4003.injection.domain.clazz.component.Component;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

@@ -14,8 +14,8 @@ import ca.ulaval.glo4003.exception.http.ExceptionResourceConfig;
 import ca.ulaval.glo4003.injection.algo.CallBackChecker;
 import ca.ulaval.glo4003.injection.algo.DependencySorterImpl;
 import ca.ulaval.glo4003.injection.domain.InjectionServiceLocator;
-import ca.ulaval.glo4003.injection.domain.finder.ComponentConstructorFinderStrategy;
-import ca.ulaval.glo4003.injection.domain.finder.ComponentInjectionFactoryFinderStrategy;
+import ca.ulaval.glo4003.injection.domain.finder.ComponentConstructorFinder;
+import ca.ulaval.glo4003.injection.domain.finder.ComponentInjectionFactoryFinder;
 import ca.ulaval.glo4003.injection.service.InjectionServiceLocatorFactory;
 import ca.ulaval.glo4003.sulvlo.api.ErrorExceptionMapperServiceComposite;
 import ca.ulaval.glo4003.user.http.UserResourceConfig;
@@ -46,8 +46,8 @@ public class SulvloApp implements Runnable {
 	public void run() {
 		try {
 			InjectionServiceLocator serviceLocator =
-					new InjectionServiceLocatorFactory(Arrays.asList(new ComponentConstructorFinderStrategy(),
-							new ComponentInjectionFactoryFinderStrategy())).extractInjectionContext(
+					new InjectionServiceLocatorFactory(Arrays.asList(new ComponentConstructorFinder(),
+							new ComponentInjectionFactoryFinder())).extractInjectionContext(
 							ROOT_PKG_NAME, new DependencySorterImpl(new CallBackChecker()));
 			serviceLocator.loadDependencies();
 			AppResourceConfig resourceConfig = new AppResourceConfig(
