@@ -7,7 +7,7 @@
     <version>0.0.1-SNAPSHOT</version>
     <modules>
         <module>injection</module>
-        <module>commun</module>
+        <module>common</module>
         <module>config</module>
         <module>sulvlo</module>
         <module>exception</module>
