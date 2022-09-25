@@ -1,33 +1,22 @@
 package ca.ulaval.glo4003.sulvlo;
 
 
-import ca.ulaval.glo4003.auth.http.AuthResourceConfig;
 import ca.ulaval.glo4003.config.env.AppConfig;
 import ca.ulaval.glo4003.config.env.AppConfigService;
 import ca.ulaval.glo4003.config.env.provider.DefaultConfigProvider;
 import ca.ulaval.glo4003.config.env.provider.SystemConfigProvider;
-import ca.ulaval.glo4003.config.http.AppResourceConfig;
 import ca.ulaval.glo4003.config.http.ServerFactory;
-import ca.ulaval.glo4003.exception.api.ErrorExceptionAssembler;
-import ca.ulaval.glo4003.exception.api.ErrorExceptionMapper;
-import ca.ulaval.glo4003.exception.http.ExceptionResourceConfig;
-import ca.ulaval.glo4003.injection.algo.CallBackChecker;
-import ca.ulaval.glo4003.injection.algo.DependencySorterImpl;
 import ca.ulaval.glo4003.injection.domain.InjectionServiceLocator;
-import ca.ulaval.glo4003.injection.domain.finder.ComponentConstructorFinder;
-import ca.ulaval.glo4003.injection.domain.finder.ComponentInjectionFactoryFinder;
-import ca.ulaval.glo4003.injection.service.InjectionServiceLocatorFactory;
-import ca.ulaval.glo4003.sulvlo.api.ErrorExceptionMapperServiceComposite;
-import ca.ulaval.glo4003.user.http.UserResourceConfig;
+import ca.ulaval.glo4003.sulvlo.api.AppResourceConfigFactory;
+import ca.ulaval.glo4003.sulvlo.injection.AppInjectionServiceLocatorFactory;
 import org.eclipse.jetty.server.Server;
+import org.glassfish.jersey.server.ResourceConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.Arrays;
-
 public class SulvloApp implements Runnable {
 	private static final Logger LOGGER = LoggerFactory.getLogger(SulvloApp.class);
-	private static final String ROOT_PKG_NAME = "ca.ulaval.glo4003";
+
 	private final AppConfig appConfig;
 	private boolean joinThreads = true;
 	private Server server;
@@ -45,16 +34,9 @@ public class SulvloApp implements Runnable {
 	@Override
 	public void run() {
 		try {
-			InjectionServiceLocator serviceLocator =
-					new InjectionServiceLocatorFactory(Arrays.asList(new ComponentConstructorFinder(),
-							new ComponentInjectionFactoryFinder())).extractInjectionContext(
-							ROOT_PKG_NAME, new DependencySorterImpl(new CallBackChecker()));
+			InjectionServiceLocator serviceLocator = new AppInjectionServiceLocatorFactory().createServiceLocator();
 			serviceLocator.loadDependencies();
-			AppResourceConfig resourceConfig = new AppResourceConfig(
-					new AuthResourceConfig(new ExceptionResourceConfig(new UserResourceConfig(serviceLocator),
-							new ErrorExceptionMapper(new ErrorExceptionAssembler(),
-									serviceLocator.dependencyFor(ErrorExceptionMapperServiceComposite.class))),
-							serviceLocator));
+			ResourceConfig resourceConfig = new AppResourceConfigFactory(serviceLocator).createResourceConfig();
 			server = new ServerFactory(resourceConfig).createLocalServer(appConfig.httpConfig());
 			shutdownHook(server);
 			if (joinThreads) {
