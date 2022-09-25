@@ -6,10 +6,11 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Specify a field that must be set with Component
  * Specify a method argument to inject Component
+ * Can only be used in Component constructor or InjectionFactory methods annotated with Component
  *
  * @see Component
+ * @see InjectionFactory
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.PARAMETER})

@@ -7,6 +7,7 @@ import java.lang.annotation.Target;
 
 /**
  * Specify a Type that has methods producing Components
+ * Make sure methods params are Autowired
  *
  * @see Component
  */
