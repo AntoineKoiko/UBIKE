@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.user.infra;
+package ca.ulaval.glo4003.sulvlo.infra;
 
 import ca.ulaval.glo4003.injection.domain.annotation.Component;
 import ca.ulaval.glo4003.injection.domain.annotation.InjectionFactory;
