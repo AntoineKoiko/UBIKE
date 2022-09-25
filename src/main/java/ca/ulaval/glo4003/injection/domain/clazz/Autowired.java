@@ -1,35 +1,39 @@
 package ca.ulaval.glo4003.injection.domain.clazz;
 
+import java.lang.reflect.Parameter;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 
 public class Autowired {
 	private final Class<?> autowiredClazz;
-	private final String uniqueName;
+	private final String name;
 
-	public Autowired(Class<?> autowiredClazz, String uniqueName) {
+	public Autowired(Class<?> autowiredClazz, String name) {
 		this.autowiredClazz = autowiredClazz;
-		this.uniqueName = Optional.ofNullable(uniqueName).filter(val -> !val.isBlank()).orElse(null);
+		this.name = name;
 	}
 
 	public Component toComponent(List<Component> components) {
-		List<Component> componentCandidates = components.stream()
-				.filter(componentClazz -> componentClazz.implement(autowiredClazz))
-				.toList();
-		return componentCandidates.stream().filter(component -> component.getUniqueName().equals(uniqueName))
-				.findFirst().orElseGet(() -> componentCandidates.stream().findAny().orElseThrow());
+		return components.stream().filter(this::canBe).findFirst().orElseThrow(
+				() -> new RuntimeException(String.format("Cannot find any component for autowired %s", name)));
+	}
+
+	public boolean canBe(Component component) {
+		return component.sameName(name) && component.implement(autowiredClazz);
 	}
 
 	public Class<?> getAutowiredClazz() {
 		return autowiredClazz;
 	}
 
-	public boolean canBe(Component component) {
-		if (Objects.isNull(uniqueName)) {
-			return component.implement(autowiredClazz);
-		} else {
-			return component.getUniqueName().equals(uniqueName);
-		}
+	public boolean canBe(Parameter parameter) {
+		return parameter.getType().isInstance(this.autowiredClazz) &&
+				sameName(parameter.getAnnotation(ca.ulaval.glo4003.injection.domain.annotation.Autowired.class)
+						.uniqueName());
+	}
+
+	public boolean sameName(String otherName) {
+		return Optional.ofNullable(name).filter(val -> !otherName.isBlank()).filter(val -> val.equals(otherName))
+				.isPresent();
 	}
 }

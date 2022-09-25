@@ -8,12 +8,11 @@ import ca.ulaval.glo4003.injection.domain.annotation.Component;
 import java.util.Map;
 import java.util.Optional;
 
-@Component
+@Component(uniqueName = "authRepository")
 public class AuthRepositoryImplInMemory implements AuthRepository {
-	@Autowired(uniqueName = "auths")
 	private final Map<String, Auth> auths;
 
-	public AuthRepositoryImplInMemory(Map<String, Auth> auths) {
+	public AuthRepositoryImplInMemory(@Autowired(uniqueName = "auths") Map<String, Auth> auths) {
 		this.auths = auths;
 	}
 

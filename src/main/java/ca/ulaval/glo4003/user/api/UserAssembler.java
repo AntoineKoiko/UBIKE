@@ -13,7 +13,7 @@ import java.time.LocalDate;
 
 import static ca.ulaval.glo4003.common.domain.util.FieldValidationUtil.*;
 
-@Component
+@Component(uniqueName = "userAssembler")
 public class UserAssembler {
 	public UserCreationDto toDto(UserCreationRequest userCreationRequest) throws InvalidParameterErrorException {
 		LocalDate birthDate = validateDate(userCreationRequest.getBirthDate(), "birthDate");

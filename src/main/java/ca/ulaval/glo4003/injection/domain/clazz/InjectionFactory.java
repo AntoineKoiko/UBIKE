@@ -1,8 +1,8 @@
 package ca.ulaval.glo4003.injection.domain.clazz;
 
-import ca.ulaval.glo4003.common.domain.util.MethodUtil;
-
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.lang.reflect.Parameter;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -14,22 +14,29 @@ public class InjectionFactory {
 		this.factoryClazz = factoryClazz;
 	}
 
-	public List<Component> findGeneratedComponents() {
-		return MethodUtil.findMethods(factoryClazz, ca.ulaval.glo4003.injection.domain.annotation.Component.class)
-				.stream()
-				.map(method -> new Component(method.getReturnType(),
-						getAutowiredArgs(method), factoryClazz,
-						method.getAnnotation(ca.ulaval.glo4003.injection.domain.annotation.Component.class)
-								.uniqueName()))
+	public List<Method> methodGeneratingComponents() {
+		return Arrays.stream(factoryClazz.getDeclaredMethods())
+				.filter(method -> method.isAnnotationPresent(
+						ca.ulaval.glo4003.injection.domain.annotation.Component.class))
 				.toList();
 	}
 
-	private List<Autowired> getAutowiredArgs(Method method) {
-		return Arrays.stream(method.getParameters()).map(parameter -> new Autowired(parameter.getType(),
-						Optional.ofNullable(parameter.getAnnotation(
-								ca.ulaval.glo4003.injection.domain.annotation.Autowired.class)).map(
-								ca.ulaval.glo4003.injection.domain.annotation.Autowired::uniqueName).orElse(null)))
+	public List<Autowired> autowiredArgsForMethod(Method method) {
+		return Arrays.stream(method.getParameters()).map(this::toAutowired)
 				.toList();
+	}
+
+	private Autowired toAutowired(Parameter parameter) {
+		return new Autowired(parameter.getType(),
+				Optional.ofNullable(parameter.getAnnotation
+								(ca.ulaval.glo4003.injection.domain.annotation.Autowired.class))
+						.map(ca.ulaval.glo4003.injection.domain.annotation.Autowired::uniqueName)
+						.orElseThrow());
+	}
+
+	public Object getFactoryInstance()
+			throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
+		return factoryClazz.getDeclaredConstructor().newInstance();
 	}
 }
 

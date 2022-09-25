@@ -9,16 +9,18 @@ import ca.ulaval.glo4003.user.domain.UserRepository;
 
 import java.util.Optional;
 
-@Component
+@Component(uniqueName = "userService")
 public class UserService {
-	@Autowired
+
 	private final UserFactory userFactory;
-	@Autowired
+
 	private final UserRepository userRepository;
-	@Autowired
+
 	private final AuthTokenService authTokenService;
 
-	public UserService(UserFactory userFactory, UserRepository userRepository, AuthTokenService authTokenService) {
+	public UserService(@Autowired(uniqueName = "userFactory") UserFactory userFactory,
+	                   @Autowired(uniqueName = "userRepository") UserRepository userRepository,
+	                   @Autowired(uniqueName = "authService") AuthTokenService authTokenService) {
 		this.userFactory = userFactory;
 		this.userRepository = userRepository;
 		this.authTokenService = authTokenService;

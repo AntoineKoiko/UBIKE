@@ -11,13 +11,12 @@ import java.time.LocalDate;
 import java.time.Period;
 import java.util.Objects;
 
-@Component
+@Component(uniqueName = "userFactory")
 public class UserFactory {
 	private static final int MINIMAL_AGE = 1;
-	@Autowired
 	private final UserRepository userRepository;
 
-	public UserFactory(UserRepository userRepository) {
+	public UserFactory(@Autowired(uniqueName = "userRepository") UserRepository userRepository) {
 		this.userRepository = userRepository;
 	}
 

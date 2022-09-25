@@ -11,13 +11,12 @@ import ca.ulaval.glo4003.user.service.AuthTokenService;
 import java.util.Optional;
 import java.util.UUID;
 
-@Component
+@Component(uniqueName = "authService")
 public class AuthServiceImpl implements AuthTokenService, AuthValidationService {
 	private static final int TOKEN_MAX_VALID_MINUTES = 60;
-	@Autowired
 	private final AuthRepository authRepository;
 
-	public AuthServiceImpl(AuthRepository authRepository) {
+	public AuthServiceImpl(@Autowired(uniqueName = "authRepository") AuthRepository authRepository) {
 		this.authRepository = authRepository;
 	}
 

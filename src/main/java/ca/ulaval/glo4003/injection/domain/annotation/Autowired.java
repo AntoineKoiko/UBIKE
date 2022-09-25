@@ -12,7 +12,7 @@ import java.lang.annotation.Target;
  * @see Component
  */
 @Retention(RetentionPolicy.RUNTIME)
-@Target({ElementType.FIELD, ElementType.PARAMETER})
+@Target({ElementType.PARAMETER})
 public @interface Autowired {
-	String uniqueName() default "";
+	String uniqueName();
 }

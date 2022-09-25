@@ -33,7 +33,7 @@ public class DependencySorterImpl implements DependencySorter {
 		Component componentToOrder =
 				computeNextComponentToOrder(orderedComponents, componentLoadOrderStatus);
 		if (Objects.nonNull(componentToOrder)) {
-			callBackChecker.addClazzCallBack(componentToOrder.getComponentClazz());
+			callBackChecker.addClazzCallBack(componentToOrder.getReflectiveClazz().getClazz());
 			moveBackDependencies(orderedComponents, componentLoadOrderStatus, componentToOrder);
 			componentLoadOrderStatus.replace(componentToOrder, true);
 			sortByDependencies(orderedComponents, componentLoadOrderStatus);
@@ -46,8 +46,7 @@ public class DependencySorterImpl implements DependencySorter {
 		List<Component> neededComponents =
 				computeComponentNeededForComponent(orderedComponents, componentToOrder);
 		int componentToOrderIndex = orderedComponents.indexOf(componentToOrder);
-		List<Component> unorderedNeededComponents = orderedComponents.stream()
-				.filter(neededComponents::contains)
+		List<Component> unorderedNeededComponents = neededComponents.stream()
 				.filter(componentClazz -> orderedComponents.indexOf(componentClazz) > componentToOrderIndex)
 				.toList();
 		unorderedNeededComponents.forEach(unorderedNeededComponent -> {
@@ -59,8 +58,7 @@ public class DependencySorterImpl implements DependencySorter {
 
 	private List<Component> computeComponentNeededForComponent(List<Component> orderedComponents,
 	                                                           Component componentToOrder) {
-		List<Component> componentWithoutSelf =
-				new ArrayList<>(orderedComponents);
+		List<Component> componentWithoutSelf = new ArrayList<>(orderedComponents);
 		componentWithoutSelf.remove(componentToOrder);
 		return componentToOrder.getAutowires().stream()
 				.map(autowiredClazz -> autowiredClazz.toComponent(componentWithoutSelf)).toList();

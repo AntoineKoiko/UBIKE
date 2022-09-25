@@ -1,95 +1,52 @@
 package ca.ulaval.glo4003.injection.domain.clazz;
 
+import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
+import ca.ulaval.glo4003.injection.domain.type.ReflectiveClazz;
 import org.apache.commons.lang.builder.EqualsBuilder;
 import org.apache.commons.lang.builder.HashCodeBuilder;
 
-import java.lang.annotation.ElementType;
-import java.lang.reflect.Field;
-import java.util.*;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
-public class Component {
+public abstract class Component {
 
-	private final Class<?> componentClazz;
-	private final Class<?> instantiatingClazz;
-	private final List<Autowired> autowires;
-	private final ElementType elementType;
-	private final String uniqueName;
+	private final ReflectiveClazz reflectiveClazz;
+	private final String name;
 
-	public Component(Class<?> componentClazz, ElementType elementType, String uniqueName) {
-		this.componentClazz = componentClazz;
-		this.instantiatingClazz = componentClazz;
-		if (elementType.equals(ElementType.METHOD)) {
-			throw new RuntimeException("Cannot have a component on method with no pre-defined Autowired");
-		}
-		this.autowires = autowiresFromFields();
-		this.elementType = elementType;
-		this.uniqueName = generateUniqueName(componentClazz, uniqueName);
-	}
-
-	private List<Autowired> autowiresFromFields() {
-		Set<Field> annotatedFields = new HashSet<>();
-		Class<?> currClazz = componentClazz;
-		while (currClazz != null) {
-			annotatedFields.addAll(Arrays.stream(currClazz.getDeclaredFields())
-					.filter(field -> field.isAnnotationPresent(
-							ca.ulaval.glo4003.injection.domain.annotation.Autowired.class))
-					.toList());
-			currClazz = currClazz.getSuperclass();
-		}
-		return annotatedFields.stream()
-				.map(field -> new Autowired(field.getType(), field.getAnnotation(
-						ca.ulaval.glo4003.injection.domain.annotation.Autowired.class).uniqueName()))
-				.toList();
-	}
-
-	private String generateUniqueName(Class<?> componentClazz, String uniqueName) {
-		return Optional.ofNullable(uniqueName).filter(val -> !val.isBlank()).orElse(componentClazz.getName());
-	}
-
-	public Component(Class<?> componentClazz, List<Autowired> autowires, Class<?> factoryClazz,
-	                 String uniqueName) {
-		this.componentClazz = componentClazz;
-		this.instantiatingClazz = factoryClazz;
-		this.autowires = autowires;
-		this.elementType = ElementType.METHOD;
-		this.uniqueName = generateUniqueName(componentClazz, uniqueName);
-	}
-
-	public Class<?> getComponentClazz() {
-		return componentClazz;
+	protected Component(ReflectiveClazz reflectiveClazz, String name) {
+		this.reflectiveClazz = reflectiveClazz;
+		this.name = name;
 	}
 
 	public boolean implement(Class<?> clazz) {
-		return clazz.isAssignableFrom(this.componentClazz);
+		return clazz.isAssignableFrom(this.reflectiveClazz.getClazz());
 	}
 
+	public abstract Object instantiate(Map<Component, Object> dependencies) throws AppContextErrorException;
+
 	public boolean canUse(Component component) {
-		if (autowires.isEmpty()) {
+		if (getAutowires().isEmpty()) {
 			return false;
 		} else {
-			return autowires.stream().anyMatch(autowired -> autowired.canBe(component));
+			return getAutowires().stream().anyMatch(autowired -> autowired.canBe(component));
 		}
 	}
 
-	public List<Autowired> getAutowires() {
-		return this.autowires;
+	public abstract List<Autowired> getAutowires();
+
+	public String getName() {
+		return name;
 	}
 
-	public Class<?> getInstantiatingClazz() {
-		return instantiatingClazz;
-	}
-
-	public boolean usingFactory() {
-		return elementType.equals(ElementType.METHOD);
-	}
-
-	public boolean usingConstructor() {
-		return elementType.equals(ElementType.TYPE);
+	public boolean sameName(String otherName) {
+		return Optional.ofNullable(name).filter(val -> !otherName.isBlank()).filter(val -> val.equals(otherName))
+				.isPresent();
 	}
 
 	@Override
 	public int hashCode() {
-		return new HashCodeBuilder(17, 37).append(uniqueName).toHashCode();
+		return new HashCodeBuilder(17, 37).append(reflectiveClazz.getClazz()).append(name).toHashCode();
 	}
 
 	@Override
@@ -97,17 +54,15 @@ public class Component {
 		if (this == o) {
 			return true;
 		}
-
 		if (o == null || getClass() != o.getClass()) {
 			return false;
 		}
-
-		final Component that = (Component) o;
-
-		return new EqualsBuilder().append(uniqueName, that.uniqueName).isEquals();
+		final Component component = (Component) o;
+		return new EqualsBuilder().append(reflectiveClazz.getClazz(), component.getReflectiveClazz().getClazz())
+				.append(name, component.name).isEquals();
 	}
 
-	public String getUniqueName() {
-		return uniqueName;
+	public ReflectiveClazz getReflectiveClazz() {
+		return reflectiveClazz;
 	}
 }
