@@ -1,7 +1,7 @@
-package ca.ulaval.glo4003.app.env;
+package ca.ulaval.glo4003.config.env;
 
-import ca.ulaval.glo4003.app.env.provider.DefaultConfigProvider;
-import ca.ulaval.glo4003.app.env.provider.SystemConfigProvider;
+import ca.ulaval.glo4003.config.env.provider.DefaultConfigProvider;
+import ca.ulaval.glo4003.config.env.provider.SystemConfigProvider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.app.http;
+package ca.ulaval.glo4003.auth.http;
 
 
 import jakarta.ws.rs.container.ContainerRequestContext;

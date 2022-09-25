@@ -1,18 +1,26 @@
 package ca.ulaval.glo4003.user.service;
 
 import ca.ulaval.glo4003.exception.domain.InvalidParameterErrorException;
+import ca.ulaval.glo4003.injection.domain.annotation.Autowired;
+import ca.ulaval.glo4003.injection.domain.annotation.Component;
 import ca.ulaval.glo4003.user.domain.User;
 import ca.ulaval.glo4003.user.domain.UserFactory;
 import ca.ulaval.glo4003.user.domain.UserRepository;
 
 import java.util.Optional;
 
+@Component(uniqueName = "userService")
 public class UserService {
+
 	private final UserFactory userFactory;
+
 	private final UserRepository userRepository;
+
 	private final AuthTokenService authTokenService;
 
-	public UserService(UserFactory userFactory, UserRepository userRepository, AuthTokenService authTokenService) {
+	public UserService(@Autowired(uniqueName = "userFactory") UserFactory userFactory,
+	                   @Autowired(uniqueName = "userRepository") UserRepository userRepository,
+	                   @Autowired(uniqueName = "authService") AuthTokenService authTokenService) {
 		this.userFactory = userFactory;
 		this.userRepository = userRepository;
 		this.authTokenService = authTokenService;

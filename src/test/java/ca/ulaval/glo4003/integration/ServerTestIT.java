@@ -1,8 +1,8 @@
 package ca.ulaval.glo4003.integration;
 
 import ca.ulaval.glo4003.SulvloApp;
-import ca.ulaval.glo4003.app.env.AppConfig;
-import ca.ulaval.glo4003.app.http.HttpConfigDto;
+import ca.ulaval.glo4003.config.env.AppConfig;
+import ca.ulaval.glo4003.config.http.HttpConfigDto;
 import org.eclipse.jetty.server.Server;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
