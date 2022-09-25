@@ -15,8 +15,9 @@ public class PackageClazzes {
 		foundClazzes = ClassPath.from(ClassLoader.getSystemClassLoader())
 				.getAllClasses()
 				.stream()
-				.filter(classInfo -> classInfo.getPackageName().contains(rootPkgName))
-				.map(ClassPath.ClassInfo::load).collect(Collectors.toList());
+				.filter(classInfo -> classInfo.getPackageName().startsWith(rootPkgName))
+				.map(ClassPath.ClassInfo::load)
+				.collect(Collectors.toList());
 	}
 
 	public List<Class<?>> findAnnotatedClazzes(Class<? extends Annotation> annotation) {

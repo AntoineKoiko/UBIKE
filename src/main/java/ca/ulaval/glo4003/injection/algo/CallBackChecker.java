@@ -7,7 +7,7 @@ import java.util.List;
 
 public class CallBackChecker {
 
-	List<Class<?>> callback = new ArrayList<>();
+	private final List<Class<?>> callback = new ArrayList<>();
 
 	public void addClazzCallBack(Class<?> clazz) throws AppContextErrorException {
 		callback.add(clazz);
