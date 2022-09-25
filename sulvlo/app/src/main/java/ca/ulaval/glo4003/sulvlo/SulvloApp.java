@@ -8,6 +8,8 @@ import ca.ulaval.glo4003.config.env.provider.DefaultConfigProvider;
 import ca.ulaval.glo4003.config.env.provider.SystemConfigProvider;
 import ca.ulaval.glo4003.config.http.AppResourceConfig;
 import ca.ulaval.glo4003.config.http.ServerFactory;
+import ca.ulaval.glo4003.exception.api.ErrorExceptionAssembler;
+import ca.ulaval.glo4003.exception.api.ErrorExceptionMapper;
 import ca.ulaval.glo4003.exception.http.ExceptionResourceConfig;
 import ca.ulaval.glo4003.injection.algo.CallBackChecker;
 import ca.ulaval.glo4003.injection.algo.DependencySorterImpl;
@@ -15,6 +17,7 @@ import ca.ulaval.glo4003.injection.domain.InjectionServiceLocator;
 import ca.ulaval.glo4003.injection.domain.finder.ComponentConstructorFinderStrategy;
 import ca.ulaval.glo4003.injection.domain.finder.ComponentInjectionFactoryFinderStrategy;
 import ca.ulaval.glo4003.injection.service.InjectionServiceLocatorFactory;
+import ca.ulaval.glo4003.sulvlo.api.ErrorExceptionMapperServiceComposite;
 import ca.ulaval.glo4003.user.http.UserResourceConfig;
 import org.eclipse.jetty.server.Server;
 import org.slf4j.Logger;
@@ -24,7 +27,7 @@ import java.util.Arrays;
 
 public class SulvloApp implements Runnable {
 	private static final Logger LOGGER = LoggerFactory.getLogger(SulvloApp.class);
-	private final static String ROOT_PKG_NAME = "ca.ulaval.glo4003";
+	private static final String ROOT_PKG_NAME = "ca.ulaval.glo4003";
 	private final AppConfig appConfig;
 	private boolean joinThreads = true;
 	private Server server;
@@ -49,7 +52,8 @@ public class SulvloApp implements Runnable {
 			serviceLocator.loadDependencies();
 			AppResourceConfig resourceConfig = new AppResourceConfig(
 					new AuthResourceConfig(new ExceptionResourceConfig(new UserResourceConfig(serviceLocator),
-							serviceLocator),
+							new ErrorExceptionMapper(new ErrorExceptionAssembler(),
+									serviceLocator.dependencyFor(ErrorExceptionMapperServiceComposite.class))),
 							serviceLocator));
 			server = new ServerFactory(resourceConfig).createLocalServer(appConfig.httpConfig());
 			shutdownHook(server);

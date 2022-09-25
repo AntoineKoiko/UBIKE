@@ -13,7 +13,6 @@
         <module>auth</module>
         <module>user</module>
         <module>app</module>
-        <module>exception</module>
     </modules>
 
     <artifactId>sulvlo</artifactId>

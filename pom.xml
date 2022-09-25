@@ -10,6 +10,7 @@
         <module>commun</module>
         <module>config</module>
         <module>sulvlo</module>
+        <module>exception</module>
     </modules>
     <packaging>pom</packaging>
 

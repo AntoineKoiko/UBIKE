@@ -3,14 +3,14 @@
          xmlns="http://maven.apache.org/POM/4.0.0"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
-        <artifactId>sulvlo</artifactId>
+        <artifactId>eq11-GLO-4003</artifactId>
         <groupId>ca.ulaval.glo4003</groupId>
         <version>0.0.1-SNAPSHOT</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>exception</artifactId>
-    <description>Generic exception mapper using Jakarta annotations for sulvlo</description>
+    <description>Generic exception mapper using Jakarta annotations</description>
     <dependencies>
     </dependencies>
 
