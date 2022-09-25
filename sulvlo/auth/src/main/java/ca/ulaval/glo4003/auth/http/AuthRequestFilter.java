@@ -1,26 +1,25 @@
 package ca.ulaval.glo4003.auth.http;
 
 import ca.ulaval.glo4003.auth.service.AuthValidationService;
+import ca.ulaval.glo4003.injection.domain.annotation.Autowired;
+import ca.ulaval.glo4003.injection.domain.annotation.Component;
 import com.google.common.collect.Lists;
-import jakarta.inject.Inject;
 import jakarta.ws.rs.container.ContainerRequestContext;
 import jakarta.ws.rs.container.ContainerRequestFilter;
 import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.Response;
-import jakarta.ws.rs.ext.Provider;
 
 import java.util.List;
 import java.util.Optional;
 
-@Provider
+@Component(uniqueName = "authRequestFilter")
 public class AuthRequestFilter implements ContainerRequestFilter {
 	private static final List<String> whitelistRelativePaths = Lists.newArrayList("api/user/create", "api/user/login");
 	private static final String USER_ID_HEADER = "USER_ID";
 	private static final String BEARER_TOKEN_SCHEME = "Bearer";
 	private final AuthValidationService authValidationService;
 
-	@Inject
-	public AuthRequestFilter(AuthValidationService authValidationService) {
+	public AuthRequestFilter(@Autowired(uniqueName = "authService") AuthValidationService authValidationService) {
 		this.authValidationService = authValidationService;
 	}
 

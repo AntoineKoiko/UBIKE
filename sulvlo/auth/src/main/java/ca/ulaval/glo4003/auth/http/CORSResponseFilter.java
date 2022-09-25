@@ -1,13 +1,13 @@
 package ca.ulaval.glo4003.auth.http;
 
 
+import ca.ulaval.glo4003.injection.domain.annotation.Component;
 import jakarta.ws.rs.container.ContainerRequestContext;
 import jakarta.ws.rs.container.ContainerResponseContext;
 import jakarta.ws.rs.container.ContainerResponseFilter;
 import jakarta.ws.rs.core.MultivaluedMap;
-import jakarta.ws.rs.ext.Provider;
 
-@Provider
+@Component(uniqueName = "cORSResponseFilter")
 public class CORSResponseFilter implements ContainerResponseFilter {
 	@Override
 	public void filter(ContainerRequestContext requestContext, ContainerResponseContext responseContext) {
