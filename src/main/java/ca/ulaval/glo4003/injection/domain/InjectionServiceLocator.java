@@ -34,9 +34,11 @@ public class InjectionServiceLocator {
 								String.format("Could not find dependency for %s make sure it is a Component", clazz)));
 	}
 
-	public Map<Component, Object> loadedDependenciesFor(Component component) {
-		return loadedInstances.entrySet().stream().filter(entry -> component.canUse(entry.getKey()))
-				.collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+	public void loadDependencies() throws AppContextErrorException {
+		for (Component component : this.clazzToLoad()) {
+			this.addInstance(
+					component.instantiate(this.loadDependenciesFor(component)), component);
+		}
 	}
 
 	public List<Component> clazzToLoad() {
@@ -48,6 +50,11 @@ public class InjectionServiceLocator {
 			throw new RuntimeException(String.format("2 components instance for %s", component.getName()));
 		});
 		LOGGER.info("Registered - {} with {}", component.getName(), instance);
+	}
+
+	private Map<Component, Object> loadDependenciesFor(Component component) {
+		return loadedInstances.entrySet().stream().filter(entry -> component.canUse(entry.getKey()))
+				.collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
 	}
 
 }

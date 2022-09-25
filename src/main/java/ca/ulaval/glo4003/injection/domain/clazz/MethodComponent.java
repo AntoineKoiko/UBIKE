@@ -1,7 +1,6 @@
 package ca.ulaval.glo4003.injection.domain.clazz;
 
 import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
-import ca.ulaval.glo4003.injection.domain.type.ReflectiveClazz;
 
 import java.lang.reflect.Method;
 import java.util.Arrays;
@@ -22,10 +21,10 @@ public class MethodComponent extends Component {
 	public Object instantiate(Map<Component, Object> dependencies)
 			throws AppContextErrorException {
 		try {
-			Object[] objects = Arrays.stream(method.getParameters())
+			Object[] args = Arrays.stream(method.getParameters())
 					.map(parameter -> getReflectiveClazz().mapParameterToDependencies(parameter, dependencies))
 					.toArray();
-			return method.invoke(injectionFactory.getFactoryInstance(), objects);
+			return method.invoke(injectionFactory.getFactoryInstance(), args);
 		} catch (NoSuchMethodException e) {
 			e.printStackTrace();
 			throw new AppContextErrorException(

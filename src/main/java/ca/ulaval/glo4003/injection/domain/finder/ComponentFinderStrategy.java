@@ -15,7 +15,7 @@ public interface ComponentFinderStrategy {
 		List<String> duplicateComponentClazz = components.stream().distinct()
 				.filter(i -> Collections.frequency(components, i) > 1)
 				.collect(Collectors.toSet()).stream().map(Component::getName).toList();
-		if (duplicateComponentClazz.size() > 1) {
+		if (!duplicateComponentClazz.isEmpty()) {
 			throw new RuntimeException(String.format("Duplicate components for %s", duplicateComponentClazz));
 		}
 	}

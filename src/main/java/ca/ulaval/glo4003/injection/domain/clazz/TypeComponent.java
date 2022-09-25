@@ -1,7 +1,6 @@
 package ca.ulaval.glo4003.injection.domain.clazz;
 
 import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
-import ca.ulaval.glo4003.injection.domain.type.ReflectiveClazz;
 
 import java.lang.reflect.Constructor;
 import java.util.Arrays;
@@ -20,10 +19,10 @@ public class TypeComponent extends Component {
 		try {
 			Constructor<?> constructor =
 					getReflectiveClazz().findConstructorForLoadedObjects(dependencies.values().stream().toList());
-			Object[] objects = Arrays.stream(constructor.getParameters())
+			Object[] args = Arrays.stream(constructor.getParameters())
 					.map(parameter -> getReflectiveClazz().mapParameterToDependencies(parameter, dependencies))
 					.toArray();
-			return constructor.newInstance(objects);
+			return constructor.newInstance(args);
 		} catch (NoSuchMethodException e) {
 			e.printStackTrace();
 			throw new AppContextErrorException(
@@ -46,8 +45,8 @@ public class TypeComponent extends Component {
 
 	private List<Autowired> toAutowired(Constructor<?> constructor) {
 		return Arrays.stream(constructor.getParameters())
-				.map(parameter -> new Autowired(parameter.getType(),
-						parameter.getAnnotation(ca.ulaval.glo4003.injection.domain.annotation.Autowired.class)
-								.uniqueName())).toList();
+				.map(parameter -> new Autowired(parameter.getType(), parameter.getAnnotation(
+						ca.ulaval.glo4003.injection.domain.annotation.Autowired.class)))
+				.toList();
 	}
 }

@@ -12,7 +12,6 @@ import ca.ulaval.glo4003.exception.http.ExceptionResourceConfig;
 import ca.ulaval.glo4003.injection.domain.InjectionServiceLocator;
 import ca.ulaval.glo4003.injection.domain.finder.ComponentConstructorFinderStrategy;
 import ca.ulaval.glo4003.injection.domain.finder.ComponentInjectionFactoryFinderStrategy;
-import ca.ulaval.glo4003.injection.service.ComponentLoaderService;
 import ca.ulaval.glo4003.injection.service.InjectionServiceLocatorFactory;
 import ca.ulaval.glo4003.user.http.UserResourceConfig;
 import org.eclipse.jetty.server.Server;
@@ -46,7 +45,7 @@ public class SulvloApp implements Runnable {
 					new InjectionServiceLocatorFactory(Arrays.asList(new ComponentConstructorFinderStrategy(),
 							new ComponentInjectionFactoryFinderStrategy())).extractInjectionContext(
 							getClass().getPackage().getName());
-			new ComponentLoaderService().loadInjectionContext(serviceLocator);
+			serviceLocator.loadDependencies();
 			AppResourceConfig resourceConfig = new AppResourceConfig(
 					new AuthResourceConfig(new ExceptionResourceConfig(new UserResourceConfig(serviceLocator),
 							serviceLocator),

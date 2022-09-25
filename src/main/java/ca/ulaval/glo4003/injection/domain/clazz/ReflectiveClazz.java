@@ -1,12 +1,11 @@
-package ca.ulaval.glo4003.injection.domain.type;
-
-import ca.ulaval.glo4003.injection.domain.clazz.Component;
+package ca.ulaval.glo4003.injection.domain.clazz;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
 import java.lang.reflect.Parameter;
-import java.util.*;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 
 public class ReflectiveClazz {
 	private final Class<?> clazz;
@@ -27,18 +26,6 @@ public class ReflectiveClazz {
 		return Arrays.stream(constructor.getParameters()).map(Parameter::getType).allMatch(
 				paramType -> loadedInstances.stream()
 						.anyMatch(paramType::isInstance));
-	}
-
-	public Set<Field> getAnnotatedFields(Class<? extends Annotation> annotationClazz) {
-		Set<Field> annotatedFields = new HashSet<>();
-		Class<?> currClazz = clazz;
-		while (currClazz != null) {
-			annotatedFields.addAll(Arrays.stream(currClazz.getDeclaredFields())
-					.filter(field -> field.isAnnotationPresent(annotationClazz))
-					.toList());
-			currClazz = currClazz.getSuperclass();
-		}
-		return annotatedFields;
 	}
 
 	public Object mapParameterToDependencies(Parameter parameter, Map<Component, Object> dependencies) {

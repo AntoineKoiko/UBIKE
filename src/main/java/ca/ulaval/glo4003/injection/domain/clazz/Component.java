@@ -1,7 +1,6 @@
 package ca.ulaval.glo4003.injection.domain.clazz;
 
 import ca.ulaval.glo4003.exception.domain.AppContextErrorException;
-import ca.ulaval.glo4003.injection.domain.type.ReflectiveClazz;
 import org.apache.commons.lang.builder.EqualsBuilder;
 import org.apache.commons.lang.builder.HashCodeBuilder;
 
@@ -35,10 +34,6 @@ public abstract class Component {
 
 	public abstract List<Autowired> getAutowires();
 
-	public String getName() {
-		return name;
-	}
-
 	public boolean sameName(String otherName) {
 		return Optional.ofNullable(name).filter(val -> !otherName.isBlank()).filter(val -> val.equals(otherName))
 				.isPresent();
@@ -46,23 +41,23 @@ public abstract class Component {
 
 	@Override
 	public int hashCode() {
-		return new HashCodeBuilder(17, 37).append(reflectiveClazz.getClazz()).append(name).toHashCode();
+		return new HashCodeBuilder(17, 37).append(name).toHashCode();
 	}
 
 	@Override
 	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
 		if (o == null || getClass() != o.getClass()) {
 			return false;
 		}
 		final Component component = (Component) o;
-		return new EqualsBuilder().append(reflectiveClazz.getClazz(), component.getReflectiveClazz().getClazz())
-				.append(name, component.name).isEquals();
+		return new EqualsBuilder().append(name, component.name).isEquals();
 	}
 
 	public ReflectiveClazz getReflectiveClazz() {
 		return reflectiveClazz;
+	}
+
+	public String getName() {
+		return name;
 	}
 }

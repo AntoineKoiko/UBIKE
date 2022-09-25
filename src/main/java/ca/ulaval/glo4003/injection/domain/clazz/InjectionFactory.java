@@ -5,7 +5,6 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 
 public class InjectionFactory {
 	private final Class<?> factoryClazz;
@@ -27,11 +26,8 @@ public class InjectionFactory {
 	}
 
 	private Autowired toAutowired(Parameter parameter) {
-		return new Autowired(parameter.getType(),
-				Optional.ofNullable(parameter.getAnnotation
-								(ca.ulaval.glo4003.injection.domain.annotation.Autowired.class))
-						.map(ca.ulaval.glo4003.injection.domain.annotation.Autowired::uniqueName)
-						.orElseThrow());
+		return new Autowired(parameter.getType(), parameter.getAnnotation(
+				ca.ulaval.glo4003.injection.domain.annotation.Autowired.class));
 	}
 
 	public Object getFactoryInstance()
