@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.auth.domain;
 
-import ca.ulaval.glo4003.commun.domain.util.DateUtil;
+import ca.ulaval.glo4003.common.domain.util.DateUtil;
 
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;

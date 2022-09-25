@@ -2,7 +2,7 @@ package ca.ulaval.glo4003.auth.service;
 
 import ca.ulaval.glo4003.auth.domain.Auth;
 import ca.ulaval.glo4003.auth.domain.AuthRepository;
-import ca.ulaval.glo4003.commun.domain.util.DateUtil;
+import ca.ulaval.glo4003.common.domain.util.DateUtil;
 import ca.ulaval.glo4003.injection.domain.annotation.Autowired;
 import ca.ulaval.glo4003.injection.domain.annotation.Component;
 import ca.ulaval.glo4003.user.domain.User;

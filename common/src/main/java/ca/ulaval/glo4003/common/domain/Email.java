@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.commun.domain;
+package ca.ulaval.glo4003.common.domain;
 
 import org.apache.commons.lang.builder.EqualsBuilder;
 import org.apache.commons.lang.builder.HashCodeBuilder;

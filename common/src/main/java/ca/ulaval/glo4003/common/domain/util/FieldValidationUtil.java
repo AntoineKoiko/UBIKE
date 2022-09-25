@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.commun.domain.util;
+package ca.ulaval.glo4003.common.domain.util;
 
 import org.apache.commons.lang.StringUtils;
 

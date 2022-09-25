@@ -9,7 +9,7 @@
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
-    <artifactId>commun</artifactId>
+    <artifactId>common</artifactId>
     <description>Usefull data object and util methods</description>
     <dependencies>
     </dependencies>

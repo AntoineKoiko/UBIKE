@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.user.domain;
 
-import ca.ulaval.glo4003.commun.domain.util.DateUtil;
+import ca.ulaval.glo4003.common.domain.util.DateUtil;
 
 import java.security.InvalidParameterException;
 import java.time.LocalDate;

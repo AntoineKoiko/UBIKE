@@ -1,7 +1,7 @@
 package ca.ulaval.glo4003.user.api;
 
-import ca.ulaval.glo4003.commun.domain.Email;
-import ca.ulaval.glo4003.commun.domain.util.FieldValidationUtil;
+import ca.ulaval.glo4003.common.domain.Email;
+import ca.ulaval.glo4003.common.domain.util.FieldValidationUtil;
 import ca.ulaval.glo4003.injection.domain.annotation.Component;
 import ca.ulaval.glo4003.user.api.request.UserCreationRequest;
 import ca.ulaval.glo4003.user.api.request.UserLoginRequest;
