@@ -1,0 +1,70 @@
+package ca.ulaval.glo4003.sulvlo;
+
+
+import ca.ulaval.glo4003.config.env.AppConfig;
+import ca.ulaval.glo4003.config.env.AppConfigService;
+import ca.ulaval.glo4003.config.env.provider.DefaultConfigProvider;
+import ca.ulaval.glo4003.config.env.provider.SystemConfigProvider;
+import ca.ulaval.glo4003.config.http.ServerFactory;
+import ca.ulaval.glo4003.injection.domain.InjectionServiceLocator;
+import ca.ulaval.glo4003.sulvlo.api.AppResourceConfigFactory;
+import ca.ulaval.glo4003.sulvlo.injection.AppInjectionServiceLocatorFactory;
+import org.eclipse.jetty.server.Server;
+import org.glassfish.jersey.server.ResourceConfig;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class SulvloApp implements Runnable {
+	private static final Logger LOGGER = LoggerFactory.getLogger(SulvloApp.class);
+
+	private final AppConfig appConfig;
+	private boolean joinThreads = true;
+	private Server server;
+
+	public SulvloApp(AppConfig appConfig) {
+		this.appConfig = appConfig;
+	}
+
+	public static void main(String[] args) {
+		AppConfigService appConfigService =
+				new AppConfigService(new SystemConfigProvider(), new DefaultConfigProvider());
+		new SulvloApp(appConfigService.createAppConfig()).run();
+	}
+
+	@Override
+	public void run() {
+		try {
+			InjectionServiceLocator serviceLocator = new AppInjectionServiceLocatorFactory().createServiceLocator();
+			serviceLocator.loadDependencies();
+			ResourceConfig resourceConfig = new AppResourceConfigFactory(serviceLocator).createResourceConfig();
+			server = new ServerFactory(resourceConfig).createLocalServer(appConfig.httpConfig());
+			shutdownHook(server);
+			if (joinThreads) {
+				Thread.currentThread().join();
+			}
+		} catch (InterruptedException e) {
+			LOGGER.error("Error starting up the server", e);
+		} catch (RuntimeException e) {
+			LOGGER.error("Error injecting dependencies", e);
+		}
+	}
+
+	private static void shutdownHook(Server server) {
+		Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+			try {
+				server.stop();
+				LOGGER.info("Done, exit.");
+			} catch (Exception e) {
+				LOGGER.error("Error shutting down the server", e);
+			}
+		}));
+	}
+
+	public void setJoinThreads(boolean joinThreads) {
+		this.joinThreads = joinThreads;
+	}
+
+	public Server getServer() {
+		return server;
+	}
+}

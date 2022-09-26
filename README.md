@@ -1,10 +1,17 @@
-## Project
+## Projet description
 
 https://glo4003.notion.site/A22-GLO-4003-Projet-SULVLO-35af40a7827d4ea9beb3c20284fe20a1
 
 ## Setup
 
+### Maven
+
+Installer Maven et ajouter Maven au path de votre OS.
+SEE: https://maven.apache.org/install.html
+
 ### Compilation
+
+Dans le root du projet, lancer la commande suivante:
 
 ```
 mvn clean install
@@ -12,27 +19,10 @@ mvn clean install
 
 ### Exécution
 
-Favorise les **Custom Args**.
-Sinon, utilisation du **Default**.
+- MANUELLEMENT : un jar devrait être créer ici: sulvlo/app/target/application.jar
+- INTELIJI: faire le "play" dans SulvloApp.java
 
-#### Default
+### Comment utiliser
 
-```
-java -jar target/application.jar
-```
-
-- Will run on port 8080
-- Use in memory persistence
-
-#### Variables système
-
-```
-java -jar target/application.jar
-```
-
-- Changer le port via $PORT.
-- Use in memory persistence
-
-#### Comment utiliser
-
-- Aller sur l'adresse "http://localhost:{port}/" 
+- Aller sur l'adresse "http://localhost:8080/api/{resourcePath + resourceMethodPath}"
+- Voir les fichiers {x}Ressource.class (exemple: UserResource.class) pour savoir les handled requests
