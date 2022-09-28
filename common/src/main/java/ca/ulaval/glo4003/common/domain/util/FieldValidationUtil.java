@@ -11,33 +11,42 @@ import java.util.Optional;
 
 public class FieldValidationUtil {
 
-	private FieldValidationUtil() {
-	}
+    private FieldValidationUtil() {
+    }
 
-	public static LocalDate validateDate(String value, String fieldName) throws InvalidParameterException {
-		String stringValidatedValue = validateNotEmptyNotNullString(value, fieldName);
-		try {
-			return LocalDate.parse(stringValidatedValue, DateTimeFormatter.ISO_LOCAL_DATE);
-		} catch (DateTimeParseException e) {
-			throw new InvalidParameterException(
-					String.format("field '%s' is not a valid date. Update your request to ISO format.", fieldName));
-		}
+    public static LocalDate validateDate(String value, String fieldName) throws InvalidParameterException {
+        String stringValidatedValue = validateNotEmptyNotNullString(value, fieldName);
+        try {
+            return LocalDate.parse(stringValidatedValue, DateTimeFormatter.ISO_LOCAL_DATE);
+        } catch (DateTimeParseException e) {
+            throw new InvalidParameterException(
+                    String.format("field '%s' is not a valid date. Update your request to ISO format.", fieldName));
+        }
 
-	}
+    }
 
-	public static String validateNotEmptyNotNullString(String value, String fieldName)
-			throws InvalidParameterException {
-		return Optional.ofNullable(value).filter(v -> !v.isBlank()).orElseThrow(
-				() -> new InvalidParameterException(
-						String.format("field '%s' is empty or null. Update your request.", fieldName)));
-	}
+    public static String validateNotEmptyNotNullString(String value, String fieldName)
+            throws InvalidParameterException {
+        return Optional.ofNullable(value).filter(v -> !v.isBlank()).orElseThrow(
+                () -> new InvalidParameterException(
+                        String.format("field '%s' is empty or null. Update your request.", fieldName)));
+    }
 
-	public static <T extends Enum<T>> Enum<T> validateEnum(String value, String fieldName, Enum<T>[] enumValues)
-			throws InvalidParameterException {
-		String stringValidatedValue = validateNotEmptyNotNullString(value, fieldName);
-		return Arrays.stream(enumValues).filter(enumValue -> enumValue.name().equals(stringValidatedValue)).findFirst()
-				.orElseThrow(() -> new InvalidParameterException(
-						String.format("field '%s' value is not supported. Update your request with '%s'", fieldName,
-								StringUtils.join(enumValues, ","))));
-	}
+    public static Boolean validateNotNullBoolean(Boolean value, String fieldName)
+            throws InvalidParameterException {
+        if (value == null) {
+            throw new InvalidParameterException(
+                    String.format("field '%s' is empty or null. Update your request.", fieldName));
+        }
+        return value;
+    }
+
+    public static <T extends Enum<T>> Enum<T> validateEnum(String value, String fieldName, Enum<T>[] enumValues)
+            throws InvalidParameterException {
+        String stringValidatedValue = validateNotEmptyNotNullString(value, fieldName);
+        return Arrays.stream(enumValues).filter(enumValue -> enumValue.name().equals(stringValidatedValue)).findFirst()
+                .orElseThrow(() -> new InvalidParameterException(
+                        String.format("field '%s' value is not supported. Update your request with '%s'", fieldName,
+                                StringUtils.join(enumValues, ","))));
+    }
 }

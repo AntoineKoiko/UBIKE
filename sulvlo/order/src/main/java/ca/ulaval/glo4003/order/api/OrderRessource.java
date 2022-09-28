@@ -7,6 +7,8 @@ import ca.ulaval.glo4003.order.service.OrderService;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.Context;
+import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
@@ -27,9 +29,10 @@ public class OrderRessource {
     @POST
     @Path("/create")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response createOrder(OrderCreationRequest orderCreationRequest) {
+    public Response createOrder(OrderCreationRequest orderCreationRequest, @Context HttpHeaders httpheaders) {
+        String userID = httpheaders.getHeaderString("USER_ID");
         orderService.createOrder(orderAssembler.toDto(orderCreationRequest));
-        return Response.ok().build();
+        return Response.ok(userID).build();
     }
 
 }

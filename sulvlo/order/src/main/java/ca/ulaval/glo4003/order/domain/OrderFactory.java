@@ -4,8 +4,6 @@ import ca.ulaval.glo4003.injection.domain.annotation.Autowired;
 import ca.ulaval.glo4003.injection.domain.annotation.Component;
 import ca.ulaval.glo4003.order.service.OrderDto;
 
-import java.security.InvalidParameterException;
-
 @Component(uniqueName = "orderFactory")
 public class OrderFactory {
 
@@ -16,6 +14,6 @@ public class OrderFactory {
     }
 
     public Order createOrder(OrderDto orderDto) {
-        return new Order("userEmail", orderDto.passe(), orderDto.session());
+        return new Order("userEmail", orderDto.passe(), orderDto.session(), orderDto.instantBill());
     }
 }
