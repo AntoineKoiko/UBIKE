@@ -10,7 +10,6 @@ public class UserResourceConfig extends ResourceConfig {
 	public UserResourceConfig(ResourceConfig original, InjectionServiceLocator serviceLocator) {
 		super(original);
 		registerContext(serviceLocator);
-		registerContext(serviceLocator);
 	}
 
 	private void registerContext(InjectionServiceLocator serviceLocator) {

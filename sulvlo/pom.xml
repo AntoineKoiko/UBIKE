@@ -12,6 +12,7 @@
     <modules>
         <module>auth</module>
         <module>user</module>
+        <module>order</module>
         <module>app</module>
     </modules>
 

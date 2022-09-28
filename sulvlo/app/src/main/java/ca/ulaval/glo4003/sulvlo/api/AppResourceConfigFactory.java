@@ -5,6 +5,7 @@ import ca.ulaval.glo4003.exception.api.ErrorExceptionAssembler;
 import ca.ulaval.glo4003.exception.api.ErrorExceptionMapper;
 import ca.ulaval.glo4003.exception.http.ExceptionResourceConfig;
 import ca.ulaval.glo4003.injection.domain.InjectionServiceLocator;
+import ca.ulaval.glo4003.order.http.OrderResourceConfig;
 import ca.ulaval.glo4003.user.http.UserResourceConfig;
 import org.glassfish.jersey.server.ResourceConfig;
 
@@ -17,12 +18,14 @@ public class AppResourceConfigFactory {
 
 	public ResourceConfig createResourceConfig() {
 		UserResourceConfig userResourceConfig = new UserResourceConfig(serviceLocator);
-		ExceptionResourceConfig exceptionResourceConfig = getExceptionResourceConfig(userResourceConfig);
+		OrderResourceConfig orderResourceConfig = new OrderResourceConfig(userResourceConfig, serviceLocator);
+
+		ExceptionResourceConfig exceptionResourceConfig = getExceptionResourceConfig(orderResourceConfig);
 		return new AuthResourceConfig(exceptionResourceConfig,
 				serviceLocator);
 	}
 
-	private ExceptionResourceConfig getExceptionResourceConfig(UserResourceConfig userResourceConfig) {
+	private ExceptionResourceConfig getExceptionResourceConfig(ResourceConfig userResourceConfig) {
 		ErrorExceptionMapperServiceComposite mapperServiceComposite =
 				serviceLocator.dependencyFor(ErrorExceptionMapperServiceComposite.class);
 		ErrorExceptionAssembler errorExceptionAssembler = new ErrorExceptionAssembler();
