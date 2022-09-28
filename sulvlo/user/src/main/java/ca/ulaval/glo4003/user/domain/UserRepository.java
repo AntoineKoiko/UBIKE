@@ -6,4 +6,6 @@ public interface UserRepository {
 	void save(User user);
 
 	User findByEmail(Email email);
+
+	User findByIdul(String iDul);
 }
