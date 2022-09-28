@@ -15,6 +15,7 @@
         <module>order</module>
         <module>app</module>
         <module>payment</module>
+        <module>passe</module>
     </modules>
 
     <artifactId>sulvlo</artifactId>
