@@ -31,7 +31,8 @@ public class OrderRessource {
     @Produces(MediaType.APPLICATION_JSON)
     public Response createOrder(OrderCreationRequest orderCreationRequest, @Context HttpHeaders httpheaders) {
         String userID = httpheaders.getHeaderString("USER_ID");
-        orderService.createOrder(orderAssembler.toDto(orderCreationRequest));
+        
+        orderService.createOrder(orderAssembler.toDto(userID, orderCreationRequest));
         return Response.ok(userID).build();
     }
 

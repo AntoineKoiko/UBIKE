@@ -14,6 +14,6 @@ public class OrderFactory {
     }
 
     public Order createOrder(OrderDto orderDto) {
-        return new Order("userEmail", orderDto.passe(), orderDto.session(), orderDto.instantBill());
+        return new Order(orderDto.userId(), orderDto.passe(), orderDto.session(), orderDto.instantBill());
     }
 }

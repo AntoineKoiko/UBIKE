@@ -4,15 +4,15 @@ import java.security.InvalidParameterException;
 import java.util.regex.Pattern;
 
 public record Order(
-        String userEmail,
+        String userId,
         String passe,
         String session,
         Boolean instantBill
 ) {
     private static final Pattern sessionValidator = Pattern.compile("^(A|H|E)(20\\d{2})$", Pattern.CASE_INSENSITIVE);
 
-    public Order(String userEmail, String passe, String session, Boolean instantBill) {
-        this.userEmail = userEmail;
+    public Order(String userId, String passe, String session, Boolean instantBill) {
+        this.userId = userId;
         this.passe = passe;
         validateSession(session);
         this.session = session;
