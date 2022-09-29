@@ -5,9 +5,9 @@ import java.util.UUID;
 
 public interface PasseRepository {
 
-    void save(Passe passe);
+	void save(Passe passe);
 
-    Passe findById(UUID passeId);
+	Passe findById(UUID passeId);
 
-    List<Passe> findUserPasse(String userId);
+	List<Passe> findUserPasse(String userId);
 }

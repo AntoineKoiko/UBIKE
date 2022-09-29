@@ -20,28 +20,28 @@ import java.util.List;
 @Component(uniqueName = "passeRessource")
 public class PasseRessource {
 
-    private final PasseService passeService;
+	private final PasseService passeService;
 
-    public PasseRessource(@Autowired(uniqueName = "passeService") PasseService passeService) {
-        this.passeService = passeService;
-    }
+	public PasseRessource(@Autowired(uniqueName = "passeService") PasseService passeService) {
+		this.passeService = passeService;
+	}
 
-    @GET
-    @Path("/")
-    @Produces(MediaType.APPLICATION_JSON)
-    public Response getUserPasses(@Context HttpHeaders httpheaders) {
-        String userID = httpheaders.getHeaderString("USER_ID");
-        List<Passe> passes = passeService.findUserPasse(userID);
+	@GET
+	@Path("/")
+	@Produces(MediaType.APPLICATION_JSON)
+	public Response getUserPasses(@Context HttpHeaders httpheaders) {
+		String userID = httpheaders.getHeaderString("USER_ID");
+		List<Passe> passes = passeService.findUserPasse(userID);
 
-        return Response.ok(ObjectJSON.toString(passes)).build();
-    }
+		return Response.ok(ObjectJSON.toString(passes)).build();
+	}
 
-    @GET
-    @Path("/{id}")
-    @Produces(MediaType.APPLICATION_JSON)
-    public Response getPasse(@PathParam("id") String passeId) {
-        Passe passe = passeService.findPasse(passeId);
-        
-        return Response.ok(ObjectJSON.toString(passe)).build();
-    }
+	@GET
+	@Path("/{id}")
+	@Produces(MediaType.APPLICATION_JSON)
+	public Response getPasse(@PathParam("id") String passeId) {
+		Passe passe = passeService.findPasse(passeId);
+
+		return Response.ok(ObjectJSON.toString(passe)).build();
+	}
 }

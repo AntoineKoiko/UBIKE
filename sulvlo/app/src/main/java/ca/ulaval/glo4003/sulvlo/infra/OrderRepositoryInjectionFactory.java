@@ -9,8 +9,8 @@ import java.util.Map;
 
 @InjectionFactory
 public class OrderRepositoryInjectionFactory {
-    @Component(uniqueName = "orders")
-    public Map<String, Order> createOrderData() {
-        return new HashMap<>();
-    }
+	@Component(uniqueName = "orders")
+	public Map<String, Order> createOrderData() {
+		return new HashMap<>();
+	}
 }

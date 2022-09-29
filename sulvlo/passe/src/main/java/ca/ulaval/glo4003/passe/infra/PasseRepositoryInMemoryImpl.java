@@ -12,30 +12,30 @@ import java.util.stream.Collectors;
 
 @Component(uniqueName = "passeRepository")
 public class PasseRepositoryInMemoryImpl implements PasseRepository {
-    private final Map<UUID, Passe> passes;
+	private final Map<UUID, Passe> passes;
 
-    public PasseRepositoryInMemoryImpl(@Autowired(uniqueName = "passes") Map<UUID, Passe> passes) {
-        this.passes = passes;
-    }
+	public PasseRepositoryInMemoryImpl(@Autowired(uniqueName = "passes") Map<UUID, Passe> passes) {
+		this.passes = passes;
+	}
 
-    @Override
-    public void save(Passe passe) {
-        passes.putIfAbsent(passe.id(), passe);
-    }
+	@Override
+	public void save(Passe passe) {
+		passes.putIfAbsent(passe.id(), passe);
+	}
 
-    @Override
-    public Passe findById(UUID passeId) {
-        return passes.values()
-                .stream()
-                .filter(passe -> passe.id().equals(passeId))
-                .findFirst().orElse(null);
-    }
+	@Override
+	public Passe findById(UUID passeId) {
+		return passes.values()
+				.stream()
+				.filter(passe -> passe.id().equals(passeId))
+				.findFirst().orElse(null);
+	}
 
-    @Override
-    public List<Passe> findUserPasse(String userId) {
-        return passes.values()
-                .stream()
-                .filter(passe -> passe.userId().equals(userId))
-                .collect(Collectors.toList());
-    }
+	@Override
+	public List<Passe> findUserPasse(String userId) {
+		return passes.values()
+				.stream()
+				.filter(passe -> passe.userId().equals(userId))
+				.collect(Collectors.toList());
+	}
 }

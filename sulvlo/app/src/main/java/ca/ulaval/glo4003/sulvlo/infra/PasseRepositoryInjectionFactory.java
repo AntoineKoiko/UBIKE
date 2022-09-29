@@ -11,8 +11,8 @@ import java.util.UUID;
 @InjectionFactory
 public class PasseRepositoryInjectionFactory {
 
-    @Component(uniqueName = "passes")
-    public Map<UUID, Passe> createPasseData() {
-        return new HashMap<>();
-    }
+	@Component(uniqueName = "passes")
+	public Map<UUID, Passe> createPasseData() {
+		return new HashMap<>();
+	}
 }

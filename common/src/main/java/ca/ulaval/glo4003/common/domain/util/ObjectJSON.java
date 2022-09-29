@@ -7,22 +7,22 @@ import java.io.IOException;
 
 public class ObjectJSON {
 
-    private ObjectJSON() {
+	private ObjectJSON() {
 
-    }
+	}
+	
+	public static String toString(Object value) {
+		try {
+			final ByteArrayOutputStream out = new ByteArrayOutputStream();
+			final ObjectMapper mapper = new ObjectMapper();
 
-    public static String toString(Object value) {
-        try {
-            final ByteArrayOutputStream out = new ByteArrayOutputStream();
-            final ObjectMapper mapper = new ObjectMapper();
+			mapper.writeValue(out, value);
+			final byte[] data = out.toByteArray();
 
-            mapper.writeValue(out, value);
-            final byte[] data = out.toByteArray();
-
-            return new String(data);
-        } catch (IOException e) {
-            System.out.println("Error parsing object to json" + e);
-            return new String("{}");
-        }
-    }
+			return new String(data);
+		} catch (IOException e) {
+			System.out.println("Error parsing object to json" + e);
+			return new String("{}");
+		}
+	}
 }

@@ -8,17 +8,17 @@ import org.glassfish.jersey.server.ResourceConfig;
 public class PasseResourceConfig extends ResourceConfig {
 
 
-    public PasseResourceConfig(ResourceConfig original, InjectionServiceLocator serviceLocator) {
-        super(original);
-        registerContext(serviceLocator);
-    }
+	public PasseResourceConfig(ResourceConfig original, InjectionServiceLocator serviceLocator) {
+		super(original);
+		registerContext(serviceLocator);
+	}
 
-    public PasseResourceConfig(InjectionServiceLocator serviceLocator) {
-        registerContext(serviceLocator);
-    }
+	private void registerContext(InjectionServiceLocator serviceLocator) {
+		register(serviceLocator.dependencyFor(PasseRessource.class));
+		this.getResources();
+	}
 
-    private void registerContext(InjectionServiceLocator serviceLocator) {
-        register(serviceLocator.dependencyFor(PasseRessource.class));
-        this.getResources();
-    }
+	public PasseResourceConfig(InjectionServiceLocator serviceLocator) {
+		registerContext(serviceLocator);
+	}
 }
