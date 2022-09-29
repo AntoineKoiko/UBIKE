@@ -19,7 +19,7 @@
     <dependencies>
         <dependency>
             <groupId>ca.ulaval.glo4003</groupId>
-            <artifactId>injection</artifactId>
+            <artifactId>locator</artifactId>
             <version>0.0.1-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>
@@ -37,6 +37,12 @@
         <dependency>
             <groupId>ca.ulaval.glo4003</groupId>
             <artifactId>config</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>ca.ulaval.glo4003</groupId>
+            <artifactId>exception</artifactId>
             <version>0.0.1-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>
