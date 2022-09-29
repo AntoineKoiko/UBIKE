@@ -16,6 +16,7 @@ public class OrderFactory {
     }
 
     public Order createOrder(OrderDto orderDto) {
-        return new Order(UUID.randomUUID(), orderDto.userId(), orderDto.passe(), orderDto.session(), orderDto.instantBill());
+        return new Order(UUID.randomUUID(), orderDto.userId(), orderDto.passeType(), orderDto.session(),
+                orderDto.instantBill(), false);
     }
 }

@@ -5,8 +5,10 @@ import ca.ulaval.glo4003.injection.domain.annotation.Component;
 import ca.ulaval.glo4003.passe.domain.Passe;
 import ca.ulaval.glo4003.passe.domain.PasseRepository;
 
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Component(uniqueName = "passeRepository")
 public class PasseRepositoryInMemoryImpl implements PasseRepository {
@@ -27,5 +29,13 @@ public class PasseRepositoryInMemoryImpl implements PasseRepository {
                 .stream()
                 .filter(passe -> passe.id().equals(passeId))
                 .findFirst().orElse(null);
+    }
+
+    @Override
+    public List<Passe> findUserPasse(String userId) {
+        return passes.values()
+                .stream()
+                .filter(passe -> passe.userId().equals(userId))
+                .collect(Collectors.toList());
     }
 }
