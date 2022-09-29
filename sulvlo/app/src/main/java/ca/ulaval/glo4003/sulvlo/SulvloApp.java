@@ -6,8 +6,9 @@ import ca.ulaval.glo4003.config.env.AppConfigService;
 import ca.ulaval.glo4003.config.env.provider.DefaultConfigProvider;
 import ca.ulaval.glo4003.config.env.provider.SystemConfigProvider;
 import ca.ulaval.glo4003.config.http.ServerFactory;
-import ca.ulaval.glo4003.injection.domain.InjectionServiceLocator;
-import ca.ulaval.glo4003.sulvlo.api.AppResourceConfigFactory;
+import ca.ulaval.glo4003.jetty_resource_register.domain.AppResourceConfigFactory;
+import ca.ulaval.glo4003.jetty_resource_register.domain.ResourceFinder;
+import ca.ulaval.glo4003.locator.domain.InjectionServiceLocator;
 import ca.ulaval.glo4003.sulvlo.injection.AppInjectionServiceLocatorFactory;
 import org.eclipse.jetty.server.Server;
 import org.glassfish.jersey.server.ResourceConfig;
@@ -36,7 +37,8 @@ public class SulvloApp implements Runnable {
 		try {
 			InjectionServiceLocator serviceLocator = new AppInjectionServiceLocatorFactory().createServiceLocator();
 			serviceLocator.loadDependencies();
-			ResourceConfig resourceConfig = new AppResourceConfigFactory(serviceLocator).createResourceConfig();
+			ResourceConfig resourceConfig =
+					new AppResourceConfigFactory().createResourceConfig(serviceLocator, new ResourceFinder());
 			server = new ServerFactory(resourceConfig).createLocalServer(appConfig.httpConfig());
 			shutdownHook(server);
 			if (joinThreads) {

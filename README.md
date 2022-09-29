@@ -4,6 +4,10 @@ https://glo4003.notion.site/A22-GLO-4003-Projet-SULVLO-35af40a7827d4ea9beb3c2028
 
 ## Setup
 
+## intellij
+
+import style/intelijiCheckStyle.xml into your checkstyle settings![img.png](img.png)
+
 ### Maven
 
 Installer Maven et ajouter Maven au path de votre OS.

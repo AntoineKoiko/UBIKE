@@ -1,12 +1,13 @@
 package ca.ulaval.glo4003.sulvlo.injection;
 
-import ca.ulaval.glo4003.injection.algo.CallBackChecker;
-import ca.ulaval.glo4003.injection.algo.DependencySorterImpl;
-import ca.ulaval.glo4003.injection.domain.InjectionServiceLocator;
-import ca.ulaval.glo4003.injection.domain.finder.ComponentConstructorFinder;
-import ca.ulaval.glo4003.injection.domain.finder.ComponentFinderTemplate;
-import ca.ulaval.glo4003.injection.domain.finder.ComponentInjectionFactoryFinder;
-import ca.ulaval.glo4003.injection.service.InjectionServiceLocatorFactory;
+
+import ca.ulaval.glo4003.locator.algo.CallBackChecker;
+import ca.ulaval.glo4003.locator.algo.DependencySorterImpl;
+import ca.ulaval.glo4003.locator.domain.InjectionServiceLocator;
+import ca.ulaval.glo4003.locator.domain.finder.ComponentConstructorFinder;
+import ca.ulaval.glo4003.locator.domain.finder.ComponentFinderTemplate;
+import ca.ulaval.glo4003.locator.domain.finder.ComponentInjectionFactoryFinder;
+import ca.ulaval.glo4003.locator.service.InjectionServiceLocatorFactory;
 
 import java.util.Arrays;
 import java.util.List;

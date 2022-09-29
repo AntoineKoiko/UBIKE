@@ -3,7 +3,7 @@ package ca.ulaval.glo4003.sulvlo.api;
 import ca.ulaval.glo4003.exception.domain.HandledException;
 import ca.ulaval.glo4003.exception.service.ErrorExceptionMapperService;
 import ca.ulaval.glo4003.exception.service.HandledExceptionDto;
-import ca.ulaval.glo4003.injection.domain.annotation.Component;
+import ca.ulaval.glo4003.locator.domain.annotation.Component;
 
 import java.security.InvalidParameterException;
 import java.util.List;

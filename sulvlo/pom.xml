@@ -25,6 +25,12 @@
         </dependency>
         <dependency>
             <groupId>ca.ulaval.glo4003</groupId>
+            <artifactId>jetty_resource_register</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>ca.ulaval.glo4003</groupId>
             <artifactId>common</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
