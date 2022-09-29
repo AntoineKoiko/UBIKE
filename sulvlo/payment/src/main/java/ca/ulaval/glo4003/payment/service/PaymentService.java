@@ -1,10 +1,10 @@
-package ca.ulaval.glo4003.service;
+package ca.ulaval.glo4003.payment.service;
 
 import ca.ulaval.glo4003.injection.domain.annotation.Autowired;
 import ca.ulaval.glo4003.injection.domain.annotation.Component;
-import ca.ulaval.glo4003.domain.Payment;
-import ca.ulaval.glo4003.domain.PaymentFactory;
-import ca.ulaval.glo4003.domain.PaymentRepository;
+import ca.ulaval.glo4003.payment.domain.Payment;
+import ca.ulaval.glo4003.payment.domain.PaymentFactory;
+import ca.ulaval.glo4003.payment.domain.PaymentRepository;
 
 @Component(uniqueName = "paymentService")
 public class PaymentService {
@@ -12,8 +12,8 @@ public class PaymentService {
     private final PaymentRepository paymentRepository;
 
     public PaymentService(
-            @Autowired(uniqueName = "paymentFactory")PaymentFactory paymentFactory,
-            @Autowired(uniqueName = "paymentRepository")PaymentRepository paymentRepository
+            @Autowired(uniqueName = "paymentFactory") PaymentFactory paymentFactory,
+            @Autowired(uniqueName = "paymentRepository") PaymentRepository paymentRepository
     ) {
         this.paymentFactory = paymentFactory;
         this.paymentRepository = paymentRepository;

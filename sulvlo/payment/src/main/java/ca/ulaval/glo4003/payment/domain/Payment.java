@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.domain;
+package ca.ulaval.glo4003.payment.domain;
 
 import java.util.Date;
 import java.util.UUID;

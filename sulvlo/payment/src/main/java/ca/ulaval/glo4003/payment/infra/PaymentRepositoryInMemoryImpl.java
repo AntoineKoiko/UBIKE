@@ -1,9 +1,9 @@
-package ca.ulaval.glo4003.infra;
+package ca.ulaval.glo4003.payment.infra;
 
 import ca.ulaval.glo4003.injection.domain.annotation.Autowired;
 import ca.ulaval.glo4003.injection.domain.annotation.Component;
-import ca.ulaval.glo4003.domain.Payment;
-import ca.ulaval.glo4003.domain.PaymentRepository;
+import ca.ulaval.glo4003.payment.domain.Payment;
+import ca.ulaval.glo4003.payment.domain.PaymentRepository;
 
 import java.util.Map;
 import java.util.UUID;
@@ -13,7 +13,7 @@ public class PaymentRepositoryInMemoryImpl implements PaymentRepository {
 
     private final Map<UUID, Payment> payments;
 
-    public  PaymentRepositoryInMemoryImpl(@Autowired(uniqueName = "payments")Map<UUID, Payment> payments) {
+    public PaymentRepositoryInMemoryImpl(@Autowired(uniqueName = "payments") Map<UUID, Payment> payments) {
         this.payments = payments;
     }
 
