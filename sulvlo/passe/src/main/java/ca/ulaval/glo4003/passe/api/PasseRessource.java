@@ -1,9 +1,9 @@
-package ca.ulaval.glo4003.api;
+package ca.ulaval.glo4003.passe.api;
 
-import ca.ulaval.glo4003.domain.Passe;
 import ca.ulaval.glo4003.injection.domain.annotation.Autowired;
 import ca.ulaval.glo4003.injection.domain.annotation.Component;
-import ca.ulaval.glo4003.service.PasseService;
+import ca.ulaval.glo4003.passe.domain.Passe;
+import ca.ulaval.glo4003.passe.service.PasseService;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;

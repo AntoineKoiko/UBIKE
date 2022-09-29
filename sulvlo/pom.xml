@@ -12,10 +12,10 @@
     <modules>
         <module>auth</module>
         <module>user</module>
+        <module>passe</module>
         <module>order</module>
         <module>app</module>
         <module>payment</module>
-        <module>passe</module>
     </modules>
 
     <artifactId>sulvlo</artifactId>

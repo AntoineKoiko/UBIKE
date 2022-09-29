@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.domain;
+package ca.ulaval.glo4003.passe.domain;
 
 public enum PasseType {
     ILLIMITED_10,

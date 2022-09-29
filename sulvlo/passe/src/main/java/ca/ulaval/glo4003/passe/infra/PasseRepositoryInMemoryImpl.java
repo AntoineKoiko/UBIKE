@@ -1,9 +1,9 @@
-package ca.ulaval.glo4003.infra;
+package ca.ulaval.glo4003.passe.infra;
 
-import ca.ulaval.glo4003.domain.Passe;
-import ca.ulaval.glo4003.domain.PasseRepository;
 import ca.ulaval.glo4003.injection.domain.annotation.Autowired;
 import ca.ulaval.glo4003.injection.domain.annotation.Component;
+import ca.ulaval.glo4003.passe.domain.Passe;
+import ca.ulaval.glo4003.passe.domain.PasseRepository;
 
 import java.util.Map;
 import java.util.UUID;

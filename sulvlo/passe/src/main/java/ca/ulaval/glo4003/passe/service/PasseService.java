@@ -1,10 +1,10 @@
-package ca.ulaval.glo4003.service;
+package ca.ulaval.glo4003.passe.service;
 
-import ca.ulaval.glo4003.domain.Passe;
-import ca.ulaval.glo4003.domain.PasseFactory;
-import ca.ulaval.glo4003.domain.PasseRepository;
 import ca.ulaval.glo4003.injection.domain.annotation.Autowired;
 import ca.ulaval.glo4003.injection.domain.annotation.Component;
+import ca.ulaval.glo4003.passe.domain.Passe;
+import ca.ulaval.glo4003.passe.domain.PasseFactory;
+import ca.ulaval.glo4003.passe.domain.PasseRepository;
 
 import java.util.UUID;
 

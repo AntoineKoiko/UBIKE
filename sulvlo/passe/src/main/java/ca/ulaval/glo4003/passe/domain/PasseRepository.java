@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.domain;
+package ca.ulaval.glo4003.passe.domain;
 
 import java.util.UUID;
 

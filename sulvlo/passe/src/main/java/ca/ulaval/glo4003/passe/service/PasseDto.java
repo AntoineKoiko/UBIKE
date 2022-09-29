@@ -1,6 +1,6 @@
-package ca.ulaval.glo4003.service;
+package ca.ulaval.glo4003.passe.service;
 
-import ca.ulaval.glo4003.domain.PasseType;
+import ca.ulaval.glo4003.passe.domain.PasseType;
 
 public record PasseDto(
         String userId,
