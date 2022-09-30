@@ -1,6 +1,5 @@
 package ca.ulaval.glo4003.passe.domain;
 
-import ca.ulaval.glo4003.injection.domain.annotation.Autowired;
 import ca.ulaval.glo4003.injection.domain.annotation.Component;
 import ca.ulaval.glo4003.passe.service.PasseDto;
 
@@ -15,11 +14,8 @@ public class PasseFactory {
 
 	private final Map<String, String> validityStartBySession;
 	private final Map<String, String> validityEndBySession;
-	private final PasseRepository passeRepository;
 
-	public PasseFactory(@Autowired(uniqueName = "passeRepository") PasseRepository passeRepository) {
-		//TODO: check utility of repository
-		this.passeRepository = passeRepository;
+	public PasseFactory() {
 		this.validityStartBySession = new HashMap<>();
 		this.validityEndBySession = new HashMap<>();
 
