@@ -12,9 +12,7 @@ public class PaymentFactory {
 				UUID.randomUUID(),
 				paymentDto.userID(),
 				paymentDto.amount(),
-				paymentDto.cardNumber(),
-				paymentDto.cardCvc(),
-				paymentDto.cardExpiration()
+				paymentDto.paymentDataID()
 		);
 	}
 }

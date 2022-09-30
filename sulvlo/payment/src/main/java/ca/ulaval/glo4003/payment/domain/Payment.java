@@ -7,9 +7,8 @@ public record Payment(
 		UUID id,
 		UUID userID,
 		Float amount,
-		String cardNumber,
-		String cardCvc,
-		Date cardExpiration
+		UUID paymentDataID
+
 ) {
 
 }

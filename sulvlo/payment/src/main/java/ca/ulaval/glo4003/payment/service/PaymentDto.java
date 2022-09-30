@@ -6,8 +6,6 @@ import java.util.UUID;
 public record PaymentDto(
 		UUID userID,
 		Float amount,
-		String cardNumber,
-		String cardCvc,
-		Date cardExpiration
+		UUID paymentDataID
 ) {
 }
