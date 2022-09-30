@@ -43,7 +43,7 @@ public class PasseFactory {
 
 		LocalDate validityStart = LocalDate.parse(validityStartStr, DateTimeFormatter.ISO_LOCAL_DATE);
 		LocalDate validityEnd = LocalDate.parse(validityEndStr, DateTimeFormatter.ISO_LOCAL_DATE);
-		return new Passe(UUID.randomUUID(), passeDto.userId(), validityStart,
-				validityEnd, passeDto.instantBilling(), passeDto.type());
+		return new Passe(UUID.randomUUID(), passeDto.userId(),
+				passeDto.instantBilling(), passeDto.type(), validityStart, validityEnd);
 	}
 }
