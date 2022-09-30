@@ -10,8 +10,10 @@ import java.util.UUID;
 public class PasseResponse {
 	private UUID id;
 	private String userId;
+	private String sessionCode;
 	private Boolean instantBilling;
 	private PasseType type;
+	private Boolean isActive;
 	@JsonSerialize(using = ToStringSerializer.class)
 	private LocalDate validityStart;
 	@JsonSerialize(using = ToStringSerializer.class)
@@ -31,6 +33,14 @@ public class PasseResponse {
 
 	public void setUserId(String userId) {
 		this.userId = userId;
+	}
+
+	public String getSessionCode() {
+		return sessionCode;
+	}
+
+	public void setSessionCode(String sessionCode) {
+		this.sessionCode = sessionCode;
 	}
 
 	public Boolean getInstantBilling() {
@@ -63,6 +73,14 @@ public class PasseResponse {
 
 	public void setValidityEnd(LocalDate validityEnd) {
 		this.validityEnd = validityEnd;
+	}
+
+	public Boolean getActive() {
+		return isActive;
+	}
+
+	public void setActive(Boolean active) {
+		isActive = active;
 	}
 
 	public static class PasseResponseBuilder {
@@ -99,6 +117,16 @@ public class PasseResponse {
 
 		public PasseResponseBuilder withValidityStart(LocalDate validityStart) {
 			passeResponse.setValidityStart(validityStart);
+			return this;
+		}
+
+		public PasseResponseBuilder withSessionCode(String sessionCode) {
+			passeResponse.setSessionCode(sessionCode);
+			return this;
+		}
+
+		public PasseResponseBuilder withIsActive(Boolean isActive) {
+			passeResponse.setActive(isActive);
 			return this;
 		}
 

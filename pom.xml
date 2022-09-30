@@ -64,6 +64,12 @@
             <version>${jersey.version}</version>
         </dependency>
 
+        <dependency>
+            <groupId>com.googlecode.json-simple</groupId>
+            <artifactId>json-simple</artifactId>
+            <version>1.1.1</version>
+        </dependency>
+
         <!-- Jersey -->
         <!-- Jetty 11 needs Servlet 5 -->
         <!-- java.lang.NoClassDefFoundError: jakarta/servlet/ServletInputStream -->

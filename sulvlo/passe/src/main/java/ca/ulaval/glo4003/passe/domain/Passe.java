@@ -1,7 +1,8 @@
 package ca.ulaval.glo4003.passe.domain;
 
 
-import java.time.LocalDate;
+import ca.ulaval.glo4003.session.domain.Session;
+
 import java.util.UUID;
 
 public record Passe(
@@ -9,7 +10,6 @@ public record Passe(
 		String userId,
 		Boolean instantBilling,
 		PasseType type,
-		LocalDate validityStart,
-		LocalDate validityEnd
+		Session session
 ) {
 }

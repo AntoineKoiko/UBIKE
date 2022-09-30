@@ -16,11 +16,13 @@ public class PasseAssembler {
 	public PasseResponse toResponse(Passe passe) {
 		return new PasseResponse.PasseResponseBuilder()
 				.withId(passe.id())
+				.withSessionCode(passe.session().code())
 				.withUserId(passe.userId())
 				.withType(passe.type())
 				.withInstantBilling(passe.instantBilling())
-				.withValidityStart(passe.validityStart())
-				.withValidityEnd(passe.validityEnd())
+				.withValidityStart(passe.session().start())
+				.withValidityEnd(passe.session().end())
+				.withIsActive(passe.session().isActive())
 				.build();
 	}
 }
