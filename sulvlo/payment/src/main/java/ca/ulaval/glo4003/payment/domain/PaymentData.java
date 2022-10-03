@@ -5,6 +5,7 @@ import java.util.UUID;
 
 public record PaymentData(
         UUID id,
+        UUID userID,
         String cardNumber,
         String cardCvc,
         Date cardExpiration

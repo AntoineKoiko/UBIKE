@@ -7,12 +7,13 @@ import java.util.UUID;
 
 @Component(uniqueName = "paymentDataFactory")
 public class PaymentDataFactory {
-    public PaymentData create(PaymentDataDto payemntDataDto) {
+    public PaymentData create(PaymentDataDto paymentDataDto) {
         return new PaymentData(
                 UUID.randomUUID(),
-                payemntDataDto.cardNumber(),
-                payemntDataDto.cardCvc(),
-                payemntDataDto.cardExpiration()
+                paymentDataDto.userID(),
+                paymentDataDto.cardNumber(),
+                paymentDataDto.cardCvc(),
+                paymentDataDto.cardExpiration()
         );
     }
 
