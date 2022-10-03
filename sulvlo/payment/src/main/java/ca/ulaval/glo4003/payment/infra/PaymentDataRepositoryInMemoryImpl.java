@@ -29,4 +29,12 @@ public class PaymentDataRepositoryInMemoryImpl implements PaymentDataRepository 
                 .filter(paymentData -> paymentData.id().equals(id))
                 .findFirst().orElse(null);
     }
+
+    @Override
+    public PaymentData findByUserId(UUID userId) {
+        return this.paymentsData.values()
+                .stream()
+                .filter(paymentData -> paymentData.userID().equals(userId))
+                .findFirst().orElse(null);
+    }
 }
