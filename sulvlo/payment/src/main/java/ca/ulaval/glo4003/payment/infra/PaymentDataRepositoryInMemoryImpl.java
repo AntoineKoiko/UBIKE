@@ -31,7 +31,7 @@ public class PaymentDataRepositoryInMemoryImpl implements PaymentDataRepository 
     }
 
     @Override
-    public PaymentData findByUserId(UUID userId) {
+    public PaymentData findByUserId(String userId) {
         return this.paymentsData.values()
                 .stream()
                 .filter(paymentData -> paymentData.userID().equals(userId))

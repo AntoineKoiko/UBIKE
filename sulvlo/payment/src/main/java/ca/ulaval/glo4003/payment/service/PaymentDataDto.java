@@ -1,12 +1,11 @@
 package ca.ulaval.glo4003.payment.service;
 
-import java.util.Date;
-import java.util.UUID;
+import java.time.LocalDate;
 
 public record PaymentDataDto(
-        UUID userID,
+        String userID,
         String cardNumber,
         String cardCvc,
-        Date cardExpiration
+        LocalDate cardExpiration
 ) {
 }
