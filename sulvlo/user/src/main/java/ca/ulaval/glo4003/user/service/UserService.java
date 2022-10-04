@@ -1,7 +1,8 @@
 package ca.ulaval.glo4003.user.service;
 
-import ca.ulaval.glo4003.injection.domain.annotation.Autowired;
-import ca.ulaval.glo4003.injection.domain.annotation.Component;
+
+import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
+import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.user.domain.User;
 import ca.ulaval.glo4003.user.domain.UserFactory;
 import ca.ulaval.glo4003.user.domain.UserRepository;
