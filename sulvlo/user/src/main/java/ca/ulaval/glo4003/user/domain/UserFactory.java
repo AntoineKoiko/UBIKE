@@ -1,6 +1,5 @@
 package ca.ulaval.glo4003.user.domain;
 
-import ca.ulaval.glo4003.common.domain.Email;
 import ca.ulaval.glo4003.common.domain.util.DateUtil;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;

@@ -31,6 +31,7 @@ public class UserRessource {
 	@Produces(MediaType.APPLICATION_JSON)
 	public Response createUser(UserCreationRequest userCreationRequest) {
 		userService.createUser(userAssembler.toDto(userCreationRequest));
+		//TODO: retourner un JSON du user avec son age
 		return Response.ok().build();
 	}
 
@@ -39,6 +40,7 @@ public class UserRessource {
 	@Produces(MediaType.APPLICATION_JSON)
 	public Response loginUser(UserLoginRequest userLoginRequest) {
 		String token = userService.loginUser(userAssembler.toDto(userLoginRequest));
+		//TODO: retourner un JSON du user avec le token du user avec son age
 		return Response.ok(token).build();
 	}
 
