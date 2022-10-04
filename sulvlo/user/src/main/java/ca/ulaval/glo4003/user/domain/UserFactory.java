@@ -26,7 +26,7 @@ public class UserFactory {
 		Identification identification = new Identification(userCreationDto.firstName(), userCreationDto.lastName(),
 				validateBirthDay(userCreationDto.birthDate()),
 				userCreationDto.gender(), validateIdulDuplicate(userCreationDto.iDUL()), new ContactInfo(
-				userCreationDto.email(), Language.FR)); //TODO exposer le language dans la ressource
+				userCreationDto.email(), Language.FR)); //TODO exposer le language dans la ressource UserRessource.java
 		return new User(loginInfo, identification);
 	}
 
