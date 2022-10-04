@@ -1,21 +1,19 @@
 package ca.ulaval.glo4003.payment.infra;
 
-import ca.ulaval.glo4003.injection.domain.annotation.Autowired;
 import ca.ulaval.glo4003.injection.domain.annotation.Component;
 import ca.ulaval.glo4003.payment.domain.PaymentData;
 import ca.ulaval.glo4003.payment.domain.PaymentDataRepository;
 
+import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
 @Component(uniqueName = "paymentDataRepository")
 public class PaymentDataRepositoryInMemoryImpl implements PaymentDataRepository {
 
-    private final Map<UUID, PaymentData> paymentsData;
+    private static final Map<UUID, PaymentData> paymentsData = new HashMap<>();
 
-    public PaymentDataRepositoryInMemoryImpl(@Autowired(uniqueName = "paymentsData")Map<UUID, PaymentData> paymentsData) {
-        this.paymentsData = paymentsData;
-    }
+    public PaymentDataRepositoryInMemoryImpl() {}
 
     @Override
     public void save(PaymentData paymentData) {
