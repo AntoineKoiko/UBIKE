@@ -8,6 +8,7 @@ public record PaymentData(
         String userID,
         String cardNumber,
         String cardCvc,
-        LocalDate cardExpiration
+        LocalDate cardExpiration,
+        boolean alreaddyFailed
 ) {
 }

@@ -13,7 +13,8 @@ public class PaymentDataFactory {
                 paymentDataDto.userID(),
                 paymentDataDto.cardNumber(),
                 paymentDataDto.cardCvc(),
-                paymentDataDto.cardExpiration()
+                paymentDataDto.cardExpiration(),
+                false
         );
     }
 
