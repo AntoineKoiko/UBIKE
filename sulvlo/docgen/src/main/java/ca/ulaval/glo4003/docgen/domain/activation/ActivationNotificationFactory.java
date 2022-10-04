@@ -6,7 +6,7 @@ import ca.ulaval.glo4003.locator.domain.annotation.Component;
 @Component(uniqueName = "activationNotificationFactory")
 public class ActivationNotificationFactory {
 	public ActivationNotification createActivationNotification(ActivationNotificationDto activationNotificationDto) {
-		//TODO faire une document d'activation
-		return new ActivationNotification(activationNotificationDto.getUser());
+		return new ActivationNotification(activationNotificationDto.getUser(),
+				activationNotificationDto.getTokenNumber());
 	}
 }

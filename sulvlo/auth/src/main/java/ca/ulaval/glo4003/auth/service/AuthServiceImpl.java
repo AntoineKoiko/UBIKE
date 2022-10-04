@@ -1,33 +1,37 @@
 package ca.ulaval.glo4003.auth.service;
 
 import ca.ulaval.glo4003.auth.domain.Auth;
-import ca.ulaval.glo4003.auth.domain.AuthRepository;
+import ca.ulaval.glo4003.auth.domain.AuthFactory;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
+import ca.ulaval.glo4003.token.domain.TokenRepository;
+import ca.ulaval.glo4003.token.service.TokenValidationService;
 import ca.ulaval.glo4003.user.domain.User;
 import ca.ulaval.glo4003.user.service.AuthTokenService;
 
-import java.time.LocalDateTime;
 import java.util.Optional;
-import java.util.UUID;
 
 @Component(uniqueName = "authService")
-public class AuthServiceImpl implements AuthTokenService, AuthValidationService {
-	private static final int TOKEN_MAX_VALID_MINUTES = 60;
-	private final AuthRepository authRepository;
+public class AuthServiceImpl implements AuthTokenService, TokenValidationService {
 
-	public AuthServiceImpl(@Autowired(uniqueName = "authRepository") AuthRepository authRepository) {
+	private final TokenRepository<Auth> authRepository;
+	private final AuthFactory authFactory;
+
+	public AuthServiceImpl(@Autowired(uniqueName = "authRepository") TokenRepository<Auth> authRepository,
+	                       @Autowired(uniqueName = "authFactory") AuthFactory authFactory) {
 		this.authRepository = authRepository;
+		this.authFactory = authFactory;
 	}
 
 	public boolean validateToken(String token, String userId) {
-		return !Optional.ofNullable(authRepository.findAuthWithUserId(token, userId)).map(Auth::isExpired).orElse(true);
+		return !Optional.ofNullable(authRepository.findByTokenNumberWithHolderNumber(token, userId))
+				.map(Auth::isExpired).orElse(true);
 	}
 
 	public String generateToken(User user) {
-		String newToken = UUID.randomUUID().toString();
+		Auth auth = authFactory.createAuth(user);
 		authRepository.save(
-				new Auth(newToken, TOKEN_MAX_VALID_MINUTES, LocalDateTime.now(), user.identification().getIDUL()));
-		return newToken;
+				auth);
+		return auth.tokenNumber();
 	}
 }
