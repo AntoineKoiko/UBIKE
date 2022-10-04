@@ -22,6 +22,12 @@ public class PaymentDataRepositoryInMemoryImpl implements PaymentDataRepository 
         this.paymentsData.putIfAbsent(paymentData.id(), paymentData);
     }
 
+    //TODO add exception DoesNotExist
+    @Override
+    public void delete(UUID paymentDataID) {
+       this.paymentsData.remove(paymentDataID);
+    }
+
     @Override
     public PaymentData findById(UUID id) {
         return this.paymentsData.values()

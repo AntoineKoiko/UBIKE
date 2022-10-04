@@ -20,8 +20,14 @@ public class PaymentDataService {
     }
 
     public void createPaymentData(PaymentDataDto paymentDataDto) {
-        PaymentData paymentData = this.paymentDataFactory.create(paymentDataDto);
-        this.paymentDataRepository.save(paymentData);
+        PaymentData existingPaymentData = this.paymentDataRepository.findByUserId(paymentDataDto.userID());
+        if (existingPaymentData != null  && existingPaymentData.alreaddyFailed()) {
+            PaymentData paymentData = this.paymentDataFactory.create(paymentDataDto);
+            this.paymentDataRepository.save(paymentData);
+            this.paymentDataRepository.delete(existingPaymentData.id());
+        } else if  (existingPaymentData == null) {
+            PaymentData paymentData = this.paymentDataFactory.create(paymentDataDto);
+            this.paymentDataRepository.save(paymentData);
+        }
     }
-
 }
