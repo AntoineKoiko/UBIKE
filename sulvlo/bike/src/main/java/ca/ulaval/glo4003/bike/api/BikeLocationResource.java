@@ -2,6 +2,7 @@ package ca.ulaval.glo4003.bike.api;
 
 import ca.ulaval.glo4003.bike.service.ActivationService;
 import ca.ulaval.glo4003.jetty_resource_register.domain.Register;
+import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -18,7 +19,7 @@ public class BikeLocationResource {
 	private static final String USER_ID_HEADER = "USER_ID";
 	private final ActivationService activationService;
 
-	public BikeLocationResource(ActivationService activationService) {
+	public BikeLocationResource(@Autowired(uniqueName = "activationService") ActivationService activationService) {
 		this.activationService = activationService;
 	}
 

@@ -11,7 +11,7 @@ import java.util.List;
 
 @Component(uniqueName = "passFactory")
 public class PassFactory extends BuyableItemFactory<PassDto> {
-	private static final Dollar INITIAL_DOLLAR = new Dollar(60);
+	private static final Dollar INITIAL_DOLLAR = new Dollar(30);
 
 	public PassFactory() {
 		super(PassDto.class);

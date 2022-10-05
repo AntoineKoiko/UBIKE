@@ -3,7 +3,7 @@ package ca.ulaval.glo4003.payment.service;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.order.domain.Order;
-import ca.ulaval.glo4003.order.service.OrderCreationService;
+import ca.ulaval.glo4003.order.service.OrderDataService;
 import ca.ulaval.glo4003.payment.domain.Payment;
 import ca.ulaval.glo4003.payment.domain.PaymentConsumer;
 import ca.ulaval.glo4003.payment.domain.PaymentFactory;
@@ -15,35 +15,41 @@ import ca.ulaval.glo4003.user.service.UserService;
 
 @Component(uniqueName = "paymentCreationService")
 public class PaymentCreationService implements ca.ulaval.glo4003.order.service.PaymentService {
-	private final OrderCreationService orderCreationService;
+	private final OrderDataService orderDataService;
 	private final PaymentInfoService paymentInfoService;
 	private final UserService userService;
 	private final PaymentFactory paymentFactory;
 	private final PaymentConsumer paymentConsumer;
 	private final PaymentRepository paymentRepository;
+	private final PaymentFactureDistributionService paymentFactureDistributionService;
 
 	public PaymentCreationService(
-			@Autowired(uniqueName = "orderCreationService") OrderCreationService orderCreationService,
+			@Autowired(uniqueName = "orderDataService") OrderDataService orderDataService,
 			@Autowired(uniqueName = "paymentInfoService") PaymentInfoService paymentInfoService,
 			@Autowired(uniqueName = "userService") UserService userService,
 			@Autowired(uniqueName = "paymentFactory") PaymentFactory paymentFactory,
 			@Autowired(uniqueName = "paymentConsumer") PaymentConsumer paymentConsumer,
-			@Autowired(uniqueName = "paymentRepository") PaymentRepository paymentRepository) {
-		this.orderCreationService = orderCreationService;
+			@Autowired(uniqueName = "paymentRepository") PaymentRepository paymentRepository,
+			@Autowired(uniqueName = "paymentFactureDistributionService") PaymentFactureDistributionService paymentFactureDistributionService) {
+		this.orderDataService = orderDataService;
 		this.paymentInfoService = paymentInfoService;
 		this.userService = userService;
 		this.paymentFactory = paymentFactory;
 		this.paymentConsumer = paymentConsumer;
 		this.paymentRepository = paymentRepository;
+		this.paymentFactureDistributionService = paymentFactureDistributionService;
 	}
 
 	public void payFor(String userId, PaymentDto paymentDto) {
 		User user = userService.findUserByIdul(userId);
-		Order order = orderCreationService.findCreatedOrder(paymentDto.orderNumber(), user);
+		Order order = orderDataService.findCreatedOrder(paymentDto.orderNumber(), user);
 		PaymentInfo paymentInfo = paymentInfoService.fetchPaymentInfo(paymentDto.paymentInfoNumber());
 		Payment payment = this.paymentFactory.createPayment(order, paymentInfo);
 		paymentConsumer.charge(payment);
 		this.paymentRepository.save(payment);
+		if (payment.isPayed()) {
+			paymentFactureDistributionService.generateActivationNotification(payment);
+		}
 	}
 
 	@Override

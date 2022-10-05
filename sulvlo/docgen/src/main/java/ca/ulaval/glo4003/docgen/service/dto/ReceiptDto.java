@@ -2,15 +2,20 @@ package ca.ulaval.glo4003.docgen.service.dto;
 
 import ca.ulaval.glo4003.user.domain.User;
 
-public class FactureDto {
+public class ReceiptDto {
 	private final User user;
-	//TODO mettre les attributes de l'order et du paiement pour monter la facture
+	private final String total;
 
-	public FactureDto(User user) {
+	public ReceiptDto(User user, String total) {
 		this.user = user;
+		this.total = total;
 	}
 
 	public User getUser() {
 		return user;
+	}
+
+	public String getTotal() {
+		return total;
 	}
 }
