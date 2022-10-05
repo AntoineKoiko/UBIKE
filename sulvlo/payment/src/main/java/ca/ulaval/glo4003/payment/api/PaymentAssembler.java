@@ -4,6 +4,8 @@ import ca.ulaval.glo4003.common.domain.util.FieldValidationUtil;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.payment.api.request.CreditInfoCreationRequest;
 import ca.ulaval.glo4003.payment.api.request.OrderPaymentRequest;
+import ca.ulaval.glo4003.payment.api.response.NewPaymentResponse;
+import ca.ulaval.glo4003.payment.domain.info.PaymentInfo;
 import ca.ulaval.glo4003.payment.service.dto.CreditCardDto;
 import ca.ulaval.glo4003.payment.service.dto.PaymentDto;
 
@@ -11,6 +13,13 @@ import java.time.LocalDate;
 
 @Component(uniqueName = "paymentAssembler")
 public class PaymentAssembler {
+
+
+	public NewPaymentResponse toResponse(PaymentInfo paymentInfo) {
+		NewPaymentResponse paymentResponse = new NewPaymentResponse();
+		paymentResponse.setPaymentNumber(paymentInfo.paymentInfoNumber());
+		return paymentResponse;
+	}
 
 	public CreditCardDto toDto(CreditInfoCreationRequest requestData) {
 		String cardNumber =

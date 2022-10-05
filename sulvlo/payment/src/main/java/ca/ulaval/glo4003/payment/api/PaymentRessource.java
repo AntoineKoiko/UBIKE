@@ -48,8 +48,7 @@ public class PaymentRessource {
 		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
 		PaymentInfo paymentInfo =
 				paymentInfoService.addPaymentInfo(new Idul(userID), paymentAssembler.toDto(creditInfoCreationRequest));
-		//TODO: return paymentInfo.getNumber()
-		return Response.ok().build();
+		return Response.ok(paymentAssembler.toResponse(paymentInfo)).build();
 	}
 
 	@POST
