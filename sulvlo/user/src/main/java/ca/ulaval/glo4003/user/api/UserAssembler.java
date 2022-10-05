@@ -50,7 +50,7 @@ public class UserAssembler {
 		userLoginResponse.setBirthDate(user.identification().getBirthDate().toString());
 		userLoginResponse.setGender(user.identification().getGender().toString());
 		userLoginResponse.setAge(user.identification().computeAge());
-		userLoginResponse.setiDUL(user.identification().getIDUL());
+		userLoginResponse.setiDUL(user.identification().getIDUL().getValue());
 		userLoginResponse.setEmail(user.loginInfo().getEmail().toString());
 		userLoginResponse.setToken(token);
 		return userLoginResponse;
@@ -65,7 +65,7 @@ public class UserAssembler {
 		userCreationResponse.setBirthDate(user.identification().getBirthDate().toString());
 		userCreationResponse.setGender(user.identification().getGender().toString());
 		userCreationResponse.setAge(user.identification().computeAge());
-		userCreationResponse.setiDUL(user.identification().getIDUL());
+		userCreationResponse.setiDUL(user.identification().getIDUL().getValue());
 		userCreationResponse.setEmail(user.loginInfo().getEmail().toString());
 		return userCreationResponse;
 	}
