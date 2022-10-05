@@ -42,7 +42,6 @@ public class UserAssembler {
 	}
 
 	public UserLoginResponse toLoginResponse(User user, String token) {
-
 		UserLoginResponse userLoginResponse = new UserLoginResponse();
 
 		userLoginResponse.setLastName(user.identification().getLastName());
@@ -57,7 +56,6 @@ public class UserAssembler {
 	}
 
 	public UserCreationResponse toCreationResponse(User user) {
-
 		UserCreationResponse userCreationResponse = new UserCreationResponse();
 
 		userCreationResponse.setLastName(user.identification().getLastName());

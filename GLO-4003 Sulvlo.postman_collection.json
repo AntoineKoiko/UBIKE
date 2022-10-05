@@ -80,7 +80,7 @@
 							"bearer": [
 								{
 									"key": "token",
-									"value": "bf4ead8e-7ca3-4b79-a22e-114fef87a849",
+									"value": "b9b7348e-cf41-43c1-87dc-9ff883b492b1",
 									"type": "string"
 								}
 							]
@@ -95,7 +95,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"session\": \"a2022\",\n    \"passe\": \"ILLIMITED_10\",\n    \"instantBill\": false\n}",
+							"raw": "{\n    \"buyableItemRequests\": [\n        {\n            \"@type\":\"pass\",\n            \"forUserId\": \"AUJON1\",\n            \"term\": \"A2022\",\n            \"minutesDuration\": 40,\n            \"frequency\": \"illimited\",\n            \"billingType\": \"intant\"\n        }\n    ]\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -120,17 +120,142 @@
 			]
 		},
 		{
-			"name": "Passe",
+			"name": "Payment",
 			"item": [
 				{
-					"name": "Get all user passes",
+					"name": "Create payment",
 					"request": {
 						"auth": {
 							"type": "bearer",
 							"bearer": [
 								{
 									"key": "token",
-									"value": "f0081d8d-e542-48c4-9139-41480e37b17d",
+									"value": "dc5caeab-8a9d-4f23-ac4b-93ead41a0529",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "USER_ID",
+								"value": "AUJON1",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"cardNumber\": \"11\",\n    \"cardCvc\": \"0\",\n    \"cardExpiration\": \"2022-11-19\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/api/payment/create",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"payment",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Pay",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "76ad52b6-cc6d-42d4-8de0-319e0dabb157",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"orderNumber\": \"dc5caeab-8a9d-4f23-ac4b-93ead41a0529\",\n    \"paymentInfoNumber\": \"227e8874-c36c-413f-b634-26ff880dfe3d\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/api/payment/pay",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"payment",
+								"pay"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Payments",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "76ad52b6-cc6d-42d4-8de0-319e0dabb157",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "USER_ID",
+								"value": "AUJON1",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "localhost:8080/api/payment/all",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"payment",
+								"all"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Passe",
+			"item": [
+				{
+					"name": "Get all user Pass",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "76ad52b6-cc6d-42d4-8de0-319e0dabb157",
 									"type": "string"
 								}
 							]
@@ -156,64 +281,8 @@
 						}
 					},
 					"response": []
-				},
-				{
-					"name": "Get Passe",
-					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "bf4ead8e-7ca3-4b79-a22e-114fef87a849",
-									"type": "string"
-								}
-							]
-						},
-						"method": "GET",
-						"header": [
-							{
-								"key": "USER_ID",
-								"value": "AUJON1",
-								"type": "text"
-							}
-						],
-						"url": {
-							"raw": "localhost:8080/api/passe/{id}",
-							"host": [
-								"localhost"
-							],
-							"port": "8080",
-							"path": [
-								"api",
-								"passe",
-								"{id}"
-							]
-						}
-					},
-					"response": []
 				}
 			]
-		},
-		{
-			"name": "Health Persistance",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8080/api/health/persistence",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"api",
-						"health",
-						"persistence"
-					]
-				}
-			},
-			"response": []
 		}
 	]
 }
