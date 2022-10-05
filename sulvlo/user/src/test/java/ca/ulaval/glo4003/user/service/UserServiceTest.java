@@ -1,6 +1,5 @@
 package ca.ulaval.glo4003.user.service;
 
-import ca.ulaval.glo4003.common.domain.Email;
 import ca.ulaval.glo4003.user.domain.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

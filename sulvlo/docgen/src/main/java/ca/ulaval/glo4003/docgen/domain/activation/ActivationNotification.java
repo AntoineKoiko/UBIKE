@@ -6,15 +6,18 @@ import ca.ulaval.glo4003.user.domain.User;
 
 public class ActivationNotification implements Document {
 	private final User user;
+	private final String tokenNumber;
 
-	public ActivationNotification(User user) {
+	public ActivationNotification(User user, String tokenNumber) {
 		this.user = user;
+		this.tokenNumber = tokenNumber;
 	}
 
 	@Override
 	public String toPrintable(Language language) {
 		return new StringBuilder().append(ActivationNotificationTraduction.MESSAGE.getFromLanguage(language))
-				.append("param d'activation du velo ici").toString();
+				.append("\n")
+				.append("TOKEN_NUMBER:").append(tokenNumber).toString();
 	}
 
 	public User getUser() {

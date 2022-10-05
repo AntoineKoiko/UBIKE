@@ -1,7 +1,5 @@
 package ca.ulaval.glo4003.user.domain;
 
-import ca.ulaval.glo4003.common.domain.Email;
-
 import java.util.List;
 import java.util.Optional;
 

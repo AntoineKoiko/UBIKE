@@ -1,8 +1,8 @@
 package ca.ulaval.glo4003.user.infra;
 
-import ca.ulaval.glo4003.common.domain.Email;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
+import ca.ulaval.glo4003.user.domain.Email;
 import ca.ulaval.glo4003.user.domain.User;
 import ca.ulaval.glo4003.user.domain.UserRepository;
 

@@ -4,13 +4,18 @@ import ca.ulaval.glo4003.user.domain.User;
 
 public class ActivationNotificationDto {
 	private final User user;
-	//TODO mettre les attributes du module de bike pour activer un velo
+	private final String tokenNumber;
 
-	public ActivationNotificationDto(User user) {
+	public ActivationNotificationDto(User user, String tokenNumber) {
 		this.user = user;
+		this.tokenNumber = tokenNumber;
 	}
 
 	public User getUser() {
 		return user;
+	}
+
+	public String getTokenNumber() {
+		return tokenNumber;
 	}
 }

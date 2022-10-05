@@ -38,4 +38,8 @@ public class UserService {
 				.map(authTokenService::generateToken)
 				.orElseThrow(() -> new InvalidParameterException("Failed to connect"));
 	}
+
+	public User findUserByIdul(String idul) {
+		return userRepository.findByIdul(idul);
+	}
 }

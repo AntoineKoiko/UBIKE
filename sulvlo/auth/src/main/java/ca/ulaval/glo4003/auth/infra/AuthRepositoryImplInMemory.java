@@ -1,15 +1,15 @@
 package ca.ulaval.glo4003.auth.infra;
 
 import ca.ulaval.glo4003.auth.domain.Auth;
-import ca.ulaval.glo4003.auth.domain.AuthRepository;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
+import ca.ulaval.glo4003.token.domain.TokenRepository;
 
 import java.util.Map;
 import java.util.Optional;
 
 @Component(uniqueName = "authRepository")
-public class AuthRepositoryImplInMemory implements AuthRepository {
+public class AuthRepositoryImplInMemory implements TokenRepository<Auth> {
 	private final Map<String, Auth> auths;
 
 	public AuthRepositoryImplInMemory(@Autowired(uniqueName = "auths") Map<String, Auth> auths) {
@@ -18,11 +18,12 @@ public class AuthRepositoryImplInMemory implements AuthRepository {
 
 	@Override
 	public void save(Auth auth) {
-		auths.putIfAbsent(auth.token(), auth);
+		auths.putIfAbsent(auth.tokenNumber(), auth);
 	}
 
 	@Override
-	public Auth findAuthWithUserId(String token, String userId) {
-		return Optional.ofNullable(auths.get(token)).filter(auth -> auth.userId().equals(userId)).orElse(null);
+	public Auth findByTokenNumberWithHolderNumber(String tokenNumber, String holderNumber) {
+		return Optional.ofNullable(auths.get(tokenNumber))
+				.filter(auth -> auth.getUser().identification().getIDUL().equals(holderNumber)).orElse(null);
 	}
 }
