@@ -5,11 +5,6 @@ public class CreditInfoCreationRequest {
 	private String cardCvc;
 	private String cardExpiration;
 
-	public CreditInfoCreationRequest(String cardNumber, String cardCvc, String cardExpiration) {
-		this.cardNumber = cardNumber;
-		this.cardCvc = cardCvc;
-		this.cardExpiration = cardExpiration;
-	}
 
 	public String getCardNumber() {
 		return cardNumber;
