@@ -1,7 +1,9 @@
 package ca.ulaval.glo4003.passe.api.request;
 
 import ca.ulaval.glo4003.order.api.request.BuyableItemRequest;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 
+@JsonTypeName("pass")
 public class PassCreationRequest extends BuyableItemRequest {
 	private String term;
 	private Integer minutesDuration;
