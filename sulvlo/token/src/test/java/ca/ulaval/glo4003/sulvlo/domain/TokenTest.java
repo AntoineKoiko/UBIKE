@@ -26,7 +26,7 @@ public class TokenTest {
     }
 
     private Token getAnyToken(int minutes, LocalDateTime localDateTime) {
-        return new Token(UUID.randomUUID(), minutes, localDateTime);
+        return new Token(UUID.randomUUID().toString(), minutes, localDateTime);
     }
 
     @Test
