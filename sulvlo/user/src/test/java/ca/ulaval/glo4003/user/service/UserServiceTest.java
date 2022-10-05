@@ -1,6 +1,5 @@
 package ca.ulaval.glo4003.user.service;
 
-import ca.ulaval.glo4003.common.domain.Email;
 import ca.ulaval.glo4003.user.domain.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -48,8 +47,9 @@ class UserServiceTest {
 	}
 
 	private User getAnyUser() {
-		return new User(new LoginInfo(new Email("dasd@qq.co"), "pwd"),
+		Email email = new Email("dasd@qq.co");
+		return new User(new LoginInfo(email, "pwd"),
 				new Identification("anyFistName",
-						"anyLastName", LocalDate.now(), Gender.MALE, "SEBEV123"));
+						"anyLastName", LocalDate.now(), Gender.MALE, "SEBEV123", new ContactInfo(email, Language.EN)));
 	}
 }

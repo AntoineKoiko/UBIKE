@@ -8,60 +8,68 @@ import java.time.Period;
 import java.util.regex.Pattern;
 
 public class Identification {
-    private static final Pattern iDULValidator = Pattern.compile("[a-zA-Z]{5}\\d{0,3}");
-    private static final Pattern nameValidator = Pattern.compile("^[a-z, .'-]+$", Pattern.CASE_INSENSITIVE);
-    private final String firstName;
-    private final String lastName;
-    private final Gender gender;
-    private LocalDate birthDate;
-    private String iDUL;
+	private static final Pattern iDULValidator = Pattern.compile("[a-zA-Z]{5}\\d{0,3}");
+	private static final Pattern nameValidator = Pattern.compile("^[a-z, .'-]+$", Pattern.CASE_INSENSITIVE);
+	private final String firstName;
+	private final String lastName;
+	private final Gender gender;
 
-    public Identification(String firstName, String lastName, LocalDate birthDate, Gender gender, String iDUL) {
-        validateFirstName(firstName);
-        this.firstName = firstName;
-        validateLastName(lastName);
-        this.lastName = lastName;
-        this.birthDate = birthDate;
-        this.gender = gender;
-        validateIDUL(iDUL);
-        this.iDUL = iDUL;
-    }
+	private final ContactInfo contactInfo;
+	private LocalDate birthDate;
+	private String iDUL;
 
-    private void validateFirstName(String firstName) {
-        if (!nameValidator.matcher(firstName).matches()) {
-            throw new InvalidParameterException(
-                    String.format("Invalid firstName use this format %s", nameValidator.pattern()));
-        }
-    }
+	public Identification(String firstName, String lastName, LocalDate birthDate, Gender gender,
+	                      String iDUL, ContactInfo contactInfo) {
+		validateFirstName(firstName);
+		validateLastName(lastName);
+		validateIDUL(iDUL);
+		this.firstName = firstName;
+		this.lastName = lastName;
+		this.gender = gender;
+		this.contactInfo = contactInfo;
+		this.birthDate = birthDate;
+		this.iDUL = iDUL;
+	}
 
-    private void validateLastName(String lastName) {
-        if (!nameValidator.matcher(lastName).matches()) {
-            throw new InvalidParameterException(
-                    String.format("Invalid lastName use this format %s", nameValidator.pattern()));
-        }
-    }
+	private void validateFirstName(String firstName) {
+		if (!nameValidator.matcher(firstName).matches()) {
+			throw new InvalidParameterException(
+					String.format("Invalid firstName use this format %s", nameValidator.pattern()));
+		}
+	}
 
-    private void validateIDUL(String iDUL) {
-        if (!iDULValidator.matcher(iDUL).matches()) {
-            throw new InvalidParameterException(
-                    String.format("Invalid IDUL use this format %s", iDULValidator.pattern()));
-        }
-    }
+	private void validateLastName(String lastName) {
+		if (!nameValidator.matcher(lastName).matches()) {
+			throw new InvalidParameterException(
+					String.format("Invalid lastName use this format %s", nameValidator.pattern()));
+		}
+	}
 
-    public String getIDUL() {
-        return iDUL;
-    }
+	private void validateIDUL(String iDUL) {
+		if (!iDULValidator.matcher(iDUL).matches()) {
+			throw new InvalidParameterException(
+					String.format("Invalid IDUL use this format %s", iDULValidator.pattern()));
+		}
+	}
 
-    public void setIDUL(String iDUL) {
-        validateIDUL(iDUL);
-        this.iDUL = iDUL;
-    }
+	public String getIDUL() {
+		return iDUL;
+	}
 
-    public int computeAge() {
-        return Period.between(birthDate, DateUtil.getUtcNow().toLocalDate()).getYears();
-    }
+	public void setIDUL(String iDUL) {
+		validateIDUL(iDUL);
+		this.iDUL = iDUL;
+	}
 
-    public void setBirthDate(LocalDate birthDate) {
-        this.birthDate = birthDate;
-    }
+	public int computeAge() {
+		return Period.between(birthDate, DateUtil.getUtcNow().toLocalDate()).getYears();
+	}
+
+	public void setBirthDate(LocalDate birthDate) {
+		this.birthDate = birthDate;
+	}
+
+	public ContactInfo getContactInfo() {
+		return contactInfo;
+	}
 }

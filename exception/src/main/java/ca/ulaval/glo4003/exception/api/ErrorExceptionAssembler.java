@@ -6,7 +6,7 @@ import ca.ulaval.glo4003.exception.service.HandledExceptionDto;
 public class ErrorExceptionAssembler {
 
 	public ErrorExceptionResponse toResponse(HandledExceptionDto handledExceptionDto) {
-		return new ErrorExceptionResponse(handledExceptionDto.getException().getClass().getSimpleName(),
-				handledExceptionDto.getException().getMessage());
+		return new ErrorExceptionResponse(handledExceptionDto.getException().getMessage(),
+				handledExceptionDto.getException().getClass().getSimpleName());
 	}
 }

@@ -19,7 +19,8 @@ class IdentificationTest {
 	@BeforeEach
 	void givenAnyIdentification() {
 		this.identification = new Identification("anyFirstName,",
-				"anyLastName", LocalDate.now(), Gender.MALE, "SEBEV12");
+				"anyLastName", LocalDate.now(), Gender.MALE, "SEBEV12",
+				new ContactInfo(new Email("any@mail.com"), Language.EN));
 
 	}
 

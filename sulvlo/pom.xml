@@ -12,18 +12,18 @@
     <modules>
         <module>auth</module>
         <module>user</module>
-        <module>passe</module>
-        <module>order</module>
         <module>app</module>
-        <module>payment</module>
-        <module>session</module>
+        <module>docgen</module>
+        <module>distribution</module>
+        <module>bike</module>
+        <module>token</module>
     </modules>
 
     <artifactId>sulvlo</artifactId>
     <dependencies>
         <dependency>
             <groupId>ca.ulaval.glo4003</groupId>
-            <artifactId>injection</artifactId>
+            <artifactId>jetty-resource-register</artifactId>
             <version>0.0.1-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>
@@ -35,6 +35,12 @@
         <dependency>
             <groupId>ca.ulaval.glo4003</groupId>
             <artifactId>config</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>ca.ulaval.glo4003</groupId>
+            <artifactId>exception</artifactId>
             <version>0.0.1-SNAPSHOT</version>
             <scope>compile</scope>
         </dependency>
