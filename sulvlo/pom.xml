@@ -13,6 +13,8 @@
         <module>auth</module>
         <module>user</module>
         <module>app</module>
+        <module>docgen</module>
+        <module>distribution</module>
     </modules>
 
     <artifactId>sulvlo</artifactId>

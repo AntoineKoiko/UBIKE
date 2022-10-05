@@ -48,8 +48,9 @@ class UserServiceTest {
 	}
 
 	private User getAnyUser() {
-		return new User(new LoginInfo(new Email("dasd@qq.co"), "pwd"),
+		Email email = new Email("dasd@qq.co");
+		return new User(new LoginInfo(email, "pwd"),
 				new Identification("anyFistName",
-						"anyLastName", LocalDate.now(), Gender.MALE, "SEBEV123"));
+						"anyLastName", LocalDate.now(), Gender.MALE, "SEBEV123", new ContactInfo(email, Language.EN)));
 	}
 }

@@ -13,17 +13,21 @@ public class Identification {
 	private final String firstName;
 	private final String lastName;
 	private final Gender gender;
+
+	private final ContactInfo contactInfo;
 	private LocalDate birthDate;
 	private String iDUL;
 
-	public Identification(String firstName, String lastName, LocalDate birthDate, Gender gender, String iDUL) {
+	public Identification(String firstName, String lastName, LocalDate birthDate, Gender gender,
+	                      String iDUL, ContactInfo contactInfo) {
 		validateFirstName(firstName);
-		this.firstName = firstName;
 		validateLastName(lastName);
-		this.lastName = lastName;
-		this.birthDate = birthDate;
-		this.gender = gender;
 		validateIDUL(iDUL);
+		this.firstName = firstName;
+		this.lastName = lastName;
+		this.gender = gender;
+		this.contactInfo = contactInfo;
+		this.birthDate = birthDate;
 		this.iDUL = iDUL;
 	}
 
@@ -63,5 +67,9 @@ public class Identification {
 
 	public void setBirthDate(LocalDate birthDate) {
 		this.birthDate = birthDate;
+	}
+
+	public ContactInfo getContactInfo() {
+		return contactInfo;
 	}
 }
