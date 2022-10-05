@@ -1,15 +1,12 @@
 package ca.ulaval.glo4003.passe.domain;
 
 
-import ca.ulaval.glo4003.session.domain.Session;
+import ca.ulaval.glo4003.order.domain.BuyableItem;
+import ca.ulaval.glo4003.user.domain.User;
 
-import java.util.UUID;
+public class Passe extends BuyableItem {
 
-public record Passe(
-		UUID id,
-		String userId,
-		Boolean instantBilling,
-		PasseType type,
-		Session session
-) {
+	public Passe(User userOwner) {
+		super(userOwner);
+	}
 }

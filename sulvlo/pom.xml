@@ -17,6 +17,9 @@
         <module>distribution</module>
         <module>bike</module>
         <module>token</module>
+        <module>passe</module>
+        <module>session</module>
+        <module>payment</module>
     </modules>
 
     <artifactId>sulvlo</artifactId>

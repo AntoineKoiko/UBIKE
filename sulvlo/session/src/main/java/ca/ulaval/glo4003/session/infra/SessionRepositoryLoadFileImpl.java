@@ -1,15 +1,13 @@
 package ca.ulaval.glo4003.session.infra;
 
-import ca.ulaval.glo4003.injection.domain.annotation.Component;
+
+import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.session.domain.SessionRepository;
 import ca.ulaval.glo4003.session.service.SessionDto;
-import org.json.simple.JSONArray;
-import org.json.simple.JSONObject;
-import org.json.simple.parser.JSONParser;
-import org.json.simple.parser.ParseException;
 
 import java.io.FileReader;
 import java.io.IOException;
+import java.text.ParseException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -17,10 +15,6 @@ import java.util.Map;
 public class SessionRepositoryLoadFileImpl implements SessionRepository {
 
 	private static final Map<String, SessionDto> sessions = new HashMap<>();
-
-	private static final JSONParser parser = new JSONParser();
-
-	private String sessionFile = "sessions.json";
 
 	public SessionRepositoryLoadFileImpl() {
 		loadSessions();

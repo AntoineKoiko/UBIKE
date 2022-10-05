@@ -1,15 +1,37 @@
 package ca.ulaval.glo4003.order.domain;
 
-import ca.ulaval.glo4003.injection.domain.annotation.Component;
-import ca.ulaval.glo4003.order.service.OrderDto;
 
+import ca.ulaval.glo4003.locator.domain.annotation.Component;
+import ca.ulaval.glo4003.order.service.dto.BuyableItemDto;
+import ca.ulaval.glo4003.order.service.dto.OrderCreationDto;
+import ca.ulaval.glo4003.user.domain.User;
+
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Component(uniqueName = "orderFactory")
 public class OrderFactory {
 
-	public Order createOrder(OrderDto orderDto) {
-		return new Order(UUID.randomUUID(), orderDto.userId(), orderDto.passeType(), orderDto.session(),
-				orderDto.instantBill(), false);
+	private final List<BuyableItemFactory<?>> buyableItemFactories;
+
+	public OrderFactory(List<BuyableItemFactory<?>> buyableItemFactories) {
+		this.buyableItemFactories = buyableItemFactories;
+	}
+
+	public Order createOrder(User user, OrderCreationDto orderCreationDto) {
+		List<BuyableItem> buyableItemDtos =
+				orderCreationDto.getBuyableItemDtos().stream()
+						.map(buyableItemRequest -> createBuyableItems(user, buyableItemRequest)).flatMap(List::stream)
+						.toList();
+		return new Order(UUID.randomUUID().toString(), buyableItemDtos, user);
+	}
+
+	private List<BuyableItem> createBuyableItems(User user, BuyableItemDto buyableItemDto) {
+		return buyableItemFactories.stream()
+				.filter(buyableItemFactory -> buyableItemFactory.isApplicable(buyableItemDto.getClass()))
+				.map(buyableItemFactory -> buyableItemFactory.createBuyableItems(buyableItemDto, user))
+				.flatMap(List::stream)
+				.collect(Collectors.toList());
 	}
 }
