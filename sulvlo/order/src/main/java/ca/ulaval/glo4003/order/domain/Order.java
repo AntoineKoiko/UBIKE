@@ -24,15 +24,15 @@ public class Order {
 		return user;
 	}
 
-	public Price computePrice() {
-		return getBuyableItems().stream().map(BuyableItem::computePrice).reduce(new Price(0), Price::plus);
+	public Dollar computePrice() {
+		return getBuyableItems().stream().map(BuyableItem::computePrice).reduce(new Dollar(0), Dollar::plus);
 	}
 
 	public List<BuyableItem> getBuyableItems() {
 		return buyableItems;
 	}
 
-	public void pay(Price price) {
-		getBuyableItems().stream().forEach(buyableItem -> buyableItem.payFor(price));
+	public void pay(Sum sum) {
+		getBuyableItems().forEach(buyableItem -> buyableItem.payFor(sum));
 	}
 }

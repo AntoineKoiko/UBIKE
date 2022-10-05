@@ -10,6 +10,7 @@ import ca.ulaval.glo4003.user.domain.User;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @Component(uniqueName = "orderRepository")
 public class OrderRepositoryInMemoryImpl implements OrderRepository {
@@ -23,11 +24,6 @@ public class OrderRepositoryInMemoryImpl implements OrderRepository {
 	@Override
 	public void save(Order order) {
 		orders.put(order.getOrderNumber(), order);
-	}
-
-	@Override
-	public Order findByOrderNumber(String orderNumber) {
-		return orders.get(orderNumber);
 	}
 
 	@Override
@@ -46,5 +42,10 @@ public class OrderRepositoryInMemoryImpl implements OrderRepository {
 				.flatMap(List::stream)
 				.filter(buyableItem -> buyableItem.getUserOwner().equals(user))
 				.toList();
+	}
+
+	@Override
+	public Order findByOrderNumberAndUser(String orderNumber, User user) {
+		return Optional.ofNullable(orders.get(orderNumber)).filter(order -> order.getUser().equals(user)).orElse(null);
 	}
 }

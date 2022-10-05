@@ -10,23 +10,24 @@ import ca.ulaval.glo4003.order.service.dto.BuyableItemDto;
 import ca.ulaval.glo4003.passe.api.request.PassCreationRequest;
 import ca.ulaval.glo4003.passe.domain.Frequency;
 import ca.ulaval.glo4003.passe.service.PassDto;
-import ca.ulaval.glo4003.session.domain.Session;
-import ca.ulaval.glo4003.session.domain.SessionFactory;
+import ca.ulaval.glo4003.term.domain.Term;
+import ca.ulaval.glo4003.term.domain.TermCode;
+import ca.ulaval.glo4003.term.service.TermService;
 
 import java.util.List;
 
 @Component(uniqueName = "passAssembler")
 public class PassAssembler extends BuyableItemAssembler<PassCreationRequest> {
-	private final SessionFactory sessionFactory;
+	private final TermService termService;
 
-	public PassAssembler(@Autowired(uniqueName = "sessionFactory") SessionFactory sessionFactory) {
+	public PassAssembler(@Autowired(uniqueName = "termService") TermService termService) {
 		super(PassCreationRequest.class);
-		this.sessionFactory = sessionFactory;
+		this.termService = termService;
 	}
 
 	@Override
 	protected List<BuyableItemDto> toDtoInstance(PassCreationRequest buyableItemRequest) {
-		Session session = sessionFactory.create(buyableItemRequest.getSession());
+		Term term = termService.fetchSession(new TermCode(buyableItemRequest.getTerm()));
 		Frequency frequency =
 				(Frequency) FieldValidationUtil.validateEnum(buyableItemRequest.getFrequency(), "Frequency",
 						Frequency.values());
@@ -36,6 +37,6 @@ public class PassAssembler extends BuyableItemAssembler<PassCreationRequest> {
 		String forUserId =
 				FieldValidationUtil.validateNotEmptyNotNullString(buyableItemRequest.getForUserId(), "forUserId");
 		return List.of(
-				new PassDto(forUserId, session, buyableItemRequest.getMinutesDuration(), frequency, billingType));
+				new PassDto(forUserId, term, buyableItemRequest.getMinutesDuration(), frequency, billingType));
 	}
 }

@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.sulvlo.api;
+package ca.ulaval.glo4003.sulvlo.exception;
 
 import ca.ulaval.glo4003.exception.domain.HandledException;
 import ca.ulaval.glo4003.exception.service.ErrorExceptionMapperService;

@@ -9,6 +9,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.RestAssured;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 public class BikeAutorisationTestIT extends ServerTestIT {
@@ -22,6 +23,7 @@ public class BikeAutorisationTestIT extends ServerTestIT {
 	}
 
 	@Test
+	@Disabled
 	void whenGenerateActivationCode_thanok() throws JsonProcessingException {
 		generateActivationCode().then().assertThat().statusCode(200);
 	}
@@ -32,5 +34,5 @@ public class BikeAutorisationTestIT extends ServerTestIT {
 				.port(IT_TEST_PORT)
 				.body(new ObjectMapper()).get("/api/bike/location/generateActivationCode");
 	}
-	
+
 }

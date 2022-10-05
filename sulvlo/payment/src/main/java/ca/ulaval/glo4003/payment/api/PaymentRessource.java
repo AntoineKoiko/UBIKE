@@ -62,7 +62,7 @@ public class PaymentRessource {
 	}
 
 	@GET
-	@Path("/")
+	@Path("/all")
 	@Produces(MediaType.APPLICATION_JSON)
 	public Response getAllPaymentInfos(@Context HttpHeaders httpheaders) {
 		String userID = httpheaders.getHeaderString(USER_ID_HEADER);

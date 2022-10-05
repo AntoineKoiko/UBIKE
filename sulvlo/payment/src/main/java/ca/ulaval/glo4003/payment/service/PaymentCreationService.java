@@ -5,7 +5,9 @@ import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.order.domain.Order;
 import ca.ulaval.glo4003.order.service.OrderCreationService;
 import ca.ulaval.glo4003.payment.domain.Payment;
+import ca.ulaval.glo4003.payment.domain.PaymentConsumer;
 import ca.ulaval.glo4003.payment.domain.PaymentFactory;
+import ca.ulaval.glo4003.payment.domain.PaymentRepository;
 import ca.ulaval.glo4003.payment.domain.info.PaymentInfo;
 import ca.ulaval.glo4003.payment.service.dto.PaymentDto;
 import ca.ulaval.glo4003.user.domain.User;
@@ -17,16 +19,22 @@ public class PaymentCreationService implements ca.ulaval.glo4003.order.service.P
 	private final PaymentInfoService paymentInfoService;
 	private final UserService userService;
 	private final PaymentFactory paymentFactory;
+	private final PaymentConsumer paymentConsumer;
+	private final PaymentRepository paymentRepository;
 
 	public PaymentCreationService(
 			@Autowired(uniqueName = "orderCreationService") OrderCreationService orderCreationService,
 			@Autowired(uniqueName = "paymentInfoService") PaymentInfoService paymentInfoService,
 			@Autowired(uniqueName = "userService") UserService userService,
-			@Autowired(uniqueName = "paymentFactory") PaymentFactory paymentFactory) {
+			@Autowired(uniqueName = "paymentFactory") PaymentFactory paymentFactory,
+			@Autowired(uniqueName = "paymentConsumer") PaymentConsumer paymentConsumer,
+			@Autowired(uniqueName = "paymentRepository") PaymentRepository paymentRepository) {
 		this.orderCreationService = orderCreationService;
 		this.paymentInfoService = paymentInfoService;
 		this.userService = userService;
 		this.paymentFactory = paymentFactory;
+		this.paymentConsumer = paymentConsumer;
+		this.paymentRepository = paymentRepository;
 	}
 
 	public void payFor(String userId, PaymentDto paymentDto) {
@@ -34,11 +42,12 @@ public class PaymentCreationService implements ca.ulaval.glo4003.order.service.P
 		Order order = orderCreationService.findCreatedOrder(paymentDto.orderNumber(), user);
 		PaymentInfo paymentInfo = paymentInfoService.fetchPaymentInfo(paymentDto.paymentInfoNumber());
 		Payment payment = this.paymentFactory.createPayment(order, paymentInfo);
+		paymentConsumer.charge(payment);
 		this.paymentRepository.save(payment);
 	}
 
 	@Override
 	public void payFor(Order order) {
-
+		//TODO: permet de payer pour une Order en fonction d'un PaymentInfo par default
 	}
 }

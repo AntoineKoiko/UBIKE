@@ -3,17 +3,17 @@ package ca.ulaval.glo4003.passe.api.request;
 import ca.ulaval.glo4003.order.api.request.BuyableItemRequest;
 
 public class PassCreationRequest extends BuyableItemRequest {
-	private String session;
+	private String term;
 	private Integer minutesDuration;
 	private String frequency;
 	private String billingType; //ex: après chaque voyage
 
-	public String getSession() {
-		return session;
+	public String getTerm() {
+		return term;
 	}
 
-	public void setSession(String session) {
-		this.session = session;
+	public void setTerm(String term) {
+		this.term = term;
 	}
 
 	public Integer getMinutesDuration() {

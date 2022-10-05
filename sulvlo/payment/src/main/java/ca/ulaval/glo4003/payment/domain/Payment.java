@@ -1,19 +1,23 @@
 package ca.ulaval.glo4003.payment.domain;
 
-import ca.ulaval.glo4003.order.domain.Price;
+import ca.ulaval.glo4003.order.domain.Dollar;
+import ca.ulaval.glo4003.order.domain.Order;
+import ca.ulaval.glo4003.order.domain.Sum;
 import ca.ulaval.glo4003.payment.domain.info.PaymentInfo;
 import ca.ulaval.glo4003.user.domain.User;
 
 public final class Payment {
 	private final User user;
-	private final Price price;
+	private final Dollar price;
 	private final PaymentInfo paymentInfo;
-	private Boolean isPayed;
+	private final Order order;
+	private boolean isPayed;
 
-	public Payment(User user, Price price, PaymentInfo paymentInfo) {
+	public Payment(User user, Dollar price, PaymentInfo paymentInfo, Order order) {
 		this.user = user;
 		this.price = price;
 		this.paymentInfo = paymentInfo;
+		this.order = order;
 		isPayed = false;
 	}
 
@@ -21,7 +25,7 @@ public final class Payment {
 		return user;
 	}
 
-	public Price getPrice() {
+	public Dollar getPrice() {
 		return price;
 	}
 
@@ -33,7 +37,12 @@ public final class Payment {
 		return isPayed;
 	}
 
-	public void pay() {
-		isPayed = true;
+	public void pay(Sum sum) {
+		if (!isPayed) {
+			order.pay(sum);
+			isPayed = true;
+		} else {
+			throw new RuntimeException();
+		}
 	}
 }

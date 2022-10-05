@@ -18,7 +18,7 @@
         <module>bike</module>
         <module>token</module>
         <module>pass</module>
-        <module>session</module>
+        <module>term</module>
         <module>payment</module>
         <module>order</module>
     </modules>

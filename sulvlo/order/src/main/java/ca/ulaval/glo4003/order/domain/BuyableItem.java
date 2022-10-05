@@ -13,9 +13,9 @@ public abstract class BuyableItem {
 		return userOwner;
 	}
 
-	public abstract Price computePrice();
+	public abstract Dollar computePrice();
 
-	public abstract void payFor(Price price);
+	public abstract void payFor(Sum sum);
 
 	public abstract boolean canBeUsed();
 }
