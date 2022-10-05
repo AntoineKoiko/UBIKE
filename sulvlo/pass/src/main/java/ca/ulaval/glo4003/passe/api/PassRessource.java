@@ -5,6 +5,7 @@ import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.order.service.BuyableItemService;
 import ca.ulaval.glo4003.passe.domain.Pass;
+import ca.ulaval.glo4003.user.domain.Idul;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
@@ -15,7 +16,7 @@ import jakarta.ws.rs.core.Response;
 
 import java.util.List;
 
-@Path("/api/passe")
+@Path("/api/pass")
 @Component(uniqueName = "passeRessource")
 @Register
 public class PassRessource {
@@ -30,7 +31,7 @@ public class PassRessource {
 	@Produces(MediaType.APPLICATION_JSON)
 	public Response getUserPasses(@Context HttpHeaders httpheaders) {
 		String userID = httpheaders.getHeaderString("USER_ID");
-		List<Pass> passes = buyableItemService.fetchCreatedOrders(userID, Pass.class);
+		List<Pass> passes = buyableItemService.fetchCreatedOrders(new Idul(userID), Pass.class);
 		//TODO: faire assembleur pour passer les passes
 		return Response.ok().build();
 	}

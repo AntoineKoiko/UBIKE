@@ -9,6 +9,7 @@ import ca.ulaval.glo4003.payment.api.request.OrderPaymentRequest;
 import ca.ulaval.glo4003.payment.domain.info.PaymentInfo;
 import ca.ulaval.glo4003.payment.service.PaymentCreationService;
 import ca.ulaval.glo4003.payment.service.PaymentInfoService;
+import ca.ulaval.glo4003.user.domain.Idul;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
@@ -46,7 +47,7 @@ public class PaymentRessource {
 	                                  @Context HttpHeaders httpheaders) {
 		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
 		PaymentInfo paymentInfo =
-				paymentInfoService.addPaymentInfo(userID, paymentAssembler.toDto(creditInfoCreationRequest));
+				paymentInfoService.addPaymentInfo(new Idul(userID), paymentAssembler.toDto(creditInfoCreationRequest));
 		//TODO: return paymentInfo.getNumber()
 		return Response.ok().build();
 	}
@@ -57,7 +58,7 @@ public class PaymentRessource {
 	public Response payOrder(OrderPaymentRequest orderPaymentRequest,
 	                         @Context HttpHeaders httpheaders) {
 		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
-		paymentCreationService.payFor(userID, paymentAssembler.toDto(orderPaymentRequest));
+		paymentCreationService.payFor(new Idul(userID), paymentAssembler.toDto(orderPaymentRequest));
 		return Response.ok().build();
 	}
 
@@ -67,7 +68,7 @@ public class PaymentRessource {
 	public Response getAllPaymentInfos(@Context HttpHeaders httpheaders) {
 		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
 		List<PaymentInfo> paymentInfos =
-				paymentInfoService.fetchAllPaymentInfo(userID);
+				paymentInfoService.fetchAllPaymentInfo(new Idul(userID));
 		//TODO: return la liste en response
 		return Response.ok().build();
 	}

@@ -10,6 +10,7 @@ import ca.ulaval.glo4003.payment.domain.PaymentFactory;
 import ca.ulaval.glo4003.payment.domain.PaymentRepository;
 import ca.ulaval.glo4003.payment.domain.info.PaymentInfo;
 import ca.ulaval.glo4003.payment.service.dto.PaymentDto;
+import ca.ulaval.glo4003.user.domain.Idul;
 import ca.ulaval.glo4003.user.domain.User;
 import ca.ulaval.glo4003.user.service.UserService;
 
@@ -40,8 +41,8 @@ public class PaymentCreationService implements ca.ulaval.glo4003.order.service.P
 		this.paymentFactureDistributionService = paymentFactureDistributionService;
 	}
 
-	public void payFor(String userId, PaymentDto paymentDto) {
-		User user = userService.findUserByIdul(userId);
+	public void payFor(Idul idul, PaymentDto paymentDto) {
+		User user = userService.findUserByIdul(idul);
 		Order order = orderDataService.findCreatedOrder(paymentDto.orderNumber(), user);
 		PaymentInfo paymentInfo = paymentInfoService.fetchPaymentInfo(paymentDto.paymentInfoNumber());
 		Payment payment = this.paymentFactory.createPayment(order, paymentInfo);
@@ -54,6 +55,6 @@ public class PaymentCreationService implements ca.ulaval.glo4003.order.service.P
 
 	@Override
 	public void payFor(Order order) {
-		//TODO: permet de payer pour une Order en fonction d'un PaymentInfo par default
+		//TODO: permet de payer pour une Order en fonction d'un PaymentInfo par default (NE PAS IMPLEMENTER POUR MEP1)
 	}
 }

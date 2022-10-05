@@ -8,7 +8,7 @@ import java.time.Period;
 import java.util.regex.Pattern;
 
 public class Identification {
-	private static final Pattern iDULValidator = Pattern.compile("[a-zA-Z]{5}\\d{0,3}");
+
 	private static final Pattern nameValidator = Pattern.compile("^[a-z, .'-]+$", Pattern.CASE_INSENSITIVE);
 	private final String firstName;
 	private final String lastName;
@@ -16,19 +16,18 @@ public class Identification {
 
 	private final ContactInfo contactInfo;
 	private LocalDate birthDate;
-	private String iDUL;
+	private final Idul idul;
 
 	public Identification(String firstName, String lastName, LocalDate birthDate, Gender gender,
-	                      String iDUL, ContactInfo contactInfo) {
+	                      Idul idul, ContactInfo contactInfo) {
 		validateFirstName(firstName);
 		validateLastName(lastName);
-		validateIDUL(iDUL);
 		this.firstName = firstName;
 		this.lastName = lastName;
 		this.gender = gender;
 		this.contactInfo = contactInfo;
 		this.birthDate = birthDate;
-		this.iDUL = iDUL;
+		this.idul = idul;
 	}
 
 	private void validateFirstName(String firstName) {
@@ -45,20 +44,9 @@ public class Identification {
 		}
 	}
 
-	private void validateIDUL(String iDUL) {
-		if (!iDULValidator.matcher(iDUL).matches()) {
-			throw new InvalidParameterException(
-					String.format("Invalid IDUL use this format %s", iDULValidator.pattern()));
-		}
-	}
 
-	public String getIDUL() {
-		return iDUL;
-	}
-
-	public void setIDUL(String iDUL) {
-		validateIDUL(iDUL);
-		this.iDUL = iDUL;
+	public Idul getIDUL() {
+		return idul;
 	}
 
 	public int computeAge() {

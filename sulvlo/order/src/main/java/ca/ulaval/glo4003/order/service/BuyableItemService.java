@@ -4,6 +4,7 @@ import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.order.domain.BuyableItem;
 import ca.ulaval.glo4003.order.domain.OrderRepository;
+import ca.ulaval.glo4003.user.domain.Idul;
 import ca.ulaval.glo4003.user.domain.User;
 import ca.ulaval.glo4003.user.service.UserService;
 
@@ -20,8 +21,8 @@ public class BuyableItemService {
 		this.userService = userService;
 	}
 
-	public <E extends BuyableItem> List<E> fetchCreatedOrders(String userId, Class<E> buyableItemClazz) {
-		User user = userService.findUserByIdul(userId);
+	public <E extends BuyableItem> List<E> fetchCreatedOrders(Idul idul, Class<E> buyableItemClazz) {
+		User user = userService.findUserByIdul(idul);
 		return orderRepository.findByUserItemHolderWithType(user, buyableItemClazz);
 	}
 }

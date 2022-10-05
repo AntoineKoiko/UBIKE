@@ -10,6 +10,7 @@ import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.passe.service.PassService;
 import ca.ulaval.glo4003.token.domain.TokenRepository;
+import ca.ulaval.glo4003.user.domain.Idul;
 import ca.ulaval.glo4003.user.domain.User;
 import ca.ulaval.glo4003.user.service.UserService;
 
@@ -37,8 +38,8 @@ public class ActivationService {
 		this.passService = passService;
 	}
 
-	public void authorizeTravels(String userId) {
-		User user = userService.findUserByIdul(userId);
+	public void authorizeTravels(Idul idul) {
+		User user = userService.findUserByIdul(idul);
 		passService.validatePass(user);
 		Activation activation = activationFactory.createActivation(user);
 		activationRepository.save(activation);

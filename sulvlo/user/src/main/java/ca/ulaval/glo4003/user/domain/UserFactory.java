@@ -24,7 +24,7 @@ public class UserFactory {
 				userCreationDto.password());
 		Identification identification = new Identification(userCreationDto.firstName(), userCreationDto.lastName(),
 				validateBirthDay(userCreationDto.birthDate()),
-				userCreationDto.gender(), validateIdulDuplicate(userCreationDto.iDUL()), new ContactInfo(
+				userCreationDto.gender(), validateIdulDuplicate(userCreationDto.idul()), new ContactInfo(
 				userCreationDto.email(), Language.FR)); //TODO exposer le language dans la ressource UserRessource.java
 		return new User(loginInfo, identification);
 	}
@@ -44,7 +44,7 @@ public class UserFactory {
 		return birthDate;
 	}
 
-	private String validateIdulDuplicate(String idul) {
+	private Idul validateIdulDuplicate(Idul idul) {
 		if (Objects.nonNull(userRepository.findByIdul(idul))) {
 			throw new InvalidParameterException((String.format("IDul is already used: %s", idul)));
 		}

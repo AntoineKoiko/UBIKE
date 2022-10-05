@@ -4,6 +4,7 @@ import ca.ulaval.glo4003.bike.service.ActivationService;
 import ca.ulaval.glo4003.jetty_resource_register.domain.Register;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
+import ca.ulaval.glo4003.user.domain.Idul;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
@@ -28,7 +29,7 @@ public class BikeLocationResource {
 	@Produces(MediaType.APPLICATION_JSON)
 	public Response generateActivationCode(@Context HttpHeaders httpheaders) {
 		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
-		activationService.authorizeTravels(userID);
+		activationService.authorizeTravels(new Idul(userID));
 		return Response.ok().build();
 	}
 }

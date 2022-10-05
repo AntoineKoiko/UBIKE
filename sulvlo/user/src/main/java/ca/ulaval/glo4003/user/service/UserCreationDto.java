@@ -2,10 +2,11 @@ package ca.ulaval.glo4003.user.service;
 
 import ca.ulaval.glo4003.user.domain.Email;
 import ca.ulaval.glo4003.user.domain.Gender;
+import ca.ulaval.glo4003.user.domain.Idul;
 
 import java.time.LocalDate;
 
-public record UserCreationDto(String firstName, String lastName, LocalDate birthDate, Gender gender, String iDUL,
+public record UserCreationDto(String firstName, String lastName, LocalDate birthDate, Gender gender, Idul idul,
                               Email email,
                               String password) {
 }

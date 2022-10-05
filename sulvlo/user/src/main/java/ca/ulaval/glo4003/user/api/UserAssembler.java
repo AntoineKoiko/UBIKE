@@ -6,6 +6,7 @@ import ca.ulaval.glo4003.user.api.request.UserCreationRequest;
 import ca.ulaval.glo4003.user.api.request.UserLoginRequest;
 import ca.ulaval.glo4003.user.domain.Email;
 import ca.ulaval.glo4003.user.domain.Gender;
+import ca.ulaval.glo4003.user.domain.Idul;
 import ca.ulaval.glo4003.user.service.UserCreationDto;
 import ca.ulaval.glo4003.user.service.UserLoginDto;
 
@@ -27,7 +28,7 @@ public class UserAssembler {
 				FieldValidationUtil.validateNotEmptyNotNullString(userCreationRequest.getEmail(), "email"));
 		String password =
 				FieldValidationUtil.validateNotEmptyNotNullString(userCreationRequest.getPassword(), "password");
-		return new UserCreationDto(firstName, lastName, birthDate, gender, iDUL, email, password);
+		return new UserCreationDto(firstName, lastName, birthDate, gender, new Idul(iDUL), email, password);
 	}
 
 	public UserLoginDto toDto(UserLoginRequest userLoginRequest) {

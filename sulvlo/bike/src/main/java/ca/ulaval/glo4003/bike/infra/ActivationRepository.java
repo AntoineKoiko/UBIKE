@@ -24,7 +24,7 @@ public class ActivationRepository implements TokenRepository<Activation> {
 	@Override
 	public Activation findByTokenNumberWithHolderNumber(String tokenNumber, String holderNumber) {
 		return Optional.ofNullable(activations.get(tokenNumber))
-				.filter(activation -> activation.getUser().identification().getIDUL().equals(holderNumber))
+				.filter(activation -> activation.getUser().identification().getIDUL().getValue().equals(holderNumber))
 				.orElse(null);
 	}
 }

@@ -7,6 +7,7 @@ import ca.ulaval.glo4003.payment.domain.info.PaymentInfo;
 import ca.ulaval.glo4003.payment.domain.info.PaymentInfoFactory;
 import ca.ulaval.glo4003.payment.domain.info.PaymentInfoRepository;
 import ca.ulaval.glo4003.payment.service.dto.CreditCardDto;
+import ca.ulaval.glo4003.user.domain.Idul;
 import ca.ulaval.glo4003.user.domain.User;
 import ca.ulaval.glo4003.user.service.UserService;
 
@@ -29,8 +30,8 @@ public class PaymentInfoService {
 		this.paymentInfoFactory = paymentInfoFactory;
 	}
 
-	public PaymentInfo addPaymentInfo(String userId, CreditCardDto creditCardDto) {
-		User user = userService.findUserByIdul(userId);
+	public PaymentInfo addPaymentInfo(Idul idul, CreditCardDto creditCardDto) {
+		User user = userService.findUserByIdul(idul);
 		PaymentInfo paymentInfo = paymentInfoFactory.createCreditCardPaymentInfo(user, creditCardDto);
 		this.paymentInfoRepository.save(paymentInfo);
 		return paymentInfo;
@@ -40,8 +41,8 @@ public class PaymentInfoService {
 		return Optional.ofNullable(paymentInfoRepository.findByPaymentInfoNumber(paymentInfoNumber)).orElseThrow();
 	}
 
-	public List<PaymentInfo> fetchAllPaymentInfo(String userId) {
-		User user = userService.findUserByIdul(userId);
+	public List<PaymentInfo> fetchAllPaymentInfo(Idul idul) {
+		User user = userService.findUserByIdul(idul);
 		return paymentInfoRepository.findByUser(user);
 	}
 }

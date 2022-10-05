@@ -3,6 +3,7 @@ package ca.ulaval.glo4003.user.service;
 
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
+import ca.ulaval.glo4003.user.domain.Idul;
 import ca.ulaval.glo4003.user.domain.User;
 import ca.ulaval.glo4003.user.domain.UserFactory;
 import ca.ulaval.glo4003.user.domain.UserRepository;
@@ -39,7 +40,7 @@ public class UserService {
 				.orElseThrow(() -> new InvalidParameterException("Failed to connect"));
 	}
 
-	public User findUserByIdul(String idul) {
+	public User findUserByIdul(Idul idul) {
 		return userRepository.findByIdul(idul);
 	}
 }
