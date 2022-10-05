@@ -1,5 +1,6 @@
 package ca.ulaval.glo4003.order.api;
 
+import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.order.api.request.BuyableItemRequest;
 import ca.ulaval.glo4003.order.api.request.OrderCreationRequest;
@@ -14,7 +15,8 @@ import java.util.stream.Collectors;
 public class OrderAssembler {
 	private final List<BuyableItemAssembler<?>> buyableItemAssemblers;
 
-	public OrderAssembler(List<BuyableItemAssembler<?>> buyableItemAssemblers) {
+	public OrderAssembler(
+			@Autowired(uniqueName = "buyableItemAssemblers") List<BuyableItemAssembler<?>> buyableItemAssemblers) {
 		this.buyableItemAssemblers = buyableItemAssemblers;
 	}
 

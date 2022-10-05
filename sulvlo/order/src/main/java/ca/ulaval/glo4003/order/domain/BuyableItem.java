@@ -12,4 +12,10 @@ public abstract class BuyableItem {
 	public User getUserOwner() {
 		return userOwner;
 	}
+
+	public abstract Price computePrice();
+
+	public abstract void payFor(Price price);
+
+	public abstract boolean canBeUsed();
 }

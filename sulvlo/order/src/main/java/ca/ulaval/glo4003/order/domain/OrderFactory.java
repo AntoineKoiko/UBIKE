@@ -1,6 +1,7 @@
 package ca.ulaval.glo4003.order.domain;
 
 
+import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.order.service.dto.BuyableItemDto;
 import ca.ulaval.glo4003.order.service.dto.OrderCreationDto;
@@ -15,7 +16,8 @@ public class OrderFactory {
 
 	private final List<BuyableItemFactory<?>> buyableItemFactories;
 
-	public OrderFactory(List<BuyableItemFactory<?>> buyableItemFactories) {
+	public OrderFactory(
+			@Autowired(uniqueName = "buyableItemFactories") List<BuyableItemFactory<?>> buyableItemFactories) {
 		this.buyableItemFactories = buyableItemFactories;
 	}
 

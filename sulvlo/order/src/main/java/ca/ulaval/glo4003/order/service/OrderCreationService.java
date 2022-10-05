@@ -10,6 +10,8 @@ import ca.ulaval.glo4003.order.service.dto.OrderCreationDto;
 import ca.ulaval.glo4003.user.domain.User;
 import ca.ulaval.glo4003.user.service.UserService;
 
+import java.util.Optional;
+
 @Component(uniqueName = "orderCreationService")
 public class OrderCreationService {
 	private final OrderFactory orderFactory;
@@ -29,5 +31,9 @@ public class OrderCreationService {
 		Order order = orderFactory.createOrder(user, orderCreationDto);
 		orderRepository.save(order);
 		return order;
+	}
+
+	public Order findCreatedOrder(String orderNumber, User user) {
+		return Optional.ofNullable(orderRepository.findByOrderNumberAndUser(orderNumber, user)).orElseThrow();
 	}
 }

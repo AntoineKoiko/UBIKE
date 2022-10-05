@@ -1,18 +1,21 @@
 package ca.ulaval.glo4003.session.domain;
 
-import java.time.LocalDate;
-import java.util.regex.Pattern;
+import java.time.MonthDay;
+import java.time.Year;
 
-public record Session(
-		String code,
-		LocalDate start,
-		LocalDate end
-) {
-	private static final Pattern sessionValidator = Pattern.compile("^(A|H|E)(20\\d{2})$", Pattern.CASE_INSENSITIVE);
+public abstract class Session {
+	private final Year year;
+	private final MonthDay end;
+	private final MonthDay start;
+
+	protected Session(Year year, MonthDay end, MonthDay start) {
+		this.year = year;
+		this.end = end;
+		this.start = start;
+	}
 
 	public boolean isActive() {
-		LocalDate today = LocalDate.now();
-
-		return (today.isAfter(start) && today.isBefore(end)) || today.isEqual(start) || today.isEqual(end);
+		return Year.now().getValue() == year.getValue() &&
+				(start.isBefore(MonthDay.now()) && end.isAfter(MonthDay.now()));
 	}
 }

@@ -1,30 +1,30 @@
 package ca.ulaval.glo4003.session.domain;
 
 
-import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
-import ca.ulaval.glo4003.session.service.SessionDto;
 
-import java.security.InvalidParameterException;
-import java.time.LocalDate;
+import java.time.Year;
+import java.util.regex.Pattern;
 
 @Component(uniqueName = "sessionFactory")
 public class SessionFactory {
 
-	private final SessionRepository sessionRepository;
+	private static final Pattern sessionValidator = Pattern.compile("^(A|H|E)(d{4})$", Pattern.CASE_INSENSITIVE);
 
-	public SessionFactory(@Autowired(uniqueName = "sessionRepository") SessionRepository sessionRepository) {
-		this.sessionRepository = sessionRepository;
-	}
-
+	//TODO loader les sessions dispo dans une liste
 	public Session create(String sessionCode) {
-		SessionDto session = this.sessionRepository.findByCode(sessionCode);
-		if (session == null) {
-			throw new InvalidParameterException(
-					(String.format("This session is not already available: %s", sessionCode)));
+		if (!sessionValidator.matcher(sessionCode).matches()) {
+			throw new RuntimeException();
 		}
-		LocalDate start = LocalDate.parse(session.start());
-		LocalDate end = LocalDate.parse(session.end());
-		return new Session(session.code(), start, end);
+		Year year = Year.parse(sessionCode.substring(1));
+		if (sessionCode.startsWith("A")) {
+			return new FallSession(year);
+		} else if (sessionCode.startsWith("H")) {
+			return new SummerSession(year);
+		} else if (sessionCode.startsWith("E")) {
+			return new WinterSession(year);
+		} else {
+			throw new RuntimeException();
+		}
 	}
 }

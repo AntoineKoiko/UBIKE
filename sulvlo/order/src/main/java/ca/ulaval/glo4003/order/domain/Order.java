@@ -20,11 +20,19 @@ public class Order {
 		return orderNumber;
 	}
 
+	public User getUser() {
+		return user;
+	}
+
+	public Price computePrice() {
+		return getBuyableItems().stream().map(BuyableItem::computePrice).reduce(new Price(0), Price::plus);
+	}
+
 	public List<BuyableItem> getBuyableItems() {
 		return buyableItems;
 	}
 
-	public User getUser() {
-		return user;
+	public void pay(Price price) {
+		getBuyableItems().stream().forEach(buyableItem -> buyableItem.payFor(price));
 	}
 }
