@@ -4,6 +4,7 @@ import ca.ulaval.glo4003.order.domain.BillingType;
 import ca.ulaval.glo4003.order.service.dto.BuyableItemDto;
 import ca.ulaval.glo4003.passe.domain.Frequency;
 import ca.ulaval.glo4003.term.domain.Term;
+import ca.ulaval.glo4003.user.domain.Idul;
 
 public final class PassDto extends BuyableItemDto {
 	private final Term term;
@@ -11,9 +12,9 @@ public final class PassDto extends BuyableItemDto {
 	private final Frequency frequency;
 	private final BillingType billingType;
 
-	public PassDto(String userId, Term term, Integer minutesDuration, Frequency frequency,
+	public PassDto(Idul idul, Term term, Integer minutesDuration, Frequency frequency,
 	               BillingType billingType) {
-		super(userId);
+		super(idul);
 		this.term = term;
 		this.minutesDuration = minutesDuration;
 		this.frequency = frequency;

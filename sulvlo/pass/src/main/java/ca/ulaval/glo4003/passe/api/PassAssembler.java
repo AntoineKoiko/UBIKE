@@ -13,6 +13,7 @@ import ca.ulaval.glo4003.passe.service.PassDto;
 import ca.ulaval.glo4003.term.domain.Term;
 import ca.ulaval.glo4003.term.domain.TermCode;
 import ca.ulaval.glo4003.term.service.TermService;
+import ca.ulaval.glo4003.user.domain.Idul;
 
 import java.util.List;
 
@@ -37,6 +38,7 @@ public class PassAssembler extends BuyableItemAssembler<PassCreationRequest> {
 		String forUserId =
 				FieldValidationUtil.validateNotEmptyNotNullString(buyableItemRequest.getForUserId(), "forUserId");
 		return List.of(
-				new PassDto(forUserId, term, buyableItemRequest.getMinutesDuration(), frequency, billingType));
+				new PassDto(new Idul(forUserId), term, buyableItemRequest.getMinutesDuration(), frequency,
+						billingType));
 	}
 }
