@@ -1,5 +1,6 @@
 package ca.ulaval.glo4003.auth.http;
 
+import ca.ulaval.glo4003.auth.api.AuthUriValidationService;
 import ca.ulaval.glo4003.jetty_resource_register.domain.Register;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
@@ -14,13 +15,17 @@ import java.util.Optional;
 @Register
 @Component(uniqueName = "authRequestFilter")
 public class AuthRequestFilter implements ContainerRequestFilter {
-	private static final List<String> whitelistRelativePaths = Lists.newArrayList("api/user/create", "api/user/login");
 	private static final String USER_ID_HEADER = "USER_ID";
 	private static final String BEARER_TOKEN_SCHEME = "Bearer";
 	private final TokenValidationService authValidationService;
+	private final AuthUriValidationService authUriValidationService;
 
-	public AuthRequestFilter(@Autowired(uniqueName = "authService") TokenValidationService authValidationService) {
+	public AuthRequestFilter(
+			@Autowired(uniqueName = "authService") TokenValidationService authValidationService,
+			@Autowired(uniqueName = "authUrlValidationService") AuthUriValidationService authUriValidationService
+	) {
 		this.authValidationService = authValidationService;
+		this.authUriValidationService = authUriValidationService;
 	}
 
 
@@ -32,7 +37,7 @@ public class AuthRequestFilter implements ContainerRequestFilter {
 						.orElse("");
 		String userId =
 				requestContext.getHeaderString(USER_ID_HEADER);
-		if (!whitelistRelativePaths.contains(requestContext.getUriInfo().getPath()) &&
+		if (authUriValidationService.validateUri(requestContext) &&
 				!authValidationService.validateToken(token, userId)) {
 			requestContext.abortWith(Response.status(Response.Status.UNAUTHORIZED)
 					.entity(String.format("Cannot access, check 'Authorization' and %s", USER_ID_HEADER))
