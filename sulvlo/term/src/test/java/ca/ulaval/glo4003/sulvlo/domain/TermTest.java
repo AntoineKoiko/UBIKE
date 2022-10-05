@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -17,8 +18,8 @@ public class TermTest {
     @Test
     void givenInRangeDate_whenCheckigIsActive_thenIsActive() {
         //given
-        LocalDateTime start = LocalDateTime.now().minusDays(2);
-        LocalDateTime end = LocalDateTime.now().plusDays(2);
+        LocalDate start = LocalDate.now().minusDays(2);
+        LocalDate end = LocalDate.now().plusDays(2);
         Term term = new Term(end, start, new TermCode("A2022"));
         //when
         boolean active = term.isActive();
@@ -29,8 +30,8 @@ public class TermTest {
     @Test
     void givenOutOfRangeDate_whenCheckigIsActive_thenIsNotActive() {
         //given
-        LocalDateTime start = LocalDateTime.now().minusDays(4);
-        LocalDateTime end = LocalDateTime.now().minusDays(2);
+        LocalDate start = LocalDate.now().minusDays(4);
+        LocalDate end = LocalDate.now().minusDays(2);
         Term term = new Term(end, start, new TermCode("A2022"));
         //when
         boolean active = term.isActive();
