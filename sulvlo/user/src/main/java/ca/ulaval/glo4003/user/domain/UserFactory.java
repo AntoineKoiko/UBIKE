@@ -13,6 +13,7 @@ import java.util.Objects;
 @Component(uniqueName = "userFactory")
 public class UserFactory {
 	private static final int MINIMAL_AGE = 1;
+	private static final int MAXIMAL_AGE = 130;
 	private final UserRepository userRepository;
 
 	public UserFactory(@Autowired(uniqueName = "userRepository") UserRepository userRepository) {
@@ -37,6 +38,10 @@ public class UserFactory {
 	}
 
 	private LocalDate validateBirthDay(LocalDate birthDate) {
+		if (Period.between(birthDate, DateUtil.getUtcNow().toLocalDate()).getYears() > MAXIMAL_AGE) {
+			throw new InvalidParameterException(
+					String.format("Failed to meet maximal age: %s years old", MAXIMAL_AGE));
+		}
 		if (Period.between(birthDate, DateUtil.getUtcNow().toLocalDate()).getYears() < MINIMAL_AGE) {
 			throw new InvalidParameterException(
 					String.format("Failed to meet minimum age: %s years old", MINIMAL_AGE));

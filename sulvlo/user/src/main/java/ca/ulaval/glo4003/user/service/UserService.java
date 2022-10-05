@@ -3,10 +3,7 @@ package ca.ulaval.glo4003.user.service;
 
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
-import ca.ulaval.glo4003.user.domain.Idul;
-import ca.ulaval.glo4003.user.domain.User;
-import ca.ulaval.glo4003.user.domain.UserFactory;
-import ca.ulaval.glo4003.user.domain.UserRepository;
+import ca.ulaval.glo4003.user.domain.*;
 
 import java.security.InvalidParameterException;
 import java.util.Optional;
@@ -28,9 +25,10 @@ public class UserService {
 		this.authTokenService = authTokenService;
 	}
 
-	public void createUser(UserCreationDto userCreationRequest) {
+	public User createUser(UserCreationDto userCreationRequest) {
 		User user = userFactory.createUser(userCreationRequest);
 		userRepository.save(user);
+		return user;
 	}
 
 	public String loginUser(UserLoginDto userLoginDto) {
@@ -42,5 +40,9 @@ public class UserService {
 
 	public User findUserByIdul(Idul idul) {
 		return userRepository.findByIdul(idul);
+	}
+	
+	public User findUserByEmail(Email email) {
+		return userRepository.findByEmail(email);
 	}
 }

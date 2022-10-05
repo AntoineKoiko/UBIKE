@@ -13,10 +13,9 @@ public class Identification {
 	private final String firstName;
 	private final String lastName;
 	private final Gender gender;
-
 	private final ContactInfo contactInfo;
-	private LocalDate birthDate;
 	private final Idul idul;
+	private LocalDate birthDate;
 
 	public Identification(String firstName, String lastName, LocalDate birthDate, Gender gender,
 	                      Idul idul, ContactInfo contactInfo) {
@@ -44,6 +43,25 @@ public class Identification {
 		}
 	}
 
+	public String getFirstName() {
+		return firstName;
+	}
+
+	public String getLastName() {
+		return lastName;
+	}
+
+	public Gender getGender() {
+		return gender;
+	}
+
+	public LocalDate getBirthDate() {
+		return birthDate;
+	}
+
+	public void setBirthDate(LocalDate birthDate) {
+		this.birthDate = birthDate;
+	}
 
 	public Idul getIDUL() {
 		return idul;
@@ -51,10 +69,6 @@ public class Identification {
 
 	public int computeAge() {
 		return Period.between(birthDate, DateUtil.getUtcNow().toLocalDate()).getYears();
-	}
-
-	public void setBirthDate(LocalDate birthDate) {
-		this.birthDate = birthDate;
 	}
 
 	public ContactInfo getContactInfo() {

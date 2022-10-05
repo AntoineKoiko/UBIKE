@@ -5,6 +5,8 @@ import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.user.api.request.UserCreationRequest;
 import ca.ulaval.glo4003.user.api.request.UserLoginRequest;
+import ca.ulaval.glo4003.user.domain.User;
+import ca.ulaval.glo4003.user.service.UserLoginDto;
 import ca.ulaval.glo4003.user.service.UserService;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
@@ -30,9 +32,9 @@ public class UserRessource {
 	@Path("/create")
 	@Produces(MediaType.APPLICATION_JSON)
 	public Response createUser(UserCreationRequest userCreationRequest) {
-		userService.createUser(userAssembler.toDto(userCreationRequest));
-		//TODO: retourner un JSON du user avec son age
-		return Response.ok().build();
+		User user = userService.createUser(userAssembler.toDto(userCreationRequest));
+
+		return Response.ok(userAssembler.toCreationResponse(user)).build();
 	}
 
 	@POST
@@ -40,9 +42,11 @@ public class UserRessource {
 	@Produces(MediaType.APPLICATION_JSON)
 	public Response loginUser(UserLoginRequest userLoginRequest) {
 		//TODO: crypter les mdp et userName
-		String token = userService.loginUser(userAssembler.toDto(userLoginRequest));
-		//TODO: retourner un JSON du user avec le token du user avec son age
-		return Response.ok(token).build();
+		UserLoginDto userLoginDto = userAssembler.toDto(userLoginRequest);
+		String token = userService.loginUser(userLoginDto);
+		User user = userService.findUserByEmail(userLoginDto.getEmail());
+		
+		return Response.ok(userAssembler.toLoginResponse(user, token)).build();
 	}
 
 }
