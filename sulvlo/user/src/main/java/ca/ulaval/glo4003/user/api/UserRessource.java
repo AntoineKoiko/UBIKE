@@ -39,6 +39,7 @@ public class UserRessource {
 	@Path("/login")
 	@Produces(MediaType.APPLICATION_JSON)
 	public Response loginUser(UserLoginRequest userLoginRequest) {
+		//TODO: crypter les mdp et userName
 		String token = userService.loginUser(userAssembler.toDto(userLoginRequest));
 		//TODO: retourner un JSON du user avec le token du user avec son age
 		return Response.ok(token).build();
