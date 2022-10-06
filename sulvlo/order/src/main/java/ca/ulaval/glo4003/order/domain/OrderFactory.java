@@ -9,7 +9,6 @@ import ca.ulaval.glo4003.user.domain.User;
 
 import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Component(uniqueName = "orderFactory")
 public class OrderFactory {
@@ -30,10 +29,14 @@ public class OrderFactory {
 	}
 
 	private List<BuyableItem> createBuyableItems(User user, BuyableItemDto buyableItemDto) {
-		return buyableItemFactories.stream()
+		List<BuyableItem> buyableItems = buyableItemFactories.stream()
 				.filter(buyableItemFactory -> buyableItemFactory.isApplicable(buyableItemDto.getClass()))
 				.map(buyableItemFactory -> buyableItemFactory.createBuyableItems(buyableItemDto, user))
 				.flatMap(List::stream)
-				.collect(Collectors.toList());
+				.toList();
+		if (buyableItems.isEmpty()) {
+			throw new RuntimeException("Could not map BuyableItemDto to BuyableItem");
+		}
+		return buyableItems;
 	}
 }

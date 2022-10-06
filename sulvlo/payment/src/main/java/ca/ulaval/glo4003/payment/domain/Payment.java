@@ -38,11 +38,11 @@ public final class Payment {
 	}
 
 	public void pay(Sum sum) {
-		if (!isPayed) {
+		if (!isPayed || sum.greaterThan(price)) {
 			order.pay(sum);
 			isPayed = true;
 		} else {
-			throw new RuntimeException();
+			throw new RuntimeException("Cannot pay payment with sum");
 		}
 	}
 }

@@ -4,6 +4,7 @@ import ca.ulaval.glo4003.order.api.request.OrderCreationRequest;
 import ca.ulaval.glo4003.passe.api.request.PassCreationRequest;
 import ca.ulaval.glo4003.sulvlo.integration.ServerTestIT;
 import ca.ulaval.glo4003.user.api.request.UserCreationRequest;
+import ca.ulaval.glo4003.user.api.response.UserLoginResponse;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.RestAssured;
@@ -31,7 +32,7 @@ public class OrderCreateTestIT extends ServerTestIT {
 		createUser(userCreationRequest);
 		Response response =
 				loginUser(createUserLoginRequest(userCreationRequest.getEmail(), userCreationRequest.getPassword()));
-		token = response.getBody().asString();
+		token = response.as(UserLoginResponse.class).getToken();
 	}
 
 	@Test

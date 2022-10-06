@@ -14,6 +14,8 @@ import ca.ulaval.glo4003.user.domain.Idul;
 import ca.ulaval.glo4003.user.domain.User;
 import ca.ulaval.glo4003.user.service.UserService;
 
+import java.security.InvalidParameterException;
+
 @Component(uniqueName = "paymentCreationService")
 public class PaymentCreationService implements ca.ulaval.glo4003.order.service.PaymentService {
 	private final OrderDataService orderDataService;
@@ -46,10 +48,12 @@ public class PaymentCreationService implements ca.ulaval.glo4003.order.service.P
 		Order order = orderDataService.findCreatedOrder(paymentDto.orderNumber(), user);
 		PaymentInfo paymentInfo = paymentInfoService.fetchPaymentInfo(paymentDto.paymentInfoNumber());
 		Payment payment = this.paymentFactory.createPayment(order, paymentInfo);
+		paymentRepository.save(payment);
 		paymentConsumer.charge(payment);
-		this.paymentRepository.save(payment);
 		if (payment.isPayed()) {
 			paymentFactureDistributionService.generateActivationNotification(payment);
+		} else {
+			throw new InvalidParameterException("Failed to pay");
 		}
 	}
 

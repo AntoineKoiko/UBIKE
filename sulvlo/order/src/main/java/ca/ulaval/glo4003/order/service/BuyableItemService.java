@@ -21,7 +21,7 @@ public class BuyableItemService {
 		this.userService = userService;
 	}
 
-	public <E extends BuyableItem> List<E> fetchCreatedOrders(Idul idul, Class<E> buyableItemClazz) {
+	public <E extends BuyableItem> List<E> fetchBuyableItemsForUser(Idul idul, Class<E> buyableItemClazz) {
 		User user = userService.findUserByIdul(idul);
 		return orderRepository.findByUserItemHolderWithType(user, buyableItemClazz);
 	}

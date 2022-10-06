@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.user.service;
+package ca.ulaval.glo4003.user.service.dto;
 
 import ca.ulaval.glo4003.user.domain.Email;
 

@@ -15,7 +15,8 @@ public class Receipt implements Document {
 
 	@Override
 	public String toPrintable(Language language) {
-		return new StringBuilder().append(ReceiptTraduction.TITLE.getFromLanguage(language))
+		return new StringBuilder()
+				.append(ReceiptTraduction.TITLE.getFromLanguage(language))
 				.append("Total: ").append(total).toString();
 	}
 

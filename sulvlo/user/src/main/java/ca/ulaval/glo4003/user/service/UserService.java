@@ -4,6 +4,8 @@ package ca.ulaval.glo4003.user.service;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.user.domain.*;
+import ca.ulaval.glo4003.user.service.dto.UserCreationDto;
+import ca.ulaval.glo4003.user.service.dto.UserLoginDto;
 
 import java.security.InvalidParameterException;
 import java.util.Optional;
@@ -41,7 +43,7 @@ public class UserService {
 	public User findUserByIdul(Idul idul) {
 		return userRepository.findByIdul(idul);
 	}
-	
+
 	public User findUserByEmail(Email email) {
 		return userRepository.findByEmail(email);
 	}

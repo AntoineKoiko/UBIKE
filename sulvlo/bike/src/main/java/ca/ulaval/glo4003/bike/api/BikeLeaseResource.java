@@ -13,19 +13,19 @@ import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
-@Path("/api/bike/location")
+@Path("/api/bike/lease")
 @Register
-@Component(uniqueName = "bikeLocationResource")
-public class BikeLocationResource {
+@Component(uniqueName = "bikeLeaseResource")
+public class BikeLeaseResource {
 	private static final String USER_ID_HEADER = "USER_ID";
 	private final ActivationService activationService;
 
-	public BikeLocationResource(@Autowired(uniqueName = "activationService") ActivationService activationService) {
+	public BikeLeaseResource(@Autowired(uniqueName = "activationService") ActivationService activationService) {
 		this.activationService = activationService;
 	}
 
 	@GET
-	@Path("/generateActivationCode")
+	@Path("/authorize")
 	@Produces(MediaType.APPLICATION_JSON)
 	public Response generateActivationCode(@Context HttpHeaders httpheaders) {
 		String userID = httpheaders.getHeaderString(USER_ID_HEADER);

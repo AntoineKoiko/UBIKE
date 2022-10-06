@@ -1,6 +1,7 @@
 package ca.ulaval.glo4003.user.service;
 
 import ca.ulaval.glo4003.user.domain.*;
+import ca.ulaval.glo4003.user.service.dto.UserCreationDto;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

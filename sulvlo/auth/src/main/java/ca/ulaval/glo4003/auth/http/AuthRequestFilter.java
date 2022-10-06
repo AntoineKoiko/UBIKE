@@ -31,17 +31,19 @@ public class AuthRequestFilter implements ContainerRequestFilter {
 
 	@Override
 	public void filter(ContainerRequestContext requestContext) {
-		String token =
-				Optional.ofNullable(requestContext.getHeaderString(HttpHeaders.AUTHORIZATION))
-						.map(value -> value.substring(BEARER_TOKEN_SCHEME.length()).trim())
-						.orElse("");
-		String userId =
-				requestContext.getHeaderString(USER_ID_HEADER);
+		String token = findToken(requestContext);
+		String userId = requestContext.getHeaderString(USER_ID_HEADER);
 		if (authUriValidationService.validateUri(requestContext) &&
 				!authValidationService.validateToken(token, userId)) {
 			requestContext.abortWith(Response.status(Response.Status.UNAUTHORIZED)
 					.entity(String.format("Cannot access, check 'Authorization' and %s", USER_ID_HEADER))
 					.build());
 		}
+	}
+
+	private String findToken(ContainerRequestContext requestContext) {
+		return Optional.ofNullable(requestContext.getHeaderString(HttpHeaders.AUTHORIZATION))
+				.map(value -> value.substring(BEARER_TOKEN_SCHEME.length()).trim())
+				.orElse("");
 	}
 }

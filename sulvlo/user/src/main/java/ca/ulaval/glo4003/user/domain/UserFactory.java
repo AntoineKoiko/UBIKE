@@ -3,7 +3,7 @@ package ca.ulaval.glo4003.user.domain;
 import ca.ulaval.glo4003.common.domain.util.DateUtil;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
-import ca.ulaval.glo4003.user.service.UserCreationDto;
+import ca.ulaval.glo4003.user.service.dto.UserCreationDto;
 
 import java.security.InvalidParameterException;
 import java.time.LocalDate;

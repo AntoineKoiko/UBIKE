@@ -6,8 +6,8 @@ import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.user.api.request.UserCreationRequest;
 import ca.ulaval.glo4003.user.api.request.UserLoginRequest;
 import ca.ulaval.glo4003.user.domain.User;
-import ca.ulaval.glo4003.user.service.UserLoginDto;
 import ca.ulaval.glo4003.user.service.UserService;
+import ca.ulaval.glo4003.user.service.dto.UserLoginDto;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
@@ -45,7 +45,7 @@ public class UserRessource {
 		UserLoginDto userLoginDto = userAssembler.toDto(userLoginRequest);
 		String token = userService.loginUser(userLoginDto);
 		User user = userService.findUserByEmail(userLoginDto.getEmail());
-		
+
 		return Response.ok(userAssembler.toLoginResponse(user, token)).build();
 	}
 

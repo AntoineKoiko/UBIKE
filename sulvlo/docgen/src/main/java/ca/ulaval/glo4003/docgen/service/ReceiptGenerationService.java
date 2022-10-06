@@ -20,7 +20,7 @@ public class ReceiptGenerationService {
 		this.receiptWrapperFactory = receiptWrapperFactory;
 	}
 
-	public Document generateFacture(ReceiptDto receiptDto) {
+	public Document generateReceipt(ReceiptDto receiptDto) {
 		Receipt receipt = receiptFactory.createReceipt(receiptDto);
 		return receiptWrapperFactory.wrapReceipt(receipt);
 	}

@@ -13,7 +13,7 @@ public class Pass extends BuyableItem {
 	private final Integer minutesDuration;
 	private final Frequency frequency;
 	private final BillingType billingType;
-	private Dollar unPaidedAmount;
+	private Dollar unPaidAmount;
 
 	public Pass(User userOwner, Term term, Integer minutesDuration, Frequency frequency,
 	            BillingType billingType, Dollar initialDollar) {
@@ -22,7 +22,7 @@ public class Pass extends BuyableItem {
 		this.minutesDuration = minutesDuration;
 		this.frequency = frequency;
 		this.billingType = billingType;
-		this.unPaidedAmount = initialDollar;
+		this.unPaidAmount = initialDollar;
 	}
 
 	public Integer getMinutesDuration() {
@@ -39,16 +39,16 @@ public class Pass extends BuyableItem {
 
 	@Override
 	public Dollar computePrice() {
-		return unPaidedAmount;
+		return unPaidAmount;
 	}
 
 	@Override
 	public void payFor(Sum sum) {
-		unPaidedAmount = sum.withdraw(unPaidedAmount);
+		unPaidAmount = sum.withdraw(unPaidAmount);
 	}
 
 	@Override
 	public boolean canBeUsed() {
-		return unPaidedAmount.isZero() && term.isActive();
+		return unPaidAmount.isZero() && term.isActive();
 	}
 }

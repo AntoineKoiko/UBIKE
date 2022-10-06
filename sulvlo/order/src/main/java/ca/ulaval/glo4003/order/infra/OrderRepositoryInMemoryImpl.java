@@ -27,14 +27,6 @@ public class OrderRepositoryInMemoryImpl implements OrderRepository {
 	}
 
 	@Override
-	public <E extends BuyableItem> List<E> findByUserOrderHolderWithType(User user, Class<E> buyableItemClazz) {
-		return orders.values().stream().filter(order -> order.getUser().equals(user))
-				.map(order -> order.getBuyableItems().stream().filter(buyableItemClazz::isInstance)
-						.map(buyableItemClazz::cast).toList())
-				.flatMap(List::stream).toList();
-	}
-
-	@Override
 	public <E extends BuyableItem> List<E> findByUserItemHolderWithType(User user, Class<E> buyableItemClazz) {
 		return orders.values().stream()
 				.map(order -> order.getBuyableItems().stream().filter(buyableItemClazz::isInstance)

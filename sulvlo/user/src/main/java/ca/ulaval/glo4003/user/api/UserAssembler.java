@@ -10,8 +10,8 @@ import ca.ulaval.glo4003.user.domain.Email;
 import ca.ulaval.glo4003.user.domain.Gender;
 import ca.ulaval.glo4003.user.domain.Idul;
 import ca.ulaval.glo4003.user.domain.User;
-import ca.ulaval.glo4003.user.service.UserCreationDto;
-import ca.ulaval.glo4003.user.service.UserLoginDto;
+import ca.ulaval.glo4003.user.service.dto.UserCreationDto;
+import ca.ulaval.glo4003.user.service.dto.UserLoginDto;
 
 import java.time.LocalDate;
 
