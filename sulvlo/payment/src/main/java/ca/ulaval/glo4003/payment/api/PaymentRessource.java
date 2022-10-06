@@ -68,7 +68,6 @@ public class PaymentRessource {
 		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
 		List<PaymentInfo> paymentInfos =
 				paymentInfoService.fetchAllPaymentInfo(new Idul(userID));
-		//TODO: return la liste en response
-		return Response.ok().build();
+		return Response.ok(paymentAssembler.payInfoToResponse(paymentInfos)).build();
 	}
 }

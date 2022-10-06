@@ -52,4 +52,8 @@ public class CreditCard {
 	public YearMonth getCardExpiration() {
 		return cardExpiration;
 	}
+
+	public String getLastCardNumber() {
+		return String.format("****-****-****-%s", cardNumber.substring(cardNumber.length() - 4));
+	}
 }
