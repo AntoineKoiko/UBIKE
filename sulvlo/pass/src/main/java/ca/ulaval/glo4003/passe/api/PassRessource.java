@@ -21,9 +21,12 @@ import java.util.List;
 @Register
 public class PassRessource {
 	private final BuyableItemService buyableItemService;
+	private final PassAssembler passAssembler;
 
-	public PassRessource(@Autowired(uniqueName = "buyableItemService") BuyableItemService buyableItemService) {
+	public PassRessource(@Autowired(uniqueName = "buyableItemService") BuyableItemService buyableItemService,
+	                     @Autowired(uniqueName = "passAssembler") PassAssembler passAssembler) {
 		this.buyableItemService = buyableItemService;
+		this.passAssembler = passAssembler;
 	}
 
 	@GET
@@ -32,7 +35,7 @@ public class PassRessource {
 	public Response getUserPasses(@Context HttpHeaders httpheaders) {
 		String userID = httpheaders.getHeaderString("USER_ID");
 		List<Pass> passes = buyableItemService.fetchCreatedOrders(new Idul(userID), Pass.class);
-		//TODO: faire assembleur pour passer les passes
-		return Response.ok().build();
+		
+		return Response.ok(passAssembler.toResponse(passes)).build();
 	}
 }

@@ -25,6 +25,18 @@ public class Pass extends BuyableItem {
 		this.unPaidedAmount = initialDollar;
 	}
 
+	public Integer getMinutesDuration() {
+		return minutesDuration;
+	}
+
+	public Frequency getFrequency() {
+		return frequency;
+	}
+
+	public BillingType getBillingType() {
+		return billingType;
+	}
+
 	@Override
 	public Dollar computePrice() {
 		return unPaidedAmount;

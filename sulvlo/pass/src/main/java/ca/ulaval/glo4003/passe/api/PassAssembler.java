@@ -8,13 +8,16 @@ import ca.ulaval.glo4003.order.api.BuyableItemAssembler;
 import ca.ulaval.glo4003.order.domain.BillingType;
 import ca.ulaval.glo4003.order.service.dto.BuyableItemDto;
 import ca.ulaval.glo4003.passe.api.request.PassCreationRequest;
+import ca.ulaval.glo4003.passe.api.response.PassResponse;
 import ca.ulaval.glo4003.passe.domain.Frequency;
+import ca.ulaval.glo4003.passe.domain.Pass;
 import ca.ulaval.glo4003.passe.service.PassDto;
 import ca.ulaval.glo4003.term.domain.Term;
 import ca.ulaval.glo4003.term.domain.TermCode;
 import ca.ulaval.glo4003.term.service.TermService;
 import ca.ulaval.glo4003.user.domain.Idul;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Component(uniqueName = "passAssembler")
@@ -40,5 +43,20 @@ public class PassAssembler extends BuyableItemAssembler<PassCreationRequest> {
 		return List.of(
 				new PassDto(new Idul(forUserId), term, buyableItemRequest.getMinutesDuration(), frequency,
 						billingType));
+	}
+
+	List<PassResponse> toResponse(List<Pass> passList) {
+		List<PassResponse> passResponseList = new ArrayList<>();
+
+		for (Pass p : passList) {
+			PassResponse passResponse = new PassResponse();
+			passResponse.setBillingType(p.getBillingType().toString());
+			passResponse.setMinutesDuration(p.getMinutesDuration());
+			passResponse.setFrequency(p.getFrequency().toString());
+			passResponse.setCanBeUsed(p.canBeUsed());
+			passResponse.setUnpaidAmount(p.computePrice().getCan());
+			passResponseList.add(passResponse);
+		}
+		return passResponseList;
 	}
 }
