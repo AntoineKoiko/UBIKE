@@ -4,6 +4,7 @@ import ca.ulaval.glo4003.exception.domain.HandledException;
 import ca.ulaval.glo4003.exception.service.ErrorExceptionMapperService;
 import ca.ulaval.glo4003.exception.service.HandledExceptionDto;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
+import jakarta.ws.rs.NotFoundException;
 
 import java.security.InvalidParameterException;
 import java.util.List;
@@ -11,7 +12,10 @@ import java.util.List;
 @Component(uniqueName = "appErrorExceptionMapperService")
 public class AppErrorExceptionMapperService implements ErrorExceptionMapperService {
 	private static final List<HandledException> appHandledExceptions =
-			List.of(new HandledException(InvalidParameterException.class, 422));
+			List.of(
+					new HandledException(InvalidParameterException.class, 422),
+					new HandledException(NotFoundException.class, 404)
+			);
 
 	@Override
 	public HandledExceptionDto mapToHandledException(Exception exception) {
