@@ -11,7 +11,21 @@
 			"item": [
 				{
 					"name": "Register",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
 					"request": {
+						"auth": {
+							"type": "noauth"
+						},
 						"method": "POST",
 						"header": [],
 						"body": {
@@ -41,6 +55,9 @@
 				{
 					"name": "Login",
 					"request": {
+						"auth": {
+							"type": "noauth"
+						},
 						"method": "POST",
 						"header": [],
 						"body": {
@@ -75,16 +92,6 @@
 				{
 					"name": "Create Order",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "b9b7348e-cf41-43c1-87dc-9ff883b492b1",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
 						"header": [
 							{
@@ -95,7 +102,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"buyableItemRequests\": [\n        {\n            \"@type\":\"pass\",\n            \"forUserId\": \"AUJON1\",\n            \"term\": \"A2022\",\n            \"minutesDuration\": 40,\n            \"frequency\": \"illimited\",\n            \"billingType\": \"intant\"\n        }\n    ]\n}",
+							"raw": "{\n    \"buyableItemRequests\": [\n        {\n            \"@type\":\"pass\",\n            \"forUserId\": \"AUJON1\",\n            \"term\": \"H2023\",\n            \"minutesDuration\": 10,\n            \"frequency\": \"UNLIMITED\",\n            \"billingType\": \"AFTER_EACH_USE\"\n        }\n    ]\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -117,6 +124,45 @@
 					},
 					"response": []
 				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.sendRequest({",
+							"    url: \"http://localhost:8080/api/user/login\",",
+							"    header: {",
+							"        'Accept': 'application/json',",
+							"        'Content-Type': 'application/json'",
+							"    },",
+							"    method: \"POST\",",
+							"    body: {",
+							"        mode: 'raw',",
+							"        raw: JSON.stringify({",
+							"            email: \"fake@mail.com\",",
+							"            password: \"password123\"",
+							"        })",
+							"    }",
+							"}, function (err, response) {",
+							"    const responseJSON = response.json();",
+							"    pm.environment.set(\"BEARERTOKEN\", responseJSON.token);",
+							"});",
+							"",
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
 			]
 		},
 		{
@@ -130,7 +176,7 @@
 							"bearer": [
 								{
 									"key": "token",
-									"value": "dc5caeab-8a9d-4f23-ac4b-93ead41a0529",
+									"value": "{{BEARERTOKEN}}",
 									"type": "string"
 								}
 							]
@@ -145,7 +191,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"cardNumber\": \"11\",\n    \"cardCvc\": \"0\",\n    \"cardExpiration\": \"2022-11-19\"\n}",
+							"raw": "{\n    \"cardNumber\": \"4444444444444444\",\n    \"cardCvc\": \"001\",\n    \"cardExpiration\": \"05/25\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -175,16 +221,22 @@
 							"bearer": [
 								{
 									"key": "token",
-									"value": "76ad52b6-cc6d-42d4-8de0-319e0dabb157",
+									"value": "{{BEARERTOKEN}}",
 									"type": "string"
 								}
 							]
 						},
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "USER_ID",
+								"value": "AUJON1",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"orderNumber\": \"dc5caeab-8a9d-4f23-ac4b-93ead41a0529\",\n    \"paymentInfoNumber\": \"227e8874-c36c-413f-b634-26ff880dfe3d\"\n}",
+							"raw": "{\n    \"orderNumber\": \"3f4a1542-d3e4-4d41-bd70-c00779a056dc\",\n    \"paymentInfoNumber\": \"891ade67-4b06-4a7e-956d-de7bee78839b\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -214,7 +266,7 @@
 							"bearer": [
 								{
 									"key": "token",
-									"value": "76ad52b6-cc6d-42d4-8de0-319e0dabb157",
+									"value": "{{BEARERTOKEN}}",
 									"type": "string"
 								}
 							]
@@ -242,6 +294,45 @@
 					},
 					"response": []
 				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.sendRequest({",
+							"    url: \"http://localhost:8080/api/user/login\",",
+							"    header: {",
+							"        'Accept': 'application/json',",
+							"        'Content-Type': 'application/json'",
+							"    },",
+							"    method: \"POST\",",
+							"    body: {",
+							"        mode: 'raw',",
+							"        raw: JSON.stringify({",
+							"            email: \"fake@mail.com\",",
+							"            password: \"password123\"",
+							"        })",
+							"    }",
+							"}, function (err, response) {",
+							"    const responseJSON = response.json();",
+							"    pm.environment.set(\"BEARERTOKEN\", responseJSON.token);",
+							"});",
+							"",
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
 			]
 		},
 		{
@@ -255,7 +346,7 @@
 							"bearer": [
 								{
 									"key": "token",
-									"value": "76ad52b6-cc6d-42d4-8de0-319e0dabb157",
+									"value": "{{BEARERTOKEN}}",
 									"type": "string"
 								}
 							]
@@ -269,20 +360,120 @@
 							}
 						],
 						"url": {
-							"raw": "localhost:8080/api/passe",
+							"raw": "localhost:8080/api/pass/all",
 							"host": [
 								"localhost"
 							],
 							"port": "8080",
 							"path": [
 								"api",
-								"passe"
+								"pass",
+								"all"
 							]
 						}
 					},
 					"response": []
 				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.sendRequest({",
+							"    url: \"http://localhost:8080/api/user/login\",",
+							"    header: {",
+							"        'Accept': 'application/json',",
+							"        'Content-Type': 'application/json'",
+							"    },",
+							"    method: \"POST\",",
+							"    body: {",
+							"        mode: 'raw',",
+							"        raw: JSON.stringify({",
+							"            email: \"fake@mail.com\",",
+							"            password: \"password123\"",
+							"        })",
+							"    }",
+							"}, function (err, response) {",
+							"    const responseJSON = response.json();",
+							"    pm.environment.set(\"BEARERTOKEN\", responseJSON.token);",
+							"});",
+							"",
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
 			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{BEARERTOKEN}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"console.log(pm.info.request)",
+					"",
+					"",
+					"",
+					"pm.sendRequest({",
+					"    url: \"http://localhost:8080/api/user/login\",",
+					"    header: {",
+					"        'Accept': 'application/json',",
+					"        'Content-Type': 'application/json'",
+					"    },",
+					"    method: \"POST\",",
+					"    body: {",
+					"        mode: 'raw',",
+					"        raw: JSON.stringify({",
+					"            email: \"fake@mail.com\",",
+					"            password: \"password123\"",
+					"        })",
+					"    }",
+					"}, function (err, response) {",
+					"    const responseJSON = response.json();",
+					"    pm.environment.set(\"BEARERTOKEN\", responseJSON.token);",
+					"});",
+					"",
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "BEARERTOKEN",
+			"value": "",
+			"type": "string"
 		}
 	]
 }
