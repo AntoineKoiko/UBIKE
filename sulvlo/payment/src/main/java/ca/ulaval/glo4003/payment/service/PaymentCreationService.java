@@ -48,6 +48,10 @@ public class PaymentCreationService implements ca.ulaval.glo4003.order.service.P
 		Order order = orderDataService.findCreatedOrder(paymentDto.orderNumber(), user);
 		PaymentInfo paymentInfo = paymentInfoService.fetchPaymentInfo(paymentDto.paymentInfoNumber());
 		Payment payment = this.paymentFactory.createPayment(order, paymentInfo);
+		
+		if (payment.getPrice().isZero()) {
+			throw new InvalidParameterException("Order is already payed");
+		}
 		paymentRepository.save(payment);
 		paymentConsumer.charge(payment);
 		if (payment.isPayed()) {
