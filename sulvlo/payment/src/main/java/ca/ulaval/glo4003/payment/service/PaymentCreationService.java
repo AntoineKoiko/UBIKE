@@ -24,7 +24,7 @@ public class PaymentCreationService implements ca.ulaval.glo4003.order.service.P
 	private final PaymentFactory paymentFactory;
 	private final PaymentConsumer paymentConsumer;
 	private final PaymentRepository paymentRepository;
-	private final PaymentFactureDistributionService paymentFactureDistributionService;
+	private final PaymentDistributionService paymentDistributionService;
 
 	public PaymentCreationService(
 			@Autowired(uniqueName = "orderDataService") OrderDataService orderDataService,
@@ -33,14 +33,14 @@ public class PaymentCreationService implements ca.ulaval.glo4003.order.service.P
 			@Autowired(uniqueName = "paymentFactory") PaymentFactory paymentFactory,
 			@Autowired(uniqueName = "paymentConsumer") PaymentConsumer paymentConsumer,
 			@Autowired(uniqueName = "paymentRepository") PaymentRepository paymentRepository,
-			@Autowired(uniqueName = "paymentFactureDistributionService") PaymentFactureDistributionService paymentFactureDistributionService) {
+			@Autowired(uniqueName = "paymentDistributionService") PaymentDistributionService paymentDistributionService) {
 		this.orderDataService = orderDataService;
 		this.paymentInfoService = paymentInfoService;
 		this.userService = userService;
 		this.paymentFactory = paymentFactory;
 		this.paymentConsumer = paymentConsumer;
 		this.paymentRepository = paymentRepository;
-		this.paymentFactureDistributionService = paymentFactureDistributionService;
+		this.paymentDistributionService = paymentDistributionService;
 	}
 
 	public void payFor(Idul idul, PaymentDto paymentDto) {
@@ -48,14 +48,15 @@ public class PaymentCreationService implements ca.ulaval.glo4003.order.service.P
 		Order order = orderDataService.findCreatedOrder(paymentDto.orderNumber(), user);
 		PaymentInfo paymentInfo = paymentInfoService.fetchPaymentInfo(paymentDto.paymentInfoNumber());
 		Payment payment = this.paymentFactory.createPayment(order, paymentInfo);
-		
+
 		if (payment.getPrice().isZero()) {
 			throw new InvalidParameterException("Order is already payed");
 		}
 		paymentRepository.save(payment);
 		paymentConsumer.charge(payment);
 		if (payment.isPayed()) {
-			paymentFactureDistributionService.generateActivationNotification(payment);
+			paymentDistributionService.generateActivationNotification(payment);
+			paymentDistributionService.generateActivationAccountNotification(payment.getUser());
 		} else {
 			throw new InvalidParameterException("Failed to pay");
 		}
