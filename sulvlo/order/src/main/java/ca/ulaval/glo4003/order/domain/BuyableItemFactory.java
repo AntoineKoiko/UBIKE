@@ -22,6 +22,6 @@ public abstract class BuyableItemFactory<T extends BuyableItemDto> {
 	protected abstract List<BuyableItem> createBuyableItems(User user, T buyableItemDto);
 
 	public boolean isApplicable(Class<? extends BuyableItemDto> buyableItemDtoClazz) {
-		return Optional.ofNullable(buyableItemDtoClazz).filter(buyableItemDtoClazz::isInstance).isPresent();
+		return Optional.ofNullable(buyableItemDtoClazz).filter(buyableItemDtoClazz::isAssignableFrom).isPresent();
 	}
 }
