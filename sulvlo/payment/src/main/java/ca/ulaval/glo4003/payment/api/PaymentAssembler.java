@@ -9,7 +9,7 @@ import ca.ulaval.glo4003.payment.domain.info.PaymentInfo;
 import ca.ulaval.glo4003.payment.service.dto.CreditCardDto;
 import ca.ulaval.glo4003.payment.service.dto.PaymentDto;
 
-import java.time.LocalDate;
+import java.time.YearMonth;
 
 @Component(uniqueName = "paymentAssembler")
 public class PaymentAssembler {
@@ -25,7 +25,8 @@ public class PaymentAssembler {
 		String cardNumber =
 				FieldValidationUtil.validateNotEmptyNotNullString(requestData.getCardNumber(), "cardNumber");
 		String cardCvc = FieldValidationUtil.validateNotEmptyNotNullString(requestData.getCardCvc(), "cardCvc");
-		LocalDate cardExpiration = FieldValidationUtil.validateDate(requestData.getCardExpiration(), "cardExpiration");
+		YearMonth cardExpiration =
+				FieldValidationUtil.validateYearMonth(requestData.getCardExpiration(), "cardExpiration");
 		return new CreditCardDto(cardNumber, cardCvc, cardExpiration);
 	}
 

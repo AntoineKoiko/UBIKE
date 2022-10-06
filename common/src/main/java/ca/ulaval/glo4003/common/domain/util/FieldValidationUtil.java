@@ -4,6 +4,7 @@ import org.apache.commons.lang.StringUtils;
 
 import java.security.InvalidParameterException;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Arrays;
@@ -30,6 +31,18 @@ public class FieldValidationUtil {
 		return Optional.ofNullable(value).filter(v -> !v.isBlank()).orElseThrow(
 				() -> new InvalidParameterException(
 						String.format("field '%s' is empty or null. Update your request.", fieldName)));
+	}
+
+	public static YearMonth validateYearMonth(String value, String fieldName) throws InvalidParameterException {
+		String stringValidatedValue = validateNotEmptyNotNullString(value, fieldName);
+		DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("MM/yy");
+		try {
+			return YearMonth.parse(stringValidatedValue, dateTimeFormatter);
+		} catch (DateTimeParseException e) {
+			throw new InvalidParameterException(
+					String.format("field '%s' is not a valid year month. Update your request to MM/yy format.",
+							fieldName));
+		}
 	}
 
 	public static Boolean validateNotNullBoolean(Boolean value, String fieldName)
