@@ -12,8 +12,9 @@ public class Sum {
 			innerDollar = innerDollar.minus(unPaidAmount);
 			return new Dollar(0);
 		} else {
+			Dollar newUnPaidAmount = unPaidAmount.minus(innerDollar);
 			innerDollar = new Dollar(0);
-			return unPaidAmount.minus(innerDollar);
+			return newUnPaidAmount;
 		}
 	}
 
