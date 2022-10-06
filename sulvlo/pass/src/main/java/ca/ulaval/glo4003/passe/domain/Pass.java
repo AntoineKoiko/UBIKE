@@ -25,6 +25,10 @@ public class Pass extends BuyableItem {
 		this.unPaidAmount = initialDollar;
 	}
 
+	public Term getTerm() {
+		return term;
+	}
+
 	public Integer getMinutesDuration() {
 		return minutesDuration;
 	}

@@ -13,6 +13,14 @@ public class Term {
 		this.termCode = termCode;
 	}
 
+	public LocalDate getEnd() {
+		return end;
+	}
+
+	public LocalDate getStart() {
+		return start;
+	}
+
 	public boolean isActive() {
 		return start.isBefore(LocalDate.now()) && end.isAfter(LocalDate.now());
 	}

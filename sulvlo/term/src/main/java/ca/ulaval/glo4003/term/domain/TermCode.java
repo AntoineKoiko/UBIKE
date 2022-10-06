@@ -48,4 +48,9 @@ public class TermCode {
 		final TermCode that = (TermCode) o;
 		return Objects.equal(year, that.year) && termSeason == that.termSeason;
 	}
+
+	@Override
+	public String toString() {
+		return String.format("%s%s", this.termSeason.toString(), this.year.toString());
+	}
 }

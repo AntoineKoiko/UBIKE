@@ -10,6 +10,33 @@ public class PassResponse {
 
 	private Boolean canBeUsed;
 	private Float unpaidAmount;
+	private String term;
+	private String validtyStart;
+	private String validyEnd;
+
+	public String getValidtyStart() {
+		return validtyStart;
+	}
+
+	public void setValidtyStart(String validtyStart) {
+		this.validtyStart = validtyStart;
+	}
+
+	public String getValidyEnd() {
+		return validyEnd;
+	}
+
+	public void setValidyEnd(String validyEnd) {
+		this.validyEnd = validyEnd;
+	}
+
+	public String getTerm() {
+		return term;
+	}
+
+	public void setTerm(String term) {
+		this.term = term;
+	}
 
 	public Float getUnpaidAmount() {
 		return unpaidAmount;

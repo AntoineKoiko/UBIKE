@@ -55,6 +55,9 @@ public class PassAssembler extends BuyableItemAssembler<PassCreationRequest> {
 			passResponse.setFrequency(p.getFrequency().toString());
 			passResponse.setCanBeUsed(p.canBeUsed());
 			passResponse.setUnpaidAmount(p.computePrice().getCan());
+			passResponse.setTerm(p.getTerm().getTermCode().toString());
+			passResponse.setValidtyStart(p.getTerm().getStart().toString());
+			passResponse.setValidyEnd(p.getTerm().getEnd().toString());
 			passResponseList.add(passResponse);
 		}
 		return passResponseList;
