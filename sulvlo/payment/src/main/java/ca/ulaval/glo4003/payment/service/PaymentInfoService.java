@@ -11,6 +11,7 @@ import ca.ulaval.glo4003.user.domain.Idul;
 import ca.ulaval.glo4003.user.domain.User;
 import ca.ulaval.glo4003.user.service.UserService;
 
+import java.security.InvalidParameterException;
 import java.util.List;
 import java.util.Optional;
 
@@ -38,7 +39,9 @@ public class PaymentInfoService {
 	}
 
 	public PaymentInfo fetchPaymentInfo(String paymentInfoNumber) {
-		return Optional.ofNullable(paymentInfoRepository.findByPaymentInfoNumber(paymentInfoNumber)).orElseThrow();
+		return Optional.ofNullable(paymentInfoRepository.findByPaymentInfoNumber(paymentInfoNumber)).orElseThrow(
+				() -> new InvalidParameterException(
+						String.format("The payment info %s doesnt exist", paymentInfoNumber)));
 	}
 
 	public List<PaymentInfo> fetchAllPaymentInfo(Idul idul) {
