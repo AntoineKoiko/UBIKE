@@ -23,6 +23,7 @@ public class OrderAssembler {
 	public NewOrderResponse toResponse(Order order) {
 		NewOrderResponse newOrderResponse = new NewOrderResponse();
 		newOrderResponse.setOrderNumber(order.getOrderNumber());
+		newOrderResponse.setAmount(order.computePrice().getCan());
 		return newOrderResponse;
 	}
 
