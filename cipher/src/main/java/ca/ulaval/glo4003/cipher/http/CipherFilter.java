@@ -27,6 +27,6 @@ public class CipherFilter implements ContainerResponseFilter {
 	public void filter(ContainerRequestContext requestContext, ContainerResponseContext responseContext) {
 		CipherEntity cipherEntity = cipherKeyService.findCipherEntityKeyById(requestContext.getHeaders());
 		Optional.ofNullable(cipherEntity).ifPresentOrElse(entity -> cipherService.cipher(responseContext.getEntity(),
-				entity), () -> LOGGER.warn("Cannot cipher for user be sure to have a generated key"));
+				entity), () -> LOGGER.info("Cannot cipher for user be sure to have a generated key"));
 	}
 }

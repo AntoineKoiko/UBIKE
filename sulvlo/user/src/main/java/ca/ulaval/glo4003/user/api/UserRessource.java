@@ -41,7 +41,7 @@ public class UserRessource {
 	@Path("/login")
 	@Produces(MediaType.APPLICATION_JSON)
 	public Response loginUser(UserLoginRequest userLoginRequest) {
-		//TODO: crypter les mdp et userName
+
 		UserLoginDto userLoginDto = userAssembler.toDto(userLoginRequest);
 		String token = userService.loginUser(userLoginDto);
 		User user = userService.findUserByEmail(userLoginDto.getEmail());

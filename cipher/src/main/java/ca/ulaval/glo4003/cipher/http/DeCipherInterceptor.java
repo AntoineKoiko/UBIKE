@@ -33,7 +33,7 @@ public class DeCipherInterceptor implements ReaderInterceptor {
 		Object objectToCipher = mapper.readValue(context.getInputStream(), context.getType());
 		Optional.ofNullable(cipherKeyService.findCipherEntityKeyById(context.getHeaders()))
 				.ifPresentOrElse(cipherEntity -> cipherService.deCipher(objectToCipher, cipherEntity),
-						() -> LOGGER.warn("Cannot deCipher for user be sure to have a generated key"));
+						() -> LOGGER.info("Cannot deCipher for user be sure to have a generated key"));
 		context.setInputStream(new ByteArrayInputStream(mapper.writeValueAsString(objectToCipher).getBytes()));
 		return context.proceed();
 	}

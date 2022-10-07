@@ -33,7 +33,8 @@ public class CipherStringField {
 		try {
 			field.set(entity, cipherStringValue);
 		} catch (IllegalAccessException e) {
-			throw new RuntimeException(e);
+			throw new RuntimeException(String.format("Couldn't set value for field %s, check access", field.getName()),
+					e);
 		}
 	}
 
@@ -41,7 +42,8 @@ public class CipherStringField {
 		try {
 			return field.get(entity);
 		} catch (IllegalAccessException e) {
-			throw new RuntimeException(e);
+			throw new RuntimeException(String.format("Couldn't get value for field %s, check access", field.getName()),
+					e);
 		}
 	}
 
