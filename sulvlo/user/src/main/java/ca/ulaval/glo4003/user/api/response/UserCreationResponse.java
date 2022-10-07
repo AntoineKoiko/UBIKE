@@ -1,5 +1,7 @@
 package ca.ulaval.glo4003.user.api.response;
 
+import ca.ulaval.glo4003.cipher.domain.annotation.CipherString;
+
 public class UserCreationResponse {
 
 	private String lastName;
@@ -8,6 +10,7 @@ public class UserCreationResponse {
 	private Integer age;
 	private String gender;
 	private String iDUL;
+	@CipherString
 	private String email;
 
 	public String getLastName() {

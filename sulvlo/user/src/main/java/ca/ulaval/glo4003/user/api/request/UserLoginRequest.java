@@ -1,7 +1,11 @@
 package ca.ulaval.glo4003.user.api.request;
 
+import ca.ulaval.glo4003.cipher.domain.annotation.CipherString;
+
 public class UserLoginRequest {
+	@CipherString
 	private String email;
+	@CipherString
 	private String password;
 
 

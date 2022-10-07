@@ -1,15 +1,20 @@
 package ca.ulaval.glo4003.cipher.domain;
 
 import ca.ulaval.glo4003.cipher.domain.annotation.CipherString;
+import org.apache.commons.lang.ClassUtils;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class CipherFieldFactory {
 	public List<CipherStringField> createCipherField(Object entity) {
+		if (entity.getClass().isPrimitive() || ClassUtils.wrapperToPrimitive(entity.getClass()) != null) {
+			return new ArrayList<>();
+		}
 		return getCipherStringFields(entity, CipherString.class);
 	}
 

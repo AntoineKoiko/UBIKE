@@ -3,13 +3,7 @@ package ca.ulaval.glo4003.cipher.domain;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import javax.crypto.BadPaddingException;
-import javax.crypto.Cipher;
-import javax.crypto.IllegalBlockSizeException;
-import javax.crypto.SecretKey;
 import java.lang.reflect.Field;
-import java.nio.charset.StandardCharsets;
-import java.security.InvalidKeyException;
 import java.util.Optional;
 
 public class CipherStringField {
@@ -23,38 +17,16 @@ public class CipherStringField {
 		this.field = field;
 	}
 
-	public void deCipherField(Cipher cipher, SecretKey secretKey) throws InvalidKeyException {
-		cipher.init(Cipher.DECRYPT_MODE, secretKey);
-		setFieldValueUsingCipher(cipher);
+	public void deCipherField(CipherEntity cipherEntity) {
+		getStringFieldValue().map(cipherEntity::deCipher).ifPresentOrElse(this::setField,
+				() -> LOGGER.warn("Could no deCipher Field {}. Is it a String ?", field.getName()));
 	}
 
-	private void setFieldValueUsingCipher(Cipher cipher) {
-		Optional.ofNullable(getFieldValue())
+	private Optional<String> getStringFieldValue() {
+		field.setAccessible(true);
+		return Optional.ofNullable(getFieldValue())
 				.filter(String.class::isInstance)
-				.map(String.class::cast)
-				.map(String::getBytes)
-				.map(bytes -> cipherBytes(cipher, bytes))
-				.map(bytes -> new String(bytes, StandardCharsets.UTF_8))
-				.ifPresentOrElse(this::setField,
-						() -> LOGGER.warn("Could no cipher Field {}. Is it a String ?", field.getName()));
-	}
-
-	private Object getFieldValue() {
-		try {
-			return field.get(entity);
-		} catch (IllegalAccessException e) {
-			throw new RuntimeException(e);
-		}
-	}
-
-	private byte[] cipherBytes(Cipher cipher, byte[] bytes) {
-		try {
-			return cipher.doFinal(bytes);
-		} catch (IllegalBlockSizeException e) {
-			throw new RuntimeException(e);
-		} catch (BadPaddingException e) {
-			throw new RuntimeException(e);
-		}
+				.map(String.class::cast);
 	}
 
 	private void setField(String cipherStringValue) {
@@ -65,8 +37,16 @@ public class CipherStringField {
 		}
 	}
 
-	public void cipherField(Cipher cipher, SecretKey secretKey) throws InvalidKeyException {
-		cipher.init(Cipher.ENCRYPT_MODE, secretKey);
-		setFieldValueUsingCipher(cipher);
+	private Object getFieldValue() {
+		try {
+			return field.get(entity);
+		} catch (IllegalAccessException e) {
+			throw new RuntimeException(e);
+		}
+	}
+
+	public void cipherField(CipherEntity cipherEntity) {
+		getStringFieldValue().map(cipherEntity::cipher).ifPresentOrElse(this::setField,
+				() -> LOGGER.warn("Could no cipher Field {}. Is it a String ?", field.getName()));
 	}
 }
