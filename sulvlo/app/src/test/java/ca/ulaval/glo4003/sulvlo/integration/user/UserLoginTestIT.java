@@ -39,12 +39,12 @@ public class UserLoginTestIT extends ServerTestIT {
 	@Test
 	void whenLoginWithBadPassword_thenFail() throws JsonProcessingException {
 		loginUser(new UserLoginRequest(currentUser.getEmail(), "notPwd")).then()
-				.assertThat().statusCode(422);
+				.assertThat().statusCode(400);
 	}
 
 	@Test
 	void whenLoginWithBadEmail_thenFail() throws JsonProcessingException {
 		loginUser(new UserLoginRequest("not an email", currentUser.getPassword())).then()
-				.assertThat().statusCode(422);
+				.assertThat().statusCode(400);
 	}
 }
