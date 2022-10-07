@@ -12,6 +12,10 @@ import org.junit.jupiter.api.Test;
 public class UserLoginTestIT extends ServerTestIT {
 	private UserCreationRequest currentUser;
 
+	public static UserLoginRequest createUserLoginRequest(String email, String pwd) {
+		return new UserLoginRequest(email, pwd);
+	}
+
 	@BeforeEach
 	void setUp() throws JsonProcessingException {
 		currentUser = UserCreateTestIT.getUserCreationRequest();

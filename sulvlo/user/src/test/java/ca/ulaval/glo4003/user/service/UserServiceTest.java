@@ -1,6 +1,7 @@
 package ca.ulaval.glo4003.user.service;
 
 import ca.ulaval.glo4003.user.domain.*;
+import ca.ulaval.glo4003.user.service.dto.UserCreationDto;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -31,7 +32,7 @@ class UserServiceTest {
 
 	private UserCreationDto getAnyRequest() {
 		return new UserCreationDto("anyFistName", "anyLastName", LocalDate.now(),
-				Gender.MALE, "SEBEV123", new Email("dasd@qq.co"), "pwd");
+				Gender.MALE, new Idul("SEBEV123"), new Email("dasd@qq.co"), "pwd");
 	}
 
 	@Test
@@ -50,6 +51,7 @@ class UserServiceTest {
 		Email email = new Email("dasd@qq.co");
 		return new User(new LoginInfo(email, "pwd"),
 				new Identification("anyFistName",
-						"anyLastName", LocalDate.now(), Gender.MALE, "SEBEV123", new ContactInfo(email, Language.EN)));
+						"anyLastName", LocalDate.now(), Gender.MALE, new Idul("SEBEV123"),
+						new ContactInfo(email, Language.EN)));
 	}
 }

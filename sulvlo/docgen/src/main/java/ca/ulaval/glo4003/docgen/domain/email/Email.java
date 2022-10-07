@@ -16,9 +16,9 @@ public class Email implements Document {
 	public String toPrintable(Language language) {
 		StringBuilder stringBuilder = new StringBuilder();
 		stringBuilder.append(EmailTraduction.GREETINGS.getFromLanguage(language))
-				.append("/n");
+				.append("\n");
 		documents.stream().map(document -> document.toPrintable(language))
-				.forEachOrdered(printable -> stringBuilder.append(printable).append("/n"));
+				.forEachOrdered(printable -> stringBuilder.append(printable).append("\n"));
 		return stringBuilder.toString();
 	}
 }

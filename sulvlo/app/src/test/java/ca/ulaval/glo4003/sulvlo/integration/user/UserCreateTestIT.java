@@ -35,6 +35,7 @@ public class UserCreateTestIT extends ServerTestIT {
 			throws JsonProcessingException {
 		return RestAssured.given()
 				.header("Content-Type", "application/json")
+				.header("USER_ID", userCreationRequest.getiDUL())
 				.port(IT_TEST_PORT)
 				.body(new ObjectMapper().writeValueAsString(userCreationRequest)).post("/api/user/create");
 	}

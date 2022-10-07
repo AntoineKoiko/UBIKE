@@ -15,9 +15,10 @@ public class ActivationNotification implements Document {
 
 	@Override
 	public String toPrintable(Language language) {
-		return new StringBuilder().append(ActivationNotificationTraduction.MESSAGE.getFromLanguage(language))
+		return new StringBuilder()
+				.append(ActivationNotificationTraduction.MESSAGE.getFromLanguage(language))
 				.append("\n")
-				.append("TOKEN_NUMBER:").append(tokenNumber).toString();
+				.append("TOKEN_NUMBER: ").append(tokenNumber).toString();
 	}
 
 	public User getUser() {

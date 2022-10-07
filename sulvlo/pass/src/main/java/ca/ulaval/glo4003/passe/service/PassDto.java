@@ -1,0 +1,40 @@
+package ca.ulaval.glo4003.passe.service;
+
+import ca.ulaval.glo4003.order.domain.BillingType;
+import ca.ulaval.glo4003.order.service.dto.BuyableItemDto;
+import ca.ulaval.glo4003.passe.domain.Frequency;
+import ca.ulaval.glo4003.term.domain.Term;
+import ca.ulaval.glo4003.user.domain.Idul;
+
+public final class PassDto extends BuyableItemDto {
+	private final Term term;
+	private final Integer minutesDuration;
+	private final Frequency frequency;
+	private final BillingType billingType;
+
+	public PassDto(Idul idul, Term term, Integer minutesDuration, Frequency frequency,
+	               BillingType billingType) {
+		super(idul);
+		this.term = term;
+		this.minutesDuration = minutesDuration;
+		this.frequency = frequency;
+		this.billingType = billingType;
+	}
+
+
+	public Term getSession() {
+		return term;
+	}
+
+	public Integer getMinutesDuration() {
+		return minutesDuration;
+	}
+
+	public Frequency getFrequency() {
+		return frequency;
+	}
+
+	public BillingType getBillingType() {
+		return billingType;
+	}
+}
