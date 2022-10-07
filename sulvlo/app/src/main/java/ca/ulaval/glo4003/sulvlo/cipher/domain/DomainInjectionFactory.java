@@ -1,23 +1,31 @@
 package ca.ulaval.glo4003.sulvlo.cipher.domain;
 
-import ca.ulaval.glo4003.cipher.domain.CipherEntityFactory;
-import ca.ulaval.glo4003.cipher.domain.CipherFieldFactory;
-import ca.ulaval.glo4003.cipher.domain.CipherHelper;
+
+import ca.ulaval.glo4003.core.domain.*;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.locator.domain.annotation.InjectionFactory;
 
 @InjectionFactory
 public class DomainInjectionFactory {
-	@Component(uniqueName = "cipherHelper")
-	public CipherHelper createCipherHelper() {
-		return new CipherHelper();
+
+	@Component(uniqueName = "cipherMapper")
+	public CipherMapper createCipherMapper(
+			@Autowired(uniqueName = "cipherFieldFactory") CipherFieldFactory cipherFieldFactory) {
+		return new CipherMapper(cipherFieldFactory);
+	}
+
+	@Component(uniqueName = "CipherKeyChain")
+	public CipherKeyChain createCipherKeyChain(
+			@Autowired(uniqueName = "cipherOwnerRepository") CipherOwnerRepository cipherOwnerRepository,
+			@Autowired(uniqueName = "cipherRepository") CipherRepository cipherRepository,
+			@Autowired(uniqueName = "cipherEntityFactory") CipherEntityFactory cipherEntityFactory) {
+		return new CipherKeyChain(cipherOwnerRepository, cipherRepository, cipherEntityFactory);
 	}
 
 	@Component(uniqueName = "cipherEntityFactory")
-	public CipherEntityFactory createCipherEntityFactory(
-			@Autowired(uniqueName = "cipherHelper") CipherHelper cipherHelper) {
-		return new CipherEntityFactory(cipherHelper);
+	public CipherEntityFactory createCipherEntityFactory() {
+		return new CipherEntityFactory();
 	}
 
 	@Component(uniqueName = "cipherFieldFactory")

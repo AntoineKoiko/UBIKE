@@ -1,6 +1,7 @@
 package ca.ulaval.glo4003.user.api.response;
 
-import ca.ulaval.glo4003.cipher.domain.annotation.CipherString;
+
+import ca.ulaval.glo4003.core.domain.annotation.CipherString;
 
 public class UserCreationResponse {
 
