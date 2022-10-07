@@ -7,6 +7,7 @@ import ca.ulaval.glo4003.order.domain.Order;
 import ca.ulaval.glo4003.order.domain.OrderRepository;
 import ca.ulaval.glo4003.user.domain.User;
 
+import java.security.InvalidParameterException;
 import java.util.List;
 import java.util.Optional;
 
@@ -19,7 +20,11 @@ public class OrderDataService {
 	}
 
 	public Order findCreatedOrder(String orderNumber, User user) {
-		return Optional.ofNullable(orderRepository.findByOrderNumberAndUser(orderNumber, user)).orElseThrow();
+		return Optional.ofNullable(orderRepository.findByOrderNumberAndUser(orderNumber, user)).orElseThrow(
+				() -> new InvalidParameterException(
+						String.format("The order %s doesnt exist for this user: %s", orderNumber,
+								user.identification().getIDUL().getValue()))
+		);
 	}
 
 	public <E extends BuyableItem> List<E> findUsableItems(User user, Class<E> buyableItemClazz) {
