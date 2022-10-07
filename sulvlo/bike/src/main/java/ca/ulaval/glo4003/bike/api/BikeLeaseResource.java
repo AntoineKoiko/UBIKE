@@ -30,6 +30,6 @@ public class BikeLeaseResource {
 	public Response generateActivationCode(@Context HttpHeaders httpheaders) {
 		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
 		activationService.authorizeTravels(new Idul(userID));
-		return Response.ok().build();
+		return Response.status(Response.Status.NO_CONTENT).build();
 	}
 }

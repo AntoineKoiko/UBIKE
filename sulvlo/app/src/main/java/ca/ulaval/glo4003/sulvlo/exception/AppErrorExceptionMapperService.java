@@ -13,7 +13,7 @@ import java.util.List;
 public class AppErrorExceptionMapperService implements ErrorExceptionMapperService {
 	private static final List<HandledException> appHandledExceptions =
 			List.of(
-					new HandledException(InvalidParameterException.class, 422),
+					new HandledException(InvalidParameterException.class, 400),
 					new HandledException(NotFoundException.class, 404)
 			);
 

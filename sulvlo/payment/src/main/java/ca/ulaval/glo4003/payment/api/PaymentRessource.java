@@ -58,7 +58,7 @@ public class PaymentRessource {
 	                         @Context HttpHeaders httpheaders) {
 		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
 		paymentCreationService.payFor(new Idul(userID), paymentAssembler.toDto(orderPaymentRequest));
-		return Response.ok().build();
+		return Response.status(Response.Status.NO_CONTENT).build();
 	}
 
 	@GET
