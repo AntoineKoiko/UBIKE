@@ -1,9 +1,9 @@
 {
 	"info": {
-		"_postman_id": "635013cf-f8ed-4464-b89a-156a649c5843",
+		"_postman_id": "a038d94f-f815-4c75-933f-739d92f416db",
 		"name": "GLO-4003 Sulvlo",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "15493969"
+		"_exporter_id": "4545457"
 	},
 	"item": [
 		{
@@ -450,6 +450,118 @@
 								"bike",
 								"lease",
 								"authorize"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "cipher",
+			"item": [
+				{
+					"name": "CipherValue",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"key\":\"thisisa128bitkey\",\r\n\t\"valueToCipher\":\"06/25\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/api/cipher/help/cipher/AES",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"cipher",
+								"help",
+								"cipher",
+								"AES"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeCipherValue",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"key\":\"thisisa128bitkey\",\r\n\t\"valueToDeCipher\":\"kZyCUNjVHp/wB3aPXI1ndg==\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/api/cipher/help/decipher/AES",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"cipher",
+								"help",
+								"decipher",
+								"AES"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create cipher",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "USER_ID",
+								"value": "AUJON1",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/api/cipher/create/AES",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"cipher",
+								"create",
+								"AES"
 							]
 						}
 					},
