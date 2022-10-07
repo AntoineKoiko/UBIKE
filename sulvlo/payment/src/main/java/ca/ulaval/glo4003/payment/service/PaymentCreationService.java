@@ -56,7 +56,6 @@ public class PaymentCreationService implements ca.ulaval.glo4003.order.service.P
 		paymentConsumer.charge(payment);
 		if (payment.isPayed()) {
 			paymentDistributionService.generateActivationNotification(payment);
-			paymentDistributionService.generateActivationAccountNotification(payment.getUser());
 		} else {
 			throw new InvalidParameterException("Failed to pay");
 		}

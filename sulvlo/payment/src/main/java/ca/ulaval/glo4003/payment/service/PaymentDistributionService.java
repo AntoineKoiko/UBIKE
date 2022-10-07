@@ -36,9 +36,11 @@ public class PaymentDistributionService {
 		ReceiptDto receiptDto = receiptDtoAssembler.toDto(payment);
 		Document document = receiptGenerationService.generateReceipt(receiptDto);
 		distributorComposite.distribute(document, payment.getUser());
+		generateActivationAccountNotification(payment.getUser());
 	}
 
-	public void generateActivationAccountNotification(User user) {
+	//TODO envoyer une notification pour chaque item acheter au lieu d'une notif générique pour tout le order
+	private void generateActivationAccountNotification(User user) {
 		ActivationAccNotificationDto activationAccNotificationDto = activationAccDtoAssembler.toDto(user);
 		Document document = activationAccNotificationGenerationService.generateActivationAccNotification(
 				activationAccNotificationDto);
