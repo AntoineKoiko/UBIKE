@@ -57,7 +57,8 @@ public class FieldValidationUtil {
 	public static <T extends Enum<T>> Enum<T> validateEnum(String value, String fieldName, Enum<T>[] enumValues)
 			throws InvalidParameterException {
 		String stringValidatedValue = validateNotEmptyNotNullString(value, fieldName);
-		return Arrays.stream(enumValues).filter(enumValue -> enumValue.name().equals(stringValidatedValue)).findFirst()
+		return Arrays.stream(enumValues).filter(enumValue -> enumValue.name().equalsIgnoreCase(stringValidatedValue))
+				.findFirst()
 				.orElseThrow(() -> new InvalidParameterException(
 						String.format("field '%s' value is not supported. Update your request with '%s'", fieldName,
 								StringUtils.join(enumValues, ","))));
