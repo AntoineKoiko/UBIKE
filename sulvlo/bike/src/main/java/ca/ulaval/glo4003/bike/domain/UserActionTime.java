@@ -16,11 +16,23 @@ public class UserActionTime {
 		this.user = user;
 	}
 
+	public User getUser() {
+		return user;
+	}
+
+	public LocalDateTime getEnd() {
+		return end;
+	}
+
 	public void setEnd(LocalDateTime end) {
 		if (this.end != null) {
 			throw new RuntimeException("Cannot change end time, already set");
 		}
 		this.end = end;
+	}
+
+	public LocalDateTime getStart() {
+		return start;
 	}
 
 }

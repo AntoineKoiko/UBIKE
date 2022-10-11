@@ -8,11 +8,15 @@ import java.time.temporal.ChronoUnit;
 
 public class Depot extends UserActionTime {
 
-	private final Boolean withCharge;
+	public final Boolean withCharge;
 
 	public Depot(LocalDateTime start, User user, Boolean withCharge) {
 		super(start, user);
 		this.withCharge = withCharge;
+	}
+
+	public Boolean getWithCharge() {
+		return withCharge;
 	}
 
 	public long computeChargeTime() {
