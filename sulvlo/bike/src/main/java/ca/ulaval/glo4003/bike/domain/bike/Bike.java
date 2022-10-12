@@ -17,7 +17,7 @@ public class Bike {
 		this.battery = new BikeBattery(startBatteryLvl);
 	}
 
-	public float getBatteryLvl() {
+	public float computeActualBatteryLvl() {
 		if (isInLeasing()) {
 			Lease lastLease = leases.getLast();
 			Lease leaseTimeNow = new Lease(lastLease.getStart(), lastLease.getUser());
@@ -30,7 +30,21 @@ public class Bike {
 			depotTimeNow.endNow();
 			return this.battery.chargeBatteryEstimation(depotTimeNow.computeChargeTime());
 		}
-		return this.getBatteryLvl();
+		return this.battery.getPercentBatteryLvl();
+	}
+
+	public boolean isInLeasing() {
+		if (leases.size() > 0 && !leases.getLast().hasEnd()) {
+			return true;
+		}
+		return false;
+	}
+
+	public boolean isInDepot() {
+		if (depots.size() > 0 && !depots.getLast().hasEnd()) {
+			return true;
+		}
+		return false;
 	}
 
 	public void deposit(Depot depot) {
@@ -42,13 +56,6 @@ public class Bike {
 			battery.useBattery(leases.getLast().computeLeaseTime());
 		}
 		depots.add(depot);
-	}
-
-	public boolean isInDepot() {
-		if (depots.size() > 0 && !depots.getLast().hasEnd()) {
-			return true;
-		}
-		return false;
 	}
 
 	public void lease(Lease lease) {
@@ -63,12 +70,5 @@ public class Bike {
 			throw new RuntimeException("Could not lease bike: low battery");
 		}
 		leases.add(lease);
-	}
-
-	public boolean isInLeasing() {
-		if (leases.size() > 0 && !leases.getLast().hasEnd()) {
-			return true;
-		}
-		return false;
 	}
 }
