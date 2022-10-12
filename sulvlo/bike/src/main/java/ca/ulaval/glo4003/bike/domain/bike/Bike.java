@@ -45,7 +45,7 @@ public class Bike {
 	}
 
 	public boolean isInDepot() {
-		if (depots.size() > 0 && depots.getLast().getEnd() == null) {
+		if (depots.size() > 0 && !depots.getLast().hasEnd()) {
 			return true;
 		}
 		return false;
@@ -66,7 +66,7 @@ public class Bike {
 	}
 
 	public boolean isInLeasing() {
-		if (leases.size() > 0 && leases.getLast().getEnd() == null) {
+		if (leases.size() > 0 && !leases.getLast().hasEnd()) {
 			return true;
 		}
 		return false;

@@ -20,8 +20,11 @@ public class UserActionTime {
 		return user;
 	}
 
-	public LocalDateTime getEnd() {
-		return end;
+	public Boolean hasEnd() {
+		if (end == null) {
+			return false;
+		}
+		return true;
 	}
 
 	public void endNow() {
