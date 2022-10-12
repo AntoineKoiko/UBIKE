@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.bike.domain.bike;
 
-import ca.ulaval.glo4003.bike.domain.battery.BikeBattery;
+import ca.ulaval.glo4003.bike.domain.battery.Battery;
 import ca.ulaval.glo4003.bike.domain.depot.Depot;
 import ca.ulaval.glo4003.bike.domain.lease.Lease;
 
@@ -11,10 +11,10 @@ public class Bike {
 	private static final Integer MINIMAL_LEASE_CHARGE = 20;
 	private final LinkedList<Lease> leases = new LinkedList<>();
 	private final LinkedList<Depot> depots = new LinkedList<>();
-	private BikeBattery battery;
+	private Battery battery;
 
-	public Bike(float startBatteryLvl) {
-		this.battery = new BikeBattery(startBatteryLvl);
+	public Bike(Battery battery) {
+		this.battery = battery;
 	}
 
 	public float computeActualBatteryLvl() {
