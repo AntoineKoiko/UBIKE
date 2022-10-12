@@ -5,14 +5,14 @@ import ca.ulaval.glo4003.bike.domain.bike.BikeRepository;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 
-import java.util.ArrayList;
+import java.util.List;
 
 @Component(uniqueName = "bikeRepository")
 public class BikeRepositoryInMemoryImpl implements BikeRepository {
 
-	private final ArrayList<Bike> bikes;
+	private final List<Bike> bikes;
 
-	public BikeRepositoryInMemoryImpl(@Autowired(uniqueName = "bikes") ArrayList<Bike> bikes) {
+	public BikeRepositoryInMemoryImpl(@Autowired(uniqueName = "bikes") List<Bike> bikes) {
 		this.bikes = bikes;
 	}
 
