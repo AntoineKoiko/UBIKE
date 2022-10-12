@@ -24,11 +24,11 @@ public class UserActionTime {
 		return end;
 	}
 
-	public void setEnd(LocalDateTime end) {
+	public void endNow() {
 		if (this.end != null) {
 			throw new RuntimeException("Cannot change end time, already set");
 		}
-		this.end = end;
+		this.end = LocalDateTime.now();
 	}
 
 	public LocalDateTime getStart() {
