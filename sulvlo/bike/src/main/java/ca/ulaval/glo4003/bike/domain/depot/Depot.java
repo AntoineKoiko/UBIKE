@@ -15,7 +15,7 @@ public class Depot extends UserActionTime {
 		this.withCharge = withCharge;
 	}
 
-	public Boolean getWithCharge() {
+	public Boolean isWithCharge() {
 		return withCharge;
 	}
 

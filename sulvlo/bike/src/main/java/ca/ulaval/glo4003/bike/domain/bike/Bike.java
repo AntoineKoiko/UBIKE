@@ -26,7 +26,7 @@ public class Bike {
 		}
 		if (isInDepot()) {
 			Depot lastDepot = depots.getLast();
-			Depot depotTimeNow = new Depot(lastDepot.getStart(), lastDepot.getUser(), lastDepot.getWithCharge());
+			Depot depotTimeNow = new Depot(lastDepot.getStart(), lastDepot.getUser(), lastDepot.isWithCharge());
 			depotTimeNow.endNow();
 			return this.battery.chargeBatteryEstimation(depotTimeNow.computeChargeTime());
 		}
