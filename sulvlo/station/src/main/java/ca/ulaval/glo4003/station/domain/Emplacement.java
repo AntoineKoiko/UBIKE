@@ -9,6 +9,12 @@ public class Emplacement {
 	private Integer bike;
 	private Integer number;
 
+	//public Emplacement(Integer number, Bike bike) {
+	public Emplacement(Integer number, Integer bike) {
+		this.number = number;
+		this.bike = bike;
+	}
+
 	@Override
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37).append(number).toHashCode();
@@ -41,5 +47,13 @@ public class Emplacement {
 			return true;
 		}
 		return false;
+	}
+
+	//public void addBike(Bike bike) {
+	public void addBike(Integer bike) {
+		if (!isEmpty()) {
+			throw new RuntimeException("Couldn't add bike, emplacement is not empty");
+		}
+		this.bike = bike;
 	}
 }
