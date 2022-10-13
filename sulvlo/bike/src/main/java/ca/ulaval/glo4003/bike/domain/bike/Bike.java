@@ -5,27 +5,37 @@ import ca.ulaval.glo4003.bike.domain.depot.Depot;
 import ca.ulaval.glo4003.bike.domain.lease.Lease;
 
 import java.util.LinkedList;
+import java.util.List;
 
 public class Bike {
 
 	private static final Integer MINIMAL_LEASE_CHARGE = 20;
-	private final LinkedList<Lease> leases = new LinkedList<>();
-	private final LinkedList<Depot> depots = new LinkedList<>();
+	private List<Lease> leases;
+	private List<Depot> depots;
 	private Battery battery;
 
-	public Bike(Battery battery) {
+	public Bike(Battery battery, List<Depot> depots, List<Lease> leases) {
+		this.depots = depots;
+		this.leases = leases;
 		this.battery = battery;
+	}
+
+	private  <E> E getLastItem(List<E> list){
+		if (list.size() == 0) {
+			return null;
+		}
+		return list.get(list.size() - 1);
 	}
 
 	public float computeActualBatteryLvl() {
 		if (isInLeasing()) {
-			Lease lastLease = leases.getLast();
+			Lease lastLease = getLastItem(leases);
 			Lease leaseTimeNow = new Lease(lastLease.getStart(), lastLease.getUser());
 			leaseTimeNow.endNow();
 			return this.battery.useBatteryEstimation(leaseTimeNow.computeLeaseTime());
 		}
 		if (isInDepot()) {
-			Depot lastDepot = depots.getLast();
+			Depot lastDepot = getLastItem(depots);
 			Depot depotTimeNow = new Depot(lastDepot.getStart(), lastDepot.getUser(), lastDepot.isWithCharge());
 			depotTimeNow.endNow();
 			return this.battery.chargeBatteryEstimation(depotTimeNow.computeChargeTime());
@@ -34,14 +44,14 @@ public class Bike {
 	}
 
 	public boolean isInLeasing() {
-		if (leases.size() > 0 && !leases.getLast().hasEnd()) {
+		if (leases.size() > 0 && !getLastItem(leases).hasEnd()) {
 			return true;
 		}
 		return false;
 	}
 
 	public boolean isInDepot() {
-		if (depots.size() > 0 && !depots.getLast().hasEnd()) {
+		if (depots.size() > 0 && !getLastItem(depots).hasEnd()) {
 			return true;
 		}
 		return false;
@@ -52,8 +62,8 @@ public class Bike {
 			throw new RuntimeException("Bike is already in depot");
 		}
 		if (leases.size() > 0) {
-			leases.getLast().endNow();
-			battery.useBattery(leases.getLast().computeLeaseTime());
+			getLastItem(leases).endNow();
+			battery.useBattery(getLastItem(leases).computeLeaseTime());
 		}
 		depots.add(depot);
 	}
@@ -63,8 +73,8 @@ public class Bike {
 			throw new RuntimeException("Bike is already in leasing");
 		}
 		if (depots.size() > 0) {
-			depots.getLast().endNow();
-			battery.chargeBattery(depots.getLast().computeChargeTime());
+			getLastItem(depots).endNow();
+			battery.chargeBattery(getLastItem(depots).computeChargeTime());
 		}
 		if (battery.getPercentBatteryLvl() < MINIMAL_LEASE_CHARGE) {
 			throw new RuntimeException("Could not lease bike: low battery");

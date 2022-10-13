@@ -20,4 +20,5 @@ public class BikeRepositoryInjectionFactory {
 	public List<Bike> createBikes() {
 		return List.of();
 	}
+	//TODO Ajouter les velos qui vont etres créer en fonctions des stations
 }
