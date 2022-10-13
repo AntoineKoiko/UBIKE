@@ -34,6 +34,15 @@ public class Station {
 		return name;
 	}
 
+	public Integer findAvailableEmplacement() {
+		for (int i = 1; i <= capacity; i++) {
+			if (emplacementMap.get(i).isEmpty()) {
+				return i;
+			}
+		}
+		return -1;
+	}
+
 	public void leaseBike(Integer emplacementNumber, User user) {
 		if (!emplacementMap.containsKey(emplacementNumber)) {
 			throw new InvalidParameterException("Invalid emplacement number");
