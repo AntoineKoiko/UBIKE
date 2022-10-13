@@ -1,16 +1,15 @@
 package ca.ulaval.glo4003.station.domain;
 
+import ca.ulaval.glo4003.bike.domain.bike.Bike;
 import org.apache.commons.lang.builder.EqualsBuilder;
 import org.apache.commons.lang.builder.HashCodeBuilder;
 
 public class Emplacement {
 
-	//private Bike bike;
-	private Integer bike;
+	private Bike bike;
 	private Integer number;
 
-	//public Emplacement(Integer number, Bike bike) {
-	public Emplacement(Integer number, Integer bike) {
+	public Emplacement(Integer number, Bike bike) {
 		this.number = number;
 		this.bike = bike;
 	}
@@ -32,12 +31,11 @@ public class Emplacement {
 		return new EqualsBuilder().append(number, emplacement.number).isEquals();
 	}
 
-	//public Bike removeBike() {
-	public Integer removeBike() {
+	public Bike removeBike() {
 		if (isEmpty()) {
 			throw new RuntimeException("Couldn't remove bike, emplacement is empty");
 		}
-		Integer tmpBike = bike;
+		Bike tmpBike = bike;
 		bike = null;
 		return tmpBike;
 	}
@@ -49,8 +47,7 @@ public class Emplacement {
 		return false;
 	}
 
-	//public void addBike(Bike bike) {
-	public void addBike(Integer bike) {
+	public void addBike(Bike bike) {
 		if (!isEmpty()) {
 			throw new RuntimeException("Couldn't add bike, emplacement is not empty");
 		}
