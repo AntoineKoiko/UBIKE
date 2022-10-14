@@ -1,6 +1,13 @@
 package ca.ulaval.glo4003.sulvlo.term;
 
 
+import java.io.InputStream;
+import java.util.Arrays;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.locator.domain.annotation.InjectionFactory;
@@ -8,12 +15,6 @@ import ca.ulaval.glo4003.term.domain.Term;
 import ca.ulaval.glo4003.term.domain.TermCode;
 import ca.ulaval.glo4003.term.domain.TermFactory;
 import ca.ulaval.glo4003.term.infra.TermDto;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
-import java.io.InputStream;
-import java.util.Arrays;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 @InjectionFactory
 public class TermRepositoryInjectionFactory {
