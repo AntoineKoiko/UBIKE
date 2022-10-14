@@ -17,13 +17,15 @@ public class Station {
 
 	private final Integer capacity;
 
-	private final Boolean withCharge = true;
+	private Boolean withCharge;
 
-	public Station(String location, String name, Integer capacity, Map<Integer, Emplacement> emplacementMap) {
+	public Station(String location, String name, Integer capacity, Map<Integer, Emplacement> emplacementMap,
+	               Boolean withCharge) {
 		this.location = location;
 		this.name = name;
 		this.capacity = capacity;
 		this.emplacementMap = emplacementMap;
+		this.withCharge = withCharge;
 	}
 
 	public String getLocation() {
@@ -36,7 +38,7 @@ public class Station {
 
 	public Integer findAvailableEmplacement() {
 		for (int i = 1; i <= capacity; i++) {
-			if (emplacementMap.get(i).isEmpty()) {
+			if (!emplacementMap.get(i).hasBike()) {
 				return i;
 			}
 		}
@@ -44,26 +46,26 @@ public class Station {
 	}
 
 	public void leaseBike(Integer emplacementNumber, User user) {
-		if (!emplacementMap.containsKey(emplacementNumber)) {
-			throw new InvalidParameterException("Invalid emplacement number");
-		}
-		Emplacement emplacement = emplacementMap.get(emplacementNumber);
-		if (emplacement.isEmpty()) {
-			throw new InvalidParameterException("Couldn't lease, emplacement is empty");
-		}
+		Emplacement emplacement = validateEmplacement(emplacementNumber, false);
 		Bike bike = emplacement.removeBike();
 		Lease lease = new Lease(LocalDateTime.now(), user);
 		bike.lease(lease);
 	}
 
-	public void deposeBike(Integer emplacementNumber, User user, Bike bike) {
+	private Emplacement validateEmplacement(Integer emplacementNumber, boolean isAvailable) {
 		if (!emplacementMap.containsKey(emplacementNumber)) {
 			throw new InvalidParameterException("Invalid emplacement number");
 		}
 		Emplacement emplacement = emplacementMap.get(emplacementNumber);
-		if (!emplacement.isEmpty()) {
-			throw new InvalidParameterException("Couldn't depose, emplacement is not empty");
+		if (emplacement.hasBike() == isAvailable) {
+			throw new InvalidParameterException(
+					String.format("Emplacement not valid: is %s empty", isAvailable ? "not" : ""));
 		}
+		return emplacement;
+	}
+
+	public void depotBike(Integer emplacementNumber, User user, Bike bike) {
+		Emplacement emplacement = validateEmplacement(emplacementNumber, true);
 		emplacement.addBike(bike);
 		Depot depot = new Depot(LocalDateTime.now(), user, withCharge);
 		bike.deposit(depot);

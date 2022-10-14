@@ -7,16 +7,21 @@ import org.apache.commons.lang.builder.HashCodeBuilder;
 public class Emplacement {
 
 	private Bike bike;
-	private Integer number;
+	private Integer stationPosition;
 
-	public Emplacement(Integer number, Bike bike) {
-		this.number = number;
+	public Emplacement(Integer stationPosition, Bike bike) {
+		this.stationPosition = stationPosition;
 		this.bike = bike;
+	}
+
+	public Emplacement(Integer number) {
+		this.stationPosition = number;
+		this.bike = null;
 	}
 
 	@Override
 	public int hashCode() {
-		return new HashCodeBuilder(17, 37).append(number).toHashCode();
+		return new HashCodeBuilder(17, 37).append(stationPosition).toHashCode();
 	}
 
 	@Override
@@ -28,11 +33,11 @@ public class Emplacement {
 			return false;
 		}
 		final Emplacement emplacement = (Emplacement) o;
-		return new EqualsBuilder().append(number, emplacement.number).isEquals();
+		return new EqualsBuilder().append(stationPosition, emplacement.stationPosition).isEquals();
 	}
 
 	public Bike removeBike() {
-		if (isEmpty()) {
+		if (!hasBike()) {
 			throw new RuntimeException("Couldn't remove bike, emplacement is empty");
 		}
 		Bike tmpBike = bike;
@@ -40,15 +45,15 @@ public class Emplacement {
 		return tmpBike;
 	}
 
-	public boolean isEmpty() {
+	public boolean hasBike() {
 		if (bike == null) {
-			return true;
+			return false;
 		}
-		return false;
+		return true;
 	}
 
 	public void addBike(Bike bike) {
-		if (!isEmpty()) {
+		if (hasBike()) {
 			throw new RuntimeException("Couldn't add bike, emplacement is not empty");
 		}
 		this.bike = bike;
