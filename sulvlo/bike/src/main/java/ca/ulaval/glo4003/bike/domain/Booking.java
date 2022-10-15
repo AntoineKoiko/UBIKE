@@ -12,6 +12,17 @@ public class Booking {
 	private String stationNumber;
 	private String userId;
 	private String activationCode;
+	
+	/**
+	 * @param stationNumber
+	 * @param userId
+	 * @param activationCode
+	 */
+	public Booking(String stationNumber, String userId, String activationCode) {
+		this.stationNumber = stationNumber;
+		this.userId = userId;
+		this.activationCode = activationCode;
+	}
 	/**
 	 * @return the stationNumber
 	 */
