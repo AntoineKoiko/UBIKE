@@ -42,7 +42,7 @@ public class Station {
 
 	public void leaseBike(Integer bikeLocationNumber, User user) {
 		BikeLocation bikeLocation = getBikeLocationAt(bikeLocationNumber);
-		if (bikeLocation.isEmpty()) {
+		if (bikeLocation.hasBike()) {
 			throw new InvalidParameterException("Couldn't lease, bikeLocation is empty");
 		}
 		Bike bike = bikeLocation.removeBike();
@@ -61,7 +61,7 @@ public class Station {
 	//todo brancher au service
 	public void deposeBike(Integer emplacementNumber, User user, Bike bike) {
 		BikeLocation bikeLocation = getBikeLocationAt(emplacementNumber);
-		if (!bikeLocation.isEmpty()) {
+		if (!bikeLocation.hasBike()) {
 			throw new InvalidParameterException("Couldn't depose, bikeLocation is not empty");
 		}
 		bikeLocation.addBike(bike); //TODO faire un design pattern d'obersvatory

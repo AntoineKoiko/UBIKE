@@ -32,7 +32,7 @@ public class BikeLocation {
 	}
 
 	public Bike removeBike() {
-		if (isEmpty()) {
+		if (hasBike()) {
 			throw new RuntimeException("Couldn't remove bike, emplacement is empty");
 		}
 		Bike tmpBike = bike;
@@ -40,12 +40,12 @@ public class BikeLocation {
 		return tmpBike;
 	}
 
-	public boolean isEmpty() {
+	public boolean hasBike() {
 		return bike == null;
 	}
 
 	public void addBike(Bike bike) {
-		if (!isEmpty()) {
+		if (!hasBike()) {
 			throw new RuntimeException("Couldn't add bike, emplacement is not empty");
 		}
 		this.bike = bike;

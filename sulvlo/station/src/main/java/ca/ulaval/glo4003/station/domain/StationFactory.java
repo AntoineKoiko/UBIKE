@@ -1,6 +1,5 @@
 package ca.ulaval.glo4003.station.domain;
 
-import ca.ulaval.glo4003.bike.domain.bike.Bike;
 import ca.ulaval.glo4003.bike.domain.bike.BikeFactory;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
@@ -21,7 +20,7 @@ public class StationFactory {
 	}
 
 	public Station createStation(StationDto stationDto) {
-		Integer numberBike = Math.round(stationDto.getCapacity() * OCCUPANCY_BIKE_RATE);
+		int numberBike = Math.round(stationDto.getCapacity() * OCCUPANCY_BIKE_RATE);
 		Set<BikeLocation> bikeLocations = new LinkedHashSet<>();
 
 		for (Integer i = 1; i <= stationDto.getCapacity(); i++) {
