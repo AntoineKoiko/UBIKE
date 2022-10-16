@@ -41,7 +41,6 @@ public class UserRessource {
 	@Path("/login")
 	@Produces(MediaType.APPLICATION_JSON)
 	public Response loginUser(UserLoginRequest userLoginRequest) {
-
 		UserLoginDto userLoginDto = userAssembler.toDto(userLoginRequest);
 		String token = userService.loginUser(userLoginDto);
 		User user = userService.findUserByEmail(userLoginDto.getEmail());

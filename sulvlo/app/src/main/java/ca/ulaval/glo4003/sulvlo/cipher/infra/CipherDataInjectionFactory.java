@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.cipher.infra;
 
-import ca.ulaval.glo4003.cipher.domain.CipherEntity;
+import ca.ulaval.glo4003.core.domain.CipherEntity;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.locator.domain.annotation.InjectionFactory;
 import ca.ulaval.glo4003.user.domain.Idul;

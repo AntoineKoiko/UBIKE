@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.user.api.request;
 
-import ca.ulaval.glo4003.cipher.domain.annotation.CipherString;
+import ca.ulaval.glo4003.core.domain.annotation.CipherString;
 
 public class UserLoginRequest {
 	@CipherString
