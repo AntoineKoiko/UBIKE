@@ -21,6 +21,7 @@
         <module>term</module>
         <module>payment</module>
         <module>order</module>
+        <module>station</module>
     </modules>
 
     <artifactId>sulvlo</artifactId>
