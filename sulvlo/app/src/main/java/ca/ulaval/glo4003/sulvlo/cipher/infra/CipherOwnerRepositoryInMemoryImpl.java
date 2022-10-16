@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.cipher.infra;
 
-import ca.ulaval.glo4003.cipher.domain.CipherOwnerRepository;
+import ca.ulaval.glo4003.core.domain.CipherOwnerRepository;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.user.domain.Idul;
