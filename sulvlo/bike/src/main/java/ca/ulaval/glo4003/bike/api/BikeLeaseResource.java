@@ -1,5 +1,6 @@
 package ca.ulaval.glo4003.bike.api;
 
+import ca.ulaval.glo4003.bike.api.request.BikeLeaseRequest;
 import ca.ulaval.glo4003.bike.service.ActivationService;
 import ca.ulaval.glo4003.bike.service.dto.LeaseDto;
 import ca.ulaval.glo4003.jetty_resource_register.domain.Register;
@@ -25,12 +26,12 @@ public class BikeLeaseResource {
 	private final BikeAssembler bikeAssembler;
 
 	public BikeLeaseResource(@Autowired(uniqueName = "activationService") ActivationService activationService,
-			
-			@Autowired(uniqueName = "bikeAssembler") BikeAssembler bikeAssembler
+
+	                         @Autowired(uniqueName = "bikeAssembler") BikeAssembler bikeAssembler
 
 	) {
 		this.activationService = activationService;
-	
+
 		this.bikeAssembler = bikeAssembler;
 	}
 
@@ -43,14 +44,14 @@ public class BikeLeaseResource {
 		return Response.status(Response.Status.NO_CONTENT).build();
 	}
 
-	@POST	
+	@POST
 	@Produces(MediaType.APPLICATION_JSON)
-	public Response createBooking(BikeLeaseRequest request,@Context HttpHeaders httpheaders) {
+	public Response createBooking(BikeLeaseRequest bikeLeaseRequest, @Context HttpHeaders httpheaders) {
 		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
-		//To do :implement  the  service  that will return the bikelease
-		LeaseDto leaseDto =bikeAssembler.toDto(request);
-	
-		return Response.ok(leaseDto).build();
+		LeaseDto leaseDto = bikeAssembler.toDto(bikeLeaseRequest);
+		//TODO
+
+		return Response.ok().build();
 	}
 
 }
