@@ -16,18 +16,18 @@ import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
-@Path("/api/bike/lease")
+@Path("/api")
 @Register
 @Component(uniqueName = "bikeLeaseResource")
-public class BikeLeaseResource {
+public class BikeResource {
 	private static final String USER_ID_HEADER = "USER_ID";
 	private final ActivationService activationService;
 
 	private final BikeAssembler bikeAssembler;
 
-	public BikeLeaseResource(@Autowired(uniqueName = "activationService") ActivationService activationService,
+	public BikeResource(@Autowired(uniqueName = "activationService") ActivationService activationService,
 
-	                         @Autowired(uniqueName = "bikeAssembler") BikeAssembler bikeAssembler
+	                    @Autowired(uniqueName = "bikeAssembler") BikeAssembler bikeAssembler
 
 	) {
 		this.activationService = activationService;
@@ -36,7 +36,7 @@ public class BikeLeaseResource {
 	}
 
 	@GET
-	@Path("/authorize")
+	@Path("bikes:authorize")
 	@Produces(MediaType.APPLICATION_JSON)
 	public Response generateActivationCode(@Context HttpHeaders httpheaders) {
 		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
@@ -45,6 +45,7 @@ public class BikeLeaseResource {
 	}
 
 	@POST
+	@Path("bikes:lease")
 	@Produces(MediaType.APPLICATION_JSON)
 	public Response createBooking(BikeLeaseRequest bikeLeaseRequest, @Context HttpHeaders httpheaders) {
 		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
