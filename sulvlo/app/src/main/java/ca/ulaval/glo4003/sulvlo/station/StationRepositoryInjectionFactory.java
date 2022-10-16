@@ -23,9 +23,8 @@ public class StationRepositoryInjectionFactory {
 			@Autowired(uniqueName = "stationFactory") StationFactory stationFactory) {
 		try (InputStream in = Thread.currentThread().getContextClassLoader().getResourceAsStream("stations.json")) {
 			StationDto[] stationDto = mapper.readValue(in, StationDto[].class);
-			//TODO trouver une meilleur clé pour la map -> peux etre pas unique
 			return Arrays.stream(stationDto).map(stationFactory::createStation)
-					.collect(Collectors.toMap(Station::getLocation, station -> station));
+					.collect(Collectors.toMap(Station::getName, station -> station));
 		} catch (Exception e) {
 			throw new RuntimeException(e);
 		}

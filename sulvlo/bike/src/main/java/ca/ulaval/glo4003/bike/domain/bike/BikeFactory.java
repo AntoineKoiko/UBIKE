@@ -18,4 +18,12 @@ public class BikeFactory {
 
 		return new Bike(bikeBattery, depots, leases);
 	}
+
+	public Bike createBike(Integer initialChargePercent) {
+		BikeBattery bikeBattery = new BikeBattery(initialChargePercent);
+		ArrayList<Depot> depots = new ArrayList<>();
+		ArrayList<Lease> leases = new ArrayList<>();
+
+		return new Bike(bikeBattery, depots, leases);
+	}
 }
