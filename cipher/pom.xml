@@ -12,7 +12,6 @@
     <modules>
         <module>cipher_api</module>
         <module>core</module>
-        <module>cipher_memory</module>
     </modules>
     <artifactId>cipher</artifactId>
 

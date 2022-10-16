@@ -12,7 +12,6 @@
         <module>sulvlo</module>
         <module>exception</module>
         <module>cipher</module>
-        <module>memory_infra</module>
     </modules>
     <packaging>pom</packaging>
 
