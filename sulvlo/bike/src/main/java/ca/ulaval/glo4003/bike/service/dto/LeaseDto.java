@@ -1,26 +1,28 @@
 /**
  * 
  */
-package ca.ulaval.glo4003.bike.domain;
+package ca.ulaval.glo4003.bike.service.dto;
 
 /**
  * @author Faustin
  *
  */
-public class Booking {
+public class LeaseDto {
+	
+	//Enlver le userId=> variable  a considerer :locationNumber,activation code
 	
 	private String stationNumber;
-	private String userId;
-	private String activationCode;
+	private String locationNumber;
+	private String activationCode;	
 	
 	/**
 	 * @param stationNumber
-	 * @param userId
+	 * @param locationNumber
 	 * @param activationCode
 	 */
-	public Booking(String stationNumber, String userId, String activationCode) {
+	public LeaseDto(String stationNumber, String locationNumber, String activationCode) {
 		this.stationNumber = stationNumber;
-		this.userId = userId;
+		this.locationNumber = locationNumber;
 		this.activationCode = activationCode;
 	}
 	/**
@@ -36,16 +38,16 @@ public class Booking {
 		this.stationNumber = stationNumber;
 	}
 	/**
-	 * @return the userId
+	 * @return the locationNumber
 	 */
-	public String getUserId() {
-		return userId;
+	public String getLocationNumber() {
+		return locationNumber;
 	}
 	/**
-	 * @param userId the userId to set
+	 * @param locationNumber the locationNumber to set
 	 */
-	public void setUserId(String userId) {
-		this.userId = userId;
+	public void setLocationNumber(String locationNumber) {
+		this.locationNumber = locationNumber;
 	}
 	/**
 	 * @return the activationCode
@@ -59,5 +61,5 @@ public class Booking {
 	public void setActivationCode(String activationCode) {
 		this.activationCode = activationCode;
 	}
-
+	
 }

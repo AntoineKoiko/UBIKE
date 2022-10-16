@@ -31,7 +31,6 @@ public class OrderRessource {
 		this.orderCreationService = orderCreationService;
 		this.orderAssembler = orderAssembler;
 	}
-
 	@POST
 	@Path("/create")
 	@Produces(MediaType.APPLICATION_JSON)
