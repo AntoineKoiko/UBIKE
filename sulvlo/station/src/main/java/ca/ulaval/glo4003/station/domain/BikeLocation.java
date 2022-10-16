@@ -4,12 +4,12 @@ import ca.ulaval.glo4003.bike.domain.bike.Bike;
 import org.apache.commons.lang.builder.EqualsBuilder;
 import org.apache.commons.lang.builder.HashCodeBuilder;
 
-public class Emplacement {
+public class BikeLocation {
 
+	private final Integer number;
 	private Bike bike;
-	private Integer number;
 
-	public Emplacement(Integer number, Bike bike) {
+	public BikeLocation(Integer number, Bike bike) {
 		this.number = number;
 		this.bike = bike;
 	}
@@ -27,8 +27,8 @@ public class Emplacement {
 		if (o == null || getClass() != o.getClass()) {
 			return false;
 		}
-		final Emplacement emplacement = (Emplacement) o;
-		return new EqualsBuilder().append(number, emplacement.number).isEquals();
+		final BikeLocation bikeLocation = (BikeLocation) o;
+		return new EqualsBuilder().append(number, bikeLocation.number).isEquals();
 	}
 
 	public Bike removeBike() {
@@ -41,10 +41,7 @@ public class Emplacement {
 	}
 
 	public boolean isEmpty() {
-		if (bike == null) {
-			return true;
-		}
-		return false;
+		return bike == null;
 	}
 
 	public void addBike(Bike bike) {
@@ -52,5 +49,9 @@ public class Emplacement {
 			throw new RuntimeException("Couldn't add bike, emplacement is not empty");
 		}
 		this.bike = bike;
+	}
+
+	public Integer getNumber() {
+		return number;
 	}
 }

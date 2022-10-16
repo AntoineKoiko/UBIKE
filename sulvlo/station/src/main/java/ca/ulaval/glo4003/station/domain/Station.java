@@ -8,22 +8,28 @@ import ca.ulaval.glo4003.user.domain.User;
 import java.security.InvalidParameterException;
 import java.time.LocalDateTime;
 import java.util.Map;
+import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 public class Station {
-	private final Map<Integer, Emplacement> emplacementMap;
+	private final Map<Integer, BikeLocation> bikeLocationsMap;
 
 	private final String location;
 	private final String name;
 
 	private final Integer capacity;
 
-	private final Boolean withCharge = true;
+	private final Boolean withCharge;
 
-	public Station(String location, String name, Integer capacity, Map<Integer, Emplacement> emplacementMap) {
+	public Station(String location, String name, Integer capacity, Set<BikeLocation> bikeLocations,
+	               boolean withCharge) {
 		this.location = location;
 		this.name = name;
 		this.capacity = capacity;
-		this.emplacementMap = emplacementMap;
+		this.bikeLocationsMap =
+				bikeLocations.stream().collect(Collectors.toMap(BikeLocation::getNumber, Function.identity()));
+		this.withCharge = withCharge;
 	}
 
 	public String getLocation() {
@@ -34,37 +40,31 @@ public class Station {
 		return name;
 	}
 
-	public Integer findAvailableEmplacement() {
-		for (int i = 1; i <= capacity; i++) {
-			if (emplacementMap.get(i).isEmpty()) {
-				return i;
-			}
+	public void leaseBike(Integer bikeLocationNumber, User user) {
+		BikeLocation bikeLocation = getBikeLocationAt(bikeLocationNumber);
+		if (bikeLocation.isEmpty()) {
+			throw new InvalidParameterException("Couldn't lease, bikeLocation is empty");
 		}
-		return -1;
-	}
-
-	public void leaseBike(Integer emplacementNumber, User user) {
-		if (!emplacementMap.containsKey(emplacementNumber)) {
-			throw new InvalidParameterException("Invalid emplacement number");
-		}
-		Emplacement emplacement = emplacementMap.get(emplacementNumber);
-		if (emplacement.isEmpty()) {
-			throw new InvalidParameterException("Couldn't lease, emplacement is empty");
-		}
-		Bike bike = emplacement.removeBike();
+		Bike bike = bikeLocation.removeBike();
 		Lease lease = new Lease(LocalDateTime.now(), user);
 		bike.lease(lease);
 	}
 
+	//todo brancher au service
+	private BikeLocation getBikeLocationAt(Integer bikeLocationNumber) {
+		if (!bikeLocationsMap.containsKey(bikeLocationNumber)) {
+			throw new InvalidParameterException("Invalid bikeLocation number");
+		}
+		return bikeLocationsMap.get(bikeLocationNumber);
+	}
+
+	//todo brancher au service
 	public void deposeBike(Integer emplacementNumber, User user, Bike bike) {
-		if (!emplacementMap.containsKey(emplacementNumber)) {
-			throw new InvalidParameterException("Invalid emplacement number");
+		BikeLocation bikeLocation = getBikeLocationAt(emplacementNumber);
+		if (!bikeLocation.isEmpty()) {
+			throw new InvalidParameterException("Couldn't depose, bikeLocation is not empty");
 		}
-		Emplacement emplacement = emplacementMap.get(emplacementNumber);
-		if (!emplacement.isEmpty()) {
-			throw new InvalidParameterException("Couldn't depose, emplacement is not empty");
-		}
-		emplacement.addBike(bike);
+		bikeLocation.addBike(bike); //TODO faire un design pattern d'obersvatory
 		Depot depot = new Depot(LocalDateTime.now(), user, withCharge);
 		bike.deposit(depot);
 	}

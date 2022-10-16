@@ -9,9 +9,10 @@ import java.util.ArrayList;
 
 @Component(uniqueName = "bikeFactory")
 public class BikeFactory {
+	private static final float INITIAL_CHARGE_PERCENT = 80;
 
-	public Bike createBike(Integer initialChargePercent) {
-		BikeBattery bikeBattery = new BikeBattery(initialChargePercent);
+	public Bike createBike() {
+		BikeBattery bikeBattery = new BikeBattery(INITIAL_CHARGE_PERCENT);
 		ArrayList<Depot> depots = new ArrayList<>();
 		ArrayList<Lease> leases = new ArrayList<>();
 
