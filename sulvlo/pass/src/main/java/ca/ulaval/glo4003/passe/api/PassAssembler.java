@@ -1,9 +1,6 @@
 package ca.ulaval.glo4003.passe.api;
 
 
-import java.util.ArrayList;
-import java.util.List;
-
 import ca.ulaval.glo4003.common.domain.util.FieldValidationUtil;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
@@ -19,6 +16,9 @@ import ca.ulaval.glo4003.term.domain.Term;
 import ca.ulaval.glo4003.term.domain.TermCode;
 import ca.ulaval.glo4003.term.service.TermService;
 import ca.ulaval.glo4003.user.domain.Idul;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Component(uniqueName = "passAssembler")
 public class PassAssembler extends BuyableItemAssembler<PassCreationRequest> {
