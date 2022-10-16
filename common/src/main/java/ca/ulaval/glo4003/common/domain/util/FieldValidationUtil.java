@@ -63,4 +63,10 @@ public class FieldValidationUtil {
 						String.format("field '%s' value is not supported. Update your request with '%s'", fieldName,
 								StringUtils.join(enumValues, ","))));
 	}
+
+	public static Integer validateNotNullInteger(Integer value, String fieldName) {
+		return Optional.ofNullable(value).orElseThrow(
+				() -> new InvalidParameterException(
+						String.format("field '%s' is empty or null. Update your request.", fieldName)));
+	}
 }
