@@ -1,7 +1,5 @@
 package ca.ulaval.glo4003.bike.api.response;
 
-import ca.ulaval.glo4003.order.api.response.NewOrderResponse;
-
 public class NewBookingResponse {	
 	
 	
