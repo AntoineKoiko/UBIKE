@@ -14,16 +14,27 @@ public class BikeBattery {
 	public double computeCharge(List<UserBikeInteraction> userBikeInteractions) {
 		double computedCharge = initialCharge;
 		for (UserBikeInteraction interaction : userBikeInteractions) {
-			computedCharge = computedCharge - computeDischarge(interaction) + computeCharge(interaction);
+			computedCharge = computedCharge - computeMaximumDischarge(interaction, computedCharge) +
+					computeMaximumCharge(interaction, computedCharge);
 		}
 		return computedCharge;
 	}
 
-	private double computeDischarge(UserBikeInteraction interaction) {
-		return interaction.computeDischargeTimeMinutes() * 0.5;
+	private double computeMaximumDischarge(UserBikeInteraction interaction, double computedCharge) {
+		double discharge = interaction.computeDischargeTimeMinutes() * 0.5;
+		if (computedCharge - discharge <= 0) {
+			return computedCharge;
+		} else {
+			return discharge;
+		}
 	}
 
-	private double computeCharge(UserBikeInteraction interaction) {
-		return interaction.computeChargeTimeMinutes() * 0.2;
+	private double computeMaximumCharge(UserBikeInteraction interaction, double computedCharge) {
+		double charge = interaction.computeChargeTimeMinutes() * 0.2;
+		if (charge + computedCharge >= 100) {
+			return 100 - computedCharge;
+		} else {
+			return charge;
+		}
 	}
 }
