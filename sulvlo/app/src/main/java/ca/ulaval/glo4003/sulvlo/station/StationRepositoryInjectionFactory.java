@@ -3,9 +3,9 @@ package ca.ulaval.glo4003.sulvlo.station;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.locator.domain.annotation.InjectionFactory;
-import ca.ulaval.glo4003.station.domain.Station;
-import ca.ulaval.glo4003.station.domain.StationFactory;
-import ca.ulaval.glo4003.station.service.dto.StationDto;
+import ca.ulaval.glo4003.bike.domain.station.Station;
+import ca.ulaval.glo4003.bike.domain.station.StationFactory;
+import ca.ulaval.glo4003.bike.service.dto.StationDto;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.InputStream;

@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.station.domain;
+package ca.ulaval.glo4003.bike.domain.station;
 
 import ca.ulaval.glo4003.bike.domain.bike.Bike;
 import org.apache.commons.lang.builder.EqualsBuilder;

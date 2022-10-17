@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.bike.domain.activation;
+package ca.ulaval.glo4003.bike.domain.bike.activation;
 
 import ca.ulaval.glo4003.token.domain.Token;
 import ca.ulaval.glo4003.user.domain.User;

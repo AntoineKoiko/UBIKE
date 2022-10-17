@@ -1,9 +1,9 @@
-package ca.ulaval.glo4003.station.domain;
+package ca.ulaval.glo4003.bike.domain.station;
 
 import ca.ulaval.glo4003.bike.domain.bike.BikeFactory;
+import ca.ulaval.glo4003.bike.service.dto.StationDto;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
-import ca.ulaval.glo4003.station.service.dto.StationDto;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -12,7 +12,7 @@ import java.util.Set;
 public class StationFactory {
 
 	private static final boolean WITH_CHARGE = true;
-	private static final Float OCCUPANCY_BIKE_RATE = 0.8f;
+	private static final double OCCUPANCY_BIKE_RATE = 0.8;
 	private final BikeFactory bikeFactory;
 
 	public StationFactory(@Autowired(uniqueName = "bikeFactory") BikeFactory bikeFactory) {
@@ -20,7 +20,7 @@ public class StationFactory {
 	}
 
 	public Station createBikePopulatedStation(StationDto stationDto) {
-		int numberBike = Math.round(stationDto.capacity() * OCCUPANCY_BIKE_RATE);
+		long numberBike = Math.round(stationDto.capacity() * OCCUPANCY_BIKE_RATE);
 		Set<BikeLocation> bikeLocations = new LinkedHashSet<>();
 
 		for (Integer i = 1; i <= stationDto.capacity(); i++) {

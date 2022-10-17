@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.bike.domain.bike;
 
-import ca.ulaval.glo4003.bike.domain.battery.BikeBattery;
+import ca.ulaval.glo4003.bike.domain.bike.battery.BikeBattery;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 
 import java.util.ArrayList;

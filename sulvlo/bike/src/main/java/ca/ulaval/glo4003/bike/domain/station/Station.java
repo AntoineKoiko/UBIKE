@@ -1,12 +1,8 @@
-package ca.ulaval.glo4003.station.domain;
+package ca.ulaval.glo4003.bike.domain.station;
 
 import ca.ulaval.glo4003.bike.domain.bike.Bike;
-import ca.ulaval.glo4003.bike.domain.interaction.Depot;
-import ca.ulaval.glo4003.bike.domain.interaction.Lease;
-import ca.ulaval.glo4003.user.domain.User;
 
 import java.security.InvalidParameterException;
-import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
@@ -40,14 +36,12 @@ public class Station {
 		return name;
 	}
 
-	public Bike leaseBike(Integer bikeLocationNumber, User user) {
+	public Bike removeBike(Integer bikeLocationNumber) {
 		BikeLocation bikeLocation = getBikeLocationAt(bikeLocationNumber);
 		if (bikeLocation.hasBike()) {
 			throw new InvalidParameterException("Couldn't lease, bikeLocation is empty");
 		}
-		Lease lease = new Lease(LocalDateTime.now(), user);
 		Bike bike = bikeLocation.getBike();
-		bike.lease(lease);
 		bikeLocation.removeBike();
 		return bike;
 	}
@@ -59,13 +53,11 @@ public class Station {
 		return bikeLocationsMap.get(bikeLocationNumber);
 	}
 
-	public void deposeBike(Integer emplacementNumber, User user, Bike bike) {
+	public void addBike(Integer emplacementNumber, Bike bike) {
 		BikeLocation bikeLocation = getBikeLocationAt(emplacementNumber);
 		if (!bikeLocation.hasBike()) {
 			throw new InvalidParameterException("Couldn't depose, bikeLocation is not empty");
 		}
-		Depot depot = new Depot(LocalDateTime.now(), user, withCharge);
-		bike.deposit(depot); //TODO deplacer dans le service de leaseBike
 		bikeLocation.addBike(bike);
 	}
 }
