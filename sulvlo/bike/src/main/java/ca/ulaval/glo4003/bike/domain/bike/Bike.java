@@ -12,7 +12,7 @@ import java.util.UUID;
 
 public class Bike {
 
-	private static final Integer MINIMAL_LEASE_CHARGE = 20;
+	private static final double MINIMAL_LEASE_CHARGE = 0.2;
 
 	private final List<UserBikeInteraction> userBikeInteractions;
 	private final BikeBattery bikeBattery;
