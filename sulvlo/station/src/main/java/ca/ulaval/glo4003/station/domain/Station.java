@@ -1,8 +1,8 @@
 package ca.ulaval.glo4003.station.domain;
 
 import ca.ulaval.glo4003.bike.domain.bike.Bike;
-import ca.ulaval.glo4003.bike.domain.depot.Depot;
-import ca.ulaval.glo4003.bike.domain.lease.Lease;
+import ca.ulaval.glo4003.bike.domain.interaction.Depot;
+import ca.ulaval.glo4003.bike.domain.interaction.Lease;
 import ca.ulaval.glo4003.user.domain.User;
 
 import java.security.InvalidParameterException;
@@ -40,17 +40,18 @@ public class Station {
 		return name;
 	}
 
-	public void leaseBike(Integer bikeLocationNumber, User user) {
+	public Bike leaseBike(Integer bikeLocationNumber, User user) {
 		BikeLocation bikeLocation = getBikeLocationAt(bikeLocationNumber);
 		if (bikeLocation.hasBike()) {
 			throw new InvalidParameterException("Couldn't lease, bikeLocation is empty");
 		}
-		Bike bike = bikeLocation.removeBike();
 		Lease lease = new Lease(LocalDateTime.now(), user);
+		Bike bike = bikeLocation.getBike();
 		bike.lease(lease);
+		bikeLocation.removeBike();
+		return bike;
 	}
 
-	//todo brancher au service
 	private BikeLocation getBikeLocationAt(Integer bikeLocationNumber) {
 		if (!bikeLocationsMap.containsKey(bikeLocationNumber)) {
 			throw new InvalidParameterException("Invalid bikeLocation number");
@@ -58,14 +59,13 @@ public class Station {
 		return bikeLocationsMap.get(bikeLocationNumber);
 	}
 
-	//todo brancher au service
 	public void deposeBike(Integer emplacementNumber, User user, Bike bike) {
 		BikeLocation bikeLocation = getBikeLocationAt(emplacementNumber);
 		if (!bikeLocation.hasBike()) {
 			throw new InvalidParameterException("Couldn't depose, bikeLocation is not empty");
 		}
-		bikeLocation.addBike(bike); //TODO faire un design pattern d'obersvatory
 		Depot depot = new Depot(LocalDateTime.now(), user, withCharge);
-		bike.deposit(depot);
+		bike.deposit(depot); //TODO deplacer dans le service de leaseBike
+		bikeLocation.addBike(bike);
 	}
 }

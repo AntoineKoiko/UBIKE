@@ -14,6 +14,15 @@ public class BikeLocation {
 		this.bike = bike;
 	}
 
+	public BikeLocation(Integer number) {
+		this.number = number;
+		this.bike = null;
+	}
+
+	public Bike getBike() {
+		return bike;
+	}
+
 	@Override
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37).append(number).toHashCode();
@@ -31,13 +40,11 @@ public class BikeLocation {
 		return new EqualsBuilder().append(number, bikeLocation.number).isEquals();
 	}
 
-	public Bike removeBike() {
+	public void removeBike() {
 		if (hasBike()) {
 			throw new RuntimeException("Couldn't remove bike, emplacement is empty");
 		}
-		Bike tmpBike = bike;
 		bike = null;
-		return tmpBike;
 	}
 
 	public boolean hasBike() {

@@ -5,7 +5,7 @@ import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.locator.domain.annotation.InjectionFactory;
 import ca.ulaval.glo4003.station.domain.Station;
 import ca.ulaval.glo4003.station.domain.StationFactory;
-import ca.ulaval.glo4003.station.service.StationDto;
+import ca.ulaval.glo4003.station.service.dto.StationDto;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.InputStream;
@@ -23,7 +23,7 @@ public class StationRepositoryInjectionFactory {
 			@Autowired(uniqueName = "stationFactory") StationFactory stationFactory) {
 		try (InputStream in = Thread.currentThread().getContextClassLoader().getResourceAsStream("stations.json")) {
 			StationDto[] stationDto = mapper.readValue(in, StationDto[].class);
-			return Arrays.stream(stationDto).map(stationFactory::createStation)
+			return Arrays.stream(stationDto).map(stationFactory::createBikePopulatedStation)
 					.collect(Collectors.toMap(Station::getName, station -> station));
 		} catch (Exception e) {
 			throw new RuntimeException(e);
