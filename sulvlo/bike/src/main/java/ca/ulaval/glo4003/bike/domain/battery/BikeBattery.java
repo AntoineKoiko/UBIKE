@@ -31,8 +31,8 @@ public class BikeBattery {
 
 	private double computeMaximumCharge(UserBikeInteraction interaction, double computedCharge) {
 		double charge = interaction.computeChargeTimeMinutes() * 0.2;
-		if (charge + computedCharge >= 1) {
-			return 1 - computedCharge;
+		if (charge + computedCharge >= 100) {
+			return 100 - computedCharge;
 		} else {
 			return charge;
 		}
