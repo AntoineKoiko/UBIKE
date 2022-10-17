@@ -14,8 +14,8 @@ public class BikeBattery {
 	public double computeCharge(List<UserBikeInteraction> userBikeInteractions) {
 		double computedCharge = initialChargePercent;
 		for (UserBikeInteraction interaction : userBikeInteractions) {
-			computedCharge = computedCharge - computeMaximumDischarge(interaction, computedCharge) +
-					computeMaximumCharge(interaction, computedCharge);
+			computedCharge = computedCharge - computeMaximumDischarge(interaction, computedCharge);
+			computedCharge = computedCharge + computeMaximumCharge(interaction, computedCharge);
 		}
 		return computedCharge;
 	}
