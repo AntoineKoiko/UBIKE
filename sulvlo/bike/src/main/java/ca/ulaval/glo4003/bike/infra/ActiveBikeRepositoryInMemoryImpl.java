@@ -1,18 +1,18 @@
 package ca.ulaval.glo4003.bike.infra;
 
+import ca.ulaval.glo4003.bike.domain.bike.ActiveBikeRepository;
 import ca.ulaval.glo4003.bike.domain.bike.Bike;
-import ca.ulaval.glo4003.bike.domain.bike.BikeRepository;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 
 import java.util.List;
 
-@Component(uniqueName = "bikeRepository")
-public class BikeRepositoryInMemoryImpl implements BikeRepository {
+@Component(uniqueName = "activeBikeRepository")
+public class ActiveBikeRepositoryInMemoryImpl implements ActiveBikeRepository {
 
 	private final List<Bike> bikes;
 
-	public BikeRepositoryInMemoryImpl(@Autowired(uniqueName = "bikes") List<Bike> bikes) {
+	public ActiveBikeRepositoryInMemoryImpl(@Autowired(uniqueName = "bikes") List<Bike> bikes) {
 		this.bikes = bikes;
 	}
 

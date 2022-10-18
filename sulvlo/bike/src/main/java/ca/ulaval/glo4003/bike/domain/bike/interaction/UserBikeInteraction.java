@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.bike.domain.interaction;
+package ca.ulaval.glo4003.bike.domain.bike.interaction;
 
 import ca.ulaval.glo4003.user.domain.User;
 

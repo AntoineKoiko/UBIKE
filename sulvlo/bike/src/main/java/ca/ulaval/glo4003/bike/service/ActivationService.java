@@ -1,7 +1,7 @@
 package ca.ulaval.glo4003.bike.service;
 
-import ca.ulaval.glo4003.bike.domain.activation.Activation;
-import ca.ulaval.glo4003.bike.domain.activation.ActivationFactory;
+import ca.ulaval.glo4003.bike.domain.bike.activation.Activation;
+import ca.ulaval.glo4003.bike.domain.bike.activation.ActivationFactory;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.passe.service.PassService;

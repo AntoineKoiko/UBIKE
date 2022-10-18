@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.bike.infra;
 
-import ca.ulaval.glo4003.bike.domain.activation.Activation;
+import ca.ulaval.glo4003.bike.domain.bike.activation.Activation;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.token.domain.TokenRepository;

@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.bike.service;
 
-import ca.ulaval.glo4003.bike.domain.activation.Activation;
+import ca.ulaval.glo4003.bike.domain.bike.activation.Activation;
 import ca.ulaval.glo4003.distribution.domain.DistributorComposite;
 import ca.ulaval.glo4003.docgen.domain.Document;
 import ca.ulaval.glo4003.docgen.service.ActivationNotificationGenerationService;
