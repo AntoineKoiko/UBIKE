@@ -9,14 +9,14 @@ import java.util.Map;
 
 @Component(uniqueName = "stationRepository")
 public class StationRepositoryInMemoryImpl implements StationRepository {
-	private final Map<String, Station> stations;
+	private final Map<String, Station> stationsByName;
 
-	public StationRepositoryInMemoryImpl(@Autowired(uniqueName = "stations") Map<String, Station> stations) {
-		this.stations = stations;
+	public StationRepositoryInMemoryImpl(@Autowired(uniqueName = "stations") Map<String, Station> stationsByName) {
+		this.stationsByName = stationsByName;
 	}
 
 	@Override
-	public Station findStationByLocation(String location) {
-		return stations.get(location);
+	public Station findStationByName(String location) {
+		return stationsByName.get(location);
 	}
 }

@@ -20,4 +20,9 @@ public class BikeRepositoryInMemoryImpl implements BikeRepository {
 	public void save(Bike bike) {
 		bikes.add(bike);
 	}
+
+	@Override
+	public boolean contains(Bike bike) {
+		return bikes.contains(bike);
+	}
 }

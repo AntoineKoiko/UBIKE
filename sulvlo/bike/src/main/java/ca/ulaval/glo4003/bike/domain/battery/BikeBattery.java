@@ -1,18 +1,40 @@
 package ca.ulaval.glo4003.bike.domain.battery;
 
-public class BikeBattery extends Battery {
+import ca.ulaval.glo4003.bike.domain.interaction.UserBikeInteraction;
 
-	public BikeBattery(float startBatteryLvl) {
-		super(startBatteryLvl);
+import java.util.List;
+
+public class BikeBattery {
+	private final double initialChargePercent;
+
+	public BikeBattery(double initialChargePercent) {
+		this.initialChargePercent = initialChargePercent;
 	}
 
-	@Override
-	protected float computePercentBatteryUsed(long time) {
-		return (float) ((float) time * 0.5);
+	public double computeCharge(List<UserBikeInteraction> userBikeInteractions) {
+		double computedCharge = initialChargePercent;
+		for (UserBikeInteraction interaction : userBikeInteractions) {
+			computedCharge = computedCharge - computeMaximumDischarge(interaction, computedCharge);
+			computedCharge = computedCharge + computeMaximumCharge(interaction, computedCharge);
+		}
+		return computedCharge;
 	}
 
-	@Override
-	protected float computePercentBatteryGain(long time) {
-		return (float) ((float) time * 0.2);
+	private double computeMaximumDischarge(UserBikeInteraction interaction, double computedCharge) {
+		double discharge = (interaction.computeDischargeTimeMinutes() * 0.5) / 100;
+		if (computedCharge - discharge <= 0) {
+			return computedCharge;
+		} else {
+			return discharge;
+		}
+	}
+
+	private double computeMaximumCharge(UserBikeInteraction interaction, double computedCharge) {
+		double charge = (interaction.computeChargeTimeMinutes() * 0.2) / 100;
+		if (charge + computedCharge >= 1) {
+			return 1 - computedCharge;
+		} else {
+			return charge;
+		}
 	}
 }
