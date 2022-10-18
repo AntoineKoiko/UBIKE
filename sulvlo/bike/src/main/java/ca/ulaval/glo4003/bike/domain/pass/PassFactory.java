@@ -1,10 +1,10 @@
-package ca.ulaval.glo4003.passe.domain;
+package ca.ulaval.glo4003.bike.domain.pass;
 
+import ca.ulaval.glo4003.bike.service.dto.PassDto;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.order.domain.BuyableItem;
 import ca.ulaval.glo4003.order.domain.BuyableItemFactory;
 import ca.ulaval.glo4003.order.domain.Dollar;
-import ca.ulaval.glo4003.passe.service.PassDto;
 import ca.ulaval.glo4003.user.domain.User;
 
 import java.security.InvalidParameterException;

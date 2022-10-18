@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.passe.api.request;
+package ca.ulaval.glo4003.bike.api.request;
 
 import ca.ulaval.glo4003.order.api.request.BuyableItemRequest;
 import com.fasterxml.jackson.annotation.JsonTypeName;

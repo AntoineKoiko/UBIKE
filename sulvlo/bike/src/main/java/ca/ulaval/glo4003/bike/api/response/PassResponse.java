@@ -1,12 +1,12 @@
-package ca.ulaval.glo4003.passe.api.response;
+package ca.ulaval.glo4003.bike.api.response;
 
 public class PassResponse {
 
 	private Integer minutesDuration;
 
-	private String Frequency;
+	private String frequency;
 
-	private String BillingType;
+	private String billingType;
 
 	private Boolean canBeUsed;
 	private Float unpaidAmount;
@@ -63,18 +63,18 @@ public class PassResponse {
 	}
 
 	public String getFrequency() {
-		return Frequency;
+		return frequency;
 	}
 
 	public void setFrequency(String frequency) {
-		Frequency = frequency;
+		this.frequency = frequency;
 	}
 
 	public String getBillingType() {
-		return BillingType;
+		return billingType;
 	}
 
 	public void setBillingType(String billingType) {
-		BillingType = billingType;
+		this.billingType = billingType;
 	}
 }

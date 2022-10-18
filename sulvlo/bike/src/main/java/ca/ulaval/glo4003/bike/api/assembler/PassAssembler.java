@@ -1,17 +1,17 @@
-package ca.ulaval.glo4003.passe.api;
+package ca.ulaval.glo4003.bike.api.assembler;
 
 
+import ca.ulaval.glo4003.bike.api.request.PassCreationRequest;
+import ca.ulaval.glo4003.bike.api.response.PassResponse;
+import ca.ulaval.glo4003.bike.domain.pass.Frequency;
+import ca.ulaval.glo4003.bike.domain.pass.Pass;
+import ca.ulaval.glo4003.bike.service.dto.PassDto;
 import ca.ulaval.glo4003.common.domain.util.FieldValidationUtil;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.order.api.BuyableItemAssembler;
 import ca.ulaval.glo4003.order.domain.BillingType;
 import ca.ulaval.glo4003.order.service.dto.BuyableItemDto;
-import ca.ulaval.glo4003.passe.api.request.PassCreationRequest;
-import ca.ulaval.glo4003.passe.api.response.PassResponse;
-import ca.ulaval.glo4003.passe.domain.Frequency;
-import ca.ulaval.glo4003.passe.domain.Pass;
-import ca.ulaval.glo4003.passe.service.PassDto;
 import ca.ulaval.glo4003.term.domain.Term;
 import ca.ulaval.glo4003.term.domain.TermCode;
 import ca.ulaval.glo4003.term.service.TermService;
@@ -45,7 +45,7 @@ public class PassAssembler extends BuyableItemAssembler<PassCreationRequest> {
 						billingType));
 	}
 
-	List<PassResponse> toResponse(List<Pass> passList) {
+	public List<PassResponse> toResponse(List<Pass> passList) {
 		List<PassResponse> passResponseList = new ArrayList<>();
 
 		for (Pass p : passList) {

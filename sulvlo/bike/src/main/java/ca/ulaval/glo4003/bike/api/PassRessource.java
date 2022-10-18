@@ -1,10 +1,11 @@
-package ca.ulaval.glo4003.passe.api;
+package ca.ulaval.glo4003.bike.api;
 
+import ca.ulaval.glo4003.bike.api.assembler.PassAssembler;
+import ca.ulaval.glo4003.bike.domain.pass.Pass;
 import ca.ulaval.glo4003.jetty_resource_register.domain.Register;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.order.service.BuyableItemService;
-import ca.ulaval.glo4003.passe.domain.Pass;
 import ca.ulaval.glo4003.user.domain.Idul;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -35,7 +36,7 @@ public class PassRessource {
 	public Response getUserPasses(@Context HttpHeaders httpheaders) {
 		String userID = httpheaders.getHeaderString("USER_ID");
 		List<Pass> passes = buyableItemService.fetchBuyableItemsForUser(new Idul(userID), Pass.class);
-		
+
 		return Response.ok(passAssembler.toResponse(passes)).build();
 	}
 }

@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.passe.domain;
+package ca.ulaval.glo4003.bike.domain.pass;
 
 
 import ca.ulaval.glo4003.order.domain.BillingType;
@@ -54,5 +54,10 @@ public class Pass extends BuyableItem {
 	@Override
 	public boolean canBeUsed() {
 		return unPaidAmount.isZero() && term.isActive();
+	}
+
+	public void useMinutes(long minutes) {
+		//todo faire une logique pour garder la passe valide malgré des frais SAUF a la fin du mois. Aujouter un BillingType de Month. Possiblement impl une stragegy pour la canBeUsed() OU avoir une
+		//classe par BillingType
 	}
 }

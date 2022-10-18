@@ -1,8 +1,8 @@
-package ca.ulaval.glo4003.passe.service;
+package ca.ulaval.glo4003.bike.service.dto;
 
+import ca.ulaval.glo4003.bike.domain.pass.Frequency;
 import ca.ulaval.glo4003.order.domain.BillingType;
 import ca.ulaval.glo4003.order.service.dto.BuyableItemDto;
-import ca.ulaval.glo4003.passe.domain.Frequency;
 import ca.ulaval.glo4003.term.domain.Term;
 import ca.ulaval.glo4003.user.domain.Idul;
 
