@@ -55,9 +55,8 @@ public class BikeLeaseService {
 		toStation.addBike(returnDto.locationNumber(), returningBike);
 		returningBike.deposit(new Depot(LocalDateTime.now(), user, toStation.isWithCharge()));
 		Trip trip = tripService.findTrip(user);
-		trip.endNow();
-		passService.usePass(trip);
 		tripService.updateTrip(user, toStation);
+		passService.usePass(trip);
 		stationService.updateStation(toStation);
 		activeBikeRepository.remove(returningBike);
 	}

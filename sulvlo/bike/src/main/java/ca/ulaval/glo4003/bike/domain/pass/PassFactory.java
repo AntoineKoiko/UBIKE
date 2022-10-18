@@ -30,7 +30,7 @@ public class PassFactory extends BuyableItemFactory<PassDto> {
 	protected List<BuyableItem> createBuyableItems(User user, PassDto buyableItemDto) {
 		Invoice invoice =
 				Optional.ofNullable(VALID_MINUTES_DURATION.get(buyableItemDto.getMinutesDuration()))
-						.map(invoiceFactory::createNowInvoiceAt)
+						.map(invoiceFactory::createNowInvoice)
 						.orElseThrow(() -> new InvalidParameterException(
 								String.format("Minutes duration should be a value of this list: %s",
 										VALID_MINUTES_DURATION.keySet())));

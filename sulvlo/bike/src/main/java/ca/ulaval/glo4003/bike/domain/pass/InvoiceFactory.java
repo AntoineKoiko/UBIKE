@@ -10,14 +10,14 @@ import java.time.LocalDate;
 
 @Component(uniqueName = "invoiceFactory")
 public class InvoiceFactory {
-	public Invoice createNowInvoiceAt(Dollar dollar) {
+	public Invoice createNowInvoice(Dollar dollar) {
 		return new Invoice(LocalDate.now(), new Sum(dollar));
 	}
 
 	public Invoice createInvoice(BillingType billingType, Dollar dollar) {
-		if (billingType.equals(BillingType.AFTER_EACH_MONTH)) {
+		if (billingType.equals(BillingType.AFTER_EACH_USE)) {
 			return new Invoice(LocalDate.now(), new Sum(dollar));
-		} else if (billingType.equals(BillingType.AFTER_EACH_USE)) {
+		} else if (billingType.equals(BillingType.AFTER_EACH_MONTH)) {
 			LocalDate now = LocalDate.now();
 			return new Invoice(now.withDayOfMonth(now.getMonth().length(now.isLeapYear())), new Sum(dollar));
 		} else {
