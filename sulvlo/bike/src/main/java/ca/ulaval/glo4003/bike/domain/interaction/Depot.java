@@ -3,6 +3,7 @@ package ca.ulaval.glo4003.bike.domain.interaction;
 import ca.ulaval.glo4003.user.domain.User;
 
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 
 public class Depot extends UserBikeInteraction {
 
@@ -21,7 +22,7 @@ public class Depot extends UserBikeInteraction {
 		if (!withCharge) {
 			return 0;
 		}
-		return computeInteractionTimeMinutes();
+		return computeInteractionTime(ChronoUnit.MINUTES);
 	}
 
 	@Override

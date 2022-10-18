@@ -36,13 +36,12 @@ public abstract class UserBikeInteraction {
 		return start;
 	}
 
-	public long computeInteractionTimeMinutes() {
+	public long computeInteractionTime(ChronoUnit chronoUnit) {
 		if (hasEnd()) {
-			return ChronoUnit.MINUTES.between(start, end);
+			return chronoUnit.between(start, end);
 		} else {
-			return ChronoUnit.MINUTES.between(start, LocalDateTime.now());
+			return chronoUnit.between(start, LocalDateTime.now());
 		}
-
 	}
 
 	public Boolean hasEnd() {

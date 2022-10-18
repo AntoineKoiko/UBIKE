@@ -2,20 +2,21 @@ package ca.ulaval.glo4003.order.domain;
 
 import ca.ulaval.glo4003.user.domain.User;
 
-public abstract class BuyableItem {
+import java.util.List;
+
+public abstract class BuyableItem implements PayableItem {
+	protected final List<Invoice> invoices;
 	private final User userOwner;
 
-	protected BuyableItem(User userOwner) {
+	protected BuyableItem(User userOwner, List<Invoice> invoices) {
 		this.userOwner = userOwner;
+		this.invoices = invoices;
 	}
 
-	public User getUserOwner() {
+	@Override
+	public User getPayee() {
 		return userOwner;
 	}
-
-	public abstract Dollar computePrice();
-
-	public abstract void payFor(Sum sum);
 
 	public abstract boolean canBeUsed();
 }

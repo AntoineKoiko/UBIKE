@@ -32,12 +32,22 @@ public class OrderRepositoryInMemoryImpl implements OrderRepository {
 				.map(order -> order.getBuyableItems().stream().filter(buyableItemClazz::isInstance)
 						.map(buyableItemClazz::cast).toList())
 				.flatMap(List::stream)
-				.filter(buyableItem -> buyableItem.getUserOwner().equals(user))
+				.filter(buyableItem -> buyableItem.getPayee().equals(user))
 				.toList();
 	}
 
 	@Override
 	public Order findByOrderNumberAndUser(String orderNumber, User user) {
-		return Optional.ofNullable(orders.get(orderNumber)).filter(order -> order.getUser().equals(user)).orElse(null);
+		return Optional.ofNullable(orders.get(orderNumber)).filter(order -> order.getPayee().equals(user)).orElse(null);
+	}
+
+	@Override
+	public void update(BuyableItem value) {
+		//no need to impl (in memory)
+	}
+
+	@Override
+	public void update(Order order) {
+		//no need to impl (in memory)
 	}
 }

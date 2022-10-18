@@ -48,4 +48,9 @@ public class PaymentInfoService {
 		User user = userService.findUserByIdul(idul);
 		return paymentInfoRepository.findByUser(user);
 	}
+
+	public PaymentInfo fetchDefaultPaymentInfo(User userOwner) {
+		return paymentInfoRepository.findByUser(userOwner).stream().findAny()
+				.orElseThrow(); //todo ajouter la notion de default payment
+	}
 }

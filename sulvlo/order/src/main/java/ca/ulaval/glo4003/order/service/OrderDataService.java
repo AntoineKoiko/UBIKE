@@ -32,4 +32,12 @@ public class OrderDataService {
 				.filter(BuyableItem::canBeUsed)
 				.toList();
 	}
+
+	public void update(BuyableItem buyableItem) {
+		orderRepository.update(buyableItem);
+	}
+
+	public void update(Order order) {
+		orderRepository.update(order);
+	}
 }

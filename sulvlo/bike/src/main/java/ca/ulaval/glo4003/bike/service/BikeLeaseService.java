@@ -5,6 +5,7 @@ import ca.ulaval.glo4003.bike.domain.bike.Bike;
 import ca.ulaval.glo4003.bike.domain.interaction.Depot;
 import ca.ulaval.glo4003.bike.domain.interaction.Lease;
 import ca.ulaval.glo4003.bike.domain.station.Station;
+import ca.ulaval.glo4003.bike.domain.trip.Trip;
 import ca.ulaval.glo4003.bike.service.dto.LeaseDto;
 import ca.ulaval.glo4003.bike.service.dto.ReturnDto;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
@@ -53,7 +54,9 @@ public class BikeLeaseService {
 		Bike returningBike = activeBikeRepository.findActiveBikeForUser(user);
 		toStation.addBike(returnDto.locationNumber(), returningBike);
 		returningBike.deposit(new Depot(LocalDateTime.now(), user, toStation.isWithCharge()));
-		passService.usePass(tripService.findTrip(user));
+		Trip trip = tripService.findTrip(user);
+		trip.endNow();
+		passService.usePass(trip);
 		tripService.updateTrip(user, toStation);
 		stationService.updateStation(toStation);
 		activeBikeRepository.remove(returningBike);

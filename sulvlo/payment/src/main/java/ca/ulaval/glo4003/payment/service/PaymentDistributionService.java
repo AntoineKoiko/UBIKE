@@ -9,6 +9,8 @@ import ca.ulaval.glo4003.docgen.service.dto.ReceiptDto;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.payment.domain.Payment;
+import ca.ulaval.glo4003.payment.service.assembler.ActivationAccDtoAssembler;
+import ca.ulaval.glo4003.payment.service.assembler.ReceiptDtoAssembler;
 import ca.ulaval.glo4003.user.domain.User;
 
 @Component(uniqueName = "paymentDistributionService")
@@ -32,15 +34,13 @@ public class PaymentDistributionService {
 		this.distributorComposite = distributorComposite;
 	}
 
-	public void generateActivationNotification(Payment payment) {
+	public void generateReceiptNotification(Payment payment) {
 		ReceiptDto receiptDto = receiptDtoAssembler.toDto(payment);
 		Document document = receiptGenerationService.generateReceipt(receiptDto);
 		distributorComposite.distribute(document, payment.getUser());
-		generateActivationAccountNotification(payment.getUser());
 	}
 
-	//TODO envoyer une notification pour chaque item acheter au lieu d'une notif générique pour tout le order
-	private void generateActivationAccountNotification(User user) {
+	public void generateActivationAccountNotification(User user) {
 		ActivationAccNotificationDto activationAccNotificationDto = activationAccDtoAssembler.toDto(user);
 		Document document = activationAccNotificationGenerationService.generateActivationAccNotification(
 				activationAccNotificationDto);
