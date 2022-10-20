@@ -7,6 +7,22 @@ public class Sum {
 		this.innerDollar = dollar;
 	}
 
+	public boolean greaterThan(Dollar price) {
+		return this.innerDollar.greaterThan(price);
+	}
+
+	public boolean isZero() {
+		return innerDollar.isZero();
+	}
+
+	public Dollar getReminder() {
+		return innerDollar;
+	}
+
+	public void withdraw(Sum otherSum) {
+		innerDollar = otherSum.withdraw(innerDollar);
+	}
+
 	public Dollar withdraw(Dollar unPaidAmount) {
 		if (innerDollar.greaterThan(unPaidAmount)) {
 			innerDollar = innerDollar.minus(unPaidAmount);
@@ -16,9 +32,5 @@ public class Sum {
 			innerDollar = new Dollar(0);
 			return newUnPaidAmount;
 		}
-	}
-
-	public boolean greaterThan(Dollar price) {
-		return this.innerDollar.greaterThan(price);
 	}
 }

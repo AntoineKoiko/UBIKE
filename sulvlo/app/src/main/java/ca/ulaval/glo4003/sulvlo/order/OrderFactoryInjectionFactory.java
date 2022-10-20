@@ -1,10 +1,10 @@
 package ca.ulaval.glo4003.sulvlo.order;
 
+import ca.ulaval.glo4003.bike.domain.pass.PassFactory;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.locator.domain.annotation.InjectionFactory;
 import ca.ulaval.glo4003.order.domain.BuyableItemFactory;
-import ca.ulaval.glo4003.passe.domain.PassFactory;
 
 import java.util.List;
 

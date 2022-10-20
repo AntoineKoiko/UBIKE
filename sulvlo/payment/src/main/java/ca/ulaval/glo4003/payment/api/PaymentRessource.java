@@ -7,7 +7,7 @@ import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.payment.api.request.CreditInfoCreationRequest;
 import ca.ulaval.glo4003.payment.api.request.OrderPaymentRequest;
 import ca.ulaval.glo4003.payment.domain.info.PaymentInfo;
-import ca.ulaval.glo4003.payment.service.PaymentCreationService;
+import ca.ulaval.glo4003.payment.service.OrderPaymentService;
 import ca.ulaval.glo4003.payment.service.PaymentInfoService;
 import ca.ulaval.glo4003.user.domain.Idul;
 import jakarta.ws.rs.GET;
@@ -29,15 +29,15 @@ public class PaymentRessource {
 
 	private final PaymentAssembler paymentAssembler;
 	private final PaymentInfoService paymentInfoService;
-	private final PaymentCreationService paymentCreationService;
+	private final OrderPaymentService orderPaymentService;
 
 	public PaymentRessource(
 			@Autowired(uniqueName = "paymentAssembler") PaymentAssembler paymentAssembler,
 			@Autowired(uniqueName = "paymentInfoService") PaymentInfoService paymentInfoService,
-			@Autowired(uniqueName = "paymentCreationService") PaymentCreationService paymentCreationService) {
+			@Autowired(uniqueName = "orderPaymentService") OrderPaymentService orderPaymentService) {
 		this.paymentAssembler = paymentAssembler;
 		this.paymentInfoService = paymentInfoService;
-		this.paymentCreationService = paymentCreationService;
+		this.orderPaymentService = orderPaymentService;
 	}
 
 	@POST
@@ -57,7 +57,7 @@ public class PaymentRessource {
 	public Response payOrder(OrderPaymentRequest orderPaymentRequest,
 	                         @Context HttpHeaders httpheaders) {
 		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
-		paymentCreationService.payFor(new Idul(userID), paymentAssembler.toDto(orderPaymentRequest));
+		orderPaymentService.payForOrder(new Idul(userID), paymentAssembler.toDto(orderPaymentRequest));
 		return Response.status(Response.Status.NO_CONTENT).build();
 	}
 

@@ -1,9 +1,9 @@
 package ca.ulaval.glo4003.bike.domain.bike;
 
 import ca.ulaval.glo4003.bike.domain.bike.battery.BikeBattery;
-import ca.ulaval.glo4003.bike.domain.bike.interaction.Depot;
-import ca.ulaval.glo4003.bike.domain.bike.interaction.Lease;
-import ca.ulaval.glo4003.bike.domain.bike.interaction.UserBikeInteraction;
+import ca.ulaval.glo4003.bike.domain.interaction.Depot;
+import ca.ulaval.glo4003.bike.domain.interaction.Lease;
+import ca.ulaval.glo4003.bike.domain.interaction.UserBikeInteraction;
 import ca.ulaval.glo4003.user.domain.User;
 
 import java.util.List;

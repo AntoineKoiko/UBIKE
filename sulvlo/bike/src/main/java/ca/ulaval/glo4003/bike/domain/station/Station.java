@@ -60,4 +60,8 @@ public class Station {
 		}
 		bikeLocation.addBike(bike);
 	}
+
+	public Boolean isWithCharge() {
+		return withCharge;
+	}
 }

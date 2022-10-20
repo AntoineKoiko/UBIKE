@@ -1,7 +1,7 @@
 package ca.ulaval.glo4003.sulvlo.api;
 
+import ca.ulaval.glo4003.bike.api.request.PassCreationRequest;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
-import ca.ulaval.glo4003.passe.api.request.PassCreationRequest;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;

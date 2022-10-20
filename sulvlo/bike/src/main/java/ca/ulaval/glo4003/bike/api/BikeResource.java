@@ -1,5 +1,6 @@
 package ca.ulaval.glo4003.bike.api;
 
+import ca.ulaval.glo4003.bike.api.assembler.BikeAssembler;
 import ca.ulaval.glo4003.bike.service.ActivationService;
 import ca.ulaval.glo4003.bike.service.BikeLeaseService;
 import ca.ulaval.glo4003.bike.service.dto.LeaseDto;
@@ -51,5 +52,16 @@ public class BikeResource {
 		LeaseDto leaseDto = bikeAssembler.toDto(stationName, locationNumber, activationCode);
 		String bikeUnlockCode = bikeLeaseService.leaseBikeAtStation(leaseDto, new Idul(userID));
 		return Response.ok(bikeUnlockCode).build();
+	}
+
+	@POST
+	@Path("/return")
+	@Produces(MediaType.APPLICATION_JSON)
+	public Response returnBikeAtStation(@Context HttpHeaders httpheaders,
+	                                    @QueryParam("stationName") String stationName,
+	                                    @QueryParam("bikePosition") String locationNumber) {
+		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
+		bikeLeaseService.returnBikeAtStation(bikeAssembler.toDto(stationName, locationNumber), new Idul(userID));
+		return Response.ok().build();
 	}
 }

@@ -1,7 +1,7 @@
 package ca.ulaval.glo4003.sulvlo.integration.order;
 
+import ca.ulaval.glo4003.bike.api.request.PassCreationRequest;
 import ca.ulaval.glo4003.order.api.request.OrderCreationRequest;
-import ca.ulaval.glo4003.passe.api.request.PassCreationRequest;
 import ca.ulaval.glo4003.sulvlo.integration.ServerTestIT;
 import ca.ulaval.glo4003.user.api.request.UserCreationRequest;
 import ca.ulaval.glo4003.user.api.response.UserLoginResponse;
