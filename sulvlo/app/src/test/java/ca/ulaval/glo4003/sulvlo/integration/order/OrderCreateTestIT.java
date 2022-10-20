@@ -48,7 +48,7 @@ public class OrderCreateTestIT extends ServerTestIT {
 		userCreationRequest.setFrequency("UNLIMITED");
 		userCreationRequest.setBillingType("AFTER_EACH_USE");
 		userCreationRequest.setTerm("A2022");
-		userCreationRequest.setMinutesDuration(10);
+		userCreationRequest.setPassTimeDuration("OPTION_10_MINUTES");
 		return userCreationRequest;
 	}
 

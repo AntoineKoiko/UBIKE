@@ -6,9 +6,17 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 @JsonTypeName("pass")
 public class PassCreationRequest extends BuyableItemRequest {
 	private String term;
-	private Integer minutesDuration;
+	private String passTimeDuration;
 	private String frequency;
 	private String billingType; //ex: après chaque voyage
+
+	public String getPassTimeDuration() {
+		return passTimeDuration;
+	}
+
+	public void setPassTimeDuration(String passTimeDuration) {
+		this.passTimeDuration = passTimeDuration;
+	}
 
 	public String getTerm() {
 		return term;
@@ -16,14 +24,6 @@ public class PassCreationRequest extends BuyableItemRequest {
 
 	public void setTerm(String term) {
 		this.term = term;
-	}
-
-	public Integer getMinutesDuration() {
-		return minutesDuration;
-	}
-
-	public void setMinutesDuration(Integer minutesDuration) {
-		this.minutesDuration = minutesDuration;
 	}
 
 	public String getFrequency() {
