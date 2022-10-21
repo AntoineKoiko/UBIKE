@@ -38,7 +38,7 @@ public class Station {
 
 	public Bike removeBike(Integer bikeLocationNumber) {
 		BikeLocation bikeLocation = getBikeLocationAt(bikeLocationNumber);
-		if (bikeLocation.hasBike()) {
+		if (!bikeLocation.hasBike()) {
 			throw new InvalidParameterException("Couldn't lease, bikeLocation is empty");
 		}
 		Bike bike = bikeLocation.getBike();
@@ -55,7 +55,7 @@ public class Station {
 
 	public void addBike(Integer emplacementNumber, Bike bike) {
 		BikeLocation bikeLocation = getBikeLocationAt(emplacementNumber);
-		if (!bikeLocation.hasBike()) {
+		if (bikeLocation.hasBike()) {
 			throw new InvalidParameterException("Couldn't depose, bikeLocation is not empty");
 		}
 		bikeLocation.addBike(bike);

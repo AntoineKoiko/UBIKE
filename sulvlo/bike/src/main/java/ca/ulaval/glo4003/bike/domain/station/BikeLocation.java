@@ -41,18 +41,18 @@ public class BikeLocation {
 	}
 
 	public void removeBike() {
-		if (hasBike()) {
+		if (!hasBike()) {
 			throw new RuntimeException("Couldn't remove bike, emplacement is empty");
 		}
 		bike = null;
 	}
 
 	public boolean hasBike() {
-		return bike == null;
+		return bike != null;
 	}
 
 	public void addBike(Bike bike) {
-		if (!hasBike()) {
+		if (hasBike()) {
 			throw new RuntimeException("Couldn't add bike, emplacement is not empty");
 		}
 		this.bike = bike;
