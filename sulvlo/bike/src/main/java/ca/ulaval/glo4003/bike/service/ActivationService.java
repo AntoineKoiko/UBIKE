@@ -37,4 +37,14 @@ public class ActivationService {
 		activationRepository.save(activation);
 		activationDistributionService.distributeActivation(user, activation);
 	}
+
+	public boolean validateActivation(String token, String userId) {
+		Activation activation = activationRepository.findByTokenNumberWithHolderNumber(token, userId);
+
+		if (activation == null || activation.isExpired()) {
+			return false;
+		}
+		activation.revoke();
+		return true;
+	}
 }

@@ -14,6 +14,7 @@ import ca.ulaval.glo4003.user.domain.Idul;
 import ca.ulaval.glo4003.user.domain.User;
 import ca.ulaval.glo4003.user.service.UserService;
 
+import java.security.InvalidParameterException;
 import java.time.LocalDateTime;
 
 @Component(uniqueName = "bikeLeaseService")
@@ -25,21 +26,28 @@ public class BikeLeaseService {
 
 	private final PassService passService;
 
+	private final ActivationService activationService;
+
 	public BikeLeaseService(@Autowired(uniqueName = "activeBikeRepository") ActiveBikeRepository activeBikeRepository,
 	                        @Autowired(uniqueName = "userService") UserService userService,
 	                        @Autowired(uniqueName = "stationService") StationService stationService,
 	                        @Autowired(uniqueName = "tripService") TripService tripService,
-	                        @Autowired(uniqueName = "passService") PassService passService) {
+	                        @Autowired(uniqueName = "passService") PassService passService,
+	                        @Autowired(uniqueName = "activationService") ActivationService activationService) {
 		this.activeBikeRepository = activeBikeRepository;
 		this.userService = userService;
 		this.stationService = stationService;
 		this.tripService = tripService;
 		this.passService = passService;
+		this.activationService = activationService;
 	}
 
 	public String leaseBikeAtStation(LeaseDto leaseDto, Idul idul) {
 		User user = userService.findUserByIdul(idul);
 		Station fromStation = stationService.stationByName(leaseDto.stationName());
+		if (!activationService.validateActivation(leaseDto.activationCode(), idul.getValue())) {
+			throw new InvalidParameterException("Activation code is not valid");
+		}
 		Bike bike = fromStation.removeBike(leaseDto.locationNumber());
 		bike.lease(new Lease(LocalDateTime.now(), user));
 		tripService.createTrip(user, fromStation);
