@@ -13,9 +13,7 @@ public class Station {
 
 	private final String location;
 	private final String name;
-
 	private final Integer capacity;
-
 	private final Boolean withCharge;
 
 	public Station(String location, String name, Integer capacity, Set<BikeLocation> bikeLocations,
@@ -26,6 +24,10 @@ public class Station {
 		this.bikeLocationsMap =
 				bikeLocations.stream().collect(Collectors.toMap(BikeLocation::getNumber, Function.identity()));
 		this.withCharge = withCharge;
+	}
+
+	public Integer getCapacity() {
+		return capacity;
 	}
 
 	public String getLocation() {
