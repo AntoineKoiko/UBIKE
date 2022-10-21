@@ -63,6 +63,10 @@ public class Station {
 		bikeLocation.addBike(bike);
 	}
 
+	public Boolean locationHasBike(Integer locationNumber) {
+		return getBikeLocationAt(locationNumber).hasBike();
+	}
+
 	public Boolean isWithCharge() {
 		return withCharge;
 	}
