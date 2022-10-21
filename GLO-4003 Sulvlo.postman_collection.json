@@ -1,9 +1,9 @@
 {
 	"info": {
-		"_postman_id": "a038d94f-f815-4c75-933f-739d92f416db",
+		"_postman_id": "2d145c1f-3046-49fc-9fa5-4173c2fcd539",
 		"name": "GLO-4003 Sulvlo",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "4545457"
+		"_exporter_id": "15493969"
 	},
 	"item": [
 		{
@@ -79,6 +79,64 @@
 								"api",
 								"user",
 								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Info",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"pm.sendRequest({",
+									"    url: \"http://localhost:8080/api/user/login\",",
+									"    header: {",
+									"        'Accept': 'application/json',",
+									"        'Content-Type': 'application/json'",
+									"    },",
+									"    method: \"POST\",",
+									"    body: {",
+									"        mode: 'raw',",
+									"        raw: JSON.stringify({",
+									"            email: \"fake@mail.com\",",
+									"            password: \"password123\"",
+									"        })",
+									"    }",
+									"}, function (err, response) {",
+									"    const responseJSON = response.json();",
+									"    pm.environment.set(\"BEARERTOKEN\", responseJSON.token);",
+									"    console.log(\"idul\", responseJSON.idul);",
+									"    pm.environment.set(\"USER_ID\", responseJSON.iDUL);",
+									"});",
+									"",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "USER_ID",
+								"value": "{{USER_ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "localhost:8080/api/user/info",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"user",
+								"info"
 							]
 						}
 					},
@@ -171,21 +229,11 @@
 				{
 					"name": "Create payment",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{BEARERTOKEN}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
 						"header": [
 							{
 								"key": "USER_ID",
-								"value": "AUJON1",
+								"value": "{{USER_ID}}",
 								"type": "text"
 							}
 						],
@@ -216,21 +264,11 @@
 				{
 					"name": "Pay",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{BEARERTOKEN}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
 						"header": [
 							{
 								"key": "USER_ID",
-								"value": "AUJON1",
+								"value": "{{USER_ID}}",
 								"type": "text"
 							}
 						],
@@ -261,21 +299,11 @@
 				{
 					"name": "Get Payments",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{BEARERTOKEN}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "GET",
 						"header": [
 							{
 								"key": "USER_ID",
-								"value": "AUJON1",
+								"value": "{{USER_ID}}",
 								"type": "text"
 							}
 						],
@@ -341,21 +369,11 @@
 				{
 					"name": "Get all user Pass",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{BEARERTOKEN}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "GET",
 						"header": [
 							{
 								"key": "USER_ID",
-								"value": "AUJON1",
+								"value": "{{USER_ID}}",
 								"type": "text"
 							}
 						],
@@ -421,21 +439,11 @@
 				{
 					"name": "Unlock Lease",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{BEARERTOKEN}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "GET",
 						"header": [
 							{
 								"key": "USER_ID",
-								"value": "AUJON1",
+								"value": "{{USER_ID}}",
 								"type": "text"
 							}
 						],
@@ -458,21 +466,11 @@
 				{
 					"name": "lease bike",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{BEARERTOKEN}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "GET",
 						"header": [
 							{
 								"key": "USER_ID",
-								"value": "AUJON1",
+								"value": "{{USER_ID}}",
 								"type": "text"
 							}
 						],
@@ -644,6 +642,7 @@
 					"}, function (err, response) {",
 					"    const responseJSON = response.json();",
 					"    pm.environment.set(\"BEARERTOKEN\", responseJSON.token);",
+					"    pm.environment.set(\"USER_ID\", responseJSON.iDUL);",
 					"});",
 					"",
 					""
@@ -663,6 +662,11 @@
 	"variable": [
 		{
 			"key": "BEARERTOKEN",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "USER_ID",
 			"value": "",
 			"type": "string"
 		}

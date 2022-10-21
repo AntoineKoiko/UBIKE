@@ -3,7 +3,7 @@ package ca.ulaval.glo4003.user.api.response;
 
 import ca.ulaval.glo4003.core.domain.annotation.CipherString;
 
-public class UserCreationResponse {
+public class UserInfoResponse {
 
 	private String lastName;
 	private String firstName;
