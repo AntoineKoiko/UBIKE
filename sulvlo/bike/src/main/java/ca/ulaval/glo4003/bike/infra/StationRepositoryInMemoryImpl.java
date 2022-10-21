@@ -5,6 +5,8 @@ import ca.ulaval.glo4003.bike.domain.station.StationRepository;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 @Component(uniqueName = "stationRepository")
@@ -18,6 +20,11 @@ public class StationRepositoryInMemoryImpl implements StationRepository {
 	@Override
 	public Station findStationByName(String location) {
 		return stationsByName.get(location);
+	}
+
+	@Override
+	public List<Station> fetchAllStation() {
+		return new ArrayList<>(stationsByName.values());
 	}
 
 	@Override
