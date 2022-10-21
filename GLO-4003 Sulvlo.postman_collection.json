@@ -1,9 +1,9 @@
 {
 	"info": {
-		"_postman_id": "a038d94f-f815-4c75-933f-739d92f416db",
+		"_postman_id": "2d145c1f-3046-49fc-9fa5-4173c2fcd539",
 		"name": "GLO-4003 Sulvlo",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "4545457"
+		"_exporter_id": "15493969"
 	},
 	"item": [
 		{
@@ -102,7 +102,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"buyableItemRequests\": [\n        {\n            \"@type\":\"pass\",\n            \"forUserId\": \"AUJON1\",\n            \"term\": \"A2022\",\n            \"minutesDuration\": 10,\n            \"frequency\": \"UNLIMITED\",\n            \"billingType\": \"AFTER_EACH_USE\"\n        }\n    ]\n}",
+							"raw": "{\n    \"buyableItemRequests\": [\n        {\n            \"@type\":\"pass\",\n            \"forUserId\": \"AUJON1\",\n            \"term\": \"A2022\",\n            \"passTimeDuration\": \"OPTION_10_MINUTES\",\n            \"frequency\": \"UNLIMITED\",\n            \"billingType\": \"AFTER_EACH_USE\"\n        }\n    ]\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -171,16 +171,6 @@
 				{
 					"name": "Create payment",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{BEARERTOKEN}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
 						"header": [
 							{
@@ -216,16 +206,6 @@
 				{
 					"name": "Pay",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{BEARERTOKEN}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
 						"header": [
 							{
@@ -261,16 +241,6 @@
 				{
 					"name": "Get Payments",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{BEARERTOKEN}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "GET",
 						"header": [
 							{
@@ -341,16 +311,6 @@
 				{
 					"name": "Get all user Pass",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{BEARERTOKEN}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "GET",
 						"header": [
 							{
@@ -421,16 +381,6 @@
 				{
 					"name": "Unlock Lease",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{BEARERTOKEN}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "GET",
 						"header": [
 							{
@@ -458,16 +408,6 @@
 				{
 					"name": "lease bike",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{BEARERTOKEN}}",
-									"type": "string"
-								}
-							]
-						},
 						"method": "GET",
 						"header": [
 							{

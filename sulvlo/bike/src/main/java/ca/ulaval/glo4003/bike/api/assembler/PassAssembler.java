@@ -5,6 +5,7 @@ import ca.ulaval.glo4003.bike.api.request.PassCreationRequest;
 import ca.ulaval.glo4003.bike.api.response.PassResponse;
 import ca.ulaval.glo4003.bike.domain.pass.Frequency;
 import ca.ulaval.glo4003.bike.domain.pass.Pass;
+import ca.ulaval.glo4003.bike.domain.pass.PassTimeDuration;
 import ca.ulaval.glo4003.bike.service.dto.PassDto;
 import ca.ulaval.glo4003.common.domain.util.FieldValidationUtil;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
@@ -40,8 +41,11 @@ public class PassAssembler extends BuyableItemAssembler<PassCreationRequest> {
 						BillingType.values());
 		String forUserId =
 				FieldValidationUtil.validateNotEmptyNotNullString(buyableItemRequest.getForUserId(), "forUserId");
+		PassTimeDuration passTimeDuration =
+				(PassTimeDuration) FieldValidationUtil.validateEnum(buyableItemRequest.getPassTimeDuration(),
+						"passTimeDuration", PassTimeDuration.values());
 		return List.of(
-				new PassDto(new Idul(forUserId), term, buyableItemRequest.getMinutesDuration(), frequency,
+				new PassDto(new Idul(forUserId), term, passTimeDuration, frequency,
 						billingType));
 	}
 
