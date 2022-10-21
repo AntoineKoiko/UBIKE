@@ -8,7 +8,7 @@ import ca.ulaval.glo4003.cipher.api.response.KeyResponse;
 import ca.ulaval.glo4003.sulvlo.integration.ServerTestIT;
 import ca.ulaval.glo4003.sulvlo.integration.user.UserCreateTestIT;
 import ca.ulaval.glo4003.user.api.request.UserCreationRequest;
-import ca.ulaval.glo4003.user.api.response.UserCreationResponse;
+import ca.ulaval.glo4003.user.api.response.UserInfoResponse;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.RestAssured;
@@ -46,7 +46,7 @@ public class CipherITTest extends ServerTestIT {
 		userCreationRequest.setPassword(pwd);
 		userCreationRequest.setEmail(email);
 
-		UserCreationResponse userCreationResponse = createUser(userCreationRequest).as(UserCreationResponse.class);
+		UserInfoResponse userCreationResponse = createUser(userCreationRequest).as(UserInfoResponse.class);
 
 		Assertions.assertEquals(notCryptedEmail,
 				deCipherAESValue(keyResponse.getKey(), userCreationResponse.getEmail()));
