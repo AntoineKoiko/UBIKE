@@ -83,6 +83,64 @@
 						}
 					},
 					"response": []
+				},
+				{
+					"name": "Info",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"pm.sendRequest({",
+									"    url: \"http://localhost:8080/api/user/login\",",
+									"    header: {",
+									"        'Accept': 'application/json',",
+									"        'Content-Type': 'application/json'",
+									"    },",
+									"    method: \"POST\",",
+									"    body: {",
+									"        mode: 'raw',",
+									"        raw: JSON.stringify({",
+									"            email: \"fake@mail.com\",",
+									"            password: \"password123\"",
+									"        })",
+									"    }",
+									"}, function (err, response) {",
+									"    const responseJSON = response.json();",
+									"    pm.environment.set(\"BEARERTOKEN\", responseJSON.token);",
+									"    console.log(\"idul\", responseJSON.idul);",
+									"    pm.environment.set(\"USER_ID\", responseJSON.iDUL);",
+									"});",
+									"",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "USER_ID",
+								"value": "{{USER_ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "localhost:8080/api/user/info",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"user",
+								"info"
+							]
+						}
+					},
+					"response": []
 				}
 			]
 		},
@@ -175,7 +233,7 @@
 						"header": [
 							{
 								"key": "USER_ID",
-								"value": "AUJON1",
+								"value": "{{USER_ID}}",
 								"type": "text"
 							}
 						],
@@ -210,7 +268,7 @@
 						"header": [
 							{
 								"key": "USER_ID",
-								"value": "AUJON1",
+								"value": "{{USER_ID}}",
 								"type": "text"
 							}
 						],
@@ -245,7 +303,7 @@
 						"header": [
 							{
 								"key": "USER_ID",
-								"value": "AUJON1",
+								"value": "{{USER_ID}}",
 								"type": "text"
 							}
 						],
@@ -315,7 +373,7 @@
 						"header": [
 							{
 								"key": "USER_ID",
-								"value": "AUJON1",
+								"value": "{{USER_ID}}",
 								"type": "text"
 							}
 						],
@@ -385,7 +443,7 @@
 						"header": [
 							{
 								"key": "USER_ID",
-								"value": "AUJON1",
+								"value": "{{USER_ID}}",
 								"type": "text"
 							}
 						],
@@ -412,7 +470,7 @@
 						"header": [
 							{
 								"key": "USER_ID",
-								"value": "AUJON1",
+								"value": "{{USER_ID}}",
 								"type": "text"
 							}
 						],
@@ -584,6 +642,7 @@
 					"}, function (err, response) {",
 					"    const responseJSON = response.json();",
 					"    pm.environment.set(\"BEARERTOKEN\", responseJSON.token);",
+					"    pm.environment.set(\"USER_ID\", responseJSON.iDUL);",
 					"});",
 					"",
 					""
@@ -603,6 +662,11 @@
 	"variable": [
 		{
 			"key": "BEARERTOKEN",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "USER_ID",
 			"value": "",
 			"type": "string"
 		}

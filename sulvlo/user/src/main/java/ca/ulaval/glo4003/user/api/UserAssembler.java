@@ -4,7 +4,7 @@ import ca.ulaval.glo4003.common.domain.util.FieldValidationUtil;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.user.api.request.UserCreationRequest;
 import ca.ulaval.glo4003.user.api.request.UserLoginRequest;
-import ca.ulaval.glo4003.user.api.response.UserCreationResponse;
+import ca.ulaval.glo4003.user.api.response.UserInfoResponse;
 import ca.ulaval.glo4003.user.api.response.UserLoginResponse;
 import ca.ulaval.glo4003.user.domain.Email;
 import ca.ulaval.glo4003.user.domain.Gender;
@@ -44,19 +44,13 @@ public class UserAssembler {
 	public UserLoginResponse toLoginResponse(User user, String token) {
 		UserLoginResponse userLoginResponse = new UserLoginResponse();
 
-		userLoginResponse.setLastName(user.identification().getLastName());
-		userLoginResponse.setFirstName(user.identification().getFirstName());
-		userLoginResponse.setBirthDate(user.identification().getBirthDate().toString());
-		userLoginResponse.setGender(user.identification().getGender().toString());
-		userLoginResponse.setAge(user.identification().computeAge());
 		userLoginResponse.setiDUL(user.identification().getIDUL().getValue());
-		userLoginResponse.setEmail(user.loginInfo().getEmail().toString());
 		userLoginResponse.setToken(token);
 		return userLoginResponse;
 	}
 
-	public UserCreationResponse toCreationResponse(User user) {
-		UserCreationResponse userCreationResponse = new UserCreationResponse();
+	public UserInfoResponse toUserInfoResponse(User user) {
+		UserInfoResponse userCreationResponse = new UserInfoResponse();
 
 		userCreationResponse.setLastName(user.identification().getLastName());
 		userCreationResponse.setFirstName(user.identification().getFirstName());
