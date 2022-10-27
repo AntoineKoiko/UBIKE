@@ -38,4 +38,15 @@ public class TokenTest {
         //then
         assertTrue(validity);
     }
+
+    @Test
+    void givenRevokedToken_whenCheckingExpiration_thenIsExpired() {
+        //given
+        Token token = getAnyToken(60, LocalDateTime.now());
+        token.revoke();
+        //when
+        boolean validity = token.isExpired();
+        //then
+        assertTrue(validity);
+    }
 }
