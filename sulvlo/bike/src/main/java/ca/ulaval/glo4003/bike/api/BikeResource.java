@@ -50,8 +50,8 @@ public class BikeResource {
 	                                   @QueryParam("activationCode") String activationCode) {
 		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
 		LeaseDto leaseDto = bikeAssembler.toDto(stationName, locationNumber, activationCode);
-		String bikeUnlockCode = bikeLeaseService.leaseBikeAtStation(leaseDto, new Idul(userID));
-		return Response.ok(bikeUnlockCode).build();
+		bikeLeaseService.leaseBikeAtStation(leaseDto, new Idul(userID));
+		return Response.status(Response.Status.NO_CONTENT).build();
 	}
 
 	@POST
@@ -62,6 +62,6 @@ public class BikeResource {
 	                                    @QueryParam("bikePosition") String locationNumber) {
 		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
 		bikeLeaseService.returnBikeAtStation(bikeAssembler.toDto(stationName, locationNumber), new Idul(userID));
-		return Response.ok().build();
+		return Response.status(Response.Status.NO_CONTENT).build();
 	}
 }

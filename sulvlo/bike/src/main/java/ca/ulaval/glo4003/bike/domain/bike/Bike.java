@@ -8,7 +8,6 @@ import ca.ulaval.glo4003.user.domain.User;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 public class Bike {
 
@@ -16,7 +15,6 @@ public class Bike {
 
 	private final List<UserBikeInteraction> userBikeInteractions;
 	private final BikeBattery bikeBattery;
-	private String lastUnlockCode;
 
 	public Bike(BikeBattery bikeBattery, List<UserBikeInteraction> userBikeInteractions) {
 		this.userBikeInteractions = userBikeInteractions;
@@ -56,11 +54,6 @@ public class Bike {
 
 	private double computeBatteryCharge() {
 		return bikeBattery.computeCharge(userBikeInteractions);
-	}
-
-	public String generateUnlockCode() {
-		lastUnlockCode = UUID.randomUUID().toString();
-		return lastUnlockCode;
 	}
 
 	public boolean isInLeasingFor(User user) {

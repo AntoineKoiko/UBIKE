@@ -41,7 +41,7 @@ public class BikeLeaseService {
 		this.activationService = activationService;
 	}
 
-	public String leaseBikeAtStation(LeaseDto leaseDto, Idul idul) {
+	public void leaseBikeAtStation(LeaseDto leaseDto, Idul idul) {
 		User user = userService.findUserByIdul(idul);
 		Station fromStation = stationService.stationByName(leaseDto.stationName());
 		activationService.revokeActivation(leaseDto.activationCode(), idul.getValue());
@@ -50,7 +50,6 @@ public class BikeLeaseService {
 		tripService.createTrip(user, fromStation);
 		stationService.updateStation(fromStation);
 		activeBikeRepository.save(bike);
-		return bike.generateUnlockCode();
 	}
 
 	public void returnBikeAtStation(ReturnDto returnDto, Idul idul) {
