@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "2d145c1f-3046-49fc-9fa5-4173c2fcd539",
+		"_postman_id": "176bcc5c-541e-4ff8-ad78-70e307cacb0e",
 		"name": "GLO-4003 Sulvlo",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "15493969"
@@ -274,7 +274,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"orderNumber\": \"5ab26a57-5526-4981-8fb1-4275caf60e4d\",\n    \"paymentInfoNumber\": \"2cab0cff-e147-4379-b8e4-309c0aa8b77a\"\n}",
+							"raw": "{\n    \"orderNumber\": \"4db56704-0740-46e1-b1fb-6744290fc38e\",\n    \"paymentInfoNumber\": \"40cc5071-f8c5-4193-aff-303292a4b20f\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -448,14 +448,14 @@
 							}
 						],
 						"url": {
-							"raw": "localhost:8080/api/bike/lease/authorize",
+							"raw": "localhost:8080/api/bikes/lease/authorize",
 							"host": [
 								"localhost"
 							],
 							"port": "8080",
 							"path": [
 								"api",
-								"bike",
+								"bikes",
 								"lease",
 								"authorize"
 							]
@@ -464,8 +464,87 @@
 					"response": []
 				},
 				{
-					"name": "lease bike",
+					"name": "Lease a bike",
 					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "USER_ID",
+								"value": "{{USER_ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "localhost:8080/api/bikes/lease?stationName=Cours du vandry&bikePosition=1&activationCode=426516",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"bikes",
+								"lease"
+							],
+							"query": [
+								{
+									"key": "stationName",
+									"value": "Cours du vandry"
+								},
+								{
+									"key": "bikePosition",
+									"value": "1"
+								},
+								{
+									"key": "activationCode",
+									"value": "426516"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Return a bike",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "USER_ID",
+								"value": "{{USER_ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "localhost:8080/api/bikes/return?stationName=Centre de service - Desjardins&bikePosition=18",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"bikes",
+								"return"
+							],
+							"query": [
+								{
+									"key": "stationName",
+									"value": "Centre de service - Desjardins"
+								},
+								{
+									"key": "bikePosition",
+									"value": "18"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Stations info",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
 						"method": "GET",
 						"header": [
 							{
@@ -475,16 +554,14 @@
 							}
 						],
 						"url": {
-							"raw": "localhost:8080/api/bike/lease/authorize",
+							"raw": "localhost:8080/api/stations",
 							"host": [
 								"localhost"
 							],
 							"port": "8080",
 							"path": [
 								"api",
-								"bike",
-								"lease",
-								"authorize"
+								"stations"
 							]
 						}
 					},
