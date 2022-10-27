@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.sulvlo.domain;
+package ca.ulaval.glo4003.term.domain;
 
 import ca.ulaval.glo4003.term.domain.TermCode;
 import org.junit.jupiter.api.Test;
