@@ -9,6 +9,8 @@ import ca.ulaval.glo4003.user.domain.Idul;
 import ca.ulaval.glo4003.user.domain.User;
 import ca.ulaval.glo4003.user.service.UserService;
 
+import java.security.InvalidParameterException;
+
 @Component(uniqueName = "activationService")
 public class ActivationService {
 	private final TokenRepository<Activation> activationRepository;
@@ -38,13 +40,12 @@ public class ActivationService {
 		activationDistributionService.distributeActivation(user, activation);
 	}
 
-	public boolean validateActivation(String token, String userId) {
+	public void revokeActivation(String token, String userId) {
 		Activation activation = activationRepository.findByTokenNumberWithHolderNumber(token, userId);
 
 		if (activation == null || activation.isExpired()) {
-			return false;
+			throw new InvalidParameterException("Activation code is not valid");
 		}
 		activation.revoke();
-		return true;
 	}
 }
