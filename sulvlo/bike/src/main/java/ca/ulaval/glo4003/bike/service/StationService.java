@@ -5,6 +5,7 @@ import ca.ulaval.glo4003.bike.domain.station.StationRepository;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 
+import java.util.List;
 import java.util.Optional;
 
 @Component(uniqueName = "stationService")
@@ -20,6 +21,10 @@ public class StationService {
 				.orElseThrow(
 						() -> new RuntimeException(String.format("Could find station for %s",
 								stationName)));
+	}
+
+	public List<Station> getAllStations() {
+		return stationRepository.fetchAllStation();
 	}
 
 	public void updateStation(Station station) {

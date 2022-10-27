@@ -13,9 +13,7 @@ public class Station {
 
 	private final String location;
 	private final String name;
-
 	private final Integer capacity;
-
 	private final Boolean withCharge;
 
 	public Station(String location, String name, Integer capacity, Set<BikeLocation> bikeLocations,
@@ -28,6 +26,10 @@ public class Station {
 		this.withCharge = withCharge;
 	}
 
+	public Integer getCapacity() {
+		return capacity;
+	}
+
 	public String getLocation() {
 		return location;
 	}
@@ -38,7 +40,7 @@ public class Station {
 
 	public Bike removeBike(Integer bikeLocationNumber) {
 		BikeLocation bikeLocation = getBikeLocationAt(bikeLocationNumber);
-		if (bikeLocation.hasBike()) {
+		if (!bikeLocation.hasBike()) {
 			throw new InvalidParameterException("Couldn't lease, bikeLocation is empty");
 		}
 		Bike bike = bikeLocation.getBike();
@@ -55,10 +57,14 @@ public class Station {
 
 	public void addBike(Integer emplacementNumber, Bike bike) {
 		BikeLocation bikeLocation = getBikeLocationAt(emplacementNumber);
-		if (!bikeLocation.hasBike()) {
+		if (bikeLocation.hasBike()) {
 			throw new InvalidParameterException("Couldn't depose, bikeLocation is not empty");
 		}
 		bikeLocation.addBike(bike);
+	}
+
+	public Boolean locationHasBike(Integer locationNumber) {
+		return getBikeLocationAt(locationNumber).hasBike();
 	}
 
 	public Boolean isWithCharge() {
