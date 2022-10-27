@@ -8,6 +8,9 @@ public class BikeBattery {
 	private final double initialChargePercent;
 
 	public BikeBattery(double initialChargePercent) {
+		if (initialChargePercent > 1 || initialChargePercent < 0) {
+			throw new RuntimeException();
+		}
 		this.initialChargePercent = initialChargePercent;
 	}
 
