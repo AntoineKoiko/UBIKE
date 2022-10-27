@@ -1,6 +1,5 @@
 package ca.ulaval.glo4003.user.domain;
 
-import ca.ulaval.glo4003.common.domain.util.DateUtil;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.user.service.dto.UserCreationDto;
@@ -14,6 +13,7 @@ import java.util.Objects;
 public class UserFactory {
 	private static final int MINIMAL_AGE = 1;
 	private static final int MAXIMAL_AGE = 130;
+	private static final Language defaultLanguage = Language.FR;
 	private final UserRepository userRepository;
 
 	public UserFactory(@Autowired(uniqueName = "userRepository") UserRepository userRepository) {
@@ -26,7 +26,7 @@ public class UserFactory {
 		Identification identification = new Identification(userCreationDto.firstName(), userCreationDto.lastName(),
 				validateBirthDay(userCreationDto.birthDate()),
 				userCreationDto.gender(), validateIdulDuplicate(userCreationDto.idul()), new ContactInfo(
-				userCreationDto.email(), Language.FR)); //TODO exposer le language dans la ressource UserRessource.java
+				userCreationDto.email(), defaultLanguage));
 		return new User(loginInfo, identification);
 	}
 
@@ -38,11 +38,11 @@ public class UserFactory {
 	}
 
 	private LocalDate validateBirthDay(LocalDate birthDate) {
-		if (Period.between(birthDate, DateUtil.getUtcNow().toLocalDate()).getYears() > MAXIMAL_AGE) {
+		if (Period.between(birthDate, LocalDate.now()).getYears() > MAXIMAL_AGE) {
 			throw new InvalidParameterException(
 					String.format("Failed to meet maximal age: %s years old", MAXIMAL_AGE));
 		}
-		if (Period.between(birthDate, DateUtil.getUtcNow().toLocalDate()).getYears() < MINIMAL_AGE) {
+		if (Period.between(birthDate, LocalDate.now()).getYears() < MINIMAL_AGE) {
 			throw new InvalidParameterException(
 					String.format("Failed to meet minimum age: %s years old", MINIMAL_AGE));
 		}

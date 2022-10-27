@@ -33,6 +33,10 @@ public class PaymentServiceImpl implements PaymentService {
 
 	@Override
 	public void payFor(PayableItem payableItem, boolean payMinimum) {
+		if ((payableItem.computeMinimumPrice().isZero() && payMinimum)
+				|| (payableItem.computePrice().isZero() && !payMinimum)) {
+			return;
+		}
 		PaymentInfo paymentInfo = paymentInfoService.fetchDefaultPaymentInfo(payableItem.getPayee());
 		Payment payment = this.paymentFactory.createPayment(payableItem, paymentInfo, payMinimum);
 		paymentConsumer.charge(payment);
