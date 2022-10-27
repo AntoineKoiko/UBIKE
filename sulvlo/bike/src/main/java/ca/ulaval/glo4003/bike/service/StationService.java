@@ -1,0 +1,33 @@
+package ca.ulaval.glo4003.bike.service;
+
+import ca.ulaval.glo4003.bike.domain.station.Station;
+import ca.ulaval.glo4003.bike.domain.station.StationRepository;
+import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
+import ca.ulaval.glo4003.locator.domain.annotation.Component;
+
+import java.util.List;
+import java.util.Optional;
+
+@Component(uniqueName = "stationService")
+public class StationService {
+	private final StationRepository stationRepository;
+
+	public StationService(@Autowired(uniqueName = "stationRepository") StationRepository stationRepository) {
+		this.stationRepository = stationRepository;
+	}
+
+	public Station stationByName(String stationName) {
+		return Optional.ofNullable(stationRepository.findStationByName(stationName))
+				.orElseThrow(
+						() -> new RuntimeException(String.format("Could find station for %s",
+								stationName)));
+	}
+
+	public List<Station> getAllStations() {
+		return stationRepository.fetchAllStation();
+	}
+
+	public void updateStation(Station station) {
+		stationRepository.update(station);
+	}
+}

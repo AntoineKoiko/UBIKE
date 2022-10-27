@@ -6,6 +6,7 @@ import ca.ulaval.glo4003.term.domain.Term;
 import ca.ulaval.glo4003.term.domain.TermCode;
 import ca.ulaval.glo4003.term.domain.TermRepository;
 
+import java.security.InvalidParameterException;
 import java.util.Optional;
 
 @Component(uniqueName = "termService")
@@ -17,6 +18,8 @@ public class TermService {
 	}
 
 	public Term fetchSession(TermCode termCode) {
-		return Optional.ofNullable(termRepository.findSessionBySessionCode(termCode)).orElseThrow();
+		//TODO: find all session code for exception message
+		return Optional.ofNullable(termRepository.findSessionBySessionCode(termCode))
+				.orElseThrow(() -> new InvalidParameterException("This session is not available for sale"));
 	}
 }

@@ -1,12 +1,17 @@
 package ca.ulaval.glo4003.user.api.request;
 
+
+import ca.ulaval.glo4003.core.domain.annotation.CipherString;
+
 public class UserCreationRequest {
 	private String lastName;
 	private String firstName;
 	private String birthDate;
 	private String gender;
 	private String iDUL;
+	@CipherString
 	private String email;
+	@CipherString
 	private String password;
 
 	public String getLastName() {

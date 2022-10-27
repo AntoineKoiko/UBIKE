@@ -30,8 +30,7 @@ public class AuthServiceImpl implements AuthTokenService, TokenValidationService
 
 	public String generateToken(User user) {
 		Auth auth = authFactory.createAuth(user);
-		authRepository.save(
-				auth);
+		authRepository.save(auth);
 		return auth.tokenNumber();
 	}
 }

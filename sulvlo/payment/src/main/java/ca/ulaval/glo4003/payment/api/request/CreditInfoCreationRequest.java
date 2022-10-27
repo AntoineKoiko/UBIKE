@@ -1,15 +1,16 @@
 package ca.ulaval.glo4003.payment.api.request;
 
+
+import ca.ulaval.glo4003.core.domain.annotation.CipherString;
+
 public class CreditInfoCreationRequest {
+	@CipherString
 	private String cardNumber;
+	@CipherString
 	private String cardCvc;
+	@CipherString
 	private String cardExpiration;
 
-	public CreditInfoCreationRequest(String cardNumber, String cardCvc, String cardExpiration) {
-		this.cardNumber = cardNumber;
-		this.cardCvc = cardCvc;
-		this.cardExpiration = cardExpiration;
-	}
 
 	public String getCardNumber() {
 		return cardNumber;

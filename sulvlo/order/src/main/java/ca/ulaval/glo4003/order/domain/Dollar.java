@@ -1,5 +1,7 @@
 package ca.ulaval.glo4003.order.domain;
 
+import com.google.common.base.Objects;
+
 public class Dollar {
 	private final float can;
 
@@ -25,5 +27,26 @@ public class Dollar {
 
 	public boolean greaterThan(Dollar otherDollar) {
 		return this.can > otherDollar.getCan();
+	}
+
+	public String toStringCanDollar() {
+		return can + " $";
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hashCode(can);
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) {
+			return true;
+		}
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
+		final Dollar dollar = (Dollar) o;
+		return Float.compare(dollar.can, can) == 0;
 	}
 }

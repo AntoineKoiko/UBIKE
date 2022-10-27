@@ -24,6 +24,6 @@ public class AuthRepositoryImplInMemory implements TokenRepository<Auth> {
 	@Override
 	public Auth findByTokenNumberWithHolderNumber(String tokenNumber, String holderNumber) {
 		return Optional.ofNullable(auths.get(tokenNumber))
-				.filter(auth -> auth.getUser().identification().getIDUL().equals(holderNumber)).orElse(null);
+				.filter(auth -> auth.getUser().identification().getIDUL().getValue().equals(holderNumber)).orElse(null);
 	}
 }

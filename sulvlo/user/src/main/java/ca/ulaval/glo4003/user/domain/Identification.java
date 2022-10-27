@@ -1,34 +1,30 @@
 package ca.ulaval.glo4003.user.domain;
 
-import ca.ulaval.glo4003.common.domain.util.DateUtil;
-
 import java.security.InvalidParameterException;
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.regex.Pattern;
 
 public class Identification {
-	private static final Pattern iDULValidator = Pattern.compile("[a-zA-Z]{5}\\d{0,3}");
+
 	private static final Pattern nameValidator = Pattern.compile("^[a-z, .'-]+$", Pattern.CASE_INSENSITIVE);
 	private final String firstName;
 	private final String lastName;
 	private final Gender gender;
-
 	private final ContactInfo contactInfo;
+	private final Idul idul;
 	private LocalDate birthDate;
-	private String iDUL;
 
 	public Identification(String firstName, String lastName, LocalDate birthDate, Gender gender,
-	                      String iDUL, ContactInfo contactInfo) {
+	                      Idul idul, ContactInfo contactInfo) {
 		validateFirstName(firstName);
 		validateLastName(lastName);
-		validateIDUL(iDUL);
 		this.firstName = firstName;
 		this.lastName = lastName;
 		this.gender = gender;
 		this.contactInfo = contactInfo;
 		this.birthDate = birthDate;
-		this.iDUL = iDUL;
+		this.idul = idul;
 	}
 
 	private void validateFirstName(String firstName) {
@@ -45,28 +41,32 @@ public class Identification {
 		}
 	}
 
-	private void validateIDUL(String iDUL) {
-		if (!iDULValidator.matcher(iDUL).matches()) {
-			throw new InvalidParameterException(
-					String.format("Invalid IDUL use this format %s", iDULValidator.pattern()));
-		}
+	public String getFirstName() {
+		return firstName;
 	}
 
-	public String getIDUL() {
-		return iDUL;
+	public String getLastName() {
+		return lastName;
 	}
 
-	public void setIDUL(String iDUL) {
-		validateIDUL(iDUL);
-		this.iDUL = iDUL;
+	public Gender getGender() {
+		return gender;
 	}
 
-	public int computeAge() {
-		return Period.between(birthDate, DateUtil.getUtcNow().toLocalDate()).getYears();
+	public LocalDate getBirthDate() {
+		return birthDate;
 	}
 
 	public void setBirthDate(LocalDate birthDate) {
 		this.birthDate = birthDate;
+	}
+
+	public Idul getIDUL() {
+		return idul;
+	}
+
+	public int computeAge() {
+		return Period.between(birthDate, LocalDate.now()).getYears();
 	}
 
 	public ContactInfo getContactInfo() {

@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.payment.service.dto;
 
-import java.time.LocalDate;
+import java.time.YearMonth;
 
-public record CreditCardDto(String cardNumber, String cardCvc, LocalDate cardExpiration) {
+public record CreditCardDto(String cardNumber, String cardCvc, YearMonth cardExpiration) {
 }

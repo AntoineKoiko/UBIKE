@@ -1,6 +1,7 @@
 package ca.ulaval.glo4003.bike.infra;
 
-import ca.ulaval.glo4003.bike.domain.activation.Activation;
+import ca.ulaval.glo4003.bike.domain.bike.activation.Activation;
+import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.token.domain.TokenRepository;
 
@@ -11,7 +12,7 @@ import java.util.Optional;
 public class ActivationRepository implements TokenRepository<Activation> {
 	private final Map<String, Activation> activations;
 
-	public ActivationRepository(Map<String, Activation> activations) {
+	public ActivationRepository(@Autowired(uniqueName = "activations") Map<String, Activation> activations) {
 		this.activations = activations;
 	}
 
@@ -23,7 +24,7 @@ public class ActivationRepository implements TokenRepository<Activation> {
 	@Override
 	public Activation findByTokenNumberWithHolderNumber(String tokenNumber, String holderNumber) {
 		return Optional.ofNullable(activations.get(tokenNumber))
-				.filter(activation -> activation.getUser().identification().getIDUL().equals(holderNumber))
+				.filter(activation -> activation.getUser().identification().getIDUL().getValue().equals(holderNumber))
 				.orElse(null);
 	}
 }

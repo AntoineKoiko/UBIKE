@@ -2,6 +2,7 @@ package ca.ulaval.glo4003.payment.domain.info;
 
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
+import ca.ulaval.glo4003.payment.domain.exception.InvalidCreditCardException;
 import ca.ulaval.glo4003.payment.domain.info.method.CreditCard;
 import ca.ulaval.glo4003.payment.domain.info.method.CreditCardValidator;
 import ca.ulaval.glo4003.payment.service.dto.CreditCardDto;
@@ -21,7 +22,7 @@ public class PaymentInfoFactory {
 		CreditCard creditCard =
 				new CreditCard(creditCardDto.cardNumber(), creditCardDto.cardCvc(), creditCardDto.cardExpiration());
 		if (!creditCardValidator.isValid(creditCard)) {
-			throw new RuntimeException();
+			throw new InvalidCreditCardException(creditCard);
 		}
 		return new PaymentInfo(user, creditCard, UUID.randomUUID().toString());
 	}

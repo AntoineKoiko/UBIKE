@@ -21,6 +21,6 @@ public abstract class BuyableItemAssembler<E extends BuyableItemRequest> {
 	protected abstract List<BuyableItemDto> toDtoInstance(E buyableItemRequest);
 
 	public boolean isApplicable(Class<? extends BuyableItemRequest> buyableItemRequestClazz) {
-		return Optional.ofNullable(buyableItemRequestClazz).filter(clazz::isInstance).isPresent();
+		return Optional.ofNullable(buyableItemRequestClazz).filter(clazz::isAssignableFrom).isPresent();
 	}
 }

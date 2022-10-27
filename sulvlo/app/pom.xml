@@ -26,12 +26,6 @@
         </dependency>
         <dependency>
             <groupId>ca.ulaval.glo4003</groupId>
-            <artifactId>pass</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>ca.ulaval.glo4003</groupId>
             <artifactId>order</artifactId>
             <version>0.0.1-SNAPSHOT</version>
             <scope>compile</scope>
@@ -41,6 +35,22 @@
             <artifactId>payment</artifactId>
             <version>0.0.1-SNAPSHOT</version>
             <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>ca.ulaval.glo4003</groupId>
+            <artifactId>bike</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>ca.ulaval.glo4003</groupId>
+            <artifactId>cipher_api</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>ca.ulaval.glo4003</groupId>
+            <artifactId>core</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
         </dependency>
     </dependencies>
 

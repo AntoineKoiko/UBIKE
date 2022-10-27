@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "635013cf-f8ed-4464-b89a-156a649c5843",
+		"_postman_id": "176bcc5c-541e-4ff8-ad78-70e307cacb0e",
 		"name": "GLO-4003 Sulvlo",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "15493969"
@@ -11,7 +11,21 @@
 			"item": [
 				{
 					"name": "Register",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
 					"request": {
+						"auth": {
+							"type": "noauth"
+						},
 						"method": "POST",
 						"header": [],
 						"body": {
@@ -41,6 +55,9 @@
 				{
 					"name": "Login",
 					"request": {
+						"auth": {
+							"type": "noauth"
+						},
 						"method": "POST",
 						"header": [],
 						"body": {
@@ -66,6 +83,64 @@
 						}
 					},
 					"response": []
+				},
+				{
+					"name": "Info",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"pm.sendRequest({",
+									"    url: \"http://localhost:8080/api/user/login\",",
+									"    header: {",
+									"        'Accept': 'application/json',",
+									"        'Content-Type': 'application/json'",
+									"    },",
+									"    method: \"POST\",",
+									"    body: {",
+									"        mode: 'raw',",
+									"        raw: JSON.stringify({",
+									"            email: \"fake@mail.com\",",
+									"            password: \"password123\"",
+									"        })",
+									"    }",
+									"}, function (err, response) {",
+									"    const responseJSON = response.json();",
+									"    pm.environment.set(\"BEARERTOKEN\", responseJSON.token);",
+									"    console.log(\"idul\", responseJSON.idul);",
+									"    pm.environment.set(\"USER_ID\", responseJSON.iDUL);",
+									"});",
+									"",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "USER_ID",
+								"value": "{{USER_ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "localhost:8080/api/user/info",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"user",
+								"info"
+							]
+						}
+					},
+					"response": []
 				}
 			]
 		},
@@ -75,16 +150,6 @@
 				{
 					"name": "Create Order",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "bf4ead8e-7ca3-4b79-a22e-114fef87a849",
-									"type": "string"
-								}
-							]
-						},
 						"method": "POST",
 						"header": [
 							{
@@ -95,7 +160,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"session\": \"a2022\",\n    \"passe\": \"ILLIMITED_10\",\n    \"instantBill\": false\n}",
+							"raw": "{\n    \"buyableItemRequests\": [\n        {\n            \"@type\":\"pass\",\n            \"forUserId\": \"AUJON1\",\n            \"term\": \"A2022\",\n            \"passTimeDuration\": \"OPTION_10_MINUTES\",\n            \"frequency\": \"UNLIMITED\",\n            \"billingType\": \"AFTER_EACH_USE\"\n        }\n    ]\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -117,77 +182,386 @@
 					},
 					"response": []
 				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.sendRequest({",
+							"    url: \"http://localhost:8080/api/user/login\",",
+							"    header: {",
+							"        'Accept': 'application/json',",
+							"        'Content-Type': 'application/json'",
+							"    },",
+							"    method: \"POST\",",
+							"    body: {",
+							"        mode: 'raw',",
+							"        raw: JSON.stringify({",
+							"            email: \"fake@mail.com\",",
+							"            password: \"password123\"",
+							"        })",
+							"    }",
+							"}, function (err, response) {",
+							"    const responseJSON = response.json();",
+							"    pm.environment.set(\"BEARERTOKEN\", responseJSON.token);",
+							"});",
+							"",
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
 			]
 		},
 		{
-			"name": "Passe",
+			"name": "Payment",
 			"item": [
 				{
-					"name": "Get all user passes",
+					"name": "Create payment",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "f0081d8d-e542-48c4-9139-41480e37b17d",
-									"type": "string"
-								}
-							]
-						},
-						"method": "GET",
+						"method": "POST",
 						"header": [
 							{
 								"key": "USER_ID",
-								"value": "AUJON1",
+								"value": "{{USER_ID}}",
 								"type": "text"
 							}
 						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"cardNumber\": \"5444444444444123\",\n    \"cardCvc\": \"121\",\n    \"cardExpiration\": \"06/25\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
 						"url": {
-							"raw": "localhost:8080/api/passe",
+							"raw": "localhost:8080/api/payment/create",
 							"host": [
 								"localhost"
 							],
 							"port": "8080",
 							"path": [
 								"api",
-								"passe"
+								"payment",
+								"create"
 							]
 						}
 					},
 					"response": []
 				},
 				{
-					"name": "Get Passe",
+					"name": "Pay",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "bf4ead8e-7ca3-4b79-a22e-114fef87a849",
-									"type": "string"
-								}
-							]
-						},
-						"method": "GET",
+						"method": "POST",
 						"header": [
 							{
 								"key": "USER_ID",
-								"value": "AUJON1",
+								"value": "{{USER_ID}}",
 								"type": "text"
 							}
 						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"orderNumber\": \"4db56704-0740-46e1-b1fb-6744290fc38e\",\n    \"paymentInfoNumber\": \"40cc5071-f8c5-4193-aff-303292a4b20f\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
 						"url": {
-							"raw": "localhost:8080/api/passe/{id}",
+							"raw": "localhost:8080/api/payment/pay",
 							"host": [
 								"localhost"
 							],
 							"port": "8080",
 							"path": [
 								"api",
-								"passe",
-								"{id}"
+								"payment",
+								"pay"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Payments",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "USER_ID",
+								"value": "{{USER_ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "localhost:8080/api/payment/all",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"payment",
+								"all"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.sendRequest({",
+							"    url: \"http://localhost:8080/api/user/login\",",
+							"    header: {",
+							"        'Accept': 'application/json',",
+							"        'Content-Type': 'application/json'",
+							"    },",
+							"    method: \"POST\",",
+							"    body: {",
+							"        mode: 'raw',",
+							"        raw: JSON.stringify({",
+							"            email: \"fake@mail.com\",",
+							"            password: \"password123\"",
+							"        })",
+							"    }",
+							"}, function (err, response) {",
+							"    const responseJSON = response.json();",
+							"    pm.environment.set(\"BEARERTOKEN\", responseJSON.token);",
+							"});",
+							"",
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Passe",
+			"item": [
+				{
+					"name": "Get all user Pass",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "USER_ID",
+								"value": "{{USER_ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "localhost:8080/api/pass/all",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"pass",
+								"all"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.sendRequest({",
+							"    url: \"http://localhost:8080/api/user/login\",",
+							"    header: {",
+							"        'Accept': 'application/json',",
+							"        'Content-Type': 'application/json'",
+							"    },",
+							"    method: \"POST\",",
+							"    body: {",
+							"        mode: 'raw',",
+							"        raw: JSON.stringify({",
+							"            email: \"fake@mail.com\",",
+							"            password: \"password123\"",
+							"        })",
+							"    }",
+							"}, function (err, response) {",
+							"    const responseJSON = response.json();",
+							"    pm.environment.set(\"BEARERTOKEN\", responseJSON.token);",
+							"});",
+							"",
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Bike",
+			"item": [
+				{
+					"name": "Unlock Lease",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "USER_ID",
+								"value": "{{USER_ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "localhost:8080/api/bikes/lease/authorize",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"bikes",
+								"lease",
+								"authorize"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Lease a bike",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "USER_ID",
+								"value": "{{USER_ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "localhost:8080/api/bikes/lease?stationName=Cours du vandry&bikePosition=1&activationCode=426516",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"bikes",
+								"lease"
+							],
+							"query": [
+								{
+									"key": "stationName",
+									"value": "Cours du vandry"
+								},
+								{
+									"key": "bikePosition",
+									"value": "1"
+								},
+								{
+									"key": "activationCode",
+									"value": "426516"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Return a bike",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "USER_ID",
+								"value": "{{USER_ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "localhost:8080/api/bikes/return?stationName=Centre de service - Desjardins&bikePosition=18",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"bikes",
+								"return"
+							],
+							"query": [
+								{
+									"key": "stationName",
+									"value": "Centre de service - Desjardins"
+								},
+								{
+									"key": "bikePosition",
+									"value": "18"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Stations info",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "USER_ID",
+								"value": "{{USER_ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "localhost:8080/api/stations",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"stations"
 							]
 						}
 					},
@@ -196,24 +570,182 @@
 			]
 		},
 		{
-			"name": "Health Persistance",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8080/api/health/persistence",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"api",
-						"health",
-						"persistence"
-					]
+			"name": "cipher",
+			"item": [
+				{
+					"name": "CipherValue",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"key\":\"thisisa128bitkey\",\r\n\t\"valueToCipher\":\"06/25\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/api/cipher/help/cipher/AES",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"cipher",
+								"help",
+								"cipher",
+								"AES"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeCipherValue",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"key\":\"thisisa128bitkey\",\r\n\t\"valueToDeCipher\":\"kZyCUNjVHp/wB3aPXI1ndg==\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/api/cipher/help/decipher/AES",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"cipher",
+								"help",
+								"decipher",
+								"AES"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create cipher",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "USER_ID",
+								"value": "AUJON1",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/api/cipher/create/AES",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"cipher",
+								"create",
+								"AES"
+							]
+						}
+					},
+					"response": []
 				}
-			},
-			"response": []
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{BEARERTOKEN}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"console.log(pm.info.request)",
+					"",
+					"",
+					"",
+					"pm.sendRequest({",
+					"    url: \"http://localhost:8080/api/user/login\",",
+					"    header: {",
+					"        'Accept': 'application/json',",
+					"        'Content-Type': 'application/json'",
+					"    },",
+					"    method: \"POST\",",
+					"    body: {",
+					"        mode: 'raw',",
+					"        raw: JSON.stringify({",
+					"            email: \"fake@mail.com\",",
+					"            password: \"password123\"",
+					"        })",
+					"    }",
+					"}, function (err, response) {",
+					"    const responseJSON = response.json();",
+					"    pm.environment.set(\"BEARERTOKEN\", responseJSON.token);",
+					"    pm.environment.set(\"USER_ID\", responseJSON.iDUL);",
+					"});",
+					"",
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "BEARERTOKEN",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "USER_ID",
+			"value": "",
+			"type": "string"
 		}
 	]
 }

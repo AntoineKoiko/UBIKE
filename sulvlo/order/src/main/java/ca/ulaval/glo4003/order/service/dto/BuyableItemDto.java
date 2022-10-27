@@ -1,13 +1,15 @@
 package ca.ulaval.glo4003.order.service.dto;
 
-public abstract class BuyableItemDto {
-	private final String userId;
+import ca.ulaval.glo4003.user.domain.Idul;
 
-	protected BuyableItemDto(String userId) {
-		this.userId = userId;
+public abstract class BuyableItemDto {
+	private final Idul forIdul;
+
+	protected BuyableItemDto(Idul forIdul) {
+		this.forIdul = forIdul;
 	}
 
-	public String getUserId() {
-		return userId;
+	public Idul getForIdul() {
+		return forIdul;
 	}
 }

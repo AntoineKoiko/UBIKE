@@ -5,5 +5,5 @@ public interface UserRepository {
 
 	User findByEmail(Email email);
 
-	User findByIdul(String iDul);
+	User findByIdul(Idul iDul);
 }

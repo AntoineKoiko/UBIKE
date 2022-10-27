@@ -7,13 +7,30 @@ public class Sum {
 		this.innerDollar = dollar;
 	}
 
-	public Dollar withdraw(Dollar unPaidedAmount) {
-		if (innerDollar.greaterThan(unPaidedAmount)) {
-			innerDollar = innerDollar.minus(unPaidedAmount);
+	public boolean greaterThan(Dollar price) {
+		return this.innerDollar.greaterThan(price);
+	}
+
+	public boolean isZero() {
+		return innerDollar.isZero();
+	}
+
+	public Dollar getReminder() {
+		return innerDollar;
+	}
+
+	public void withdraw(Sum otherSum) {
+		innerDollar = otherSum.withdraw(innerDollar);
+	}
+
+	public Dollar withdraw(Dollar unPaidAmount) {
+		if (innerDollar.greaterThan(unPaidAmount)) {
+			innerDollar = innerDollar.minus(unPaidAmount);
 			return new Dollar(0);
 		} else {
+			Dollar newUnPaidAmount = unPaidAmount.minus(innerDollar);
 			innerDollar = new Dollar(0);
-			return unPaidedAmount.minus(innerDollar);
+			return newUnPaidAmount;
 		}
 	}
 }

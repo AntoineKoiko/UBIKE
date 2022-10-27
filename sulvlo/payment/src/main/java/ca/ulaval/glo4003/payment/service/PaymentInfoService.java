@@ -7,9 +7,11 @@ import ca.ulaval.glo4003.payment.domain.info.PaymentInfo;
 import ca.ulaval.glo4003.payment.domain.info.PaymentInfoFactory;
 import ca.ulaval.glo4003.payment.domain.info.PaymentInfoRepository;
 import ca.ulaval.glo4003.payment.service.dto.CreditCardDto;
+import ca.ulaval.glo4003.user.domain.Idul;
 import ca.ulaval.glo4003.user.domain.User;
 import ca.ulaval.glo4003.user.service.UserService;
 
+import java.security.InvalidParameterException;
 import java.util.List;
 import java.util.Optional;
 
@@ -29,19 +31,26 @@ public class PaymentInfoService {
 		this.paymentInfoFactory = paymentInfoFactory;
 	}
 
-	public PaymentInfo addPaymentInfo(String userId, CreditCardDto creditCardDto) {
-		User user = userService.findUserByIdul(userId);
+	public PaymentInfo addPaymentInfo(Idul idul, CreditCardDto creditCardDto) {
+		User user = userService.findUserByIdul(idul);
 		PaymentInfo paymentInfo = paymentInfoFactory.createCreditCardPaymentInfo(user, creditCardDto);
 		this.paymentInfoRepository.save(paymentInfo);
 		return paymentInfo;
 	}
 
 	public PaymentInfo fetchPaymentInfo(String paymentInfoNumber) {
-		return Optional.ofNullable(paymentInfoRepository.findByPaymentInfoNumber(paymentInfoNumber)).orElseThrow();
+		return Optional.ofNullable(paymentInfoRepository.findByPaymentInfoNumber(paymentInfoNumber)).orElseThrow(
+				() -> new InvalidParameterException(
+						String.format("The payment info %s doesnt exist", paymentInfoNumber)));
 	}
 
-	public List<PaymentInfo> fetchAllPaymentInfo(String userId) {
-		User user = userService.findUserByIdul(userId);
+	public List<PaymentInfo> fetchAllPaymentInfo(Idul idul) {
+		User user = userService.findUserByIdul(idul);
 		return paymentInfoRepository.findByUser(user);
+	}
+
+	public PaymentInfo fetchDefaultPaymentInfo(User userOwner) {
+		return paymentInfoRepository.findByUser(userOwner).stream().findAny()
+				.orElseThrow(); //todo ajouter la notion de default payment
 	}
 }
