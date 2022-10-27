@@ -24,7 +24,7 @@ public class TermServiceTest {
     @Test
     void givenValidTermCode_whenFetchSession_thenGetTerm() {
         //given
-        TermCode termCode = new TermCode("AZ0ZZ");
+        TermCode termCode = new TermCode("A2022");
         //when
         Term term = termService.fetchSession(termCode);
         //then
@@ -33,7 +33,7 @@ public class TermServiceTest {
 
     void givenInalidTermCode_whenFetchSession_thenThroException() {
         //given
-        TermCode termCode = new TermCode("AZ0ZZ");
+        TermCode termCode = new TermCode("A2022");
         //when
         Term term = termService.fetchSession(termCode);
         //then
