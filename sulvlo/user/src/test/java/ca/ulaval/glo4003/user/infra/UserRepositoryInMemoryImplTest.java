@@ -5,11 +5,15 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
+
+import static org.mockito.Mockito.lenient;
 
 @ExtendWith(MockitoExtension.class)
 class UserRepositoryInMemoryImplTest {
@@ -17,17 +21,26 @@ class UserRepositoryInMemoryImplTest {
 	private UserRepositoryInMemoryImpl userRepositoryInMemory;
 	private Email email;
 
+	private Idul idul;
+
+	@Mock
+	private LoginInfo loginInfo;
+
+	@Mock
+	private Identification identification;
+
+	@InjectMocks
+	private User user;
+
 	@BeforeEach
 	void createUserInRepository() {
+		this.user = new User(loginInfo, identification);
 		this.email = new Email("mail@contact.com");
-		LoginInfo loginInfo = new LoginInfo(email, "124");
-		Idul idul = new Idul("JELES1");
-		ContactInfo contactInfo = new ContactInfo(email, Language.FR);
-		Identification identification = new Identification("jean", "lessage", LocalDate.now(),
-				Gender.MALE, idul, contactInfo);
-		User user = new User(loginInfo, identification);
-		Map<Idul, User> userMap = new HashMap<>();
+		this.idul = new Idul("JELES1");
+		lenient().when(loginInfo.getEmail()).thenReturn(email);
+		lenient().when(identification.getIDUL()).thenReturn(idul);
 
+		Map<Idul, User> userMap = new HashMap<>();
 		userMap.put(idul, user);
 		this.userRepositoryInMemory = new UserRepositoryInMemoryImpl(userMap);
 	}
@@ -55,13 +68,13 @@ class UserRepositoryInMemoryImplTest {
 		User user = userRepositoryInMemory.findByEmail(email);
 		//then
 		Assertions.assertNotNull(user);
-		Assertions.assertEquals(user.identification().getIDUL().getValue(), "JELES1");
+		Assertions.assertEquals(user.identification().getIDUL().getValue(), idul.getValue());
 	}
 
 	@Test
 	void givenIdul_whenFindByIdul_thenUserIsReturn() {
 		//when
-		User user = userRepositoryInMemory.findByIdul(new Idul("JELES1"));
+		User user = userRepositoryInMemory.findByIdul(idul);
 		//then
 		Assertions.assertNotNull(user);
 		Assertions.assertEquals(user.loginInfo().getEmail().toString(), email.toString());
