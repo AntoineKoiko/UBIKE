@@ -11,6 +11,10 @@ public class Sum {
 		return this.innerDollar.greaterThan(price);
 	}
 
+	public boolean greaterThanOrEqual(Dollar price) {
+		return this.innerDollar.greaterThanOrEq(price);
+	}
+
 	public boolean isZero() {
 		return innerDollar.isZero();
 	}

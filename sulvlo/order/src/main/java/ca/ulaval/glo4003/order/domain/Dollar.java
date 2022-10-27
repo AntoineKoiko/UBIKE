@@ -29,6 +29,10 @@ public class Dollar {
 		return this.can > otherDollar.getCan();
 	}
 
+	public boolean greaterThanOrEq(Dollar otherDollar) {
+		return this.can >= otherDollar.getCan();
+	}
+
 	public String toStringCanDollar() {
 		return can + " $";
 	}

@@ -6,7 +6,7 @@ import ca.ulaval.glo4003.order.domain.Sum;
 import ca.ulaval.glo4003.payment.domain.info.PaymentInfo;
 import ca.ulaval.glo4003.user.domain.User;
 
-public final class Payment {
+public class Payment {
 	private final User user;
 	private final Dollar price;
 	private final PaymentInfo paymentInfo;
@@ -38,7 +38,7 @@ public final class Payment {
 	}
 
 	public void pay(Sum sum) {
-		if (!isPayed || sum.greaterThan(price)) {
+		if (!isPayed && sum.greaterThanOrEqual(price)) {
 			payableItem.pay(sum);
 			isPayed = true;
 		} else {
