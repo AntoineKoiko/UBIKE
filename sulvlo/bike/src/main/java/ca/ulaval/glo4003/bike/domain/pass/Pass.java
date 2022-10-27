@@ -47,7 +47,7 @@ public class Pass extends BuyableItem {
 
 	@Override
 	public boolean canBeUsed() {
-		return invoices.stream().anyMatch(Invoice::mustBePayed) && term.isActive();
+		return !invoices.stream().anyMatch(Invoice::mustBePayed) && term.isActive();
 	}
 
 	@Override
