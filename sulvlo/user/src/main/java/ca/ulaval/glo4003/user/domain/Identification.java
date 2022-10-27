@@ -1,7 +1,5 @@
 package ca.ulaval.glo4003.user.domain;
 
-import ca.ulaval.glo4003.common.domain.util.DateUtil;
-
 import java.security.InvalidParameterException;
 import java.time.LocalDate;
 import java.time.Period;
@@ -68,7 +66,7 @@ public class Identification {
 	}
 
 	public int computeAge() {
-		return Period.between(birthDate, DateUtil.getUtcNow().toLocalDate()).getYears();
+		return Period.between(birthDate, LocalDate.now()).getYears();
 	}
 
 	public ContactInfo getContactInfo() {
