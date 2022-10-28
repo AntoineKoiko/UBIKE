@@ -12,7 +12,6 @@ public class CreditCard {
 	private static final Pattern mastercardValidator = Pattern.compile(
 			"^(5[1-5][0-9]{14}|2(22[1-9][0-9]{12}|2[3-9][0-9]{13}|[3-6][0-9]{14}|7[0-1][0-9]{13}|720[0-9]{12}))$");
 	private static final Pattern cvcValidator = Pattern.compile("^[0-9]{3}$");
-	private static final Pattern expirationValidator = Pattern.compile("(0[1-9]|1[0-2])\\/[0-9]{2}");
 	private final String cardNumber;
 	private final String cardCvc;
 	private final YearMonth cardExpiration;
@@ -25,7 +24,8 @@ public class CreditCard {
 		this.cardExpiration = cardExpiration;
 	}
 
-	public void validateCardNumber(String cardNumber) {
+	private void validateCardNumber(String cardNumber) {
+		//TODO: could use responsibility chain pattern
 		if (!mastercardValidator.matcher(cardNumber).matches() &&
 				!visaValidator.matcher(cardNumber).matches() &&
 				!visaMastercardValidator.matcher(cardNumber).matches()
@@ -35,7 +35,7 @@ public class CreditCard {
 		}
 	}
 
-	public void validateCvc(String cvc) {
+	private void validateCvc(String cvc) {
 		if (!cvcValidator.matcher(cvc).matches()) {
 			throw new InvalidParameterException("Invalid cvc: should contain only 3 digits");
 		}
