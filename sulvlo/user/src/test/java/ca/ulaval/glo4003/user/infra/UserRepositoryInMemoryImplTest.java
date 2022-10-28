@@ -82,17 +82,21 @@ class UserRepositoryInMemoryImplTest {
 
 	@Test
 	void givenIdul_whenUserNotPresent_thenNullIsReturn() {
+		//Given
+		Idul idulNotPresent = new Idul("JELES2");
 		//when
-		User user = userRepositoryInMemory.findByIdul(new Idul("JELES2"));
+		User user = userRepositoryInMemory.findByIdul(idulNotPresent);
 		//then
 		Assertions.assertNull(user);
 	}
 
 	@Test
 	void givenEmail_whenUserNotPresent_thenNullIsReturn() {
-		//when
-		User user = userRepositoryInMemory.findByEmail(new Email("mail@contact.fr"));
-		//then
+		//Given
+		Email emailNotPresent = new Email("mail@contact.fr");
+		//When
+		User user = userRepositoryInMemory.findByEmail(emailNotPresent);
+		//Then
 		Assertions.assertNull(user);
 	}
 }

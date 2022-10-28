@@ -13,29 +13,41 @@ class IdulTest {
 
 	@Test
 	void givenValidIdul_thenIdulCreated() {
-		Idul idul = new Idul("AUJON1");
-
-		Assertions.assertEquals(idul.getValue(), "AUJON1");
+		//Given
+		String validIdul = "AUJON1";
+		//When
+		Idul idul = new Idul(validIdul);
+		//Then
+		Assertions.assertEquals(idul.getValue(), validIdul);
 	}
 
 	@Test
 	void givenInvalidFirstPart_whenIdulCreated_thenInvalidParameterException() {
-		Executable idulCreationExc = () -> new Idul("AUJONC1");
-
+		//Given
+		String invalidIdul = "AUJONC1";
+		//When
+		Executable idulCreationExc = () -> new Idul(invalidIdul);
+		//Then
 		Assertions.assertThrows(InvalidParameterException.class, idulCreationExc);
 	}
 
 	@Test
 	void givenInvalidSecondtPart_whenIdulCreated_thenInvalidParameterException() {
-		Executable idulCreationExc = () -> new Idul("AUJON1234");
-
+		//Given
+		String invalidIdul = "AUJON1234";
+		//When
+		Executable idulCreationExc = () -> new Idul(invalidIdul);
+		//Then
 		Assertions.assertThrows(InvalidParameterException.class, idulCreationExc);
 	}
 
 	@Test
 	void givenInvalidChar_whenIdulCreated_thenInvalidParameterException() {
-		Executable idulCreationExc = () -> new Idul("AUJO)123");
-
+		//Given
+		String invalidIdul = "AUJO)123";
+		//When
+		Executable idulCreationExc = () -> new Idul(invalidIdul);
+		//Then
 		Assertions.assertThrows(InvalidParameterException.class, idulCreationExc);
 	}
 

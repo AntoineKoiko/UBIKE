@@ -13,36 +13,51 @@ class EmailTest {
 
 	@Test
 	void givenValidEmail_whenEmailCreated_thenEmailCreated() {
-		Email email = new Email("aurelien.joncour.1@ulaval.ca");
-
-		Assertions.assertEquals(email.toString(), "aurelien.joncour.1@ulaval.ca");
+		//Given
+		String validEmail = "aurelien.joncour.1@ulaval.ca";
+		//When
+		Email email = new Email(validEmail);
+		//Then
+		Assertions.assertEquals(email.toString(), validEmail);
 	}
 
 	@Test
 	void givenInvalidEmail_whenEmailCreated_thenInvalidParameterException() {
-		Executable emailCreationExc = () -> new Email("invalid");
-
+		//Given
+		String invalidEmail = "invalid";
+		//When
+		Executable emailCreationExc = () -> new Email(invalidEmail);
+		//Then
 		Assertions.assertThrows(InvalidParameterException.class, emailCreationExc);
 	}
 
 	@Test
 	void givenInvalidEmail2_whenEmailCreated_thenInvalidParameterException() {
-		Executable emailCreationExc = () -> new Email("invalid@");
-
+		//Given
+		String invalidEmail = "invalid@";
+		//When
+		Executable emailCreationExc = () -> new Email(invalidEmail);
+		//Then
 		Assertions.assertThrows(InvalidParameterException.class, emailCreationExc);
 	}
 
 	@Test
 	void givenInvalidEmail3_whenEmailCreated_thenInvalidParameterException() {
-		Executable emailCreationExc = () -> new Email("invalid@mail");
-
+		//Given
+		String invalidEmail = "invalid@mail";
+		//When
+		Executable emailCreationExc = () -> new Email(invalidEmail);
+		//Then
 		Assertions.assertThrows(InvalidParameterException.class, emailCreationExc);
 	}
 
 	@Test
 	void givenInvalidEmail4_whenEmailCreated_thenInvalidParameterException() {
-		Executable emailCreationExc = () -> new Email("invalid@mail.c");
-
+		//Given
+		String invalidEmail = "invalid@mail.c";
+		//When
+		Executable emailCreationExc = () -> new Email(invalidEmail);
+		//Then
 		Assertions.assertThrows(InvalidParameterException.class, emailCreationExc);
 	}
 }

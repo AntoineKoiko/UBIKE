@@ -18,17 +18,22 @@ class LoginInfoTest {
 
 	@Test
 	void givenSamePassword_whenCheckPassword_thenTrue() {
+		//Given
 		String password = "StRonGp4ssWo_rd!";
+		//When
 		LoginInfo loginInfo = new LoginInfo(email, password);
-
+		//Then
 		Assertions.assertTrue(loginInfo.checkPassword(password));
 	}
 
 	@Test
 	void givenDiffPassword_whenCheckPassword_thenFalse() {
+		//Given
 		LoginInfo loginInfo = new LoginInfo(email, "StRonGp4ssWo_rd!");
-
-		Assertions.assertFalse(loginInfo.checkPassword("StRonGpassWo_rd!"));
+		//When
+		Boolean ret = loginInfo.checkPassword("StRonGpassWo_rd!");
+		//Then
+		Assertions.assertFalse(ret);
 	}
 
 }

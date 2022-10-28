@@ -23,28 +23,40 @@ class ContactInfoTest {
 	void givenContactList_whenCheckCanUse_thenTrue() {
 		//Given
 		List<ContactType> contactTypeList = List.of(ContactType.EMAIL);
-
-		//then
-		Assertions.assertTrue(contactInfo.canUse(contactTypeList));
+		//When
+		Boolean ret = contactInfo.canUse(contactTypeList);
+		//Then
+		Assertions.assertTrue(ret);
 	}
 
 	@Test
 	void givenWrongContactList_whenCheckCanUse_thenFalse() {
 		//Given
 		List<ContactType> contactTypeList = List.of(ContactType.EMAIL, ContactType.MAIL);
+		//When
+		Boolean ret = contactInfo.canUse(contactTypeList);
 		//then
-		Assertions.assertFalse(contactInfo.canUse(contactTypeList));
+		Assertions.assertFalse(ret);
 	}
 
 	@Test
 	void givenContact_whenCheckCanUse_thenTrue() {
-		Assertions.assertTrue(contactInfo.canUse(ContactType.EMAIL));
+		//Given
+		ContactType type = ContactType.EMAIL;
+		//When
+		Boolean ret = contactInfo.canUse(type);
+		//Then
+		Assertions.assertTrue(ret);
 	}
 
 	@Test
 	void givenWrongContact_whenCheckCanUse_thenTrue() {
-		Assertions.assertFalse(contactInfo.canUse(ContactType.MAIL));
+		//Given
+		ContactType type = ContactType.MAIL;
+		//When
+		Boolean ret = contactInfo.canUse(type);
+		//Then
+		Assertions.assertFalse(ret);
 	}
-
 
 }
