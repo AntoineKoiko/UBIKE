@@ -10,10 +10,6 @@ import java.time.LocalDate;
 
 @Component(uniqueName = "invoiceFactory")
 public class InvoiceFactory {
-	public Invoice createNowInvoice(Dollar dollar) {
-		return new Invoice(LocalDate.now(), new Sum(dollar));
-	}
-
 	public Invoice createInvoice(BillingType billingType, Dollar dollar) {
 		if (billingType.equals(BillingType.AFTER_EACH_USE)) {
 			return new Invoice(LocalDate.now(), new Sum(dollar));

@@ -73,7 +73,7 @@ public class Pass extends BuyableItem {
 		long totalExtraSeconds = trip.computeInteractionTime(ChronoUnit.SECONDS) - (minutesDuration * 60);
 		if (totalExtraSeconds > 0) {
 			double extraSecondsRounded = SECOND_ROUND_CEIL * (Math.ceil(totalExtraSeconds / SECOND_ROUND_CEIL));
-			double extraMinutes = Math.floor(extraSecondsRounded / 60);
+			double extraMinutes = Math.ceil(extraSecondsRounded / 60);
 			Invoice newInvoice =
 					invoiceFactory.createInvoice(billingType, new Dollar((float) (extraMinutes * PRICE_PER_MINUTES)));
 			invoices.add(newInvoice);

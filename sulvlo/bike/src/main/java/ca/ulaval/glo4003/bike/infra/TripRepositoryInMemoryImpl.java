@@ -23,7 +23,9 @@ public class TripRepositoryInMemoryImpl implements TripRepository {
 
 	@Override
 	public Trip currentTripForUser(User user) {
-		return trips.stream().filter(trip -> !trip.hasEnd()).filter(trip -> trip.getUser().equals(user)).findFirst()
+		return trips.stream().filter(trip -> !trip.hasEnd())
+				.filter(trip -> trip.getUser().identification().getIDUL().equals(user.identification().getIDUL()))
+				.findFirst()
 				.orElseThrow(() -> new RuntimeException("no current trip for user"));
 	}
 

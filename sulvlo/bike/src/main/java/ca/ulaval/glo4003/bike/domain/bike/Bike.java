@@ -52,7 +52,7 @@ public class Bike {
 		return fetchLastInteraction().filter(Lease.class::isInstance).isPresent();
 	}
 
-	private double computeBatteryCharge() {
+	public double computeBatteryCharge() {
 		return bikeBattery.computeCharge(userBikeInteractions);
 	}
 

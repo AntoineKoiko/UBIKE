@@ -13,7 +13,7 @@ public class Station {
 
 	private final String location;
 	private final String name;
-	private final Integer capacity;
+	private final Integer capacity; //todo include capacity in add and remove bike
 	private final Boolean withCharge;
 
 	public Station(String location, String name, Integer capacity, Set<BikeLocation> bikeLocations,
