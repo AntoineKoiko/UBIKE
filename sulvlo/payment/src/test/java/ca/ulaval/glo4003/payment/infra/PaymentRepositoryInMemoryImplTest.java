@@ -24,7 +24,7 @@ class PaymentRepositoryInMemoryImplTest {
 	}
 
 	@Test
-	void givenAnyPayment_whenSave_tehnGetPaymentInMemory() {
+	void givenAnyPayment_whenSave_thenGetPaymentInMemory() {
 		//given
 		Payment payment = Mockito.mock(Payment.class);
 		//when
