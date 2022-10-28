@@ -11,7 +11,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
 class InvoiceFactoryTest {
-	private final Dollar anyDollar = new Dollar(0);
+	private final Dollar anyDollar = new Dollar(1);
 	@InjectMocks
 	private InvoiceFactory invoiceFactory;
 
