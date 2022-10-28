@@ -3,7 +3,9 @@
 https://glo4003.notion.site/A22-GLO-4003-Projet-SULVLO-35af40a7827d4ea9beb3c20284fe20a1
 
 ## Documentation
-La description des routes rest est fournis dans le ficher: `GLO-4003 Sulvlo.postman_collection.json` situé à la racine du projet.  
+
+La description des routes rest est fournis dans le ficher: `GLO-4003 Sulvlo.postman_collection.json` situé à la racine
+du projet.
 
 La documentation général sur le projet se trouve dans le dossier docs/
 
@@ -11,7 +13,7 @@ La documentation général sur le projet se trouve dans le dossier docs/
 
 ## intellij
 
-import style/intelijiCheckStyle.xml into your checkstyle settings![img.png](documentation/img.png)
+import style/intelijiCheckStyle.xml into your checkstyle settings![img.png](.github/assets/img.png)
 
 ### Maven
 
