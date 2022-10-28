@@ -27,4 +27,11 @@ public class ActivationRepository implements TokenRepository<Activation> {
 				.filter(activation -> activation.getUser().identification().getIDUL().getValue().equals(holderNumber))
 				.orElse(null);
 	}
+
+	public Activation findWithHolderNumber(String holderNumber) {
+		return activations.values().stream()
+				.filter(activation -> activation.getUser().identification().getIDUL().getValue().equals(holderNumber))
+				.filter(activation -> !activation.isExpired()).findFirst().orElse(null);
+
+	}
 }
