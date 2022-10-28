@@ -9,18 +9,24 @@ import ca.ulaval.glo4003.user.domain.User;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.function.Executable;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
 import org.mockito.Mockito;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.mockito.ArgumentMatchers.any;
 
+@ExtendWith(MockitoExtension.class)
 class PaymentInfoFactoryTest {
 
 	private User user;
 
+	@Mock
 	private CreditCardValidator creditCardValidator;
 
-	//@InjectMocks
+	@InjectMocks
 	private PaymentInfoFactory paymentInfoFactory;
 
 	private CreditCardDto creditCardDto;
@@ -28,14 +34,12 @@ class PaymentInfoFactoryTest {
 	@BeforeEach
 	void createCreditCard() {
 		creditCardDto = new CreditCardDto("5444444444444123", "101", PaymentHelper.createYearMonth());
-		creditCardValidator = Mockito.mock(CreditCardValidator.class);
 	}
 
 	@Test
 	void givenCreditCardDto_whenCreatePaymentInfo_ThenPaymentInfoIsCreatedWithSameNumber() {
 		//Given
 		Mockito.when(creditCardValidator.isValid(any(CreditCard.class))).thenReturn(true);
-		paymentInfoFactory = new PaymentInfoFactory(creditCardValidator);
 		//When
 		PaymentInfo paymentInfo = paymentInfoFactory.createCreditCardPaymentInfo(user, creditCardDto);
 		//Then
@@ -46,7 +50,6 @@ class PaymentInfoFactoryTest {
 	void givenInvalidCreditCard_whenCreatePaymentInfo_ThenThrowInvalidCreditCardException() {
 		//Given
 		Mockito.when(creditCardValidator.isValid(any(CreditCard.class))).thenReturn(false);
-		paymentInfoFactory = new PaymentInfoFactory(creditCardValidator);
 		//When
 		Executable createPaymentInfoExc = () -> paymentInfoFactory.createCreditCardPaymentInfo(user, creditCardDto);
 		//Then
