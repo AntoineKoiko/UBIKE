@@ -3,20 +3,18 @@ package ca.ulaval.glo4003.sulvlo.integration;
 import ca.ulaval.glo4003.config.env.AppConfig;
 import ca.ulaval.glo4003.config.http.HttpConfigDto;
 import ca.ulaval.glo4003.sulvlo.SulvloApp;
-import org.eclipse.jetty.server.Server;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 
 public abstract class ServerTestIT {
 	protected static final int IT_TEST_PORT = 8181;
-	private Server server;
+	protected SulvloApp sulvloApp;
 
 	@BeforeEach
 	void startServer() {
-		SulvloApp sulvloApp = new SulvloApp(getAppConfig());
+		sulvloApp = new SulvloApp(getAppConfig());
 		sulvloApp.setJoinThreads(false);
 		sulvloApp.run();
-		this.server = sulvloApp.getServer();
 	}
 
 	private AppConfig getAppConfig() {
@@ -25,6 +23,6 @@ public abstract class ServerTestIT {
 
 	@AfterEach
 	void stopServer() throws Exception {
-		this.server.stop();
+		this.sulvloApp.stop();
 	}
 }

@@ -21,6 +21,7 @@ public class SulvloApp implements Runnable {
 	private final AppConfig appConfig;
 	private boolean joinThreads = true;
 	private Server server;
+	private InjectionServiceLocator serviceLocator;
 
 	public SulvloApp(AppConfig appConfig) {
 		this.appConfig = appConfig;
@@ -35,7 +36,7 @@ public class SulvloApp implements Runnable {
 	@Override
 	public void run() {
 		try {
-			InjectionServiceLocator serviceLocator = new AppInjectionServiceLocatorFactory().createServiceLocator();
+			serviceLocator = new AppInjectionServiceLocatorFactory().createServiceLocator();
 			serviceLocator.loadDependencies();
 			ResourceConfig resourceConfig =
 					new AppResourceConfigFactory().createResourceConfig(serviceLocator, new ResourceFinder());
@@ -66,7 +67,11 @@ public class SulvloApp implements Runnable {
 		this.joinThreads = joinThreads;
 	}
 
-	public Server getServer() {
-		return server;
+	public InjectionServiceLocator getServiceLocator() {
+		return serviceLocator;
+	}
+
+	public void stop() throws Exception {
+		this.server.stop();
 	}
 }
