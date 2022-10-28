@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -21,23 +22,16 @@ public class TermServiceTest {
     @InjectMocks
     private TermService termService;
 
-    /*
     @Test
-    void givenValidTermCode_whenFetchSession_thenGetTerm() {
+    void givenValidTermCode_whenFetchSession_thenGetTermFromRepository() {
         //given
-        TermCode termCode = new TermCode("A2022");
+        TermCode termCode = Mockito.mock(TermCode.class);
+        Term term = Mockito.mock(Term.class);
         //when
-        Term term = termService.fetchSession(termCode);
+        Mockito.when(termRepository.findSessionBySessionCode(termCode)).thenReturn(term);
+        termService.fetchSession(termCode);
         //then
-        assertNotNull(term);
-    }*/
-
-    void givenInalidTermCode_whenFetchSession_thenThroException() {
-        //given
-        TermCode termCode = new TermCode("A2022");
-        //when
-        Term term = termService.fetchSession(termCode);
-        //then
-        assertNull(term);
+        Mockito.verify(termRepository, Mockito.times(1)).findSessionBySessionCode(termCode);
     }
+
 }
