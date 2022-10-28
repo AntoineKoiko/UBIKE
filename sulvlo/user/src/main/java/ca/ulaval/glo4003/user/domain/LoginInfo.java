@@ -17,6 +17,7 @@ public class LoginInfo {
 		this.email = email;
 	}
 
+	//TODO: maybe we could remove password exposition
 	public String getPassword() {
 		return password;
 	}
