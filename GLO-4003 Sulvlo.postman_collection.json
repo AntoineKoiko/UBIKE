@@ -274,7 +274,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"orderNumber\": \"4db56704-0740-46e1-b1fb-6744290fc38e\",\n    \"paymentInfoNumber\": \"40cc5071-f8c5-4193-aff-303292a4b20f\"\n}",
+							"raw": "{\n    \"orderNumber\": \"922c76ec-2cee-48f8-a6cf-941eadca5355\",\n    \"paymentInfoNumber\": \"60011618-1280-41ca-879d-1a0c02adab1c\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -448,7 +448,7 @@
 							}
 						],
 						"url": {
-							"raw": "localhost:8080/api/bikes/lease/authorize",
+							"raw": "localhost:8080/api/bikes/authorize",
 							"host": [
 								"localhost"
 							],
@@ -456,7 +456,6 @@
 							"path": [
 								"api",
 								"bikes",
-								"lease",
 								"authorize"
 							]
 						}
@@ -475,7 +474,7 @@
 							}
 						],
 						"url": {
-							"raw": "localhost:8080/api/bikes/lease?stationName=Cours du vandry&bikePosition=1&activationCode=426516",
+							"raw": "localhost:8080/api/bikes/lease?stationName=Cours du vandry&bikePosition=2&activationCode=8035088",
 							"host": [
 								"localhost"
 							],
@@ -492,11 +491,11 @@
 								},
 								{
 									"key": "bikePosition",
-									"value": "1"
+									"value": "2"
 								},
 								{
 									"key": "activationCode",
-									"value": "426516"
+									"value": "8035088"
 								}
 							]
 						}
@@ -515,7 +514,7 @@
 							}
 						],
 						"url": {
-							"raw": "localhost:8080/api/bikes/return?stationName=Centre de service - Desjardins&bikePosition=18",
+							"raw": "localhost:8080/api/bikes/return?stationName=Centre de service - Desjardins&bikePosition=19",
 							"host": [
 								"localhost"
 							],
@@ -532,7 +531,7 @@
 								},
 								{
 									"key": "bikePosition",
-									"value": "18"
+									"value": "19"
 								}
 							]
 						}
