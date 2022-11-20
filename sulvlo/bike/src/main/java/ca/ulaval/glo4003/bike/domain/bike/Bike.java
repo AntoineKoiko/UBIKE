@@ -3,6 +3,7 @@ package ca.ulaval.glo4003.bike.domain.bike;
 import ca.ulaval.glo4003.bike.domain.bike.battery.BikeBattery;
 import ca.ulaval.glo4003.bike.domain.interaction.Depot;
 import ca.ulaval.glo4003.bike.domain.interaction.Lease;
+import ca.ulaval.glo4003.bike.domain.interaction.Reparation;
 import ca.ulaval.glo4003.bike.domain.interaction.UserBikeInteraction;
 import ca.ulaval.glo4003.user.domain.User;
 
@@ -35,6 +36,14 @@ public class Bike {
 
 	private Optional<UserBikeInteraction> fetchLastInteraction() {
 		return userBikeInteractions.stream().reduce((first, second) -> second);
+	}
+
+	public void repair(Reparation repair) {
+		if (!isInDepot()) {
+			throw new RuntimeException("Bike is not in depot");
+		}
+		fetchLastInteraction().ifPresent(UserBikeInteraction::endNow);
+		userBikeInteractions.add(repair);
 	}
 
 	public void lease(Lease lease) {

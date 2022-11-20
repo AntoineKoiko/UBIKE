@@ -4,6 +4,7 @@ import ca.ulaval.glo4003.bike.domain.station.Station;
 import ca.ulaval.glo4003.bike.domain.station.StationRepository;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
+import ca.ulaval.glo4003.user.domain.User;
 
 import java.util.List;
 import java.util.Optional;
@@ -16,18 +17,24 @@ public class StationService {
 		this.stationRepository = stationRepository;
 	}
 
-	public Station stationByName(String stationName) {
-		return Optional.ofNullable(stationRepository.findStationByName(stationName))
-				.orElseThrow(
-						() -> new RuntimeException(String.format("Could find station for %s",
-								stationName)));
-	}
-
 	public List<Station> getAllStations() {
 		return stationRepository.fetchAllStation();
 	}
 
 	public void updateStation(Station station) {
 		stationRepository.update(station);
+	}
+
+	public void setStationRepairMode(String stationName, User technician) {
+		Station station = stationByName(stationName);
+
+		station.setInRepairMode(technician);
+	}
+
+	public Station stationByName(String stationName) {
+		return Optional.ofNullable(stationRepository.findStationByName(stationName))
+				.orElseThrow(
+						() -> new RuntimeException(String.format("Could find station for %s",
+								stationName)));
 	}
 }
