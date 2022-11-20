@@ -5,9 +5,11 @@ import ca.ulaval.glo4003.bike.domain.trip.Trip;
 import ca.ulaval.glo4003.bike.domain.trip.TripRepository;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
+import ca.ulaval.glo4003.user.domain.Idul;
 import ca.ulaval.glo4003.user.domain.User;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Component(uniqueName = "tripService")
 public class TripService {
@@ -23,6 +25,10 @@ public class TripService {
 
 	public Trip findTrip(User user) {
 		return tripRepository.currentTripForUser(user);
+	}
+
+	public List<Trip> fetchAllUserTrips(Idul userIDul) {
+		return tripRepository.getUserTrips(userIDul);
 	}
 
 	public void updateTrip(User user, Station toStation) {

@@ -17,6 +17,10 @@ public abstract class UserBikeInteraction {
 		this.user = user;
 	}
 
+	public LocalDateTime getEnd() {
+		return end;
+	}
+
 	public abstract long computeChargeTimeMinutes();
 
 	public abstract long computeDischargeTimeMinutes();
