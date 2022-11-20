@@ -10,6 +10,7 @@ import ca.ulaval.glo4003.user.domain.User;
 
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+import java.time.temporal.TemporalAdjusters;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -32,6 +33,19 @@ public class TripService {
 
 	public List<Trip> fetchAllUserTrips(Idul userIDul) {
 		return tripRepository.getUserTrips(userIDul);
+	}
+
+	public List<Trip> getLastMonthTrips(Idul userIDul) {
+		LocalDateTime firstDayOfMonth = LocalDateTime.now()
+				.withHour(0)
+				.withMinute(0)
+				.withSecond(0)
+				.withNano(0)
+				.with(TemporalAdjusters.firstDayOfMonth());
+		return tripRepository.getUserTrips(userIDul)
+				.stream()
+				.filter(o -> o.getStart().compareTo(firstDayOfMonth) > 0)
+				.toList();
 	}
 
 	public Integer getUserNumberTrips(Idul userIDul) {

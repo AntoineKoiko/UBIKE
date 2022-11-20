@@ -38,7 +38,7 @@ public class TripRessource {
 	public Response getUserTrip(@Context HttpHeaders httpheaders) {
 		String userID = httpheaders.getHeaderString("USER_ID");
 		Idul userIDul = new Idul(userID);
-		List<Trip> userTrips = tripService.fetchAllUserTrips(userIDul);
+		List<Trip> userTrips = tripService.getLastMonthTrips(userIDul);
 		TripSummaryResponse historyResponse = new TripSummaryResponse();
 
 		historyResponse.setHistory(tripAssembler.toResponse(userTrips));
