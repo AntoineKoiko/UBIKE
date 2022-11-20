@@ -45,7 +45,7 @@ public class TripRessource {
 		historyResponse.setTotalTravelTime(tripService.getTotalTripTime(userIDul));
 		historyResponse.setAverageTravelTime(tripService.getAverageTripTime(userIDul));
 		historyResponse.setTravelNumber(tripService.getUserNumberTrips(userIDul));
-		historyResponse.setFavoriteStation("Palassis prince");
+		historyResponse.setFavoriteStation(tripService.getUserFavoriteStation(userIDul));
 		return Response.ok(historyResponse).build();
 	}
 }

@@ -10,7 +10,9 @@ import ca.ulaval.glo4003.user.domain.User;
 
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Component(uniqueName = "tripService")
 public class TripService {
@@ -46,6 +48,30 @@ public class TripService {
 		return tripRepository.getUserTrips(userIDul).stream()
 				.mapToLong(o -> o.computeInteractionTime(ChronoUnit.SECONDS))
 				.average().orElse(0);
+	}
+
+	public String getUserFavoriteStation(Idul userIDul) {
+		List<Trip> trips = tripRepository.getUserTrips(userIDul);
+		Map<String, Integer> stationsUsed = new HashMap<>();
+		String favoriteStation = "";
+		Integer maxStationUsage = 0;
+
+		for (Trip trip : trips) {
+			String from = trip.getFromStation().getName();
+			String to = trip.getToStation().getName();
+
+			Integer countFrom = stationsUsed.getOrDefault(from, 0);
+			stationsUsed.put(from, countFrom + 1);
+			Integer countTo = stationsUsed.getOrDefault(to, 0);
+			stationsUsed.put(to, countTo + 1);
+		}
+		for (String key : stationsUsed.keySet()) {
+			if (stationsUsed.get(key) > maxStationUsage) {
+				maxStationUsage = stationsUsed.get(key);
+				favoriteStation = key;
+			}
+		}
+		return favoriteStation;
 	}
 
 	public void updateTrip(User user, Station toStation) {
