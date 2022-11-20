@@ -55,4 +55,19 @@ class TripRepositoryInMemoryImplTest {
 		Mockito.when(identification.getIDUL()).thenReturn(new Idul("SEBEV"));
 		return new User(Mockito.mock(LoginInfo.class), identification);
 	}
+
+	@Test
+	void givenTripWithUser_whenGetUserTrips_thenUserTripsr() {
+		//given
+		Trip trip = Mockito.mock(Trip.class);
+		User user = mockUser();
+		Mockito.when(trip.hasEnd()).thenReturn(true);
+		Mockito.when(trip.getUser()).thenReturn(user);
+		trips.add(trip);
+		//when
+		List<Trip> foundTrips = tripRepository.getUserTrips(user.identification().getIDUL());
+		//then
+		Assertions.assertEquals(1, foundTrips.size());
+		Assertions.assertTrue(foundTrips.contains(trip));
+	}
 }
