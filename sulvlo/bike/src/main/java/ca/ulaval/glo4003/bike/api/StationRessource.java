@@ -6,9 +6,10 @@ import ca.ulaval.glo4003.bike.service.StationService;
 import ca.ulaval.glo4003.jetty_resource_register.domain.Register;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.Produces;
+import ca.ulaval.glo4003.user.domain.Idul;
+import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.Context;
+import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
@@ -19,8 +20,8 @@ import java.util.List;
 @Component(uniqueName = "stationRessource")
 public class StationRessource {
 
+	private static final String USER_ID_HEADER = "USER_ID";
 	private final StationService stationService;
-
 	private final StationAssembler stationAssembler;
 
 	public StationRessource(@Autowired(uniqueName = "stationService") StationService stationService,
@@ -36,5 +37,18 @@ public class StationRessource {
 		List<Station> stations = stationService.getAllStations();
 
 		return Response.ok(stationAssembler.toResponse(stations)).build();
+	}
+
+	@POST
+	@Path("/onService")
+	@Produces(MediaType.APPLICATION_JSON)
+	public Response reactivation(@Context HttpHeaders httpheaders,
+	                             @QueryParam("stationName") String stationName) {
+		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
+		Idul technicianIDul = new Idul(userID);
+		//TODO: how to check if user is technician ?
+
+		stationService.setStationInService(stationName, technicianIDul);
+		return Response.status(Response.Status.NO_CONTENT).build();
 	}
 }

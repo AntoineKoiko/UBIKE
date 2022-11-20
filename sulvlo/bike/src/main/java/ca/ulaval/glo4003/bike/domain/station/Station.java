@@ -1,6 +1,7 @@
 package ca.ulaval.glo4003.bike.domain.station;
 
 import ca.ulaval.glo4003.bike.domain.bike.Bike;
+import ca.ulaval.glo4003.bike.domain.interaction.Depot;
 import ca.ulaval.glo4003.bike.domain.interaction.Reparation;
 import ca.ulaval.glo4003.user.domain.User;
 
@@ -80,6 +81,15 @@ public class Station {
 		for (Integer location : bikeLocationsMap.keySet()) {
 			Bike bike = bikeLocationsMap.get(location).getBike();
 			bike.repair(new Reparation(reparationTime, technician));
+		}
+	}
+
+	public void setInService(User technician) {
+		LocalDateTime reparationEndTime = LocalDateTime.now();
+
+		for (Integer location : bikeLocationsMap.keySet()) {
+			Bike bike = bikeLocationsMap.get(location).getBike();
+			bike.deposit(new Depot(reparationEndTime, technician, true));
 		}
 	}
 }
