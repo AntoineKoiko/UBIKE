@@ -1,6 +1,7 @@
 package ca.ulaval.glo4003.bike.api;
 
 import ca.ulaval.glo4003.bike.api.assembler.TripAssembler;
+import ca.ulaval.glo4003.bike.api.response.TripSummaryResponse;
 import ca.ulaval.glo4003.bike.domain.trip.Trip;
 import ca.ulaval.glo4003.bike.service.TripService;
 import ca.ulaval.glo4003.jetty_resource_register.domain.Register;
@@ -38,7 +39,13 @@ public class TripRessource {
 		String userID = httpheaders.getHeaderString("USER_ID");
 		Idul userIDul = new Idul(userID);
 		List<Trip> userTrips = tripService.fetchAllUserTrips(userIDul);
+		TripSummaryResponse historyResponse = new TripSummaryResponse();
 
-		return Response.ok(tripAssembler.toResponse(userTrips)).build();
+		historyResponse.setHistory(tripAssembler.toResponse(userTrips));
+		historyResponse.setTotalTravelTime(tripService.getTotalTripTime(userIDul));
+		historyResponse.setAverageTravelTime(tripService.getAverageTripTime(userIDul));
+		historyResponse.setTravelNumber(tripService.getUserNumberTrips(userIDul));
+		historyResponse.setFavoriteStation("Palassis prince");
+		return Response.ok(historyResponse).build();
 	}
 }

@@ -9,6 +9,7 @@ import ca.ulaval.glo4003.user.domain.Idul;
 import ca.ulaval.glo4003.user.domain.User;
 
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 @Component(uniqueName = "tripService")
@@ -29,6 +30,22 @@ public class TripService {
 
 	public List<Trip> fetchAllUserTrips(Idul userIDul) {
 		return tripRepository.getUserTrips(userIDul);
+	}
+
+	public Integer getUserNumberTrips(Idul userIDul) {
+		return tripRepository.getUserTrips(userIDul).size();
+	}
+
+	public long getTotalTripTime(Idul userIDul) {
+		return tripRepository.getUserTrips(userIDul).stream()
+				.mapToLong(o -> o.computeInteractionTime(ChronoUnit.SECONDS))
+				.sum();
+	}
+
+	public double getAverageTripTime(Idul userIDul) {
+		return tripRepository.getUserTrips(userIDul).stream()
+				.mapToLong(o -> o.computeInteractionTime(ChronoUnit.SECONDS))
+				.average().orElse(0);
 	}
 
 	public void updateTrip(User user, Station toStation) {
