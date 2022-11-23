@@ -46,7 +46,7 @@ class PaymentInfoRepositoryInMemoryImplTest {
 		Idul idul = new Idul("AUJON1");
 		ContactInfo contactInfo = new ContactInfo(email, Language.FR);
 		Identification identification = new Identification("jean", "lessage", LocalDate.now(),
-				Gender.MALE, idul, contactInfo);
+				Gender.MALE, idul, contactInfo, Role.CLIENT);
 		User user = new User(loginInfo, identification);
 		CreditCard creditCard = Mockito.mock(CreditCard.class);
 		return new PaymentInfo(user, creditCard, "42");

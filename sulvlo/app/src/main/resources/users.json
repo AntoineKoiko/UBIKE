@@ -1,0 +1,16 @@
+[
+  {
+    "firstName": "superTech",
+    "lastName": "lastTech",
+    "birthDate": "2000-01-09",
+    "gender": "MALE",
+    "idul": {
+      "value": "SEBEY"
+    },
+    "email": {
+      "emailString": "tech@tech.com"
+    },
+    "password": "pwd",
+    "role": "TECH"
+  }
+]

@@ -9,6 +9,7 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 @Component(uniqueName = "customJacksonObjectMapper")
 public class CustomJacksonObjectMapper extends ObjectMapper {
 	public CustomJacksonObjectMapper() {
+		this.findAndRegisterModules();
 		this.enable(SerializationFeature.INDENT_OUTPUT);
 		this.registerSubtypes(PassCreationRequest.class);
 		this.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);

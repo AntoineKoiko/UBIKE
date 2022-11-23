@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.bike.domain.pass;
 
-import ca.ulaval.glo4003.bike.service.dto.PassDto;
+import ca.ulaval.glo4003.bike.service.dto.ClientPassDto;
 import ca.ulaval.glo4003.order.domain.BillingType;
 import ca.ulaval.glo4003.order.domain.BuyableItem;
 import ca.ulaval.glo4003.term.domain.Term;
@@ -19,7 +19,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.List;
 
 @ExtendWith(MockitoExtension.class)
-class PassFactoryTest {
+class ClientPassFactoryTest {
 	private final User anyUser = new User(Mockito.mock(LoginInfo.class), Mockito.mock(Identification.class));
 	@Mock
 	private InvoiceFactory invoiceFactory;
@@ -30,7 +30,7 @@ class PassFactoryTest {
 	void givenPassFactory_whenIsApplicable_thenApplicableToPassDto() {
 		//given
 		//when
-		boolean applicable = passFactory.isApplicable(PassDto.class);
+		boolean applicable = passFactory.isApplicable(ClientPassDto.class);
 		//then
 		Assertions.assertTrue(applicable);
 	}
@@ -38,12 +38,13 @@ class PassFactoryTest {
 	@Test
 	void givenPassFactory_whenCreateBuyableItems_thenApplicableToPassDto() {
 		//given
-		PassDto passDto = new PassDto(new Idul("SEBEV"), Mockito.mock(Term.class), PassTimeDuration.OPTION_10_MINUTES,
-				Frequency.UNLIMITED,
-				BillingType.AFTER_EACH_MONTH);
+		ClientPassDto clientPassDto =
+				new ClientPassDto(new Idul("SEBEV"), Mockito.mock(Term.class), PassTimeDuration.OPTION_10_MINUTES,
+						Frequency.UNLIMITED,
+						BillingType.AFTER_EACH_MONTH);
 		//when
-		List<BuyableItem> buyableItems = passFactory.createBuyableItems(anyUser, passDto);
+		List<BuyableItem> buyableItems = passFactory.createBuyableItems(anyUser, clientPassDto);
 		//then
-		Assertions.assertTrue(buyableItems.stream().allMatch(Pass.class::isInstance));
+		Assertions.assertTrue(buyableItems.stream().allMatch(ClientPass.class::isInstance));
 	}
 }

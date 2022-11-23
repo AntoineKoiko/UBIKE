@@ -1,5 +1,7 @@
 package ca.ulaval.glo4003.user.domain;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.google.common.base.Objects;
 
 import java.security.InvalidParameterException;
@@ -9,7 +11,8 @@ public class Idul {
 	private static final Pattern iDULValidator = Pattern.compile("[a-zA-Z]{5}\\d{0,3}");
 	private final String value;
 
-	public Idul(String value) {
+	@JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+	public Idul(@JsonProperty("value") String value) {
 		validateIDUL(value);
 		this.value = value;
 	}
