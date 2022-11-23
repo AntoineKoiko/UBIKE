@@ -16,6 +16,14 @@ public class Trip extends Lease {
 		this.toStation = null;
 	}
 
+	public Station getFromStation() {
+		return fromStation;
+	}
+
+	public Station getToStation() {
+		return toStation;
+	}
+
 	public void endNowAtStation(Station toStation) {
 		this.endNow();
 		this.toStation = toStation;
