@@ -4,11 +4,9 @@ import ca.ulaval.glo4003.bike.service.dto.ClientPassDto;
 import ca.ulaval.glo4003.order.domain.BillingType;
 import ca.ulaval.glo4003.order.domain.BuyableItem;
 import ca.ulaval.glo4003.term.domain.Term;
-import ca.ulaval.glo4003.user.domain.Identification;
-import ca.ulaval.glo4003.user.domain.Idul;
-import ca.ulaval.glo4003.user.domain.LoginInfo;
-import ca.ulaval.glo4003.user.domain.User;
+import ca.ulaval.glo4003.user.domain.*;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -20,11 +18,18 @@ import java.util.List;
 
 @ExtendWith(MockitoExtension.class)
 class ClientPassFactoryTest {
-	private final User anyUser = new User(Mockito.mock(LoginInfo.class), Mockito.mock(Identification.class));
+	private User anyUser = new User(Mockito.mock(LoginInfo.class), Mockito.mock(Identification.class));
 	@Mock
 	private InvoiceFactory invoiceFactory;
 	@InjectMocks
 	private PassFactory passFactory;
+
+	@BeforeEach
+	void setUp() {
+		Identification identification = Mockito.mock(Identification.class);
+		Mockito.lenient().when(identification.getRole()).thenReturn(Role.CLIENT);
+		anyUser = new User(Mockito.mock(LoginInfo.class), identification);
+	}
 
 	@Test
 	void givenPassFactory_whenIsApplicable_thenApplicableToPassDto() {
