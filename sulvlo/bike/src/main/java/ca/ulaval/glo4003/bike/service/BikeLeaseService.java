@@ -51,6 +51,9 @@ public class BikeLeaseService {
 	public void leaseBikeAtStation(LeaseDto leaseDto, Idul idul) {
 		User user = userService.findUserByIdul(idul);
 		Station fromStation = stationService.stationByName(leaseDto.stationName());
+		if (fromStation.getInRepair()) {
+			throw new InvalidParameterException("cannot lease: station is in repair mode");
+		}
 		activationService.revokeActivation(leaseDto.activationCode(), idul.getValue());
 		Bike bike = fromStation.removeBike(leaseDto.locationNumber());
 		bike.lease(new Lease(LocalDateTime.now(), user));
@@ -64,7 +67,7 @@ public class BikeLeaseService {
 		Station fromStation = stationService.stationByName(moveBikeDto.stationName());
 		List<Bike> bikes = new ArrayList<>();
 
-		for (int i = 1; i <= moveBikeDto.locationsNumber().size(); i++) {
+		for (int i = 0; i < moveBikeDto.locationsNumber().size(); i++) {
 			Bike bike = fromStation.removeBike(moveBikeDto.locationsNumber().get(i));
 			bike.moveBike(new TechnicianLease(LocalDateTime.now(), user));
 			bikes.add(bike);
@@ -77,6 +80,7 @@ public class BikeLeaseService {
 	public void returnBikeAtStation(ReturnBikesRequest returnBikesRequest, Idul idul) {
 		User user = userService.findUserByIdul(idul);
 		Station toStation = stationService.stationByName(returnBikesRequest.getStationName());
+
 		returnBikesRequest.getBikeIdsByEmplacement()
 				.forEach((emplacement, bikeId) ->
 						Optional.ofNullable(activeBikeRepository.findById(bikeId))

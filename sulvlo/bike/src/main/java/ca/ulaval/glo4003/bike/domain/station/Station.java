@@ -19,6 +19,7 @@ public class Station {
 	private final String name;
 	private final Integer capacity; //todo include capacity in add and remove bike
 	private final Boolean withCharge;
+	private Boolean isInRepair;
 
 	public Station(String location, String name, Integer capacity, Set<BikeLocation> bikeLocations,
 	               boolean withCharge) {
@@ -28,6 +29,11 @@ public class Station {
 		this.bikeLocationsMap =
 				bikeLocations.stream().collect(Collectors.toMap(BikeLocation::getNumber, Function.identity()));
 		this.withCharge = withCharge;
+		this.isInRepair = false;
+	}
+
+	public Boolean getInRepair() {
+		return isInRepair;
 	}
 
 	public Integer getCapacity() {
@@ -60,6 +66,9 @@ public class Station {
 	}
 
 	public void addBike(Integer emplacementNumber, Bike bike) {
+		if (isInRepair) {
+			throw new InvalidParameterException("cannot return bike: station is in repair mode");
+		}
 		BikeLocation bikeLocation = getBikeLocationAt(emplacementNumber);
 		if (bikeLocation.hasBike()) {
 			throw new InvalidParameterException("Couldn't depose, bikeLocation is not empty");
@@ -80,8 +89,11 @@ public class Station {
 
 		for (Integer location : bikeLocationsMap.keySet()) {
 			Bike bike = bikeLocationsMap.get(location).getBike();
-			bike.repair(new Reparation(reparationTime, technician));
+			if (bike != null) {
+				bike.repair(new Reparation(reparationTime, technician));
+			}
 		}
+		isInRepair = true;
 	}
 
 	public void setInService(User technician) {
@@ -89,7 +101,10 @@ public class Station {
 
 		for (Integer location : bikeLocationsMap.keySet()) {
 			Bike bike = bikeLocationsMap.get(location).getBike();
-			bike.deposit(new Depot(reparationEndTime, technician, true));
+			if (bike != null) {
+				bike.deposit(new Depot(reparationEndTime, technician, true));
+			}
 		}
+		isInRepair = false;
 	}
 }

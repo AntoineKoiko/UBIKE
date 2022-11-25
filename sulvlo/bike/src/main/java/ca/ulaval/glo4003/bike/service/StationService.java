@@ -41,7 +41,8 @@ public class StationService {
 		station.setInRepairMode(userService.findUserByIdul(technicianIDul));
 		//TODO send email to techs (plus clean svp)
 		userService.findAllTechnicien()
-				.forEach(tech -> LOGGER.info(String.format("EMAIL: station %s, out of service", stationName)));
+				.forEach(tech -> LOGGER.info(String.format("EMAIL: for %s msg: station %s, out of service",
+						tech.identification().getContactInfo().getEmail().toString(), stationName)));
 	}
 
 	public Station stationByName(String stationName) {

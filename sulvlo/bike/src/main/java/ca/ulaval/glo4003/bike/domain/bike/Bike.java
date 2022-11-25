@@ -4,6 +4,7 @@ import ca.ulaval.glo4003.bike.domain.bike.battery.BikeBattery;
 import ca.ulaval.glo4003.bike.domain.interaction.*;
 import ca.ulaval.glo4003.user.domain.User;
 
+import java.security.InvalidParameterException;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -29,7 +30,7 @@ public class Bike {
 
 	public void deposit(Depot depot) {
 		if (isInDepot()) {
-			throw new RuntimeException("Bike is already in depot");
+			throw new InvalidParameterException("Bike is already in depot");
 		}
 		fetchLastInteraction().ifPresent(UserBikeInteraction::endNow);
 		userBikeInteractions.add(depot);
@@ -53,10 +54,13 @@ public class Bike {
 
 	public void lease(Lease lease) {
 		if (isInLeasing()) {
-			throw new RuntimeException("Bike is already in leasing");
+			throw new InvalidParameterException("Bike is already in leasing");
+		}
+		if (isInRepair()) {
+			throw new InvalidParameterException("Station is in repair mode");
 		}
 		if (this.computeBatteryCharge() < MINIMAL_LEASE_CHARGE) {
-			throw new RuntimeException("Could not lease bike: low bikeBattery");
+			throw new InvalidParameterException("Could not lease bike: low bikeBattery");
 		}
 		fetchLastInteraction().ifPresent(UserBikeInteraction::endNow);
 		userBikeInteractions.add(lease);
@@ -66,20 +70,23 @@ public class Bike {
 		return fetchLastInteraction().filter(Lease.class::isInstance).isPresent();
 	}
 
+	public boolean isInRepair() {
+		return fetchLastInteraction().filter(Reparation.class::isInstance).isPresent();
+	}
+
 	public double computeBatteryCharge() {
 		return bikeBattery.computeCharge(userBikeInteractions);
 	}
 
 	public void moveBike(TechnicianLease technicianLease) {
-		if (!isInDepot() || !isInRepair()) {
-			throw new RuntimeException("bike is not in depot or in repair mode");
+		if (isInLeasing()) {
+			throw new InvalidParameterException("bike is in leasing mode");
+		}
+		if (!isInRepair()) {
+			throw new InvalidParameterException("station is not in repair mode");
 		}
 		fetchLastInteraction().ifPresent(UserBikeInteraction::endNow);
 		userBikeInteractions.add(technicianLease);
-	}
-
-	public boolean isInRepair() {
-		return fetchLastInteraction().filter(Reparation.class::isInstance).isPresent();
 	}
 
 	public boolean isInLeasingFor(User user) {
