@@ -40,6 +40,15 @@ public class UserService {
 				.orElseThrow(() -> new InvalidParameterException("Failed to connect"));
 	}
 
+	public Boolean isTechnician(Idul idul) {
+		User user = userRepository.findByIdul(idul);
+
+		if (user == null) {
+			throw new InvalidParameterException("Cannot find user: wrong idul");
+		}
+		return user.identification().getRole() == Role.TECH;
+	}
+
 	public User findUserByIdul(Idul idul) {
 		return userRepository.findByIdul(idul);
 	}

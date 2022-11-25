@@ -7,6 +7,7 @@ import ca.ulaval.glo4003.jetty_resource_register.domain.Register;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.user.domain.Idul;
+import ca.ulaval.glo4003.user.service.UserService;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.HttpHeaders;
@@ -24,10 +25,14 @@ public class StationRessource {
 	private final StationService stationService;
 	private final StationAssembler stationAssembler;
 
+	private final UserService userService;
+
 	public StationRessource(@Autowired(uniqueName = "stationService") StationService stationService,
-	                        @Autowired(uniqueName = "stationAssembler") StationAssembler stationAssembler) {
+	                        @Autowired(uniqueName = "stationAssembler") StationAssembler stationAssembler,
+	                        @Autowired(uniqueName = "userService") UserService userService) {
 		this.stationService = stationService;
 		this.stationAssembler = stationAssembler;
+		this.userService = userService;
 	}
 
 	@GET
@@ -46,8 +51,10 @@ public class StationRessource {
 	                             @QueryParam("stationName") String stationName) {
 		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
 		Idul technicianIDul = new Idul(userID);
-		//TODO: how to check if user is technician ?
 
+		if (!userService.isTechnician(technicianIDul)) {
+			return Response.status(Response.Status.FORBIDDEN).build();
+		}
 		stationService.setStationInService(stationName, technicianIDul);
 		return Response.status(Response.Status.NO_CONTENT).build();
 	}
