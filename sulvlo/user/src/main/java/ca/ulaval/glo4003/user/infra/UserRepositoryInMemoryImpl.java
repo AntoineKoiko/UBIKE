@@ -2,12 +2,10 @@ package ca.ulaval.glo4003.user.infra;
 
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
-import ca.ulaval.glo4003.user.domain.Email;
-import ca.ulaval.glo4003.user.domain.Idul;
-import ca.ulaval.glo4003.user.domain.User;
-import ca.ulaval.glo4003.user.domain.UserRepository;
+import ca.ulaval.glo4003.user.domain.*;
 
 import java.security.InvalidParameterException;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -54,5 +52,10 @@ public class UserRepositoryInMemoryImpl implements UserRepository {
 				.stream()
 				.filter(user -> user.identification().getIDUL().equals(iDUL))
 				.findFirst().orElse(null);
+	}
+
+	@Override
+	public List<User> findByRole(Role role) {
+		return users.values().stream().filter(user -> user.identification().getRole().equals(role)).toList();
 	}
 }
