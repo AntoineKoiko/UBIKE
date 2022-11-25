@@ -1,5 +1,7 @@
 package ca.ulaval.glo4003.user.domain;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang.builder.EqualsBuilder;
 import org.apache.commons.lang.builder.HashCodeBuilder;
 import org.apache.commons.validator.routines.EmailValidator;
@@ -11,7 +13,8 @@ public class Email {
 	private static final EmailValidator emailValidator = EmailValidator.getInstance();
 	private final String emailString;
 
-	public Email(String emailString) throws InvalidParameterException {
+	@JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
+	public Email(@JsonProperty("emailString") String emailString) throws InvalidParameterException {
 		if (!emailValidator.isValid(emailString)) {
 			throw new InvalidParameterException("invalid email format, use '{domain@host}'");
 		}

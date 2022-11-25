@@ -32,7 +32,7 @@ class UserServiceTest {
 
 	private UserCreationDto getAnyRequest() {
 		return new UserCreationDto("anyFistName", "anyLastName", LocalDate.now(),
-				Gender.MALE, new Idul("SEBEV123"), new Email("dasd@qq.co"), "pwd");
+				Gender.MALE, new Idul("SEBEV123"), new Email("dasd@qq.co"), "pwd", Role.CLIENT);
 	}
 
 	@Test
@@ -52,6 +52,6 @@ class UserServiceTest {
 		return new User(new LoginInfo(email, "pwd"),
 				new Identification("anyFistName",
 						"anyLastName", LocalDate.now(), Gender.MALE, new Idul("SEBEV123"),
-						new ContactInfo(email, Language.EN)));
+						new ContactInfo(email, Language.EN), Role.CLIENT));
 	}
 }

@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @ExtendWith(MockitoExtension.class)
-class PassTest {
+class ClientPassTest {
 	private final BillingType anyBillingType = BillingType.AFTER_EACH_USE;
 	private final Integer anyMinutesDuration = 10;
 	private final Frequency anyFrequency = Frequency.UNLIMITED;
@@ -34,12 +34,12 @@ class PassTest {
 	@Mock
 	private InvoiceFactory anyInvoiceFactory;
 	private List<Invoice> anyInvoices;
-	private Pass pass;
+	private ClientPass clientPass;
 
 	@BeforeEach
 	void setUp() {
 		anyInvoices = new ArrayList<>();
-		pass = new Pass(anyUser, anyTerm, anyMinutesDuration, anyFrequency, anyBillingType, anyInvoices,
+		clientPass = new ClientPass(anyUser, anyTerm, anyMinutesDuration, anyFrequency, anyBillingType, anyInvoices,
 				anyInvoiceFactory);
 	}
 
@@ -48,7 +48,7 @@ class PassTest {
 		//given
 		Mockito.when(anyTerm.isActive()).thenReturn(false);
 		//when
-		boolean canBeUsed = pass.canBeUsed();
+		boolean canBeUsed = clientPass.canBeUsed();
 		//then
 		Assertions.assertFalse(canBeUsed);
 	}
@@ -59,7 +59,7 @@ class PassTest {
 		//given
 		Mockito.when(anyTerm.isActive()).thenReturn(true);
 		//when
-		boolean canBeUsed = pass.canBeUsed();
+		boolean canBeUsed = clientPass.canBeUsed();
 		//then
 		Assertions.assertTrue(canBeUsed);
 	}
@@ -70,7 +70,7 @@ class PassTest {
 		Mockito.lenient().when(anyTerm.isActive()).thenReturn(true);
 		anyInvoices.add(createMustBePayedInvoice(new Dollar(1)));
 		//when
-		boolean canBeUsed = pass.canBeUsed();
+		boolean canBeUsed = clientPass.canBeUsed();
 		//then
 		Assertions.assertFalse(canBeUsed);
 	}
@@ -86,7 +86,7 @@ class PassTest {
 		Sum sum = new Sum(new Dollar(amount));
 		anyInvoices.add(createMustBePayedInvoice(new Dollar(amount)));
 		//when
-		pass.pay(sum);
+		clientPass.pay(sum);
 		//then
 		Assertions.assertTrue(sum.isZero());
 	}
@@ -97,7 +97,7 @@ class PassTest {
 		int amount = 20;
 		anyInvoices.add(createMustBePayedInvoice(new Dollar(amount)));
 		//when
-		Dollar computePrice = pass.computePrice();
+		Dollar computePrice = clientPass.computePrice();
 		//then
 		Assertions.assertEquals(amount, computePrice.getCan());
 	}
@@ -107,7 +107,7 @@ class PassTest {
 		//given
 		anyInvoices.add(createMustNotBePayedInvoice());
 		//when
-		Dollar computePrice = pass.computeMinimumPrice();
+		Dollar computePrice = clientPass.computeMinimumPrice();
 		//then
 		Assertions.assertEquals(0, computePrice.getCan());
 	}
@@ -123,7 +123,7 @@ class PassTest {
 		long tripSeconds = 60 * 17 + 39;
 		Mockito.when(trip.computeInteractionTime(ChronoUnit.SECONDS)).thenReturn(tripSeconds);
 		//when
-		pass.use(trip);
+		clientPass.use(trip);
 		//then
 		ArgumentCaptor<Dollar> dollarArgumentCaptor = ArgumentCaptor.forClass(Dollar.class);
 		Mockito.verify(anyInvoiceFactory, Mockito.times(1))

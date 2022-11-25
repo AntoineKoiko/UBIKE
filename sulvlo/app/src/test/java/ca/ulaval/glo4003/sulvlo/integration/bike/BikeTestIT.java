@@ -122,5 +122,21 @@ public class BikeTestIT extends ServerTestIT {
 				.post("/api/bikes/return");
 	}
 
+	@Test
+	void givenLeasedBikeWithTech_whenReturn_thenOk() throws JsonProcessingException {
+		//given
+		String validStationName = "Entrée PEPS #3";
+		int validPosition = 2;
+		String techIdul = "SEBEY";
+		String techToken = UserLoginTestIT.loginUser(new UserLoginRequest("tech@tech.com", "pwd"))
+				.as(UserLoginResponse.class).getToken();
+		generateActivationCode(techIdul, techToken);
+		String activationToken = sulvloApp.getServiceLocator().dependencyFor(ActivationRepository.class)
+				.findWithHolderNumber(techIdul).tokenNumber();
+		leaseBike(validStationName, validPosition, activationToken, "SEBEY", techToken);
+		//when
+		returnBike(validStationName, validPosition, techIdul, techToken).then().statusCode(204);
+	}
+
 
 }

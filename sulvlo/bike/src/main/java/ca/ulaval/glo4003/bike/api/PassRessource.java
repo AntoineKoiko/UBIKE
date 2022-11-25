@@ -35,8 +35,8 @@ public class PassRessource {
 	@Produces(MediaType.APPLICATION_JSON)
 	public Response getUserPasses(@Context HttpHeaders httpheaders) {
 		String userID = httpheaders.getHeaderString("USER_ID");
-		List<Pass> passes = buyableItemService.fetchBuyableItemsForUser(new Idul(userID), Pass.class);
+		List<Pass> clientPasses = buyableItemService.fetchBuyableItemsForUser(new Idul(userID), Pass.class);
 
-		return Response.ok(passAssembler.toResponse(passes)).build();
+		return Response.ok(passAssembler.toResponse(clientPasses)).build();
 	}
 }

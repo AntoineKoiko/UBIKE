@@ -13,10 +13,11 @@ public class Identification {
 	private final Gender gender;
 	private final ContactInfo contactInfo;
 	private final Idul idul;
+	private final Role role;
 	private LocalDate birthDate;
 
 	public Identification(String firstName, String lastName, LocalDate birthDate, Gender gender,
-	                      Idul idul, ContactInfo contactInfo) {
+	                      Idul idul, ContactInfo contactInfo, Role role) {
 		validateFirstName(firstName);
 		validateLastName(lastName);
 		this.firstName = firstName;
@@ -25,6 +26,7 @@ public class Identification {
 		this.contactInfo = contactInfo;
 		this.birthDate = birthDate;
 		this.idul = idul;
+		this.role = role;
 	}
 
 	private void validateFirstName(String firstName) {
@@ -71,5 +73,9 @@ public class Identification {
 
 	public ContactInfo getContactInfo() {
 		return contactInfo;
+	}
+
+	public Role getRole() {
+		return role;
 	}
 }

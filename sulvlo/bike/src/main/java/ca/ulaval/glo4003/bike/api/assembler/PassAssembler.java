@@ -3,10 +3,11 @@ package ca.ulaval.glo4003.bike.api.assembler;
 
 import ca.ulaval.glo4003.bike.api.request.PassCreationRequest;
 import ca.ulaval.glo4003.bike.api.response.PassResponse;
+import ca.ulaval.glo4003.bike.domain.pass.ClientPass;
 import ca.ulaval.glo4003.bike.domain.pass.Frequency;
 import ca.ulaval.glo4003.bike.domain.pass.Pass;
 import ca.ulaval.glo4003.bike.domain.pass.PassTimeDuration;
-import ca.ulaval.glo4003.bike.service.dto.PassDto;
+import ca.ulaval.glo4003.bike.service.dto.ClientPassDto;
 import ca.ulaval.glo4003.common.domain.util.FieldValidationUtil;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
@@ -45,24 +46,28 @@ public class PassAssembler extends BuyableItemAssembler<PassCreationRequest> {
 				(PassTimeDuration) FieldValidationUtil.validateEnum(buyableItemRequest.getPassTimeDuration(),
 						"passTimeDuration", PassTimeDuration.values());
 		return List.of(
-				new PassDto(new Idul(forUserId), term, passTimeDuration, frequency,
+				new ClientPassDto(new Idul(forUserId), term, passTimeDuration, frequency,
 						billingType));
 	}
 
-	public List<PassResponse> toResponse(List<Pass> passList) {
+	public List<PassResponse> toResponse(List<Pass> passes) {
 		List<PassResponse> passResponseList = new ArrayList<>();
 
-		for (Pass p : passList) {
+		for (Pass p : passes) {
 			PassResponse passResponse = new PassResponse();
-			passResponse.setBillingType(p.getBillingType().toString());
-			passResponse.setMinutesDuration(p.getMinutesDuration());
-			passResponse.setFrequency(p.getFrequency().toString());
-			passResponse.setCanBeUsed(p.canBeUsed());
-			passResponse.setUnpaidAmount(p.computePrice().getCan());
-			passResponse.setTerm(p.getTerm().getTermCode().toString());
-			passResponse.setValidtyStart(p.getTerm().getStart().toString());
-			passResponse.setValidyEnd(p.getTerm().getEnd().toString());
-			passResponseList.add(passResponse);
+			if (p instanceof ClientPass clientPass) {
+				passResponse.setBillingType(clientPass.getBillingType().toString());
+				passResponse.setMinutesDuration(clientPass.getMinutesDuration());
+				passResponse.setFrequency(clientPass.getFrequency().toString());
+				passResponse.setCanBeUsed(clientPass.canBeUsed());
+				passResponse.setUnpaidAmount(clientPass.computePrice().getCan());
+				passResponse.setTerm(clientPass.getTerm().getTermCode().toString());
+				passResponse.setValidtyStart(clientPass.getTerm().getStart().toString());
+				passResponse.setValidyEnd(clientPass.getTerm().getEnd().toString());
+				passResponseList.add(passResponse);
+			} else {
+				passResponse.setCanBeUsed(true);
+			}
 		}
 		return passResponseList;
 	}

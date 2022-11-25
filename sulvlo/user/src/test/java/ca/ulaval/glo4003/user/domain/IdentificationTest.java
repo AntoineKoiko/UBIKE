@@ -25,7 +25,7 @@ class IdentificationTest {
 		idul = new Idul("SEBEV12");
 		identification = new Identification("anyFirstName,",
 				"anyLastName", LocalDate.now(), Gender.MALE, idul,
-				contactInfo);
+				contactInfo, Role.CLIENT);
 	}
 
 	@Test
@@ -45,7 +45,7 @@ class IdentificationTest {
 		String wrongLastName = "Lessage43";
 		//When
 		Executable identificationCreationExc = () -> new Identification("Jean",
-				wrongLastName, LocalDate.now(), Gender.MALE, idul, contactInfo);
+				wrongLastName, LocalDate.now(), Gender.MALE, idul, contactInfo, Role.CLIENT);
 		//Then
 		Assertions.assertThrows(InvalidParameterException.class, identificationCreationExc);
 	}
@@ -56,7 +56,7 @@ class IdentificationTest {
 		String wrongLastName = "Lessage_))";
 		//When
 		Executable identificationCreationExc = () -> new Identification("Jean",
-				wrongLastName, LocalDate.now(), Gender.MALE, idul, contactInfo);
+				wrongLastName, LocalDate.now(), Gender.MALE, idul, contactInfo, Role.CLIENT);
 		//Then
 		Assertions.assertThrows(InvalidParameterException.class, identificationCreationExc);
 	}
@@ -67,7 +67,7 @@ class IdentificationTest {
 		String wrongFirstName = "(Jean)";
 		//When
 		Executable identificationCreationExc = () -> new Identification(wrongFirstName,
-				"Lessage", LocalDate.now(), Gender.MALE, idul, contactInfo);
+				"Lessage", LocalDate.now(), Gender.MALE, idul, contactInfo, Role.CLIENT);
 		//Then
 		Assertions.assertThrows(InvalidParameterException.class, identificationCreationExc);
 	}
@@ -78,7 +78,7 @@ class IdentificationTest {
 		String wrongFirstName = "Jean123";
 		//When
 		Executable identificationCreationExc = () -> new Identification(wrongFirstName,
-				"Lessage", LocalDate.now(), Gender.MALE, idul, contactInfo);
+				"Lessage", LocalDate.now(), Gender.MALE, idul, contactInfo, Role.CLIENT);
 		//Then
 		Assertions.assertThrows(InvalidParameterException.class, identificationCreationExc);
 	}

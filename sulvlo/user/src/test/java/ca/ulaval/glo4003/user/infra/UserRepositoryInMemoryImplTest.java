@@ -48,12 +48,12 @@ class UserRepositoryInMemoryImplTest {
 	@Test
 	void givenUser_whenSaveInRepostiroy_thenUserIsSaved() {
 		//Given
-		new Email("non@gmail.com");
-		LoginInfo loginInfo = new LoginInfo(email, "124");
+		Email anyEmail = new Email("non@gmail.com");
+		LoginInfo loginInfo = new LoginInfo(anyEmail, "124");
 		Idul idul = new Idul("AUJON1");
-		ContactInfo contactInfo = new ContactInfo(email, Language.FR);
+		ContactInfo contactInfo = new ContactInfo(anyEmail, Language.FR);
 		Identification identification = new Identification("jean", "lessage", LocalDate.now(),
-				Gender.MALE, idul, contactInfo);
+				Gender.MALE, idul, contactInfo, Role.CLIENT);
 		User user = new User(loginInfo, identification);
 		//When
 		userRepositoryInMemory.save(user);
