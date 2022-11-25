@@ -7,12 +7,16 @@ import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.user.domain.Idul;
 import ca.ulaval.glo4003.user.domain.User;
 import ca.ulaval.glo4003.user.service.UserService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.List;
 import java.util.Optional;
 
 @Component(uniqueName = "stationService")
 public class StationService {
+	private static final Logger LOGGER = LoggerFactory.getLogger(StationService.class);
+
 	private final StationRepository stationRepository;
 
 	private final UserService userService;
@@ -31,10 +35,13 @@ public class StationService {
 		stationRepository.update(station);
 	}
 
-	public void setStationRepairMode(String stationName, User technician) {
+	public void setStationRepairMode(String stationName, Idul technicianIDul) {
 		Station station = stationByName(stationName);
 
-		station.setInRepairMode(technician);
+		station.setInRepairMode(userService.findUserByIdul(technicianIDul));
+		//TODO send email to techs (plus clean svp)
+		userService.findAllTechnicien()
+				.forEach(tech -> LOGGER.info(String.format("EMAIL: station %s, out of service", stationName)));
 	}
 
 	public Station stationByName(String stationName) {

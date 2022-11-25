@@ -64,10 +64,10 @@ public class PassAssembler extends BuyableItemAssembler<PassCreationRequest> {
 				passResponse.setTerm(clientPass.getTerm().getTermCode().toString());
 				passResponse.setValidtyStart(clientPass.getTerm().getStart().toString());
 				passResponse.setValidyEnd(clientPass.getTerm().getEnd().toString());
-				passResponseList.add(passResponse);
 			} else {
 				passResponse.setCanBeUsed(true);
 			}
+			passResponseList.add(passResponse);
 		}
 		return passResponseList;
 	}

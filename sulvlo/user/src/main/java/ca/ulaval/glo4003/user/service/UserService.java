@@ -8,6 +8,7 @@ import ca.ulaval.glo4003.user.service.dto.UserCreationDto;
 import ca.ulaval.glo4003.user.service.dto.UserLoginDto;
 
 import java.security.InvalidParameterException;
+import java.util.List;
 import java.util.Optional;
 
 @Component(uniqueName = "userService")
@@ -55,5 +56,9 @@ public class UserService {
 
 	public User findUserByEmail(Email email) {
 		return userRepository.findByEmail(email);
+	}
+
+	public List<User> findAllTechnicien() {
+		return userRepository.findByRole(Role.TECH);
 	}
 }
