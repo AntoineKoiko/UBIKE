@@ -58,4 +58,19 @@ public class StationRessource {
 		stationService.setStationInService(stationName, technicianIDul);
 		return Response.status(Response.Status.NO_CONTENT).build();
 	}
+
+	@POST
+	@Path("/outOfService")
+	@Produces(MediaType.APPLICATION_JSON)
+	public Response maintenance(@Context HttpHeaders httpheaders,
+	                            @QueryParam("stationName") String stationName) {
+		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
+		Idul technicianIDul = new Idul(userID);
+
+		if (!userService.isTechnician(technicianIDul)) {
+			return Response.status(Response.Status.FORBIDDEN).build();
+		}
+		stationService.setStationRepairMode(stationName, technicianIDul);
+		return Response.status(Response.Status.NO_CONTENT).build();
+	}
 }
