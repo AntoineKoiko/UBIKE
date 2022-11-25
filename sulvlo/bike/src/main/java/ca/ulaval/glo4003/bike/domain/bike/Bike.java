@@ -70,6 +70,18 @@ public class Bike {
 		return bikeBattery.computeCharge(userBikeInteractions);
 	}
 
+	public void moveBike(TechnicianLease technicianLease) {
+		if (!isInDepot() || !isInRepair()) {
+			throw new RuntimeException("bike is not in depot or in repair mode");
+		}
+		fetchLastInteraction().ifPresent(UserBikeInteraction::endNow);
+		userBikeInteractions.add(technicianLease);
+	}
+
+	public boolean isInRepair() {
+		return fetchLastInteraction().filter(Reparation.class::isInstance).isPresent();
+	}
+
 	public boolean isInLeasingFor(User user) {
 		return fetchLastInteraction().filter(Lease.class::isInstance).filter(lease -> lease.getUser().equals(user))
 				.isPresent();
