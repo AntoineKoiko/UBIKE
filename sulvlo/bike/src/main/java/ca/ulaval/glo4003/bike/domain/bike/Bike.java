@@ -1,14 +1,12 @@
 package ca.ulaval.glo4003.bike.domain.bike;
 
 import ca.ulaval.glo4003.bike.domain.bike.battery.BikeBattery;
-import ca.ulaval.glo4003.bike.domain.interaction.Depot;
-import ca.ulaval.glo4003.bike.domain.interaction.Lease;
-import ca.ulaval.glo4003.bike.domain.interaction.Reparation;
-import ca.ulaval.glo4003.bike.domain.interaction.UserBikeInteraction;
+import ca.ulaval.glo4003.bike.domain.interaction.*;
 import ca.ulaval.glo4003.user.domain.User;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public class Bike {
 
@@ -17,9 +15,16 @@ public class Bike {
 	private final List<UserBikeInteraction> userBikeInteractions;
 	private final BikeBattery bikeBattery;
 
+	private final String id;
+
 	public Bike(BikeBattery bikeBattery, List<UserBikeInteraction> userBikeInteractions) {
+		this.id = UUID.randomUUID().toString();
 		this.userBikeInteractions = userBikeInteractions;
 		this.bikeBattery = bikeBattery;
+	}
+
+	public String getId() {
+		return id;
 	}
 
 	public void deposit(Depot depot) {
@@ -63,6 +68,18 @@ public class Bike {
 
 	public double computeBatteryCharge() {
 		return bikeBattery.computeCharge(userBikeInteractions);
+	}
+
+	public void moveBike(TechnicianLease technicianLease) {
+		if (!isInDepot() || !isInRepair()) {
+			throw new RuntimeException("bike is not in depot or in repair mode");
+		}
+		fetchLastInteraction().ifPresent(UserBikeInteraction::endNow);
+		userBikeInteractions.add(technicianLease);
+	}
+
+	public boolean isInRepair() {
+		return fetchLastInteraction().filter(Reparation.class::isInstance).isPresent();
 	}
 
 	public boolean isInLeasingFor(User user) {

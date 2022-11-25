@@ -1,12 +1,15 @@
 package ca.ulaval.glo4003.bike.service;
 
+import ca.ulaval.glo4003.bike.api.request.ReturnBikesRequest;
 import ca.ulaval.glo4003.bike.domain.bike.ActiveBikeRepository;
 import ca.ulaval.glo4003.bike.domain.bike.Bike;
 import ca.ulaval.glo4003.bike.domain.interaction.Depot;
 import ca.ulaval.glo4003.bike.domain.interaction.Lease;
+import ca.ulaval.glo4003.bike.domain.interaction.TechnicianLease;
 import ca.ulaval.glo4003.bike.domain.station.Station;
 import ca.ulaval.glo4003.bike.domain.trip.Trip;
 import ca.ulaval.glo4003.bike.service.dto.LeaseDto;
+import ca.ulaval.glo4003.bike.service.dto.MoveBikeDto;
 import ca.ulaval.glo4003.bike.service.dto.ReturnDto;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
@@ -14,7 +17,11 @@ import ca.ulaval.glo4003.user.domain.Idul;
 import ca.ulaval.glo4003.user.domain.User;
 import ca.ulaval.glo4003.user.service.UserService;
 
+import java.security.InvalidParameterException;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 @Component(uniqueName = "bikeLeaseService")
 public class BikeLeaseService {
@@ -50,6 +57,36 @@ public class BikeLeaseService {
 		tripService.createTrip(user, fromStation);
 		stationService.updateStation(fromStation);
 		activeBikeRepository.save(bike);
+	}
+
+	public List<String> moveBikeAtStation(MoveBikeDto moveBikeDto, Idul idul) {
+		User user = userService.findUserByIdul(idul);
+		Station fromStation = stationService.stationByName(moveBikeDto.stationName());
+		List<Bike> bikes = new ArrayList<>();
+
+		for (int i = 1; i <= moveBikeDto.locationsNumber().size(); i++) {
+			Bike bike = fromStation.removeBike(moveBikeDto.locationsNumber().get(i));
+			bike.moveBike(new TechnicianLease(LocalDateTime.now(), user));
+			bikes.add(bike);
+		}
+		stationService.updateStation(fromStation);
+		bikes.forEach(activeBikeRepository::save);
+		return bikes.stream().map(Bike::getId).toList();
+	}
+
+	public void returnBikeAtStation(ReturnBikesRequest returnBikesRequest, Idul idul) {
+		User user = userService.findUserByIdul(idul);
+		Station toStation = stationService.stationByName(returnBikesRequest.getStationName());
+		returnBikesRequest.getBikeIdsByEmplacement()
+				.forEach((emplacement, bikeId) ->
+						Optional.ofNullable(activeBikeRepository.findById(bikeId))
+								.ifPresentOrElse(bike -> {
+											toStation.addBike(emplacement, bike);
+											bike.deposit(new Depot(LocalDateTime.now(), user, toStation.isWithCharge()));
+										},
+										() -> {
+											throw new InvalidParameterException("could not find bike id");
+										}));
 	}
 
 	public void returnBikeAtStation(ReturnDto returnDto, Idul idul) {

@@ -11,4 +11,6 @@ public interface ActiveBikeRepository {
 	Bike findActiveBikeForUser(User user);
 
 	void remove(Bike returningBike);
+
+	Bike findById(String id);
 }

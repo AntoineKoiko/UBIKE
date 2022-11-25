@@ -37,4 +37,9 @@ public class ActiveBikeRepositoryInMemoryImpl implements ActiveBikeRepository {
 	public void remove(Bike returningBike) {
 		bikes.remove(returningBike);
 	}
+
+	@Override
+	public Bike findById(String id) {
+		return bikes.stream().filter(bike -> bike.getId().equals(id)).findFirst().orElse(null);
+	}
 }
