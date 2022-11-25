@@ -18,7 +18,7 @@ public class Bike {
 	private final String id;
 
 	public Bike(BikeBattery bikeBattery, List<UserBikeInteraction> userBikeInteractions) {
-		this.id = UUID.randomUUID().toString()
+		this.id = UUID.randomUUID().toString();
 		this.userBikeInteractions = userBikeInteractions;
 		this.bikeBattery = bikeBattery;
 	}

@@ -4,6 +4,7 @@ import java.util.List;
 
 public class MoveBikeRequest {
 	private String stationName;
+	private List<Integer> locationNumbers;
 
 	public String getStationName() {
 		return stationName;
@@ -20,6 +21,4 @@ public class MoveBikeRequest {
 	public void setLocationNumbers(List<Integer> locationNumbers) {
 		this.locationNumbers = locationNumbers;
 	}
-
-	private List<Integer> locationNumbers
 }
