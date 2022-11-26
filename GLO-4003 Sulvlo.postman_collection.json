@@ -274,7 +274,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"orderNumber\": \"922c76ec-2cee-48f8-a6cf-941eadca5355\",\n    \"paymentInfoNumber\": \"60011618-1280-41ca-879d-1a0c02adab1c\"\n}",
+							"raw": "{\n    \"orderNumber\": \"93b4edad-9e77-4568-b266-1f37f53cf4a8\",\n    \"paymentInfoNumber\": \"db08cd12-1bd0-4d34-b84a-b2f7f2e5e6b8\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -474,7 +474,7 @@
 							}
 						],
 						"url": {
-							"raw": "localhost:8080/api/bikes/lease?stationName=Cours du vandry&bikePosition=2&activationCode=8035088",
+							"raw": "localhost:8080/api/bikes/lease?stationName=Cours du vandry&bikePosition=1&activationCode=53543",
 							"host": [
 								"localhost"
 							],
@@ -491,11 +491,11 @@
 								},
 								{
 									"key": "bikePosition",
-									"value": "2"
+									"value": "1"
 								},
 								{
 									"key": "activationCode",
-									"value": "8035088"
+									"value": "53543"
 								}
 							]
 						}
@@ -514,7 +514,7 @@
 							}
 						],
 						"url": {
-							"raw": "localhost:8080/api/bikes/return?stationName=Centre de service - Desjardins&bikePosition=19",
+							"raw": "localhost:8080/api/bikes/return?stationName=Cours du vandry&bikePosition=1",
 							"host": [
 								"localhost"
 							],
@@ -527,11 +527,11 @@
 							"query": [
 								{
 									"key": "stationName",
-									"value": "Centre de service - Desjardins"
+									"value": "Cours du vandry"
 								},
 								{
 									"key": "bikePosition",
-									"value": "19"
+									"value": "1"
 								}
 							]
 						}
@@ -565,6 +565,293 @@
 						}
 					},
 					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.sendRequest({",
+							"    url: \"http://localhost:8080/api/user/login\",",
+							"    header: {",
+							"        'Accept': 'application/json',",
+							"        'Content-Type': 'application/json'",
+							"    },",
+							"    method: \"POST\",",
+							"    body: {",
+							"        mode: 'raw',",
+							"        raw: JSON.stringify({",
+							"            email: \"fake@mail.com\",",
+							"            password: \"password123\"",
+							"        })",
+							"    }",
+							"}, function (err, response) {",
+							"    const responseJSON = response.json();",
+							"    pm.environment.set(\"BEARERTOKEN\", responseJSON.token);",
+							"});",
+							"",
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Trip",
+			"item": [
+				{
+					"name": "Trip",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "USER_ID",
+								"value": "{{USER_ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "localhost:8080/api/trip",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"trip"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.sendRequest({",
+							"    url: \"http://localhost:8080/api/user/login\",",
+							"    header: {",
+							"        'Accept': 'application/json',",
+							"        'Content-Type': 'application/json'",
+							"    },",
+							"    method: \"POST\",",
+							"    body: {",
+							"        mode: 'raw',",
+							"        raw: JSON.stringify({",
+							"            email: \"fake@mail.com\",",
+							"            password: \"password123\"",
+							"        })",
+							"    }",
+							"}, function (err, response) {",
+							"    const responseJSON = response.json();",
+							"    pm.environment.set(\"BEARERTOKEN\", responseJSON.token);",
+							"});",
+							"",
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Maintenance",
+			"item": [
+				{
+					"name": "Hors Service",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "USER_ID",
+								"value": "{{USER_ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "localhost:8080/api/stations/outOfService?stationName=Cours du vandry",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"stations",
+								"outOfService"
+							],
+							"query": [
+								{
+									"key": "stationName",
+									"value": "Cours du vandry"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remise en service",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "USER_ID",
+								"value": "{{USER_ID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "localhost:8080/api/stations/onService?stationName=Cours du vandry",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"stations",
+								"onService"
+							],
+							"query": [
+								{
+									"key": "stationName",
+									"value": "Cours du vandry"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Move bike",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "USER_ID",
+								"value": "{{USER_ID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"stationName\": \"Cours du vandry\",\n    \"locationNumbers\": [\n        1, 2, 3, 6, 7\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/api/bikes/move",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"bikes",
+								"move"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Return batch",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "USER_ID",
+								"value": "{{USER_ID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"stationName\": \"Cours du vandry\",\n    \"bikeIdsByEmplacement\": {\n        \"1\": \"c122457f-49e3-4651-a163-b583fa65d762\",\n        \"2\": \"ce21336f-35a4-442e-ba16-c8cd055ebfea\",\n        \"3\": \"77f2795f-90d3-462d-8021-c267a3be8a9e\"\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/api/bikes/return/batch",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"bikes",
+								"return",
+								"batch"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.sendRequest({",
+							"    url: \"http://localhost:8080/api/user/login\",",
+							"    header: {",
+							"        'Accept': 'application/json',",
+							"        'Content-Type': 'application/json'",
+							"    },",
+							"    method: \"POST\",",
+							"    body: {",
+							"        mode: 'raw',",
+							"        raw: JSON.stringify({",
+							"            email: \"tech@tech.com\",",
+							"            password: \"pwd\"",
+							"        })",
+							"    }",
+							"}, function (err, response) {",
+							"    const responseJSON = response.json();",
+							"    pm.environment.set(\"BEARERTOKEN\", responseJSON.token);",
+							"});",
+							"",
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
 				}
 			]
 		},
@@ -697,30 +984,6 @@
 			"script": {
 				"type": "text/javascript",
 				"exec": [
-					"console.log(pm.info.request)",
-					"",
-					"",
-					"",
-					"pm.sendRequest({",
-					"    url: \"http://localhost:8080/api/user/login\",",
-					"    header: {",
-					"        'Accept': 'application/json',",
-					"        'Content-Type': 'application/json'",
-					"    },",
-					"    method: \"POST\",",
-					"    body: {",
-					"        mode: 'raw',",
-					"        raw: JSON.stringify({",
-					"            email: \"fake@mail.com\",",
-					"            password: \"password123\"",
-					"        })",
-					"    }",
-					"}, function (err, response) {",
-					"    const responseJSON = response.json();",
-					"    pm.environment.set(\"BEARERTOKEN\", responseJSON.token);",
-					"    pm.environment.set(\"USER_ID\", responseJSON.iDUL);",
-					"});",
-					"",
 					""
 				]
 			}
