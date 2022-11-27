@@ -42,7 +42,7 @@ class OrderRepositoryInMemoryImplTest {
 		Email email = new Email("non@gmail.com");
 		LoginInfo loginInfo = new LoginInfo(email, "124");
 		Idul idul = new Idul("AUJON1");
-		ContactInfo contactInfo = new ContactInfo(email, Language.FR);
+		ContactInfo contactInfo = new ContactInfo(email);
 		Identification identification = new Identification("jean", "lessage", LocalDate.now(),
 				Gender.MALE, idul, contactInfo, Role.CLIENT);
 		User user = new User(loginInfo, identification);

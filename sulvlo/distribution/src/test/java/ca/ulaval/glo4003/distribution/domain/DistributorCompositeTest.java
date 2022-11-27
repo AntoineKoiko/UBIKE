@@ -40,7 +40,7 @@ class DistributorCompositeTest {
 
 	private static User getUser() {
 		Identification identification = Mockito.mock(Identification.class);
-		ContactInfo contactInfo = new ContactInfo(Mockito.mock(Email.class), Language.EN);
+		ContactInfo contactInfo = new ContactInfo(Mockito.mock(Email.class));
 		Mockito.when(identification.getContactInfo()).thenReturn(contactInfo);
 		return new User(Mockito.mock(LoginInfo.class), identification);
 	}

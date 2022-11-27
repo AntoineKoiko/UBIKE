@@ -21,7 +21,7 @@ class IdentificationTest {
 
 	@BeforeEach
 	void givenAnyIdentification() {
-		contactInfo = new ContactInfo(new Email("any@mail.com"), Language.EN);
+		contactInfo = new ContactInfo(new Email("any@mail.com"));
 		idul = new Idul("SEBEV12");
 		identification = new Identification("anyFirstName,",
 				"anyLastName", LocalDate.now(), Gender.MALE, idul,
