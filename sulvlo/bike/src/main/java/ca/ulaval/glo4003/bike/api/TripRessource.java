@@ -12,9 +12,9 @@ import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.Context;
-import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.SecurityContext;
 
 import java.util.List;
 
@@ -35,12 +35,11 @@ public class TripRessource {
 	@GET
 	@Path("/")
 	@Produces(MediaType.APPLICATION_JSON)
-	public Response getUserTrip(@Context HttpHeaders httpheaders) {
-		String userID = httpheaders.getHeaderString("USER_ID");
+	public Response getUserTrip(@Context SecurityContext securityContext) {
+		String userID = securityContext.getUserPrincipal().getName();
 		Idul userIDul = new Idul(userID);
 		List<Trip> userTrips = tripService.getLastMonthTrips(userIDul);
 		TripSummaryResponse historyResponse = new TripSummaryResponse();
-
 		historyResponse.setHistory(tripAssembler.toResponse(userTrips));
 		historyResponse.setTotalTravelTime(tripService.getTotalTripTime(userIDul));
 		historyResponse.setAverageTravelTime(tripService.getAverageTripTime(userIDul));

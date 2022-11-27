@@ -10,9 +10,9 @@ import ca.ulaval.glo4003.user.domain.Idul;
 import ca.ulaval.glo4003.user.service.UserService;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;
-import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.SecurityContext;
 
 import java.util.List;
 
@@ -20,8 +20,6 @@ import java.util.List;
 @Register
 @Component(uniqueName = "stationRessource")
 public class StationRessource {
-
-	private static final String USER_ID_HEADER = "USER_ID";
 	private final StationService stationService;
 	private final StationAssembler stationAssembler;
 
@@ -47,9 +45,9 @@ public class StationRessource {
 	@POST
 	@Path("/onService")
 	@Produces(MediaType.APPLICATION_JSON)
-	public Response reactivation(@Context HttpHeaders httpheaders,
+	public Response reactivation(@Context SecurityContext securityContext,
 	                             @QueryParam("stationName") String stationName) {
-		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
+		String userID = securityContext.getUserPrincipal().getName();
 		Idul technicianIDul = new Idul(userID);
 
 		if (!userService.isTechnician(technicianIDul)) {
@@ -62,9 +60,9 @@ public class StationRessource {
 	@POST
 	@Path("/outOfService")
 	@Produces(MediaType.APPLICATION_JSON)
-	public Response maintenance(@Context HttpHeaders httpheaders,
+	public Response maintenance(@Context SecurityContext securityContext,
 	                            @QueryParam("stationName") String stationName) {
-		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
+		String userID = securityContext.getUserPrincipal().getName();
 		Idul technicianIDul = new Idul(userID);
 
 		if (!userService.isTechnician(technicianIDul)) {

@@ -1,6 +1,7 @@
 package ca.ulaval.glo4003.auth.http;
 
 import ca.ulaval.glo4003.auth.api.AuthUriValidationService;
+import ca.ulaval.glo4003.auth.domain.AuthSecurityContext;
 import ca.ulaval.glo4003.jetty_resource_register.domain.Register;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
@@ -9,6 +10,7 @@ import jakarta.ws.rs.container.ContainerRequestContext;
 import jakarta.ws.rs.container.ContainerRequestFilter;
 import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.SecurityContext;
 
 import java.util.Optional;
 
@@ -33,11 +35,15 @@ public class AuthRequestFilter implements ContainerRequestFilter {
 	public void filter(ContainerRequestContext requestContext) {
 		String token = findToken(requestContext);
 		String userId = requestContext.getHeaderString(USER_ID_HEADER);
+		SecurityContext original = requestContext.getSecurityContext();
 		if (authUriValidationService.validateUri(requestContext) &&
 				!authValidationService.validateToken(token, userId)) {
 			requestContext.abortWith(Response.status(Response.Status.UNAUTHORIZED)
 					.entity(String.format("Cannot access, check 'Authorization' and %s", USER_ID_HEADER))
 					.build());
+		} else {
+			SecurityContext sc = new AuthSecurityContext(original, userId);
+			requestContext.setSecurityContext(sc);
 		}
 	}
 

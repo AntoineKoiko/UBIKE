@@ -14,18 +14,14 @@ import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.Context;
-import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.SecurityContext;
 
 @Path("/api/user")
 @Register
 @Component(uniqueName = "userRessource")
 public class UserRessource {
-
-	//TODO trouver un moyen de ne pas dupliquer la logique de récupération du userId dans toute les ressources
-	private static final String USER_ID_HEADER = "USER_ID";
-
 	private final UserService userService;
 	private final UserAssembler userAssembler;
 
@@ -58,8 +54,8 @@ public class UserRessource {
 	@GET
 	@Path("/info")
 	@Produces(MediaType.APPLICATION_JSON)
-	public Response getUserInfo(@Context HttpHeaders httpheaders) {
-		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
+	public Response getUserInfo(@Context SecurityContext securityContext) {
+		String userID = securityContext.getUserPrincipal().getName();
 
 		User user = userService.findUserByIdul(new Idul(userID));
 		return Response.ok(userAssembler.toUserInfoResponse(user)).build();
