@@ -16,7 +16,7 @@ class ContactInfoTest {
 	@BeforeEach
 	void givenAnyContactInfo() {
 		Email email = new Email("contact@email.fr");
-		this.contactInfo = new ContactInfo(email, Language.FR);
+		this.contactInfo = new ContactInfo(email);
 	}
 
 	@Test

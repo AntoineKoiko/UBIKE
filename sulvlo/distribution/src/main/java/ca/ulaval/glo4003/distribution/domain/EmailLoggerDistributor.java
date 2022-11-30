@@ -13,12 +13,10 @@ public class EmailLoggerDistributor implements Distributor {
 
 	@Override
 	public void distribute(Document document, User user) {
-		LOGGER.info(new StringBuilder()
-				.append("SENDING EMAIL TO:")
-				.append(user.identification().getContactInfo().getEmail().toString())
-				.append("\n")
-				.append(document.toPrintable(user.identification().getContactInfo().getLanguage()))
-				.toString());
+		LOGGER.info("SENDING EMAIL TO:" +
+				user.identification().getContactInfo().getEmail().toString() +
+				"\n" +
+				document.toPrintable());
 	}
 
 	@Override

@@ -11,7 +11,6 @@ import java.time.Period;
 public class UserFactory {
 	private static final int MINIMAL_AGE = 1;
 	private static final int MAXIMAL_AGE = 130;
-	private static final Language defaultLanguage = Language.FR;
 
 	public User createUser(UserCreationDto userCreationDto) {
 		LoginInfo loginInfo = new LoginInfo(userCreationDto.email(),
@@ -19,7 +18,7 @@ public class UserFactory {
 		Identification identification = new Identification(userCreationDto.firstName(), userCreationDto.lastName(),
 				validateBirthDay(userCreationDto.birthDate()),
 				userCreationDto.gender(), userCreationDto.idul(), new ContactInfo(
-				userCreationDto.email(), defaultLanguage), userCreationDto.role());
+				userCreationDto.email()), userCreationDto.role());
 		return new User(loginInfo, identification);
 	}
 

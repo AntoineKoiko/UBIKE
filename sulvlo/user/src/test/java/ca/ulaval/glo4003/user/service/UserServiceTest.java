@@ -52,6 +52,6 @@ class UserServiceTest {
 		return new User(new LoginInfo(email, "pwd"),
 				new Identification("anyFistName",
 						"anyLastName", LocalDate.now(), Gender.MALE, new Idul("SEBEV123"),
-						new ContactInfo(email, Language.EN), Role.CLIENT));
+						new ContactInfo(email), Role.CLIENT));
 	}
 }

@@ -51,7 +51,7 @@ class UserRepositoryInMemoryImplTest {
 		Email anyEmail = new Email("non@gmail.com");
 		LoginInfo loginInfo = new LoginInfo(anyEmail, "124");
 		Idul idul = new Idul("AUJON1");
-		ContactInfo contactInfo = new ContactInfo(anyEmail, Language.FR);
+		ContactInfo contactInfo = new ContactInfo(anyEmail);
 		Identification identification = new Identification("jean", "lessage", LocalDate.now(),
 				Gender.MALE, idul, contactInfo, Role.CLIENT);
 		User user = new User(loginInfo, identification);

@@ -4,12 +4,10 @@ import java.util.List;
 import java.util.Optional;
 
 public class ContactInfo {
-	private Language language;
 	private Email email;
 
-	public ContactInfo(Email email, Language language) {
+	public ContactInfo(Email email) {
 		this.email = email;
-		this.language = language;
 	}
 
 	public Email getEmail() {
@@ -18,14 +16,6 @@ public class ContactInfo {
 
 	public void setEmail(Email email) {
 		this.email = email;
-	}
-
-	public Language getLanguage() {
-		return language;
-	}
-
-	public void setLanguage(Language language) {
-		this.language = language;
 	}
 
 	public boolean canUse(List<ContactType> contactTypes) {

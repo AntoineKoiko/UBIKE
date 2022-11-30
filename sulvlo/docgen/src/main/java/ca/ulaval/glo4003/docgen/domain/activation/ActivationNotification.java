@@ -1,10 +1,10 @@
 package ca.ulaval.glo4003.docgen.domain.activation;
 
 import ca.ulaval.glo4003.docgen.domain.Document;
-import ca.ulaval.glo4003.user.domain.Language;
 import ca.ulaval.glo4003.user.domain.User;
 
 public class ActivationNotification implements Document {
+	private static final String activation = "Votre code d'activation de Velo:";
 	private final User user;
 	private final String tokenNumber;
 
@@ -14,11 +14,10 @@ public class ActivationNotification implements Document {
 	}
 
 	@Override
-	public String toPrintable(Language language) {
-		return new StringBuilder()
-				.append(ActivationNotificationTraduction.MESSAGE.getFromLanguage(language))
-				.append("\n")
-				.append("TOKEN_NUMBER: ").append(tokenNumber).toString();
+	public String toPrintable() {
+		return activation +
+				"\n" +
+				"TOKEN_NUMBER: " + tokenNumber;
 	}
 
 	public User getUser() {
