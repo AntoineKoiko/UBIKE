@@ -15,9 +15,9 @@ import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.Context;
-import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.SecurityContext;
 
 import java.util.List;
 
@@ -25,8 +25,6 @@ import java.util.List;
 @Component(uniqueName = "paymentDataRessource")
 @Register
 public class PaymentRessource {
-	private static final String USER_ID_HEADER = "USER_ID";
-
 	private final PaymentAssembler paymentAssembler;
 	private final PaymentInfoService paymentInfoService;
 	private final OrderPaymentService orderPaymentService;
@@ -44,8 +42,8 @@ public class PaymentRessource {
 	@Path("/create")
 	@Produces(MediaType.APPLICATION_JSON)
 	public Response createPaymentInfo(CreditInfoCreationRequest creditInfoCreationRequest,
-	                                  @Context HttpHeaders httpheaders) {
-		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
+	                                  @Context SecurityContext securityContext) {
+		String userID = securityContext.getUserPrincipal().getName();
 		PaymentInfo paymentInfo =
 				paymentInfoService.addPaymentInfo(new Idul(userID), paymentAssembler.toDto(creditInfoCreationRequest));
 		return Response.ok(paymentAssembler.toResponse(paymentInfo)).build();
@@ -55,8 +53,8 @@ public class PaymentRessource {
 	@Path("/pay")
 	@Produces(MediaType.APPLICATION_JSON)
 	public Response payOrder(OrderPaymentRequest orderPaymentRequest,
-	                         @Context HttpHeaders httpheaders) {
-		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
+	                         @Context SecurityContext securityContext) {
+		String userID = securityContext.getUserPrincipal().getName();
 		orderPaymentService.payForOrder(new Idul(userID), paymentAssembler.toDto(orderPaymentRequest));
 		return Response.status(Response.Status.NO_CONTENT).build();
 	}
@@ -64,8 +62,8 @@ public class PaymentRessource {
 	@GET
 	@Path("/all")
 	@Produces(MediaType.APPLICATION_JSON)
-	public Response getAllPaymentInfos(@Context HttpHeaders httpheaders) {
-		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
+	public Response getAllPaymentInfos(@Context SecurityContext securityContext) {
+		String userID = securityContext.getUserPrincipal().getName();
 		List<PaymentInfo> paymentInfos =
 				paymentInfoService.fetchAllPaymentInfo(new Idul(userID));
 		return Response.ok(paymentAssembler.payInfoToResponse(paymentInfos)).build();

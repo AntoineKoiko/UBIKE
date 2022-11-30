@@ -14,9 +14,9 @@ import ca.ulaval.glo4003.user.domain.Idul;
 import ca.ulaval.glo4003.user.service.UserService;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;
-import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.SecurityContext;
 
 import java.util.List;
 
@@ -24,7 +24,6 @@ import java.util.List;
 @Register
 @Component(uniqueName = "bikeResource")
 public class BikeResource {
-	private static final String USER_ID_HEADER = "USER_ID";
 	private final ActivationService activationService;
 	private final BikeAssembler bikeAssembler;
 	private final BikeLeaseService bikeLeaseService;
@@ -44,8 +43,8 @@ public class BikeResource {
 	@GET
 	@Path("/authorize")
 	@Produces(MediaType.APPLICATION_JSON)
-	public Response generateActivationCode(@Context HttpHeaders httpheaders) {
-		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
+	public Response generateActivationCode(@Context SecurityContext securityContext) {
+		String userID = securityContext.getUserPrincipal().getName();
 		activationService.authorizeTravels(new Idul(userID));
 		return Response.status(Response.Status.NO_CONTENT).build();
 	}
@@ -53,11 +52,11 @@ public class BikeResource {
 	@POST
 	@Path("/lease")
 	@Produces(MediaType.APPLICATION_JSON)
-	public Response leaseBikeAtStation(@Context HttpHeaders httpheaders,
+	public Response leaseBikeAtStation(@Context SecurityContext securityContext,
 	                                   @QueryParam("stationName") String stationName,
 	                                   @QueryParam("bikePosition") String locationNumber,
 	                                   @QueryParam("activationCode") String activationCode) {
-		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
+		String userID = securityContext.getUserPrincipal().getName();
 		LeaseDto leaseDto = bikeAssembler.toDto(stationName, locationNumber, activationCode);
 		bikeLeaseService.leaseBikeAtStation(leaseDto, new Idul(userID));
 		return Response.status(Response.Status.NO_CONTENT).build();
@@ -66,10 +65,10 @@ public class BikeResource {
 	@POST
 	@Path("/return")
 	@Produces(MediaType.APPLICATION_JSON)
-	public Response returnBikeAtStation(@Context HttpHeaders httpheaders,
+	public Response returnBikeAtStation(@Context SecurityContext securityContext,
 	                                    @QueryParam("stationName") String stationName,
 	                                    @QueryParam("bikePosition") String locationNumber) {
-		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
+		String userID = securityContext.getUserPrincipal().getName();
 		bikeLeaseService.returnBikeAtStation(bikeAssembler.toDto(stationName, locationNumber), new Idul(userID));
 		return Response.status(Response.Status.NO_CONTENT).build();
 	}
@@ -77,9 +76,9 @@ public class BikeResource {
 	@POST
 	@Path("/move")
 	@Produces(MediaType.APPLICATION_JSON)
-	public Response moveBikesAtStation(@Context HttpHeaders httpheaders,
+	public Response moveBikesAtStation(@Context SecurityContext securityContext,
 	                                   MoveBikeRequest moveBikeRequest) {
-		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
+		String userID = securityContext.getUserPrincipal().getName();
 		Idul technicianIDul = new Idul(userID);
 
 		if (!userService.isTechnician(technicianIDul)) {
@@ -94,9 +93,9 @@ public class BikeResource {
 	@POST
 	@Path("/return/batch")
 	@Produces(MediaType.APPLICATION_JSON)
-	public Response returnBikesAtStation(@Context HttpHeaders httpheaders,
+	public Response returnBikesAtStation(@Context SecurityContext securityContext,
 	                                     ReturnBikesRequest returnBikesRequest) {
-		String userID = httpheaders.getHeaderString(USER_ID_HEADER);
+		String userID = securityContext.getUserPrincipal().getName();
 		Idul technicianIDul = new Idul(userID);
 		if (!userService.isTechnician(technicianIDul)) {
 			return Response.status(Response.Status.FORBIDDEN).build();

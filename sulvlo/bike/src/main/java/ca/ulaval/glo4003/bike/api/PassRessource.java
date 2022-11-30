@@ -11,9 +11,9 @@ import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.Context;
-import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.SecurityContext;
 
 import java.util.List;
 
@@ -33,8 +33,8 @@ public class PassRessource {
 	@GET
 	@Path("/all")
 	@Produces(MediaType.APPLICATION_JSON)
-	public Response getUserPasses(@Context HttpHeaders httpheaders) {
-		String userID = httpheaders.getHeaderString("USER_ID");
+	public Response getUserPasses(@Context SecurityContext securityContext) {
+		String userID = securityContext.getUserPrincipal().getName();
 		List<Pass> clientPasses = buyableItemService.fetchBuyableItemsForUser(new Idul(userID), Pass.class);
 
 		return Response.ok(passAssembler.toResponse(clientPasses)).build();
