@@ -1,0 +1,54 @@
+package ca.ulaval.glo4003.sulvlo.station.domain;
+
+import ca.ulaval.glo4003.sulvlo.account.domain.identification.Role;
+import ca.ulaval.glo4003.sulvlo.bike.domain.Bike;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.stream.Collectors;
+
+public class Station {
+	private final BikeRack bikeRack;
+
+	private final String location;
+	private final String name;
+	private StationMode stationMode;
+
+	public Station(BikeRack bikeRack, String location, String name, StationMode stationMode) {
+		this.bikeRack = bikeRack;
+		this.location = location;
+		this.name = name;
+		this.stationMode = stationMode;
+	}
+
+	public Bike removeBikeForLease(int bikeLocationNumber) {
+		if (stationMode.equals(StationMode.REPAIR)){
+			throw new RuntimeException("Cannot lease in repair mode");
+		}
+		Bike bike = bikeRack.removeBike(bikeLocationNumber);
+		bike.validateLease();
+		return bike;
+	}
+
+	public List<Bike> removeBikeForMaintenance(List<Integer> bikeLocationNumbers) {
+		return bikeLocationNumbers.stream().map(bikeRack::removeBike).collect(Collectors.toList());
+	}
+
+	public void addBike(int emplacementNumber, Bike bike) {
+		if (stationMode.equals(StationMode.REPAIR)) {
+			throw new RuntimeException("Cannot return bike where station is in repair mode");
+		}
+		bikeRack.addBike(emplacementNumber, bike);
+	}
+
+	public void setInRepairMode() {
+		this.stationMode = StationMode.REPAIR;
+	}
+
+	public void setInService(Role accountRole) {
+		if (!accountRole.equals(Role.TECH)) {
+			throw new RuntimeException("only tech can set station in service");
+		}
+		stationMode = StationMode.OK;
+	}
+}

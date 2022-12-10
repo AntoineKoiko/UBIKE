@@ -1,0 +1,29 @@
+package ca.ulaval.glo4003.sulvlo.payment.service;
+
+import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfo;
+import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfoFactory;
+import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfoRepository;
+import ca.ulaval.glo4003.sulvlo.payment.service.dto.CreditCardDto;
+
+import java.util.List;
+
+public class PaymentInfoService {
+    private final PaymentInfoRepository paymentInfoRepository;
+    private final PaymentInfoFactory paymentInfoFactory;
+
+    public PaymentInfoService(PaymentInfoRepository paymentInfoRepository, PaymentInfoFactory paymentInfoFactory) {
+        this.paymentInfoRepository = paymentInfoRepository;
+        this.paymentInfoFactory = paymentInfoFactory;
+    }
+
+    public PaymentInfo addPaymentInfo(Idul idul, CreditCardDto creditCardDto) {
+        PaymentInfo paymentInfo = paymentInfoFactory.createCreditCardPaymentInfo(idul, creditCardDto);
+        paymentInfoRepository.save(paymentInfo);
+        return paymentInfo;
+    }
+
+    public List<PaymentInfo> fetchAllPaymentInfo(Idul idul) {
+        return paymentInfoRepository.findPaymentInfo(idul);
+    }
+}
