@@ -7,6 +7,7 @@ import ca.ulaval.glo4003.sulvlo.account.api.response.AccountLoginResponse;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.app.integration.ServerTestIT;
 import ca.ulaval.glo4003.sulvlo.payment.api.response.NewPaymentResponse;
+import ca.ulaval.glo4003.sulvlo.user.api.response.BikeLeaseResponse;
 import ca.ulaval.glo4003.sulvlo.user.domain.exception.LeaseException;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import org.junit.jupiter.api.Assertions;
@@ -73,7 +74,23 @@ public class UserLeaseTestIT extends ServerTestIT {
         String leaseTokenNumber = payPassAndAuthorizeLease();
         //when
         //then
-        lease(createdAccount.getiDUL(), token, getLeaseRequest("Entrée PEPS #3", 1, leaseTokenNumber)).then().statusCode(204);
+        lease(createdAccount.getiDUL(), token, getLeaseRequest("Entrée PEPS #3", 1, leaseTokenNumber)).then()
+                .statusCode(200);
+    }
+
+    @Test
+    void givenLeasedBike_whenReturn_thenBikeIsReturned() throws JsonProcessingException {
+        //given
+        String stationName = "Entrée PEPS #3";
+        Integer locationNumber = 1;
+        String leaseTokenNumber = payPassAndAuthorizeLease();
+        String bikeSerialNumber = lease(createdAccount.getiDUL(), token,
+                getLeaseRequest(stationName, locationNumber, leaseTokenNumber))
+                .as(BikeLeaseResponse.class).getBikeSerialNumber();
+        //when
+        //then
+        returnBike(getReturnBikeRequest(stationName, locationNumber, bikeSerialNumber)).then()
+                .statusCode(204);
     }
 
     private String payPassAndAuthorizeLease() throws JsonProcessingException {

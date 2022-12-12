@@ -1,6 +1,10 @@
 package ca.ulaval.glo4003.sulvlo.user.api.request;
 
 
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
 public class LeaseRequest {
 
     private String stationName;
@@ -9,6 +13,7 @@ public class LeaseRequest {
 
     private String leaseTokenNumber;
 
+    @NotEmpty
     public String getStationName() {
         return stationName;
     }
@@ -17,6 +22,8 @@ public class LeaseRequest {
         this.stationName = stationName;
     }
 
+    @NotNull
+    @Positive
     public Integer getLocationNumber() {
         return locationNumber;
     }
@@ -25,6 +32,7 @@ public class LeaseRequest {
         this.locationNumber = locationNumber;
     }
 
+    @NotEmpty
     public String getLeaseTokenNumber() {
         return leaseTokenNumber;
     }

@@ -57,7 +57,7 @@ public class User {
     }
 
     public void validateLeaseToken(String tokenNumber) {
-        if (leaseToken.map(token -> token.isValid(tokenNumber)).orElse(false)) {
+        if (leaseToken.map(token -> !token.isValid(tokenNumber)).orElse(true)) {
             throw new InvalidParameterException("Invalid lease token");
         }
     }

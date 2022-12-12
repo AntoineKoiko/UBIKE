@@ -22,7 +22,7 @@ import static ca.ulaval.glo4003.sulvlo.account.api.AccountResource.ACCOUNT_ID_HE
 
 @Path("/api/bikes")
 @Register
-@Component(uniqueName = "bikeResource")
+@Component(uniqueName = "leaseResource")
 public class LeaseResource {
     private final UserLeaseService userLeaseService;
     private final LeaseAssembler leaseAssembler;
@@ -48,14 +48,14 @@ public class LeaseResource {
     public Response leaseBikeAtStation(@Context HttpHeaders httpheaders, LeaseRequest leaseRequest) {
         String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
         LeaseBikeDto leaseDto = leaseAssembler.toDto(leaseRequest);
-        userLeaseService.leaseBike(new Idul(accountId), leaseDto);
-        return Response.status(Response.Status.NO_CONTENT).build();
+        String bikeSerialNumber = userLeaseService.leaseBike(new Idul(accountId), leaseDto);
+        return Response.ok(leaseAssembler.toDto(bikeSerialNumber)).build();
     }
 
     @POST
     @Path("/return")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response returnBikeAtStation(@Context HttpHeaders httpheaders, ReturnBikeRequest returnBikeRequest) {
+    public Response returnBikeAtStation(ReturnBikeRequest returnBikeRequest) {
         userLeaseService.returnBike(leaseAssembler.toDto(returnBikeRequest));
         return Response.status(Response.Status.NO_CONTENT).build();
     }

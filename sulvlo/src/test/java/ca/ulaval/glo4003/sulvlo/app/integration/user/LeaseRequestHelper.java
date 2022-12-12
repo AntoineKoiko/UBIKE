@@ -20,6 +20,7 @@ public class LeaseRequestHelper {
     public static io.restassured.response.Response authorizeLease(String accountId, String token) {
         return RestAssured.given()
                 .port(IT_TEST_PORT)
+                .header("Content-Type", "application/json")
                 .header(ACCOUNT_ID_HEADER, accountId)
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
                 .get("/api/bikes/lease/authorize");
@@ -34,6 +35,7 @@ public class LeaseRequestHelper {
             throws JsonProcessingException {
         return RestAssured.given()
                 .port(IT_TEST_PORT)
+                .header("Content-Type", "application/json")
                 .header(ACCOUNT_ID_HEADER, accountId)
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
                 .body(new ObjectMapper().writeValueAsString(leaseRequest))
@@ -52,6 +54,7 @@ public class LeaseRequestHelper {
             throws JsonProcessingException {
         return RestAssured.given()
                 .port(IT_TEST_PORT)
+                .header("Content-Type", "application/json")
                 .body(new ObjectMapper().writeValueAsString(returnBikeRequest))
                 .post("/api/bikes/return");
     }

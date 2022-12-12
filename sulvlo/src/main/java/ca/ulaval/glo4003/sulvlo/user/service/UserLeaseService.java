@@ -31,7 +31,7 @@ public class UserLeaseService {
         userRepository.update(user);
     }
 
-    public void leaseBike(Idul idul, LeaseBikeDto leaseBikeDto) {
+    public String leaseBike(Idul idul, LeaseBikeDto leaseBikeDto) {
         Station station = stationRepository.findByStationName(leaseBikeDto.fromStationName())
                 .orElseThrow(() -> new NotFoundException("Invalid station name"));
         Bike bike = station.removeBikeForLease(leaseBikeDto.bikeLocationNumber());
@@ -41,6 +41,7 @@ public class UserLeaseService {
 
         stationRepository.update(station);
         userRepository.update(user);
+        return bike.getBikeSerialNumber();
     }
 
     public void returnBike(ReturnBikeDto returnBikeDto) {

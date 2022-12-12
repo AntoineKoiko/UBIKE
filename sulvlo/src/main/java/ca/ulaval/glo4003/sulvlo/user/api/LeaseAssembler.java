@@ -4,6 +4,7 @@ import ca.ulaval.glo4003.common.domain.util.FieldValidationUtil;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.user.api.request.LeaseRequest;
 import ca.ulaval.glo4003.sulvlo.user.api.request.ReturnBikeRequest;
+import ca.ulaval.glo4003.sulvlo.user.api.response.BikeLeaseResponse;
 import ca.ulaval.glo4003.sulvlo.user.service.dto.LeaseBikeDto;
 import ca.ulaval.glo4003.sulvlo.user.service.dto.ReturnBikeDto;
 
@@ -18,5 +19,11 @@ public class LeaseAssembler {
                 FieldValidationUtil.validateNotEmptyNotNullString(returnBikeRequest.getBikeSerialNumber(), "bikeSerialNumber"),
                 FieldValidationUtil.validateNotEmptyNotNullString(returnBikeRequest.getStationName(), "stationName"),
                 FieldValidationUtil.validateNotNullInteger(returnBikeRequest.getLocationNumber(), "locationNumber"));
+    }
+
+    public BikeLeaseResponse toDto(String bikeSerialNumber) {
+        BikeLeaseResponse bikeLeaseResponse = new BikeLeaseResponse();
+        bikeLeaseResponse.setBikeSerialNumber(bikeSerialNumber);
+        return bikeLeaseResponse;
     }
 }
