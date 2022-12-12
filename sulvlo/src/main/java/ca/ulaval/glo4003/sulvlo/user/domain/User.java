@@ -8,6 +8,7 @@ import ca.ulaval.glo4003.sulvlo.pass.domain.PassUsageDto;
 import ca.ulaval.glo4003.sulvlo.pass.domain.PassWallet;
 import ca.ulaval.glo4003.sulvlo.trip.domain.History;
 import ca.ulaval.glo4003.sulvlo.trip.domain.Reason;
+import ca.ulaval.glo4003.sulvlo.user.domain.exception.LeaseException;
 import jakarta.ws.rs.NotFoundException;
 
 import java.security.InvalidParameterException;
@@ -44,7 +45,7 @@ public class User {
 
     public void validateUserLease() {
         if (!passWallet.hasValidPass()) {
-            throw new RuntimeException("No valid pass found");
+            throw new LeaseException("No valid pass found");
         }
     }
 

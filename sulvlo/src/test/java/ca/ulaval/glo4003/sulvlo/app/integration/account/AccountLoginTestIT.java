@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.sulvlo.app.integration.user;
+package ca.ulaval.glo4003.sulvlo.app.integration.account;
 
 
 import ca.ulaval.glo4003.sulvlo.account.api.request.AccountLoginRequest;
@@ -8,7 +8,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static ca.ulaval.glo4003.sulvlo.app.integration.user.AccountHelperIT.*;
+import static ca.ulaval.glo4003.sulvlo.app.integration.account.AccountRequestHelper.*;
 
 public class AccountLoginTestIT extends ServerTestIT {
     private ClientAccountCreationRequest currentAccount;
@@ -26,6 +26,12 @@ public class AccountLoginTestIT extends ServerTestIT {
     @Test
     void whenLogin_thenOk() throws JsonProcessingException {
         loginAccount(new AccountLoginRequest(currentAccount.getEmail(), currentAccount.getPassword()), currentAccount.getiDUL()).then()
+                .assertThat().statusCode(200);
+    }
+
+    @Test
+    void whenLoginExistingAccount_thenOk() throws JsonProcessingException {
+        loginAccount(new AccountLoginRequest("tech@tech.com", "pwd"), "SEBEY").then()
                 .assertThat().statusCode(200);
     }
 

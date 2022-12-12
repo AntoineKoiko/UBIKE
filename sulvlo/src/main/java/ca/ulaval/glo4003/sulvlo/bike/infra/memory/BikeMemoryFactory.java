@@ -16,7 +16,7 @@ public class BikeMemoryFactory {
         this.bikeBatteryHub = bikeBatteryHub;
     }
 
-    public Bike createBike() {
+    public Bike createNewBike() {
         return new Bike(UUID.randomUUID().toString(), bikeBatteryHub);
     }
 

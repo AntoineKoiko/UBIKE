@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.sulvlo.app.integration.user;
+package ca.ulaval.glo4003.sulvlo.app.integration.account;
 
 import ca.ulaval.glo4003.sulvlo.account.api.request.AccountLoginRequest;
 import ca.ulaval.glo4003.sulvlo.account.api.request.ClientAccountCreationRequest;
@@ -8,7 +8,7 @@ import io.restassured.RestAssured;
 
 import static ca.ulaval.glo4003.sulvlo.app.integration.ServerTestIT.IT_TEST_PORT;
 
-public class AccountHelperIT {
+public class AccountRequestHelper {
 
     public static final String ACCOUNT_ID_HEADER = "USER_ID";
 

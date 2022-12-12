@@ -17,8 +17,8 @@ import org.junit.jupiter.api.Test;
 
 import java.security.InvalidParameterException;
 
-import static ca.ulaval.glo4003.sulvlo.app.integration.payment.PaymentHelperIT.*;
-import static ca.ulaval.glo4003.sulvlo.app.integration.user.AccountHelperIT.*;
+import static ca.ulaval.glo4003.sulvlo.app.integration.account.AccountRequestHelper.*;
+import static ca.ulaval.glo4003.sulvlo.app.integration.payment.PaymentRequestHelper.*;
 
 
 public class PaymentTestIT extends ServerTestIT {

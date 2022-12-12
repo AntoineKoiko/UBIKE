@@ -24,7 +24,7 @@ public class UserMemoryFactory {
     private final MaintenanceGenerator maintenanceGenerator;
 
     public UserMemoryFactory(@Autowired(uniqueName = "leaseTokenFactory") LeaseTokenFactory leaseTokenFactory,
-                             @Autowired(uniqueName = "leaseTokenFactory") BikeActivationGenerator bikeActivationGenerator,
+                             @Autowired(uniqueName = "bikeActivationGenerator") BikeActivationGenerator bikeActivationGenerator,
                              @Autowired(uniqueName = "maintenanceGenerator") MaintenanceGenerator maintenanceGenerator) {
         this.leaseTokenFactory = leaseTokenFactory;
         this.bikeActivationGenerator = bikeActivationGenerator;

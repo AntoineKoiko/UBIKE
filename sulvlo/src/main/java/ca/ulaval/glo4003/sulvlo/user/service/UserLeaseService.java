@@ -1,5 +1,7 @@
 package ca.ulaval.glo4003.sulvlo.user.service;
 
+import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
+import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.bike.domain.Bike;
 import ca.ulaval.glo4003.sulvlo.station.domain.Station;
@@ -12,16 +14,18 @@ import ca.ulaval.glo4003.sulvlo.user.service.dto.LeaseBikeDto;
 import ca.ulaval.glo4003.sulvlo.user.service.dto.ReturnBikeDto;
 import jakarta.ws.rs.NotFoundException;
 
+@Component(uniqueName = "userLeaseService")
 public class UserLeaseService {
     private final UserRepository userRepository;
     private final StationRepository stationRepository;
 
-    public UserLeaseService(UserRepository userRepository, StationRepository stationRepository) {
+    public UserLeaseService(@Autowired(uniqueName = "userRepository") UserRepository userRepository,
+                            @Autowired(uniqueName = "stationRepository") StationRepository stationRepository) {
         this.userRepository = userRepository;
         this.stationRepository = stationRepository;
     }
 
-    public void generateLeaseToken(Idul idul) {
+    public void authorizeTravels(Idul idul) {
         User user = userRepository.findUserByIdul(idul);
         user.generateLeaseToken();
         userRepository.update(user);

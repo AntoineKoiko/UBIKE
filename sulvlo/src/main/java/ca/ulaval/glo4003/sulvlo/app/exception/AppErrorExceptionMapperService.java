@@ -9,6 +9,7 @@ import ca.ulaval.glo4003.sulvlo.payment.domain.exception.DuplicatePassOrderExcep
 import ca.ulaval.glo4003.sulvlo.payment.domain.exception.NoPaymentInfoFound;
 import ca.ulaval.glo4003.sulvlo.station.domain.exception.StationModeException;
 import ca.ulaval.glo4003.sulvlo.station.domain.exception.StationRackException;
+import ca.ulaval.glo4003.sulvlo.user.domain.exception.LeaseException;
 import jakarta.ws.rs.NotFoundException;
 
 import java.security.InvalidParameterException;
@@ -24,7 +25,8 @@ public class AppErrorExceptionMapperService implements ErrorExceptionMapperServi
                     new HandledException(BikeBatteryException.class, 400),
                     new HandledException(DuplicatePassOrderException.class, 400),
                     new HandledException(StationModeException.class, 400),
-                    new HandledException(StationRackException.class, 400)
+                    new HandledException(StationRackException.class, 400),
+                    new HandledException(LeaseException.class, 400)
             );
 
     @Override

@@ -1,7 +1,5 @@
 package ca.ulaval.glo4003.sulvlo.account.infra.memory;
 
-import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
-import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.Account;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountRepository;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
@@ -13,15 +11,15 @@ import ca.ulaval.glo4003.sulvlo.account.infra.IdentificationInfraDto;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-@Component(uniqueName = "accountRepository")
+
 public class AccountRepositoryImpl implements AccountRepository {
     private final CredentialDao credentialDao;
     private final IdentificationDao identificationDao;
     private final AccountMemoryAssembler accountMemoryAssembler;
 
-    public AccountRepositoryImpl(@Autowired(uniqueName = "credentialDao") CredentialDao credentialDao,
-                                 @Autowired(uniqueName = "identificationDao")IdentificationDao identificationDao,
-                                 @Autowired(uniqueName = "accountMemoryAssembler")AccountMemoryAssembler accountMemoryAssembler) {
+    public AccountRepositoryImpl(CredentialDao credentialDao,
+                                 IdentificationDao identificationDao,
+                                 AccountMemoryAssembler accountMemoryAssembler) {
         this.credentialDao = credentialDao;
         this.identificationDao = identificationDao;
         this.accountMemoryAssembler = accountMemoryAssembler;
@@ -47,7 +45,7 @@ public class AccountRepositoryImpl implements AccountRepository {
         identificationDao.update(accountMemoryAssembler.toIdentificationDto(account));
     }
 
-    private List<Account> findAll(){
+    private List<Account> findAll() {
         return credentialDao.findAll().stream().map(credentialsDto -> {
             IdentificationInfraDto identificationInfraDto = identificationDao.findByIdul(credentialsDto.idul());
             return createAccount(credentialsDto, identificationInfraDto).orElse(null);

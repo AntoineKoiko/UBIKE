@@ -34,4 +34,7 @@ public class BikeRack {
         return (int) bikeLocations.stream().filter(bikeLocation -> !bikeLocation.hasBike()).count();
     }
 
+    public Set<BikeLocation> getBikeLocations() {
+        return bikeLocations;
+    }
 }

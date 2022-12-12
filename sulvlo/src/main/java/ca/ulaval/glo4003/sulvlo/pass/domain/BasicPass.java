@@ -28,7 +28,6 @@ public record BasicPass(Term term, Integer freeTimeDurationMinutes, Frequency fr
             double extraSecondsRounded = SECOND_ROUND_CEIL * (Math.ceil(totalExtraSeconds / SECOND_ROUND_CEIL));
             double extraMinutes = Math.ceil(extraSecondsRounded / 60);
             billingAccount.addInvoice(billingType, new Dollar((float) (extraMinutes * PRICE_PER_MINUTES)));
-
         }
     }
 

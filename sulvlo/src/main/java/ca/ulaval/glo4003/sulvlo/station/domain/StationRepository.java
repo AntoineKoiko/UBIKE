@@ -6,4 +6,6 @@ public interface StationRepository {
     Optional<Station> findByStationName(String stationName);
 
     void update(Station station);
+
+    void save(Station station);
 }

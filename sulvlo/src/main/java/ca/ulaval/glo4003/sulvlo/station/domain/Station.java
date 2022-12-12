@@ -51,4 +51,20 @@ public class Station {
         }
         stationMode = StationMode.OK;
     }
+
+    public BikeRack getBikeRack() {
+        return bikeRack;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public StationMode getStationMode() {
+        return stationMode;
+    }
 }

@@ -7,14 +7,13 @@ import org.slf4j.LoggerFactory;
 import java.util.List;
 
 public class AppResourceConfig extends ResourceConfig {
-	private static final Logger LOGGER = LoggerFactory.getLogger(AppResourceConfig.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(AppResourceConfig.class);
 
-	public AppResourceConfig(List<Object> objects) {
-
-		objects.forEach(object -> {
-			this.register(object);
-			LOGGER.info("JETTY - registed resource for {}", object.getClass());
-		});
-		this.getResources();
-	}
+    public AppResourceConfig(List<Object> objects) {
+        objects.forEach(object -> {
+            this.register(object);
+            LOGGER.info("JETTY - registed resource for {}", object.getClass());
+        });
+        this.getResources();
+    }
 }

@@ -10,9 +10,9 @@ import io.restassured.response.Response;
 import jakarta.ws.rs.core.HttpHeaders;
 
 import static ca.ulaval.glo4003.sulvlo.app.integration.ServerTestIT.IT_TEST_PORT;
-import static ca.ulaval.glo4003.sulvlo.app.integration.user.AccountHelperIT.ACCOUNT_ID_HEADER;
+import static ca.ulaval.glo4003.sulvlo.app.integration.account.AccountRequestHelper.ACCOUNT_ID_HEADER;
 
-public class PaymentHelperIT {
+public class PaymentRequestHelper {
 
     public static io.restassured.response.Response createPassOrder(PassCreationRequest passCreationRequest,
                                                                    String userId, String token)

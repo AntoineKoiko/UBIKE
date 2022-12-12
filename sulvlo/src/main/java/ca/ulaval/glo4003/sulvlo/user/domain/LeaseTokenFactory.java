@@ -17,8 +17,12 @@ public class LeaseTokenFactory {
 
     private final Random rand;
 
-    public LeaseTokenFactory() throws NoSuchAlgorithmException {
-        rand = SecureRandom.getInstanceStrong();
+    public LeaseTokenFactory() {
+        try {
+            rand = SecureRandom.getInstanceStrong();
+        } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public Token createLeaseToken() {

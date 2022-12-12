@@ -1,6 +1,7 @@
 package ca.ulaval.glo4003.sulvlo.trip.infra.memory;
 
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
+import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.trip.domain.History;
 import ca.ulaval.glo4003.sulvlo.trip.domain.HistoryRepository;
@@ -9,6 +10,7 @@ import ca.ulaval.glo4003.sulvlo.trip.infra.TripDtoDao;
 
 import java.util.List;
 
+@Component(uniqueName = "historyRepository")
 public class HistoryRepositoryImpl implements HistoryRepository {
     private final TripDtoDao tripDtoDao;
     private final HistoryMemoryFactory historyMemoryFactory;

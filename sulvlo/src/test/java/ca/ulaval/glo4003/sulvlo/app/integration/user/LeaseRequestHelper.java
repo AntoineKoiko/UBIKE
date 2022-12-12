@@ -1,0 +1,66 @@
+package ca.ulaval.glo4003.sulvlo.app.integration.user;
+
+import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.app.SulvloApp;
+import ca.ulaval.glo4003.sulvlo.auth.domain.Token;
+import ca.ulaval.glo4003.sulvlo.user.api.request.LeaseRequest;
+import ca.ulaval.glo4003.sulvlo.user.api.request.ReturnBikeRequest;
+import ca.ulaval.glo4003.sulvlo.user.domain.UserRepository;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import io.restassured.RestAssured;
+import jakarta.ws.rs.core.HttpHeaders;
+
+import java.util.Optional;
+
+import static ca.ulaval.glo4003.sulvlo.app.integration.ServerTestIT.IT_TEST_PORT;
+import static ca.ulaval.glo4003.sulvlo.app.integration.account.AccountRequestHelper.ACCOUNT_ID_HEADER;
+
+public class LeaseRequestHelper {
+    public static io.restassured.response.Response authorizeLease(String accountId, String token) {
+        return RestAssured.given()
+                .port(IT_TEST_PORT)
+                .header(ACCOUNT_ID_HEADER, accountId)
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .get("/api/bikes/lease/authorize");
+    }
+
+    public static Optional<String> findLeaseTokenNumber(SulvloApp sulvloApp, Idul idul) {
+        return sulvloApp.getServiceLocator().dependencyFor(UserRepository.class)
+                .findUserByIdul(idul).getLeaseToken().map(Token::tokenNumber);
+    }
+
+    public static io.restassured.response.Response lease(String accountId, String token, LeaseRequest leaseRequest)
+            throws JsonProcessingException {
+        return RestAssured.given()
+                .port(IT_TEST_PORT)
+                .header(ACCOUNT_ID_HEADER, accountId)
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                .body(new ObjectMapper().writeValueAsString(leaseRequest))
+                .post("/api/bikes/lease");
+    }
+
+    public static LeaseRequest getLeaseRequest(String stationName, Integer locationNumber, String leaseTokenNumber) {
+        LeaseRequest leaseRequest = new LeaseRequest();
+        leaseRequest.setLocationNumber(locationNumber);
+        leaseRequest.setStationName(stationName);
+        leaseRequest.setLeaseTokenNumber(leaseTokenNumber);
+        return leaseRequest;
+    }
+
+    public static io.restassured.response.Response returnBike(ReturnBikeRequest returnBikeRequest)
+            throws JsonProcessingException {
+        return RestAssured.given()
+                .port(IT_TEST_PORT)
+                .body(new ObjectMapper().writeValueAsString(returnBikeRequest))
+                .post("/api/bikes/return");
+    }
+
+    public static ReturnBikeRequest getReturnBikeRequest(String stationName, Integer locationNumber, String bikeSerialNumber) {
+        ReturnBikeRequest returnBikeRequest = new ReturnBikeRequest();
+        returnBikeRequest.setBikeSerialNumber(bikeSerialNumber);
+        returnBikeRequest.setLocationNumber(locationNumber);
+        returnBikeRequest.setStationName(stationName);
+        return returnBikeRequest;
+    }
+}
