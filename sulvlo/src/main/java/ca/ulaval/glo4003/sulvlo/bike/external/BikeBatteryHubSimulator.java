@@ -4,7 +4,7 @@ import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.bike.domain.BikeBatteryHub;
 
-@Component(uniqueName = "bikeBatteryHubSimulator")
+@Component(uniqueName = "bikeBatteryHub")
 public class BikeBatteryHubSimulator implements BikeBatteryHub {
 	private static final double INITIAL_CHARGE_PERCENT = 0.8;
 	private final BikeInteractionRepository bikeInteractionRepository;

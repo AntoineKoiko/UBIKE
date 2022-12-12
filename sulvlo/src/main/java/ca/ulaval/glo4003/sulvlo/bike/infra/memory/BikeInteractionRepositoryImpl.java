@@ -1,5 +1,7 @@
 package ca.ulaval.glo4003.sulvlo.bike.infra.memory;
 
+import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
+import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.bike.external.BikeInteraction;
 import ca.ulaval.glo4003.sulvlo.bike.external.BikeInteractionRepository;
 import ca.ulaval.glo4003.sulvlo.trip.infra.TripDto;
@@ -7,18 +9,20 @@ import ca.ulaval.glo4003.sulvlo.trip.infra.TripDtoDao;
 
 import java.util.List;
 
+@Component(uniqueName = "bikeInteractionRepository")
 public class BikeInteractionRepositoryImpl implements BikeInteractionRepository {
     private final TripDtoDao tripDtoDao;
-    private final BikeInteractionAssembler bikeInteractionAssembler;
+    private final BikeInteractionMemoryAssembler bikeInteractionMemoryAssembler;
 
-    public BikeInteractionRepositoryImpl(TripDtoDao tripDtoDao, BikeInteractionAssembler bikeInteractionAssembler) {
+    public BikeInteractionRepositoryImpl(@Autowired(uniqueName = "tripDtoDao") TripDtoDao tripDtoDao,
+                                         @Autowired(uniqueName = "bikeInteractionMemoryAssembler") BikeInteractionMemoryAssembler bikeInteractionMemoryAssembler) {
         this.tripDtoDao = tripDtoDao;
-        this.bikeInteractionAssembler = bikeInteractionAssembler;
+        this.bikeInteractionMemoryAssembler = bikeInteractionMemoryAssembler;
     }
 
     @Override
     public List<BikeInteraction> findByBikeSerialNumber(String bikeSerialNumber) {
         List<TripDto> tripDtos = tripDtoDao.findByBikeSerialNumber(bikeSerialNumber);
-        return bikeInteractionAssembler.fromDto(tripDtos);
+        return bikeInteractionMemoryAssembler.fromDto(tripDtos);
     }
 }

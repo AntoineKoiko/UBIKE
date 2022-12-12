@@ -1,15 +1,14 @@
 package ca.ulaval.glo4003.sulvlo.account.infra;
 
-import ca.ulaval.glo4003.sulvlo.account.domain.Credentials;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 
 import java.util.List;
 
 public interface CredentialDao {
-    CredentialsDto findByIdul(Idul idul);
-    void save(CredentialsDto credentialsDto);
+    CredentialsInfraDto findByIdul(Idul idul);
+    void save(CredentialsInfraDto credentialsInfraDto);
 
-    void update(CredentialsDto credentialsDto);
+    void update(CredentialsInfraDto credentialsInfraDto);
 
-    List<CredentialsDto> findAll();
+    List<CredentialsInfraDto> findAll();
 }

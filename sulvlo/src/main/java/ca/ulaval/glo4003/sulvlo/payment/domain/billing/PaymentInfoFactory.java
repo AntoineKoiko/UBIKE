@@ -10,21 +10,21 @@ import java.util.UUID;
 
 @Component(uniqueName = "paymentInfoFactory")
 public class PaymentInfoFactory {
-	private final CreditCardValidator creditCardValidator;
-	private final Bank bank;
+    private final CreditCardValidator creditCardValidator;
+    private final Bank bank;
 
-	public PaymentInfoFactory(@Autowired(uniqueName = "creditCardValidator") CreditCardValidator creditCardValidator,
-							  @Autowired(uniqueName = "bank")Bank bank) {
-		this.creditCardValidator = creditCardValidator;
-		this.bank = bank;
-	}
+    public PaymentInfoFactory(@Autowired(uniqueName = "instaCash") CreditCardValidator creditCardValidator,
+                              @Autowired(uniqueName = "instaCash") Bank bank) {
+        this.creditCardValidator = creditCardValidator;
+        this.bank = bank;
+    }
 
-	public PaymentInfo createCreditCardPaymentInfo(Idul idul, CreditCardDto creditCardDto) {
-		CreditCard creditCard =
-				new CreditCard(creditCardDto.cardNumber(), creditCardDto.cardCvc(), creditCardDto.cardExpiration());
-		if (!creditCardValidator.isValid(creditCard)) {
-			throw new InvalidCreditCardException(creditCard);
-		}
-		return new PaymentInfo(idul, creditCard, UUID.randomUUID().toString(), bank);
-	}
+    public PaymentInfo createCreditCardPaymentInfo(Idul idul, CreditCardDto creditCardDto) {
+        CreditCard creditCard =
+                new CreditCard(creditCardDto.cardNumber(), creditCardDto.cardCvc(), creditCardDto.cardExpiration());
+        if (!creditCardValidator.isValid(creditCard)) {
+            throw new InvalidCreditCardException(creditCard);
+        }
+        return new PaymentInfo(creditCard, UUID.randomUUID().toString(), bank);
+    }
 }

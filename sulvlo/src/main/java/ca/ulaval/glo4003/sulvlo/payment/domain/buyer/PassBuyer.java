@@ -1,45 +1,72 @@
 package ca.ulaval.glo4003.sulvlo.payment.domain.buyer;
 
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
-import ca.ulaval.glo4003.sulvlo.pass.domain.BasicPassDto;
+import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.AccActivationGenerator;
+import ca.ulaval.glo4003.sulvlo.pass.domain.BasicPassOrderDto;
+import ca.ulaval.glo4003.sulvlo.pass.domain.Pass;
 import ca.ulaval.glo4003.sulvlo.pass.domain.PassFactory;
-import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfo;
-import ca.ulaval.glo4003.sulvlo.term.domain.Term;
+import ca.ulaval.glo4003.sulvlo.pass.domain.PassWallet;
+import ca.ulaval.glo4003.sulvlo.payment.domain.billing.BillingAccount;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.DuplicatePassOrderException;
 
+import java.security.InvalidParameterException;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class PassBuyer {
     private final Idul idul;
-    private final List<BasicPassDto> basicPassDtos;
-    private final List<Term> ownedActiveTerms;
+    private final List<BasicPassOrderDto> basicPassOrderDtos;
+    private final PassWallet passWallet;
     private final PassFactory passFactory;
+    private final AccActivationGenerator accActivationGenerator;
 
-    public PassBuyer(Idul idul, List<BasicPassDto> basicPassDtos, List<Term> ownedActiveTerms, PassFactory passFactory) {
+    private final BillingAccount billingAccount;
+
+    public PassBuyer(Idul idul, List<BasicPassOrderDto> basicPassOrderDtos, PassWallet passWallet,
+                     PassFactory passFactory, AccActivationGenerator accActivationGenerator, BillingAccount billingAccount) {
         this.idul = idul;
-        this.basicPassDtos = basicPassDtos;
-        this.ownedActiveTerms = ownedActiveTerms;
+        this.basicPassOrderDtos = basicPassOrderDtos;
+        this.passWallet = passWallet;
         this.passFactory = passFactory;
+        this.accActivationGenerator = accActivationGenerator;
+        this.billingAccount = billingAccount;
     }
 
-    public void addPass(BasicPassDto passDto){
-        if (basicPassDtos.stream().anyMatch(basicPassDto -> basicPassDto.term().equals(passDto.term()))){
-            throw new RuntimeException("Duplicate pass on term");
-        }else if (ownedActiveTerms.contains(passDto.term())){
-            throw new RuntimeException("Already an active pass for this term");
+    public void addPass(BasicPassOrderDto passDto) {
+        if (basicPassOrderDtos.stream().anyMatch(basicPassDto -> basicPassDto.term().equals(passDto.term()))) {
+            throw new DuplicatePassOrderException("Duplicate pass on term");
+        } else if (passWallet.hasValidPassFor(passDto.term())) {
+            throw new DuplicatePassOrderException("Already an active pass for this term");
+        } else if (passDto.term().isPassed()) {
+            throw new InvalidParameterException("Selected term must be now or in the future");
         }
-        basicPassDtos.add(passDto);
+        basicPassOrderDtos.add(passDto);
     }
 
-    public List<BuyablePass> buyAllPasses(PaymentInfo paymentInfo){
-        List<BuyablePass> passes = basicPassDtos.stream()
+    public void buyAllPasses() {
+        List<Pass> passes = basicPassOrderDtos.stream()
                 .map(basicPassDto -> {
-                    BuyablePass pass = passFactory.createBasicPass(basicPassDto, paymentInfo);
+                    var pass = passFactory.createBasicPass(basicPassDto, billingAccount);
                     pass.charge(basicPassDto.passTimeDuration().getPrice());
+                    accActivationGenerator.generateAccActivationDocument(idul, basicPassDto.term().termCode());
                     return pass;
-                }).collect(Collectors.toList());
-        basicPassDtos.clear();
-        return passes;
+                }).map(Pass.class::cast).toList();
+        passWallet.addPass(passes);
+        basicPassOrderDtos.clear();
     }
 
+    public Idul getIdul() {
+        return idul;
+    }
+
+    public List<BasicPassOrderDto> getBasicPassOrderDtos() {
+        return basicPassOrderDtos;
+    }
+
+    public PassWallet getPassWallet() {
+        return passWallet;
+    }
+
+    public BillingAccount getBillingAccount() {
+        return billingAccount;
+    }
 }

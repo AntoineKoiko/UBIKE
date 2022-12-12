@@ -6,8 +6,9 @@ import ca.ulaval.glo4003.sulvlo.account.domain.Account;
 import ca.ulaval.glo4003.sulvlo.account.domain.Credentials;
 import ca.ulaval.glo4003.sulvlo.account.domain.LoginTokenFactory;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Identification;
-import ca.ulaval.glo4003.sulvlo.account.infra.CredentialsDto;
-import ca.ulaval.glo4003.sulvlo.account.infra.IdentificationDto;
+import ca.ulaval.glo4003.sulvlo.account.infra.CredentialsInfraDto;
+import ca.ulaval.glo4003.sulvlo.account.infra.IdentificationInfraDto;
+
 @Component(uniqueName = "accountMemoryAssembler")
 public class AccountMemoryAssembler {
     private final LoginTokenFactory loginTokenFactory;
@@ -16,27 +17,27 @@ public class AccountMemoryAssembler {
         this.loginTokenFactory = loginTokenFactory;
     }
 
-    public IdentificationDto toIdentificationDto(Account account){
+    public IdentificationInfraDto toIdentificationDto(Account account){
         Identification identification = account.getIdentification();
-        return new IdentificationDto(identification.getFirstName(), identification.getLastName(),
+        return new IdentificationInfraDto(identification.getFirstName(), identification.getLastName(),
                 identification.getGender(), identification.getContactInfo(), identification.getIdul(),
                 identification.getRole(),identification.getBirthDate());
     }
 
-    public CredentialsDto toCredentialDto(Account account) {
+    public CredentialsInfraDto toCredentialDto(Account account) {
         Credentials credentials = account.getCredentials();
-        return new CredentialsDto(account.getIdentification().getIdul(), credentials.getPassword(), credentials.getEmail(), credentials.generateToken());
+        return new CredentialsInfraDto(account.getIdentification().getIdul(), credentials.getPassword(), credentials.getEmail(), credentials.generateToken());
     }
 
-    public Account toAccount(IdentificationDto identificationDto, CredentialsDto credentialsDto) {
-        return new Account(getIdentification(identificationDto), getCredentials(credentialsDto));
+    public Account toAccount(IdentificationInfraDto identificationInfraDto, CredentialsInfraDto credentialsInfraDto) {
+        return new Account(getIdentification(identificationInfraDto), getCredentials(credentialsInfraDto));
     }
 
-    private Credentials getCredentials(CredentialsDto credentialsDto) {
-        return new Credentials(credentialsDto.password(), credentialsDto.email(), loginTokenFactory,  credentialsDto.token());
+    private Credentials getCredentials(CredentialsInfraDto credentialsInfraDto) {
+        return new Credentials(credentialsInfraDto.password(), credentialsInfraDto.email(), loginTokenFactory,  credentialsInfraDto.token());
     }
 
-    private Identification getIdentification(IdentificationDto dto) {
+    private Identification getIdentification(IdentificationInfraDto dto) {
         return new Identification(dto.firstName(), dto.lastName(), dto.birthDate(), dto.gender(), dto.idul(), dto.contactInfo(), dto.role());
     }
 }

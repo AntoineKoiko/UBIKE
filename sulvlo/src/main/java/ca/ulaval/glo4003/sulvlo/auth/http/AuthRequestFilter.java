@@ -21,7 +21,7 @@ public class AuthRequestFilter implements ContainerRequestFilter {
 	private final AuthUriValidationService authUriValidationService;
 
 	public AuthRequestFilter(
-			@Autowired(uniqueName = "authService") TokenValidationService authValidationService,
+			@Autowired(uniqueName = "accountService") TokenValidationService authValidationService,
 			@Autowired(uniqueName = "authUrlValidationService") AuthUriValidationService authUriValidationService
 	) {
 		this.authValidationService = authValidationService;

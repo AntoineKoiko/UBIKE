@@ -7,6 +7,6 @@ import ca.ulaval.glo4003.sulvlo.account.domain.identification.Role;
 
 import java.time.LocalDate;
 
-public record IdentificationDto(String firstName, String lastName, Gender gender, ContactInfo contactInfo, Idul idul,
-                                Role role, LocalDate birthDate) {
+public record IdentificationInfraDto(String firstName, String lastName, Gender gender, ContactInfo contactInfo, Idul idul,
+                                     Role role, LocalDate birthDate) {
 }

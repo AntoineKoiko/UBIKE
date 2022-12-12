@@ -40,4 +40,8 @@ public class Idul {
 		final Idul idul = (Idul) o;
 		return Objects.equal(value, idul.value);
 	}
+
+	public String getValue() {
+		return value;
+	}
 }

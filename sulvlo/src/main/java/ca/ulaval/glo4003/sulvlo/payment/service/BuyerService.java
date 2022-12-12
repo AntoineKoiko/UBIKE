@@ -1,32 +1,34 @@
 package ca.ulaval.glo4003.sulvlo.payment.service;
 
+import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
+import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
-import ca.ulaval.glo4003.sulvlo.pass.domain.BasicPassDto;
-import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfo;
-import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfoRepository;
+import ca.ulaval.glo4003.sulvlo.pass.domain.BasicPassOrderDto;
+import ca.ulaval.glo4003.sulvlo.payment.domain.billing.BillingAccountRepository;
 import ca.ulaval.glo4003.sulvlo.payment.domain.buyer.PassBuyer;
 import ca.ulaval.glo4003.sulvlo.payment.domain.buyer.PassBuyerRepository;
 import ca.ulaval.glo4003.sulvlo.payment.service.dto.PaymentDto;
 
+@Component(uniqueName = "buyerService")
 public class BuyerService {
-    private final PaymentInfoRepository paymentInfoRepository;
+    private final BillingAccountRepository billingAccountRepository;
     private final PassBuyerRepository passBuyerRepository;
 
-    public BuyerService(PaymentInfoRepository paymentInfoRepository, PassBuyerRepository passBuyerRepository) {
-        this.paymentInfoRepository = paymentInfoRepository;
+    public BuyerService(@Autowired(uniqueName = "billingAccountRepository") BillingAccountRepository billingAccountRepository,
+                        @Autowired(uniqueName = "passBuyerRepository") PassBuyerRepository passBuyerRepository) {
+        this.billingAccountRepository = billingAccountRepository;
         this.passBuyerRepository = passBuyerRepository;
     }
 
     public void payForOrder(Idul idul, PaymentDto paymentDto) {
-        PaymentInfo paymentInfo = paymentInfoRepository.findPaymentInfo(paymentDto.paymentInfoNumber(), idul).orElseThrow(RuntimeException::new);
-        PassBuyer passBuyer = passBuyerRepository.findByIdul(idul).orElseThrow(RuntimeException::new);
-        passBuyer.buyAllPasses(paymentInfo);
+        PassBuyer passBuyer = passBuyerRepository.findByIdulAndPaymentInfoNumber(idul, paymentDto.paymentInfoNumber());
+        passBuyer.buyAllPasses();
         passBuyerRepository.update(passBuyer);
     }
 
-    public void addToOrder(Idul idul, BasicPassDto basicPassDto) {
-        PassBuyer passBuyer = passBuyerRepository.findByIdul(idul).orElseThrow(RuntimeException::new);
-        passBuyer.addPass(basicPassDto);
+    public void addToOrder(Idul idul, BasicPassOrderDto basicPassOrderDto) {
+        PassBuyer passBuyer = passBuyerRepository.findByIdul(idul);
+        passBuyer.addPass(basicPassOrderDto);
         passBuyerRepository.update(passBuyer);
     }
 }

@@ -5,8 +5,8 @@ import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.locator.domain.annotation.InjectionFactory;
 import ca.ulaval.glo4003.sulvlo.account.domain.Account;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountFactory;
-import ca.ulaval.glo4003.sulvlo.account.infra.CredentialsDto;
-import ca.ulaval.glo4003.sulvlo.account.infra.IdentificationDto;
+import ca.ulaval.glo4003.sulvlo.account.infra.CredentialsInfraDto;
+import ca.ulaval.glo4003.sulvlo.account.infra.IdentificationInfraDto;
 import ca.ulaval.glo4003.sulvlo.account.infra.memory.AccountMemoryAssembler;
 import ca.ulaval.glo4003.sulvlo.account.service.AccountCreationDto;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
 public class AccountDataInjectionFactory {
     @Component(uniqueName = "accounts")
     public List<Account> createAccountData(@Autowired(uniqueName = "accountFactory") AccountFactory accountFactory,
-                                        @Autowired(uniqueName = "customJacksonObjectMapper") ObjectMapper mapper) {
+                                           @Autowired(uniqueName = "customJacksonObjectMapper") ObjectMapper mapper) {
         try (InputStream in = Thread.currentThread().getContextClassLoader().getResourceAsStream("accounts.json")) {
             AccountCreationDto[] accountCreationDtos = mapper.readValue(in, AccountCreationDto[].class);
             return Arrays.stream(accountCreationDtos).map(accountFactory::createAccount).collect(Collectors.toList());
@@ -29,15 +29,15 @@ public class AccountDataInjectionFactory {
         }
     }
 
-    @Component(uniqueName = "credentialsDtos")
-    public List<CredentialsDto> createCredentialsDto(@Autowired(uniqueName = "accounts")List<Account> accounts,
-                                                  @Autowired(uniqueName = "accountMemoryAssembler") AccountMemoryAssembler accountMemoryAssembler) {
+    @Component(uniqueName = "credentialsInfraDtos")
+    public List<CredentialsInfraDto> createCredentialsDto(@Autowired(uniqueName = "accounts") List<Account> accounts,
+                                                          @Autowired(uniqueName = "accountMemoryAssembler") AccountMemoryAssembler accountMemoryAssembler) {
         return accounts.stream().map(accountMemoryAssembler::toCredentialDto).collect(Collectors.toList());
     }
 
-    @Component(uniqueName = "identificationDtos")
-    public List<IdentificationDto> createIdentificationDto(@Autowired(uniqueName = "accounts") List<Account> accounts,
-                                                     @Autowired(uniqueName = "accountMemoryAssembler") AccountMemoryAssembler accountMemoryAssembler) {
+    @Component(uniqueName = "identificationInfraDtos")
+    public List<IdentificationInfraDto> createIdentificationDto(@Autowired(uniqueName = "accounts") List<Account> accounts,
+                                                                @Autowired(uniqueName = "accountMemoryAssembler") AccountMemoryAssembler accountMemoryAssembler) {
         return accounts.stream().map(accountMemoryAssembler::toIdentificationDto).collect(Collectors.toList());
     }
 }

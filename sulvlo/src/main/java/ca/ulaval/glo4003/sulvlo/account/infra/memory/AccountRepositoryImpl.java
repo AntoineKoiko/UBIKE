@@ -6,9 +6,9 @@ import ca.ulaval.glo4003.sulvlo.account.domain.Account;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountRepository;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.account.infra.CredentialDao;
-import ca.ulaval.glo4003.sulvlo.account.infra.CredentialsDto;
+import ca.ulaval.glo4003.sulvlo.account.infra.CredentialsInfraDto;
 import ca.ulaval.glo4003.sulvlo.account.infra.IdentificationDao;
-import ca.ulaval.glo4003.sulvlo.account.infra.IdentificationDto;
+import ca.ulaval.glo4003.sulvlo.account.infra.IdentificationInfraDto;
 
 import java.util.List;
 import java.util.Objects;
@@ -29,9 +29,9 @@ public class AccountRepositoryImpl implements AccountRepository {
 
     @Override
     public Optional<Account> findByIdul(Idul idul) {
-        CredentialsDto credentialsDto = credentialDao.findByIdul(idul);
-        IdentificationDto identificationDto = identificationDao.findByIdul(idul);
-        return createAccount(credentialsDto, identificationDto);
+        CredentialsInfraDto credentialsInfraDto = credentialDao.findByIdul(idul);
+        IdentificationInfraDto identificationInfraDto = identificationDao.findByIdul(idul);
+        return createAccount(credentialsInfraDto, identificationInfraDto);
     }
 
     @Override
@@ -49,16 +49,16 @@ public class AccountRepositoryImpl implements AccountRepository {
 
     private List<Account> findAll(){
         return credentialDao.findAll().stream().map(credentialsDto -> {
-            IdentificationDto identificationDto = identificationDao.findByIdul(credentialsDto.idul());
-            return createAccount(credentialsDto, identificationDto).orElse(null);
+            IdentificationInfraDto identificationInfraDto = identificationDao.findByIdul(credentialsDto.idul());
+            return createAccount(credentialsDto, identificationInfraDto).orElse(null);
         }).filter(Objects::nonNull).toList();
     }
 
-    private Optional<Account> createAccount(CredentialsDto credentialsDto, IdentificationDto identificationDto) {
-        if (Objects.isNull(credentialsDto) || Objects.isNull(identificationDto)) {
+    private Optional<Account> createAccount(CredentialsInfraDto credentialsInfraDto, IdentificationInfraDto identificationInfraDto) {
+        if (Objects.isNull(credentialsInfraDto) || Objects.isNull(identificationInfraDto)) {
             return Optional.empty();
         } else {
-            return Optional.of(accountMemoryAssembler.toAccount(identificationDto, credentialsDto));
+            return Optional.of(accountMemoryAssembler.toAccount(identificationInfraDto, credentialsInfraDto));
         }
     }
 }

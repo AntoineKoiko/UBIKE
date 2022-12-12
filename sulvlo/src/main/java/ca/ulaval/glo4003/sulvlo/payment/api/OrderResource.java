@@ -5,14 +5,8 @@ import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.payment.api.assembler.OrderAssembler;
-import ca.ulaval.glo4003.sulvlo.payment.api.assembler.PaymentAssembler;
-import ca.ulaval.glo4003.sulvlo.payment.api.request.CreditInfoCreationRequest;
-import ca.ulaval.glo4003.sulvlo.payment.api.request.OrderPaymentRequest;
 import ca.ulaval.glo4003.sulvlo.payment.api.request.PassCreationRequest;
-import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfo;
 import ca.ulaval.glo4003.sulvlo.payment.service.BuyerService;
-import ca.ulaval.glo4003.sulvlo.payment.service.PaymentInfoService;
-import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
@@ -38,7 +32,7 @@ public class OrderResource {
     }
 
     @POST
-    @Path("/add")
+    @Path("/add/pass")
     @Produces(MediaType.APPLICATION_JSON)
     public Response createPaymentInfo(PassCreationRequest passCreationRequest,
                                       @Context HttpHeaders httpheaders) {

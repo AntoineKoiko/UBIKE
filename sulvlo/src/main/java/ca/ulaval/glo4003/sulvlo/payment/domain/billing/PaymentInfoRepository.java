@@ -6,7 +6,9 @@ import java.util.List;
 import java.util.Optional;
 
 public interface PaymentInfoRepository {
-    void save(PaymentInfo paymentInfo);
-    Optional<PaymentInfo> findPaymentInfo(String paymentInfoNumber, Idul idul);
+    void save(PaymentInfo paymentInfo, Idul idul);
+
     List<PaymentInfo> findPaymentInfo(Idul idul);
+
+    Optional<PaymentInfo> findPaymentInfo(String paymentInfoNumber, Idul idul);
 }

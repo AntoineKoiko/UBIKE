@@ -2,10 +2,7 @@ package ca.ulaval.glo4003.sulvlo.account.domain;
 
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Identification;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
-import ca.ulaval.glo4003.sulvlo.app.SulvloApp;
 import ca.ulaval.glo4003.sulvlo.auth.domain.Token;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.security.InvalidParameterException;
 
@@ -18,24 +15,24 @@ public class Account {
         this.credentials = credentials;
     }
 
-    public Token validateCredentials(AccountLoginDto accountLoginDto){
-        if (!credentials.compare(accountLoginDto)){
-            throw new RuntimeException("Invalid credentials");
+    public Token validateCredentials(AccountLoginDto accountLoginDto) {
+        if (!credentials.compare(accountLoginDto)) {
+            throw new InvalidParameterException("Invalid credentials");
         }
         return credentials.generateToken();
     }
 
-    public void validateDuplicate(Account otherAccount){
-        if (identification.compare(otherAccount.identification)){
+    public void validateDuplicate(Account otherAccount) {
+        if (identification.compare(otherAccount.identification)) {
             throw new InvalidParameterException("Duplicate account found !");
         }
     }
 
-    public boolean validateToken(String tokenNumber){
+    public boolean validateToken(String tokenNumber) {
         return !credentials.isValidToken(tokenNumber);
     }
 
-    public boolean isUsingIdul(Idul idul){
+    public boolean isUsingIdul(Idul idul) {
         return identification.getIdul().equals(idul);
     }
 

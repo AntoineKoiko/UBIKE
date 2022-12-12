@@ -9,10 +9,10 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
-@Component(uniqueName = "bikeInteractionAssembler")
-public class BikeInteractionAssembler {
-    List<BikeInteraction> fromDto(List<TripDto> tripDtos){
+
+@Component(uniqueName = "bikeInteractionMemoryAssembler")
+public class BikeInteractionMemoryAssembler {
+    List<BikeInteraction> fromDto(List<TripDto> tripDtos) {
         //todo manque la notion de si la station est en maintenance dans les is withCharge
         List<BikeInteraction> allBikesInteractions = new ArrayList<>();
         List<BikeInteraction> sortedInteractions = tripDtos.stream()
@@ -21,7 +21,7 @@ public class BikeInteractionAssembler {
                 .toList();
 
         for (int i = 0; i < sortedInteractions.size(); i++) {
-            if (i != sortedInteractions.size() - 1){
+            if (i != sortedInteractions.size() - 1) {
                 allBikesInteractions.add(new BikeInteraction(sortedInteractions.get(i).getEnd().get(),
                         sortedInteractions.get(i + 1).getStart(), true, false));
             } else if (i == sortedInteractions.size() - 1 && sortedInteractions.get(i).hasEnd()) {

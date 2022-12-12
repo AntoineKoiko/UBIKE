@@ -1,5 +1,7 @@
 package ca.ulaval.glo4003.sulvlo.term.domain;
 
+import java.util.Optional;
+
 public interface TermRepository {
-	Term findSessionBySessionCode(TermCode termCode);
+	Optional<Term> findSessionBySessionCode(TermCode termCode);
 }

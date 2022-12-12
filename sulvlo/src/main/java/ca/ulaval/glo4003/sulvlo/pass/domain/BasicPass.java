@@ -1,43 +1,24 @@
 package ca.ulaval.glo4003.sulvlo.pass.domain;
 
 
-import ca.ulaval.glo4003.sulvlo.payment.domain.buyer.BuyablePass;
-import ca.ulaval.glo4003.sulvlo.payment.domain.billing.Dollar;
-import ca.ulaval.glo4003.sulvlo.payment.domain.billing.Invoice;
-import ca.ulaval.glo4003.sulvlo.payment.domain.billing.InvoiceFactory;
 import ca.ulaval.glo4003.sulvlo.pass.domain.params.BillingType;
 import ca.ulaval.glo4003.sulvlo.pass.domain.params.Frequency;
+import ca.ulaval.glo4003.sulvlo.payment.domain.billing.BillingAccount;
+import ca.ulaval.glo4003.sulvlo.payment.domain.billing.Dollar;
+import ca.ulaval.glo4003.sulvlo.payment.domain.buyer.BuyablePass;
 import ca.ulaval.glo4003.sulvlo.term.domain.Term;
 
-import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-public class BasicPass implements Pass, BuyablePass {
+public record BasicPass(Term term, Integer freeTimeDurationMinutes, Frequency frequency, BillingType billingType,
+                        BillingAccount billingAccount, String passNumber) implements Pass, BuyablePass {
 
     private static final float SECOND_ROUND_CEIL = 15f;
     private static final float PRICE_PER_MINUTES = 0.05f;
-    private final Term term;
-    private final Integer freeTimeDurationMinutes;
-    private final Frequency frequency;
-    private final BillingType billingType;
-    private final InvoiceFactory invoiceFactory;
-    private final List<Invoice> invoices;
-    private final String passNumber;
-
-    public BasicPass(Term term, Integer freeTimeDurationMinutes, Frequency frequency, BillingType billingType,
-                     InvoiceFactory invoiceFactory, List<Invoice> invoices, String passNumber) {
-        this.term = term;
-        this.freeTimeDurationMinutes = freeTimeDurationMinutes;
-        this.frequency = frequency;
-        this.billingType = billingType;
-        this.invoiceFactory = invoiceFactory;
-        this.invoices = invoices;
-        this.passNumber = passNumber;
-    }
 
     @Override
     public boolean isValid() {
-        return invoices.stream().noneMatch(Invoice::mustBePayed) && term.isActive();
+        return billingAccount.hasMustBePayedInvoices() && term.isActive();
     }
 
     public void use(PassUsageDto passUsageDto) {
@@ -46,21 +27,18 @@ public class BasicPass implements Pass, BuyablePass {
         if (totalExtraSeconds > 0) {
             double extraSecondsRounded = SECOND_ROUND_CEIL * (Math.ceil(totalExtraSeconds / SECOND_ROUND_CEIL));
             double extraMinutes = Math.ceil(extraSecondsRounded / 60);
-            Invoice newInvoice =
-                    invoiceFactory.createInvoice(billingType, new Dollar((float) (extraMinutes * PRICE_PER_MINUTES)));
-            invoices.add(newInvoice);
+            billingAccount.addInvoice(billingType, new Dollar((float) (extraMinutes * PRICE_PER_MINUTES)));
+
         }
     }
 
     @Override
-    public String getPassNumber() {
-        return passNumber;
+    public boolean isValidFor(Term term) {
+        return billingAccount.hasMustBePayedInvoices() && this.term.equals(term);
     }
 
     @Override
     public void charge(Dollar price) {
-        Invoice invoice = invoiceFactory.createInvoice(BillingType.AFTER_EACH_USE, price);
-        invoice.pay();
-        invoices.add(invoice);
+        billingAccount.payFor(price);
     }
 }

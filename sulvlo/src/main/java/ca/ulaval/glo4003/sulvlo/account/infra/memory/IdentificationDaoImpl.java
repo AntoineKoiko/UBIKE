@@ -4,35 +4,36 @@ import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.account.infra.IdentificationDao;
-import ca.ulaval.glo4003.sulvlo.account.infra.IdentificationDto;
+import ca.ulaval.glo4003.sulvlo.account.infra.IdentificationInfraDto;
 
 import java.util.List;
+
 @Component(uniqueName = "identificationDao")
 public class IdentificationDaoImpl implements IdentificationDao {
-    private List<IdentificationDto> identificationDtos;
+    private final List<IdentificationInfraDto> identificationInfraDtos;
 
-    public IdentificationDaoImpl(@Autowired(uniqueName = "identificationDtos") List<IdentificationDto> identificationDtos) {
-        this.identificationDtos = identificationDtos;
+    public IdentificationDaoImpl(@Autowired(uniqueName = "identificationInfraDtos") List<IdentificationInfraDto> identificationInfraDtos) {
+        this.identificationInfraDtos = identificationInfraDtos;
     }
 
     @Override
-    public IdentificationDto findByIdul(Idul idul) {
-        return identificationDtos.stream().filter(identificationDto -> identificationDto.idul().equals(idul)).findFirst().orElse(null);
+    public IdentificationInfraDto findByIdul(Idul idul) {
+        return identificationInfraDtos.stream().filter(identificationDto -> identificationDto.idul().equals(idul)).findFirst().orElse(null);
     }
 
     @Override
-    public void save(IdentificationDto identificationDto) {
-        identificationDtos.add(identificationDto);
+    public void save(IdentificationInfraDto identificationInfraDto) {
+        identificationInfraDtos.add(identificationInfraDto);
     }
 
     @Override
-    public List<IdentificationDto> findAll() {
-        return identificationDtos;
+    public List<IdentificationInfraDto> findAll() {
+        return identificationInfraDtos;
     }
 
     @Override
-    public void update(IdentificationDto identificationDto) {
-        identificationDtos.remove(findByIdul(identificationDto.idul()));
-        identificationDtos.add(identificationDto);
+    public void update(IdentificationInfraDto identificationInfraDto) {
+        identificationInfraDtos.remove(findByIdul(identificationInfraDto.idul()));
+        identificationInfraDtos.add(identificationInfraDto);
     }
 }

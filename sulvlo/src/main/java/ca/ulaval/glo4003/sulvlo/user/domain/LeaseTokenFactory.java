@@ -7,10 +7,9 @@ import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.util.Random;
-import java.util.UUID;
 import java.util.stream.IntStream;
 
-@Component(uniqueName = "loginTokenFactory")
+@Component(uniqueName = "leaseTokenFactory")
 public class LeaseTokenFactory {
     private static final int TOKEN_MAX_VALID_MINUTES = 1;
     private static final int MINIMUM_NUMBERS = 5;

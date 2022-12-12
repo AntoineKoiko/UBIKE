@@ -7,22 +7,22 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 
 public abstract class ServerTestIT {
-	protected static final int IT_TEST_PORT = 8181;
-	protected SulvloApp sulvloApp;
+    public static final int IT_TEST_PORT = 8181;
+    protected SulvloApp sulvloApp;
 
-	@BeforeEach
-	void startServer() {
-		sulvloApp = new SulvloApp(getAppConfig());
-		sulvloApp.setJoinThreads(false);
-		sulvloApp.run();
-	}
+    @BeforeEach
+    void startServer() {
+        sulvloApp = new SulvloApp(getAppConfig());
+        sulvloApp.setJoinThreads(false);
+        sulvloApp.run();
+    }
 
-	private AppConfig getAppConfig() {
-		return new AppConfig(new HttpConfigDto(IT_TEST_PORT));
-	}
+    private AppConfig getAppConfig() {
+        return new AppConfig(new HttpConfigDto(IT_TEST_PORT));
+    }
 
-	@AfterEach
-	void stopServer() throws Exception {
-		this.sulvloApp.stop();
-	}
+    @AfterEach
+    void stopServer() throws Exception {
+        this.sulvloApp.stop();
+    }
 }
