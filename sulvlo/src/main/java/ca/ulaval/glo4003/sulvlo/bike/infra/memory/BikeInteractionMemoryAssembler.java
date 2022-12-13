@@ -3,7 +3,7 @@ package ca.ulaval.glo4003.sulvlo.bike.infra.memory;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.bike.external.BikeInteraction;
 import ca.ulaval.glo4003.sulvlo.trip.domain.Reason;
-import ca.ulaval.glo4003.sulvlo.trip.infra.TripDto;
+import ca.ulaval.glo4003.sulvlo.trip.infra.TripInfraDto;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -12,10 +12,9 @@ import java.util.Optional;
 
 @Component(uniqueName = "bikeInteractionMemoryAssembler")
 public class BikeInteractionMemoryAssembler {
-    List<BikeInteraction> fromDto(List<TripDto> tripDtos) {
-        //todo manque la notion de si la station est en maintenance dans les is withCharge
+    List<BikeInteraction> fromDto(List<TripInfraDto> tripInfraDtos) {
         List<BikeInteraction> allBikesInteractions = new ArrayList<>();
-        List<BikeInteraction> sortedInteractions = tripDtos.stream()
+        List<BikeInteraction> sortedInteractions = tripInfraDtos.stream()
                 .map(tripDto -> new BikeInteraction(tripDto.start(), tripDto.end(), false, computeIsWithDischarge(tripDto)))
                 .sorted(Comparator.comparing(BikeInteraction::getStart).reversed())
                 .toList();
@@ -33,7 +32,7 @@ public class BikeInteractionMemoryAssembler {
         return allBikesInteractions;
     }
 
-    private boolean computeIsWithDischarge(TripDto tripDto) {
-        return tripDto.reason().equals(Reason.LEASE);
+    private boolean computeIsWithDischarge(TripInfraDto tripInfraDto) {
+        return tripInfraDto.reason().equals(Reason.LEASE);
     }
 }

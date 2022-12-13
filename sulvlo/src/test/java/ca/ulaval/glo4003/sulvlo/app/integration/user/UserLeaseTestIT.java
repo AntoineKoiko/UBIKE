@@ -71,7 +71,7 @@ public class UserLeaseTestIT extends ServerTestIT {
     @Test
     void givenPayedPassWithLeaseToken_whenLease_thenBikeIsLeased() throws JsonProcessingException {
         //given
-        String leaseTokenNumber = payPassAndAuthorizeLease();
+        String leaseTokenNumber = payPassAndAuthorizeLease(createdAccount.getiDUL(), token, sulvloApp);
         //when
         //then
         lease(createdAccount.getiDUL(), token, getLeaseRequest("Entrée PEPS #3", 1, leaseTokenNumber)).then()
@@ -83,7 +83,7 @@ public class UserLeaseTestIT extends ServerTestIT {
         //given
         String stationName = "Entrée PEPS #3";
         Integer locationNumber = 1;
-        String leaseTokenNumber = payPassAndAuthorizeLease();
+        String leaseTokenNumber = payPassAndAuthorizeLease(createdAccount.getiDUL(), token, sulvloApp);
         String bikeSerialNumber = lease(createdAccount.getiDUL(), token,
                 getLeaseRequest(stationName, locationNumber, leaseTokenNumber))
                 .as(BikeLeaseResponse.class).getBikeSerialNumber();
@@ -91,14 +91,5 @@ public class UserLeaseTestIT extends ServerTestIT {
         //then
         returnBike(getReturnBikeRequest(stationName, locationNumber, bikeSerialNumber)).then()
                 .statusCode(204);
-    }
-
-    private String payPassAndAuthorizeLease() throws JsonProcessingException {
-        createPassOrder(getPassCreationRequest(), createdAccount.getiDUL(), token);
-        String paymentNumber = createPaymentInfo(createCreditInfoRequest(), createdAccount.getiDUL(), token).as(NewPaymentResponse.class)
-                .getPaymentNumber();
-        payOrder(paymentNumber, createdAccount.getiDUL(), token);
-        authorizeLease(createdAccount.getiDUL(), token);
-        return findLeaseTokenNumber(sulvloApp, new Idul(createdAccount.getiDUL())).get();
     }
 }

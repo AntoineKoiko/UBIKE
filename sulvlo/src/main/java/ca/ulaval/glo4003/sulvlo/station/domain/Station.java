@@ -23,7 +23,7 @@ public class Station {
 
     public Bike removeBikeForLease(int bikeLocationNumber) {
         if (stationMode.equals(StationMode.REPAIR)) {
-            throw new RuntimeException("Cannot lease in repair mode");
+            throw new StationModeException("Cannot lease in repair mode");
         }
         Bike bike = bikeRack.removeBike(bikeLocationNumber);
         bike.validateLease();

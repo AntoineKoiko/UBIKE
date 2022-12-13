@@ -5,7 +5,7 @@ import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.trip.domain.History;
 import ca.ulaval.glo4003.sulvlo.trip.domain.Trip;
 import ca.ulaval.glo4003.sulvlo.trip.domain.TripFactory;
-import ca.ulaval.glo4003.sulvlo.trip.infra.TripDto;
+import ca.ulaval.glo4003.sulvlo.trip.infra.TripInfraDto;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -21,8 +21,8 @@ public class HistoryMemoryFactory {
         this.tripFactory = tripFactory;
     }
 
-    public History createHistory(List<TripDto> tripDtos) {
-        List<Trip> trips = tripDtos.stream().map(tripMemoryFactory::createTrip).collect(Collectors.toList());
+    public History createHistory(List<TripInfraDto> tripInfraDtos) {
+        List<Trip> trips = tripInfraDtos.stream().map(tripMemoryFactory::createTrip).collect(Collectors.toList());
         return new History(trips, tripFactory);
     }
 }

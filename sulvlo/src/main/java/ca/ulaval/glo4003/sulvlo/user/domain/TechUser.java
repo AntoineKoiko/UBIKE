@@ -22,8 +22,8 @@ public class TechUser extends User {
         this.maintenanceGenerator = maintenanceGenerator;
     }
 
-    public void maintenanceBike(Bike bike, LeaseUserBikeDto leaseUserBikeDto) {
-        history.addTrip(bike.getBikeSerialNumber(), leaseUserBikeDto.fromStationName(), Reason.MAINTENANCE);
+    public void maintenanceBike(Bike bike, String fromStationName) {
+        history.addTrip(bike.getBikeSerialNumber(), fromStationName, Reason.MAINTENANCE);
         bikes.add(bike);
     }
 

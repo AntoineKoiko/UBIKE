@@ -4,8 +4,8 @@ import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.bike.external.BikeInteraction;
 import ca.ulaval.glo4003.sulvlo.bike.external.BikeInteractionRepository;
-import ca.ulaval.glo4003.sulvlo.trip.infra.TripDto;
 import ca.ulaval.glo4003.sulvlo.trip.infra.TripDtoDao;
+import ca.ulaval.glo4003.sulvlo.trip.infra.TripInfraDto;
 
 import java.util.List;
 
@@ -22,7 +22,7 @@ public class BikeInteractionRepositoryImpl implements BikeInteractionRepository 
 
     @Override
     public List<BikeInteraction> findByBikeSerialNumber(String bikeSerialNumber) {
-        List<TripDto> tripDtos = tripDtoDao.findByBikeSerialNumber(bikeSerialNumber);
-        return bikeInteractionMemoryAssembler.fromDto(tripDtos);
+        List<TripInfraDto> tripInfraDtos = tripDtoDao.findByBikeSerialNumber(bikeSerialNumber);
+        return bikeInteractionMemoryAssembler.fromDto(tripInfraDtos);
     }
 }

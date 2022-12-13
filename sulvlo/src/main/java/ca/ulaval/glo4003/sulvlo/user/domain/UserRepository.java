@@ -13,4 +13,6 @@ public interface UserRepository {
     Optional<User> findUserByOwnedBike(String bikeSerialNumber);
 
     <E extends User> List<E> findUserByType(Class<E> clazz);
+
+    <E extends User> Optional<E> findUserByTypeAndIdul(Class<E> clazz, Idul idul);
 }

@@ -5,8 +5,8 @@ import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.trip.domain.History;
 import ca.ulaval.glo4003.sulvlo.trip.domain.HistoryRepository;
-import ca.ulaval.glo4003.sulvlo.trip.infra.TripDto;
 import ca.ulaval.glo4003.sulvlo.trip.infra.TripDtoDao;
+import ca.ulaval.glo4003.sulvlo.trip.infra.TripInfraDto;
 
 import java.util.List;
 
@@ -26,8 +26,8 @@ public class HistoryRepositoryImpl implements HistoryRepository {
 
     @Override
     public History findByIdul(Idul idul) {
-        List<TripDto> tripDtos = tripDtoDao.findByIdul(idul);
-        return historyMemoryFactory.createHistory(tripDtos);
+        List<TripInfraDto> tripInfraDtos = tripDtoDao.findByIdul(idul);
+        return historyMemoryFactory.createHistory(tripInfraDtos);
     }
 
     @Override

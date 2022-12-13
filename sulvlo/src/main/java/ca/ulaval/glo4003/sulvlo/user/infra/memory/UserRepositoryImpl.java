@@ -73,6 +73,11 @@ public class UserRepositoryImpl implements UserRepository {
                 .map(this::findUserByIdul).filter(clazz::isInstance).map(clazz::cast).collect(Collectors.toList());
     }
 
+    @Override
+    public <E extends User> Optional<E> findUserByTypeAndIdul(Class<E> clazz, Idul idul) {
+        return findUserByType(clazz).stream().filter(user -> user.getIdul().equals(idul)).findFirst();
+    }
+
     private List<Bike> getBikes(Optional<UserInfraDto> userInfraDto) {
         return userInfraDto.map(dto ->
                 dto.ownedBikeSerialNumbers().stream()

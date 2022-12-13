@@ -3,6 +3,7 @@ package ca.ulaval.glo4003.sulvlo.app.integration.user;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.app.SulvloApp;
 import ca.ulaval.glo4003.sulvlo.auth.domain.Token;
+import ca.ulaval.glo4003.sulvlo.payment.api.response.NewPaymentResponse;
 import ca.ulaval.glo4003.sulvlo.user.api.request.LeaseRequest;
 import ca.ulaval.glo4003.sulvlo.user.api.request.ReturnBikeRequest;
 import ca.ulaval.glo4003.sulvlo.user.domain.UserRepository;
@@ -15,6 +16,7 @@ import java.util.Optional;
 
 import static ca.ulaval.glo4003.sulvlo.app.integration.ServerTestIT.IT_TEST_PORT;
 import static ca.ulaval.glo4003.sulvlo.app.integration.account.AccountRequestHelper.ACCOUNT_ID_HEADER;
+import static ca.ulaval.glo4003.sulvlo.app.integration.payment.PaymentRequestHelper.*;
 
 public class LeaseRequestHelper {
     public static io.restassured.response.Response authorizeLease(String accountId, String token) {
@@ -65,5 +67,14 @@ public class LeaseRequestHelper {
         returnBikeRequest.setLocationNumber(locationNumber);
         returnBikeRequest.setStationName(stationName);
         return returnBikeRequest;
+    }
+
+    public static String payPassAndAuthorizeLease(String idul, String token, SulvloApp sulvloApp) throws JsonProcessingException {
+        createPassOrder(getPassCreationRequest(), idul, token);
+        String paymentNumber = createPaymentInfo(createCreditInfoRequest(), idul, token).as(NewPaymentResponse.class)
+                .getPaymentNumber();
+        payOrder(paymentNumber, idul, token);
+        authorizeLease(idul, token);
+        return findLeaseTokenNumber(sulvloApp, new Idul(idul)).get();
     }
 }

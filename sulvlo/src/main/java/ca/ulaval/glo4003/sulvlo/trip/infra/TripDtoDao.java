@@ -5,9 +5,9 @@ import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import java.util.List;
 
 public interface TripDtoDao {
-    List<TripDto> findByBikeSerialNumber(String bikeSerialNumber);
+    List<TripInfraDto> findByBikeSerialNumber(String bikeSerialNumber);
 
-    List<TripDto> findByIdul(Idul idul);
+    List<TripInfraDto> findByIdul(Idul idul);
 
-    void update(TripDto tripDto);
+    void update(TripInfraDto tripInfraDto);
 }

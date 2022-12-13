@@ -1,4 +1,4 @@
-package ca.ulaval.glo4003.sulvlo.user.service.dto;
+package ca.ulaval.glo4003.sulvlo.station.service;
 
 public record NeedRepairDto(String stationName) {
 }
