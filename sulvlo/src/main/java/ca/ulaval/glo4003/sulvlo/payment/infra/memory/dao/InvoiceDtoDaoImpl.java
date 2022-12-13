@@ -19,7 +19,8 @@ public class InvoiceDtoDaoImpl implements InvoiceDtoDao {
 
     @Override
     public List<InvoiceInfraDto> findByIdul(Idul idul) {
-        return invoiceInfraDtos.stream().filter(invoiceInfraDto -> invoiceInfraDto.idul().equals(idul)).collect(Collectors.toList());
+        return invoiceInfraDtos.stream()
+                .filter(invoiceInfraDto -> invoiceInfraDto.idul().equals(idul)).collect(Collectors.toList());
     }
 
     @Override

@@ -20,6 +20,7 @@ public class ContactInfoRepositoryImpl implements ContactInfoRepository {
 
     @Override
     public Optional<ContactInfo> findByIdul(Idul idul) {
-        return Optional.ofNullable(identificationDao.findByIdul(idul)).map(IdentificationInfraDto::contactInfo);
+        return Optional.ofNullable(identificationDao.findByIdul(idul))
+                .map(IdentificationInfraDto::contactInfo);
     }
 }

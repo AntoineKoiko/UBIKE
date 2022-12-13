@@ -35,7 +35,9 @@ public class TripDtoDaoImpl implements TripDtoDao {
                 .filter(otherTripDto -> otherTripDto.bikeSerialNumber().equals(tripInfraDto.bikeSerialNumber()))
                 .filter(otherTripDto -> otherTripDto.fromStationName().equals(tripInfraDto.fromStationName()))
                 .findFirst();
+
         valueToUpdate.ifPresent(tripInfraDtos::remove);
+
         tripInfraDtos.add(tripInfraDto);
     }
 }

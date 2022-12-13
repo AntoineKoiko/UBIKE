@@ -12,13 +12,16 @@ import java.util.List;
 public class IdentificationDaoImpl implements IdentificationDao {
     private final List<IdentificationInfraDto> identificationInfraDtos;
 
-    public IdentificationDaoImpl(@Autowired(uniqueName = "identificationInfraDtos") List<IdentificationInfraDto> identificationInfraDtos) {
+    public IdentificationDaoImpl(
+            @Autowired(uniqueName = "identificationInfraDtos") List<IdentificationInfraDto> identificationInfraDtos) {
         this.identificationInfraDtos = identificationInfraDtos;
     }
 
     @Override
     public IdentificationInfraDto findByIdul(Idul idul) {
-        return identificationInfraDtos.stream().filter(identificationDto -> identificationDto.idul().equals(idul)).findFirst().orElse(null);
+        return identificationInfraDtos.stream()
+                .filter(identificationDto -> identificationDto.idul().equals(idul))
+                .findFirst().orElse(null);
     }
 
     @Override

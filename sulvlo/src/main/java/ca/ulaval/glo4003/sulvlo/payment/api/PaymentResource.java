@@ -25,7 +25,7 @@ import java.util.List;
 import static ca.ulaval.glo4003.sulvlo.account.api.AccountResource.ACCOUNT_ID_HEADER;
 
 @Path("/api/payment")
-@Component(uniqueName = "paymentDataRessource")
+@Component(uniqueName = "paymentResource")
 @Register
 public class PaymentResource {
 
@@ -47,9 +47,9 @@ public class PaymentResource {
     @Produces(MediaType.APPLICATION_JSON)
     public Response createPaymentInfo(CreditInfoCreationRequest creditInfoCreationRequest,
                                       @Context HttpHeaders httpheaders) {
-        String userID = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
+        String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
         PaymentInfo paymentInfo =
-                paymentInfoService.addPaymentInfo(new Idul(userID), paymentAssembler.toDto(creditInfoCreationRequest));
+                paymentInfoService.addPaymentInfo(new Idul(accountId), paymentAssembler.toDto(creditInfoCreationRequest));
         return Response.ok(paymentAssembler.toResponse(paymentInfo)).build();
     }
 
@@ -58,8 +58,8 @@ public class PaymentResource {
     @Produces(MediaType.APPLICATION_JSON)
     public Response payOrder(OrderPaymentRequest orderPaymentRequest,
                              @Context HttpHeaders httpheaders) {
-        String userID = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
-        buyerService.payForOrder(new Idul(userID), paymentAssembler.toDto(orderPaymentRequest));
+        String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
+        buyerService.payForOrder(new Idul(accountId), paymentAssembler.toDto(orderPaymentRequest));
         return Response.status(Response.Status.NO_CONTENT).build();
     }
 
@@ -67,8 +67,9 @@ public class PaymentResource {
     @Path("/all")
     @Produces(MediaType.APPLICATION_JSON)
     public Response getAllPaymentInfos(@Context HttpHeaders httpheaders) {
-        String userID = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
-        List<PaymentInfo> paymentInfos = paymentInfoService.fetchAllPaymentInfo(new Idul(userID));
+        //todo des /all devrait pas exister, faire un drill down comme avec tripResource
+        String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
+        List<PaymentInfo> paymentInfos = paymentInfoService.fetchAllPaymentInfo(new Idul(accountId));
         return Response.ok(paymentAssembler.payInfoToResponse(paymentInfos)).build();
     }
 }

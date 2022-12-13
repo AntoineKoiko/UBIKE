@@ -29,7 +29,7 @@ public class AccountRequestHelper {
         return RestAssured.given()
                 .header("Content-Type", "application/json")
                 .port(IT_TEST_PORT)
-                .body(new ObjectMapper().writeValueAsString(clientAccountCreationRequest)).post("/api/account/create");
+                .body(new ObjectMapper().writeValueAsString(clientAccountCreationRequest)).post("/api/accounts/create");
     }
 
     public static io.restassured.response.Response loginAccount(AccountLoginRequest accountLoginRequest, String idul)
@@ -38,7 +38,7 @@ public class AccountRequestHelper {
                 .header("Content-Type", "application/json")
                 .port(IT_TEST_PORT)
                 .header(ACCOUNT_ID_HEADER, idul)
-                .body(new ObjectMapper().writeValueAsString(accountLoginRequest)).post("/api/account/login");
+                .body(new ObjectMapper().writeValueAsString(accountLoginRequest)).post("/api/accounts/login");
     }
 
 }

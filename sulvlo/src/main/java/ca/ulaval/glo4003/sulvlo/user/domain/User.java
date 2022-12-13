@@ -39,6 +39,7 @@ public class User {
 
     public void leaseBike(Bike bike, LeaseUserBikeDto leaseUserBikeDto) {
         validateLeaseToken(leaseUserBikeDto.leaseTokenNumber());
+
         history.addTrip(bike.getBikeSerialNumber(), leaseUserBikeDto.fromStationName(), Reason.LEASE);
         bikes.add(bike);
     }
@@ -51,8 +52,10 @@ public class User {
 
     public void generateLeaseToken() {
         validateUserLease();
+
         Token token = leaseTokenFactory.createLeaseToken();
         leaseToken = Optional.of(token);
+
         bikeActivationGenerator.generateBikeActivationDocument(idul, token.tokenNumber());
     }
 
@@ -66,8 +69,10 @@ public class User {
         Bike bike = bikes.stream()
                 .filter(value -> value.isBikeSerialNumber(returnUserBikeDto.bikeSerialNumber()))
                 .findFirst().orElseThrow(() -> new NotFoundException("User doesn't own this bike"));
+
         PassUsageDto passUsageDto = history.endTrip(bike.getBikeSerialNumber(), returnUserBikeDto.toStationName());
         passWallet.useValidPass(passUsageDto);
+
         return bike;
     }
 

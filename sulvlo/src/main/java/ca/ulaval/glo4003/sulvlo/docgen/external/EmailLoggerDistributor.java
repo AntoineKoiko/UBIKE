@@ -14,7 +14,7 @@ public class EmailLoggerDistributor implements Distributor {
     @Override
     public void distribute(Document document, ContactInfo contactInfo) {
         LOGGER.info("SENDING EMAIL TO:" +
-                contactInfo.getEmail().toString() +
+                contactInfo.email().toString() +
                 "\n" +
                 document.toPrintable());
     }

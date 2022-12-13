@@ -15,6 +15,7 @@ public class PassDtoMemoryAssembler {
     }
 
     public BasicPassInfraDto toDto(BasicPass basicPass, Idul idul) {
-        return new BasicPassInfraDto(basicPass.term(), basicPass.freeTimeDurationMinutes(), basicPass.frequency(), basicPass.billingType(), idul, basicPass.passNumber());
+        return new BasicPassInfraDto(basicPass.term(), basicPass.freeTimeDurationMinutes(), basicPass.frequency(),
+                basicPass.billingType(), idul, basicPass.passNumber());
     }
 }

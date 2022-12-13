@@ -31,6 +31,7 @@ public class LeaseTokenFactory {
 
     private String generateTokenNumber() {
         int numberOfNumbers = rand.nextInt(MAXIMUM_NUMBER - MINIMUM_NUMBERS) + MINIMUM_NUMBERS;
+
         return IntStream.range(0, numberOfNumbers).mapToObj(val -> rand.nextInt(9))
                 .map(Object::toString).reduce("", String::concat);
 

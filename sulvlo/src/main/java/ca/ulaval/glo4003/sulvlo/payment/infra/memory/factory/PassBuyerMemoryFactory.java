@@ -25,8 +25,10 @@ public class PassBuyerMemoryFactory {
         this.passFactory = passFactory;
     }
 
-    public PassBuyer createPassBuyer(Idul idul, List<BasicPassOrderInfraDto> basicPassOrderDtos, PassWallet passWallet, BillingAccount billingAccount) {
-        return new PassBuyer(idul, fromInfra(basicPassOrderDtos), passWallet, passFactory, accActivationGenerator, billingAccount);
+    public PassBuyer createPassBuyer(Idul idul, List<BasicPassOrderInfraDto> basicPassOrderDtos,
+                                     PassWallet passWallet, BillingAccount billingAccount) {
+        return new PassBuyer(idul, fromInfra(basicPassOrderDtos), passWallet,
+                passFactory, accActivationGenerator, billingAccount);
     }
 
     private List<BasicPassOrderDto> fromInfra(List<BasicPassOrderInfraDto> basicPassOrderInfraDtos) {

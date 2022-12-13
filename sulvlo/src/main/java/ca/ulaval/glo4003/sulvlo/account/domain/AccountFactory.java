@@ -21,11 +21,14 @@ public class AccountFactory {
     }
 
     public Account createAccount(AccountCreationDto accountCreationDto) {
-        Credentials credentials = new Credentials(accountCreationDto.password(), accountCreationDto.email(), loginTokenFactory, Optional.empty());
+        Credentials credentials = new Credentials(accountCreationDto.password(), accountCreationDto.email(),
+                loginTokenFactory, Optional.empty());
+
         Identification identification = new Identification(accountCreationDto.firstName(), accountCreationDto.lastName(),
                 validateBirthDay(accountCreationDto.birthDate()),
-                accountCreationDto.gender(), accountCreationDto.idul(), new ContactInfo(
-                accountCreationDto.email()), accountCreationDto.role());
+                accountCreationDto.gender(), accountCreationDto.idul(),
+                new ContactInfo(accountCreationDto.email()), accountCreationDto.role());
+
         return new Account(identification, credentials);
     }
 

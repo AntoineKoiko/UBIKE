@@ -15,10 +15,16 @@ public class InvoiceFactory {
 
     public Invoice createInvoice(BillingType billingType, Dollar dollar) {
         if (billingType.equals(BillingType.AFTER_EACH_USE)) {
-            return new Invoice(LocalDate.now(), new Sum(dollar), paymentInfo, UUID.randomUUID().toString());
+
+            return new Invoice(LocalDate.now(), new Sum(dollar), paymentInfo,
+                    UUID.randomUUID().toString());
+
         } else if (billingType.equals(BillingType.AFTER_EACH_MONTH)) {
+
             LocalDate now = LocalDate.now();
-            return new Invoice(now.withDayOfMonth(now.getMonth().length(now.isLeapYear())), new Sum(dollar), paymentInfo, UUID.randomUUID().toString());
+            return new Invoice(now.withDayOfMonth(now.getMonth().length(now.isLeapYear())), new Sum(dollar),
+                    paymentInfo, UUID.randomUUID().toString());
+
         } else {
             throw new RuntimeException();
         }

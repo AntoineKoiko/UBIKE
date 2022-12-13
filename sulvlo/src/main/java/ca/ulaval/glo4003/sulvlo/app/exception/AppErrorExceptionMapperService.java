@@ -17,6 +17,7 @@ import java.util.List;
 
 @Component(uniqueName = "appErrorExceptionMapperService")
 public class AppErrorExceptionMapperService implements ErrorExceptionMapperService {
+    //todo mettre dans des mapper propre a chaque domaine dans la couche API
     private static final List<HandledException> appHandledExceptions =
             List.of(
                     new HandledException(InvalidParameterException.class, 400),

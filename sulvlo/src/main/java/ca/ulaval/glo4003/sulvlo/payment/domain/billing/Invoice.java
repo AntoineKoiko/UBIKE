@@ -23,7 +23,8 @@ public class Invoice {
     }
 
     public void pay() {
-        if (paymentInfo.orElseThrow(() -> new NoPaymentInfoFound("Cannot pay if no payment info is saved")).payFor(dueSum.getReminder())) {
+        if (paymentInfo.orElseThrow(() -> new NoPaymentInfoFound("Cannot pay if no payment info is saved"))
+                .payFor(dueSum.getReminder())) {
             dueSum.withdraw(dueSum.getReminder());
         }
     }

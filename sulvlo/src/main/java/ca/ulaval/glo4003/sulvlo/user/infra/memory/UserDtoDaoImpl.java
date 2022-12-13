@@ -26,6 +26,7 @@ public class UserDtoDaoImpl implements UserDtoDao {
     public void update(UserInfraDto userInfraDto) {
         Optional<UserInfraDto> valueToUpdate = userInfraDtos.stream().filter(dto -> dto.idul().equals(userInfraDto.idul())).findFirst();
         valueToUpdate.ifPresent(userInfraDtos::remove);
+
         userInfraDtos.add(userInfraDto);
     }
 

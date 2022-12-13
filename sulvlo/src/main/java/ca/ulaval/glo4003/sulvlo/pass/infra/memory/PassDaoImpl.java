@@ -37,7 +37,9 @@ public class PassDaoImpl implements PassDao {
         Optional<BasicPassInfraDto> dtoToUpdate = basicPassInfraDtos.stream()
                 .filter(dto -> dto.idul().equals(basicPassInfraDto.idul()))
                 .filter(dto -> dto.term().termCode().equals(basicPassInfraDto.term().termCode())).findFirst();
+
         dtoToUpdate.ifPresent(basicPassInfraDtos::remove);
+
         basicPassInfraDtos.add(basicPassInfraDto);
     }
 
@@ -46,6 +48,7 @@ public class PassDaoImpl implements PassDao {
         Optional<WhitePassInfraDto> dtoToUpdate = whitePassInfraDtos.stream()
                 .filter(dto -> dto.idul().equals(whitePassInfraDto.idul()))
                 .findFirst();
+
         dtoToUpdate.ifPresent(whitePassInfraDtos::remove);
         whitePassInfraDtos.add(whitePassInfraDto);
     }

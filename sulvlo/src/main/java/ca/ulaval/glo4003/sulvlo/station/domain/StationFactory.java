@@ -20,8 +20,8 @@ public class StationFactory {
 
     public Station createBikePopulatedStation(StationCreationDto stationDto) {
         long bikeSize = Math.round(stationDto.capacity() * OCCUPANCY_BIKE_RATE);
-        Set<BikeLocation> bikeLocations = new LinkedHashSet<>();
 
+        Set<BikeLocation> bikeLocations = new LinkedHashSet<>();
         for (int i = 1; i <= stationDto.capacity(); i = i + 1) {
             if (i <= bikeSize) {
                 bikeLocations.add(new BikeLocation(i, Optional.of(this.bikeFactory.createBike())));
@@ -29,6 +29,7 @@ public class StationFactory {
                 bikeLocations.add(new BikeLocation(i));
             }
         }
+
         return new Station(new BikeRack(bikeLocations), stationDto.location(), stationDto.name(), StationMode.OK);
     }
 }

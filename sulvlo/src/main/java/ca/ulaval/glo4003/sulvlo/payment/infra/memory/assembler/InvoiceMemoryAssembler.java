@@ -19,10 +19,12 @@ public class InvoiceMemoryAssembler {
     }
 
     public InvoiceInfraDto toDto(Idul idul, Invoice invoice) {
-        return new InvoiceInfraDto(idul, invoice.getDueDate(), invoice.getDueSum(), getPaymentInfoInfraDto(idul, invoice), invoice.getInvoiceNumber());
+        return new InvoiceInfraDto(idul, invoice.getDueDate(), invoice.getDueSum(), getPaymentInfoInfraDto(idul, invoice),
+                invoice.getInvoiceNumber());
     }
 
     private Optional<PaymentInfoInfraDto> getPaymentInfoInfraDto(Idul idul, Invoice invoice) {
-        return invoice.getPaymentInfo().map(value -> paymentInfoMemoryAssembler.toDto(idul, value));
+        return invoice.getPaymentInfo()
+                .map(value -> paymentInfoMemoryAssembler.toDto(idul, value));
     }
 }

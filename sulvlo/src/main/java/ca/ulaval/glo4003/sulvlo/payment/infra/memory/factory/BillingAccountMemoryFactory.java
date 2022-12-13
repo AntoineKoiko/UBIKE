@@ -31,6 +31,7 @@ public class BillingAccountMemoryFactory {
 
     private Invoice fromDto(InvoiceInfraDto invoiceInfraDto) {
         return new Invoice(invoiceInfraDto.duDate(), invoiceInfraDto.sum(),
-                invoiceInfraDto.paymentInfoInfraDto().map(paymentInfoMemoryFactory::createPaymentInfo), invoiceInfraDto.invoiceNumber());
+                invoiceInfraDto.paymentInfoInfraDto().map(paymentInfoMemoryFactory::createPaymentInfo),
+                invoiceInfraDto.invoiceNumber());
     }
 }

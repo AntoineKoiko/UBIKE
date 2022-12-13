@@ -4,44 +4,26 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 public class Token {
-	private final String tokenNumber;
-	private final int minutes;
-	private final LocalDateTime createdOn;
+    private final String tokenNumber;
+    private final int minutes;
+    private final LocalDateTime createdOn;
 
-	private Boolean revoked;
+    public Token(String tokenNumber, int minutes, LocalDateTime createdOn) {
+        this.tokenNumber = tokenNumber;
+        this.minutes = minutes;
+        this.createdOn = createdOn;
+    }
 
-	public Token(String tokenNumber, int minutes, LocalDateTime createdOn) {
-		this.tokenNumber = tokenNumber;
-		this.minutes = minutes;
-		this.createdOn = createdOn;
-		this.revoked = false;
-	}
+    public boolean isExpired() {
+        return ChronoUnit.MINUTES.between(createdOn, LocalDateTime.now()) > minutes;
+    }
 
-	public void revoke() {
-		this.revoked = true;
-	}
+    public String tokenNumber() {
+        return tokenNumber;
+    }
 
-	public boolean isExpired() {
-		if (revoked) {
-			return true;
-		}
-		return ChronoUnit.MINUTES.between(createdOn, LocalDateTime.now()) > minutes;
-	}
-
-	public String tokenNumber() {
-		return tokenNumber;
-	}
-
-	public int minutes() {
-		return minutes;
-	}
-
-	public LocalDateTime createdOn() {
-		return createdOn;
-	}
-
-	public boolean isValid(String otherTokenNumber) {
-		return !isExpired()
-				&& tokenNumber.equals(otherTokenNumber);
-	}
+    public boolean isValid(String otherTokenNumber) {
+        return !isExpired()
+                && tokenNumber.equals(otherTokenNumber);
+    }
 }

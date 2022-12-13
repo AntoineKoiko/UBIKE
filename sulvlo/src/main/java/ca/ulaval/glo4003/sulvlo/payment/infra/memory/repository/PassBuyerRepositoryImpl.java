@@ -37,6 +37,7 @@ public class PassBuyerRepositoryImpl implements PassBuyerRepository {
     public PassBuyer findByIdul(Idul idul) {
         List<BasicPassOrderInfraDto> basicPassOrderInfraDtos = basicPassOrderDtoDao.findByIdul(idul);
         BillingAccount billingAccount = billingAccountRepository.findAnyByIdul(idul);
+
         return passBuyerMemoryFactory.createPassBuyer(idul, basicPassOrderInfraDtos, passWalletRepository.findByIdul(idul), billingAccount);
     }
 
@@ -44,6 +45,7 @@ public class PassBuyerRepositoryImpl implements PassBuyerRepository {
     public PassBuyer findByIdulAndPaymentInfoNumber(Idul idul, String paymentInfoNumber) {
         List<BasicPassOrderInfraDto> basicPassOrderInfraDtos = basicPassOrderDtoDao.findByIdul(idul);
         BillingAccount billingAccount = billingAccountRepository.findByIdulWithPaymentInfoNumber(idul, paymentInfoNumber);
+
         return passBuyerMemoryFactory.createPassBuyer(idul, basicPassOrderInfraDtos, passWalletRepository.findByIdul(idul), billingAccount);
     }
 
@@ -52,7 +54,9 @@ public class PassBuyerRepositoryImpl implements PassBuyerRepository {
         basicPassOrderDtoDao.save(passBuyer.getBasicPassOrderDtos().stream()
                 .map(dto -> new BasicPassOrderInfraDto(passBuyer.getIdul(), dto.term(), dto.passTimeDuration(),
                         dto.frequency(), dto.billingType())).collect(Collectors.toList()));
+
         passWalletRepository.update(passBuyer.getPassWallet());
+
         billingAccountRepository.update(passBuyer.getBillingAccount());
     }
 
@@ -61,7 +65,9 @@ public class PassBuyerRepositoryImpl implements PassBuyerRepository {
         basicPassOrderDtoDao.update(passBuyer.getBasicPassOrderDtos().stream()
                 .map(dto -> new BasicPassOrderInfraDto(passBuyer.getIdul(), dto.term(), dto.passTimeDuration(),
                         dto.frequency(), dto.billingType())).collect(Collectors.toList()));
+
         passWalletRepository.update(passBuyer.getPassWallet());
+
         billingAccountRepository.update(passBuyer.getBillingAccount());
     }
 }

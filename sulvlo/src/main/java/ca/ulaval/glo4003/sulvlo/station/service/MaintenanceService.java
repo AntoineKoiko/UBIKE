@@ -29,9 +29,12 @@ public class MaintenanceService {
     public void markNeedRepair(String stationName) {
         Station station = stationRepository.findByStationName(stationName)
                 .orElseThrow(() -> new NotFoundException("Invalid station name"));
+
         station.setInRepairMode();
+
         userRepository.findUserByType(TechUser.class)
                 .forEach(techUser -> techUser.notifyMaintenance(stationName));
+
         stationRepository.update(station);
     }
 
@@ -40,8 +43,9 @@ public class MaintenanceService {
 
         Station station = stationRepository.findByStationName(stationName)
                 .orElseThrow(() -> new NotFoundException("Invalid station name"));
+
         station.setInService(role);
-        
+
         stationRepository.update(station);
     }
 }

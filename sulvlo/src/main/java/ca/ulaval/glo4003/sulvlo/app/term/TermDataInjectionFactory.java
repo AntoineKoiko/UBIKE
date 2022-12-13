@@ -22,7 +22,8 @@ public class TermDataInjectionFactory {
     public List<Term> createTerms(@Autowired(uniqueName = "termAssembler") TermAssembler termAssembler) {
         try (InputStream in = Thread.currentThread().getContextClassLoader().getResourceAsStream("sessions.json")) {
             TermDto[] termDtos = mapper.readValue(in, TermDto[].class);
-            return Arrays.stream(termDtos).map(termAssembler::toTerm)
+            return Arrays.stream(termDtos)
+                    .map(termAssembler::toTerm)
                     .collect(Collectors.toList());
         } catch (Exception e) {
             throw new RuntimeException(e);

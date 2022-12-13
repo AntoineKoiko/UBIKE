@@ -46,7 +46,7 @@ public class Identification {
 
     public boolean compare(Identification otherIdentification) {
         return otherIdentification.idul.equals(idul) ||
-                otherIdentification.contactInfo.getEmail().equals(contactInfo.getEmail());
+                otherIdentification.contactInfo.email().equals(contactInfo.email());
     }
 
     public Idul getIdul() {

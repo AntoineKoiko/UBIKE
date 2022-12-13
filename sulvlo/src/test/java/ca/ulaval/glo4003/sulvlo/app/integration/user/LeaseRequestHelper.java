@@ -25,7 +25,8 @@ public class LeaseRequestHelper {
                 .header("Content-Type", "application/json")
                 .header(ACCOUNT_ID_HEADER, accountId)
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
-                .get("/api/bikes/lease/authorize");
+                .urlEncodingEnabled(false)
+                .get("/api/user/lease:authorize");
     }
 
     public static Optional<String> findLeaseTokenNumber(SulvloApp sulvloApp, Idul idul) {
@@ -41,7 +42,8 @@ public class LeaseRequestHelper {
                 .header(ACCOUNT_ID_HEADER, accountId)
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
                 .body(new ObjectMapper().writeValueAsString(leaseRequest))
-                .post("/api/bikes/lease");
+                .urlEncodingEnabled(false)
+                .post("/api/user/bike:lease");
     }
 
     public static LeaseRequest getLeaseRequest(String stationName, Integer locationNumber, String leaseTokenNumber) {
@@ -58,7 +60,8 @@ public class LeaseRequestHelper {
                 .port(IT_TEST_PORT)
                 .header("Content-Type", "application/json")
                 .body(new ObjectMapper().writeValueAsString(returnBikeRequest))
-                .post("/api/bikes/return");
+                .urlEncodingEnabled(false)
+                .post("/api/user/bike:return");
     }
 
     public static ReturnBikeRequest getReturnBikeRequest(String stationName, Integer locationNumber, String bikeSerialNumber) {

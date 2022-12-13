@@ -35,7 +35,7 @@ public class AccountService implements TokenValidationService {
     public String login(AccountLoginDto accountLoginDto, Idul idul) {
         return accountRepository.findByIdul(idul)
                 .map(account -> {
-                    Token token = account.validateCredentials(accountLoginDto);
+                    Token token = account.generateToken(accountLoginDto);
                     accountRepository.update(account);
                     return token.tokenNumber();
                 }).orElseThrow(() -> new InvalidParameterException("Could not find account using idul"));
@@ -47,7 +47,6 @@ public class AccountService implements TokenValidationService {
                 .map(id -> accountRepository.findByIdul(new Idul(userId))
                         .map(account -> account.validateToken(tokenNumber))
                         .orElse(false)
-                )
-                .orElse(false);
+                ).orElse(false);
     }
 }

@@ -28,6 +28,7 @@ public class PaymentInfoService {
     }
 
     public List<PaymentInfo> fetchAllPaymentInfo(Idul idul) {
+        //todo ne pas retourner directement des obj du domaine. Voir le todo de PaymentResource
         return paymentInfoRepository.findPaymentInfo(idul);
     }
 }

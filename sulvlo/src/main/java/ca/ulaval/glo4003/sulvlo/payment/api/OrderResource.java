@@ -15,11 +15,12 @@ import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
+import static ca.ulaval.glo4003.sulvlo.account.api.AccountResource.ACCOUNT_ID_HEADER;
+
 @Path("/api/order")
 @Component(uniqueName = "orderResource")
 @Register
 public class OrderResource {
-    private static final String USER_ID_HEADER = "USER_ID";
 
     private final BuyerService buyerService;
     private final OrderAssembler orderAssembler;
@@ -36,8 +37,8 @@ public class OrderResource {
     @Produces(MediaType.APPLICATION_JSON)
     public Response createPaymentInfo(PassCreationRequest passCreationRequest,
                                       @Context HttpHeaders httpheaders) {
-        String userID = httpheaders.getHeaderString(USER_ID_HEADER);
-        buyerService.addToOrder(new Idul(userID), orderAssembler.toDto(passCreationRequest));
+        String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
+        buyerService.addToOrder(new Idul(accountId), orderAssembler.toDto(passCreationRequest));
         return Response.ok().build();
     }
 

@@ -19,6 +19,7 @@ public class AccountMemoryAssembler {
 
     public IdentificationInfraDto toIdentificationDto(Account account) {
         Identification identification = account.getIdentification();
+
         return new IdentificationInfraDto(identification.getFirstName(), identification.getLastName(),
                 identification.getGender(), identification.getContactInfo(), identification.getIdul(),
                 identification.getRole(), identification.getBirthDate());
@@ -26,6 +27,7 @@ public class AccountMemoryAssembler {
 
     public CredentialsInfraDto toCredentialDto(Account account) {
         Credentials credentials = account.getCredentials();
+
         return new CredentialsInfraDto(account.getIdentification().getIdul(), credentials.getPassword(),
                 credentials.getEmail(), credentials.getActiveToken());
     }
@@ -35,10 +37,12 @@ public class AccountMemoryAssembler {
     }
 
     private Credentials getCredentials(CredentialsInfraDto credentialsInfraDto) {
-        return new Credentials(credentialsInfraDto.password(), credentialsInfraDto.email(), loginTokenFactory, credentialsInfraDto.token());
+        return new Credentials(credentialsInfraDto.password(), credentialsInfraDto.email(), loginTokenFactory,
+                credentialsInfraDto.token());
     }
 
     private Identification getIdentification(IdentificationInfraDto dto) {
-        return new Identification(dto.firstName(), dto.lastName(), dto.birthDate(), dto.gender(), dto.idul(), dto.contactInfo(), dto.role());
+        return new Identification(dto.firstName(), dto.lastName(), dto.birthDate(), dto.gender(), dto.idul(),
+                dto.contactInfo(), dto.role());
     }
 }

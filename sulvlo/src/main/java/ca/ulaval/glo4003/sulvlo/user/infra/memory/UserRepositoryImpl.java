@@ -56,7 +56,9 @@ public class UserRepositoryImpl implements UserRepository {
     @Override
     public void update(User user) {
         userDtoDao.update(new UserInfraDto(user.getIdul(), user.getActiveBikeSerialNumbers(), user.getLeaseToken()));
+
         historyRepository.update(user.getHistory(), user.getIdul());
+
         passWalletRepository.update(user.getPassWallet());
     }
 

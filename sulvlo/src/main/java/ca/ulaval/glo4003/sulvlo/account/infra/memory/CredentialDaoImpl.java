@@ -21,7 +21,9 @@ public class CredentialDaoImpl implements CredentialDao {
 
     @Override
     public CredentialsInfraDto findByIdul(Idul idul) {
-        return credentialsInfraDtos.stream().filter(credentialsDto -> credentialsDto.idul().equals(idul)).findFirst().orElse(null);
+        return credentialsInfraDtos.stream()
+                .filter(credentialsDto -> credentialsDto.idul().equals(idul))
+                .findFirst().orElse(null);
     }
 
     @Override

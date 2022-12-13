@@ -23,15 +23,19 @@ public class OrderAssembler {
 
     public BasicPassOrderDto toDto(PassCreationRequest buyableItemRequest) {
         Term term = termService.fetchSession(new TermCode(buyableItemRequest.getTerm()));
+
         Frequency frequency =
                 (Frequency) FieldValidationUtil.validateEnum(buyableItemRequest.getFrequency(), "Frequency",
                         Frequency.values());
+
         BillingType billingType =
                 (BillingType) FieldValidationUtil.validateEnum(buyableItemRequest.getBillingType(), "billingType",
                         BillingType.values());
+
         PassTimeDuration passTimeDuration =
                 (PassTimeDuration) FieldValidationUtil.validateEnum(buyableItemRequest.getPassTimeDuration(),
                         "passTimeDuration", PassTimeDuration.values());
+
         return new BasicPassOrderDto(term, passTimeDuration, frequency, billingType);
     }
 }

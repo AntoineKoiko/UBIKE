@@ -19,7 +19,9 @@ public class HistoryService {
 
     public TripDto fetchTripDetails(Idul idul, String tripId) {
         History history = historyRepository.findByIdul(idul);
+
         Trip trip = history.findTripById(tripId);
+
         return new TripDto(trip.getFromStationName(), trip.getStart(),
                 trip.getToStationName().orElse(null), trip.getEnd().orElse(null), trip.computeTimeMinutes());
     }
@@ -31,10 +33,12 @@ public class HistoryService {
 
     public HistoryStatsDto computeHistoryStats(Idul idul) {
         History history = historyRepository.findByIdul(idul);
+
         String favoriteStationName = history.computeFavoriteStationName();
         long totalTripTime = history.computeTotalTripTime();
         double averageTripTime = history.computeAverageTripTime();
         long numberOfTrips = history.computeNumberOfTrips();
+
         return new HistoryStatsDto(totalTripTime, averageTripTime, numberOfTrips, favoriteStationName);
     }
 }

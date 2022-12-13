@@ -15,11 +15,13 @@ public class PassMemoryFactory {
 
 
     public BasicPass createBasicPass(BasicPassInfraDto dto, BillingAccount billingAccount) {
-        return new BasicPass(dto.term(), dto.freeTimeDurationMinutes(), dto.frequency(), dto.billingType(), billingAccount, dto.passNumber());
+        return new BasicPass(dto.term(), dto.freeTimeDurationMinutes(), dto.frequency(), dto.billingType(),
+                billingAccount, dto.passNumber());
     }
 
 
     public List<WhitePass> createWhitePass(List<WhitePassInfraDto> whitePassInfraDtos) {
-        return whitePassInfraDtos.stream().map(whitePassInfraDto -> new WhitePass(whitePassInfraDto.passNumber())).collect(Collectors.toList());
+        return whitePassInfraDtos.stream().map(whitePassInfraDto -> new WhitePass(whitePassInfraDto.passNumber()))
+                .collect(Collectors.toList());
     }
 }

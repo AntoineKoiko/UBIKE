@@ -27,10 +27,12 @@ public class TechMaintenanceService {
     }
 
     public List<String> removeBatchBikeFromStation(MoveBatchBikeDto batchBikeDto, Idul idul) {
+
         TechUser techUser = findTechUser(idul);
 
         Station station = stationRepository.findByStationName(batchBikeDto.stationName())
                 .orElseThrow(() -> new NotFoundException("Cannot find station"));
+
         List<Bike> bikes = station.removeBikeForMaintenance(batchBikeDto.bikeLocationNumbers());
         bikes.forEach(bike -> techUser.maintenanceBike(bike, batchBikeDto.stationName()));
 
@@ -41,18 +43,17 @@ public class TechMaintenanceService {
     }
 
     public void addBatchBikeToStation(ReturnBatchBikeDto returnBatchBikeDto, Idul idul) {
-        TechUser techUser = findTechUser(idul);
 
-        List<Bike> returnedBikes = returnBatchBikeDto.locationNumberByBikeSerialNumbers().keySet().stream()
-                .map(bikeSerialNumber -> techUser.returnBike(
-                        new ReturnUserBikeDto(bikeSerialNumber, returnBatchBikeDto.toStationName()))).toList();
+        TechUser techUser = findTechUser(idul);
 
         Station station = stationRepository.findByStationName(returnBatchBikeDto.toStationName())
                 .orElseThrow(() -> new NotFoundException("Cannot find station"));
 
-        returnedBikes.forEach(bike -> station
-                .addBike(returnBatchBikeDto.locationNumberByBikeSerialNumbers().get(bike.getBikeSerialNumber()),
-                        bike));
+        List<Bike> bikes = returnBatchBikeDto.locationNumberByBikeSerialNumbers().keySet().stream()
+                .map(bikeSerialNumber -> techUser.returnBike(
+                        new ReturnUserBikeDto(bikeSerialNumber, returnBatchBikeDto.toStationName()))).toList();
+        bikes.forEach(bike -> station
+                .addBike(returnBatchBikeDto.locationNumberByBikeSerialNumbers().get(bike.getBikeSerialNumber()), bike));
 
         stationRepository.update(station);
         userRepository.update(techUser);

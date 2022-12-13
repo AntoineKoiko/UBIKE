@@ -11,8 +11,10 @@ import java.util.Set;
 
 @Component(uniqueName = "stationMemoryFactory")
 public class StationMemoryFactory {
-    public Optional<Station> createStation(Optional<StationInfraDto> stationInfraDto, Optional<Set<BikeLocation>> bikeLocations) {
-        return stationInfraDto.flatMap(infraDto -> bikeLocations.map(locations -> new Station(new BikeRack(locations), infraDto.location(),
-                infraDto.name(), infraDto.stationMode())));
+    public Optional<Station> createStation(Optional<StationInfraDto> stationInfraDto,
+                                           Optional<Set<BikeLocation>> bikeLocations) {
+        return stationInfraDto.flatMap(infraDto -> bikeLocations
+                .map(locations -> new Station(new BikeRack(locations), infraDto.location(),
+                        infraDto.name(), infraDto.stationMode())));
     }
 }

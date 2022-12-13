@@ -11,6 +11,7 @@ import ca.ulaval.glo4003.sulvlo.payment.infra.PaymentInfoInfraDto;
 public class PaymentInfoMemoryAssembler {
     public PaymentInfoInfraDto toDto(Idul idul, PaymentInfo paymentInfo) {
         CreditCard creditCard = paymentInfo.creditCard();
+
         return new PaymentInfoInfraDto(idul, new CreditCardDto(creditCard.getCardNumber(),
                 creditCard.getCardCvc(), creditCard.getCardExpiration()), paymentInfo.paymentInfoNumber());
     }

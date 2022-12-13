@@ -34,6 +34,7 @@ public class BillingAccountRepositoryImpl implements BillingAccountRepository {
     public BillingAccount findByIdulWithPaymentInfoNumber(Idul idul, String paymentInfoNumber) {
         List<InvoiceInfraDto> invoiceInfraDtos = invoiceDtoDao.findByIdul(idul);
         Optional<PaymentInfo> paymentInfo = paymentInfoRepository.findPaymentInfo(paymentInfoNumber, idul);
+
         return billingAccountMemoryFactory.createBillingAccount(invoiceInfraDtos, idul, new InvoiceFactory(paymentInfo));
     }
 
@@ -41,6 +42,7 @@ public class BillingAccountRepositoryImpl implements BillingAccountRepository {
     public BillingAccount findAnyByIdul(Idul idul) {
         List<InvoiceInfraDto> invoiceInfraDtos = invoiceDtoDao.findByIdul(idul);
         Optional<PaymentInfo> paymentInfo = paymentInfoRepository.findPaymentInfo(idul).stream().findAny();
+
         return billingAccountMemoryFactory.createBillingAccount(invoiceInfraDtos, idul, new InvoiceFactory(paymentInfo));
     }
 

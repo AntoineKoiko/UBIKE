@@ -14,7 +14,7 @@ public class Account {
         this.credentials = credentials;
     }
 
-    public Token validateCredentials(AccountLoginDto accountLoginDto) {
+    public Token generateToken(AccountLoginDto accountLoginDto) {
         if (!credentials.compare(accountLoginDto)) {
             throw new InvalidParameterException("Invalid credentials");
         }

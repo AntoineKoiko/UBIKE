@@ -34,22 +34,30 @@ public class PassBuyer {
     public void addPass(BasicPassOrderDto passDto) {
         if (basicPassOrderDtos.stream().anyMatch(basicPassDto -> basicPassDto.term().equals(passDto.term()))) {
             throw new DuplicatePassOrderException("Duplicate pass on term");
+
         } else if (passWallet.hasValidPassFor(passDto.term())) {
             throw new DuplicatePassOrderException("Already an active pass for this term");
+
         } else if (passDto.term().isPassed()) {
             throw new InvalidParameterException("Selected term must be now or in the future");
         }
+
         basicPassOrderDtos.add(passDto);
     }
 
     public void buyAllPasses() {
         List<Pass> passes = basicPassOrderDtos.stream()
                 .map(basicPassDto -> {
+
                     var pass = passFactory.createBasicPass(basicPassDto, billingAccount);
                     pass.charge(basicPassDto.passTimeDuration().getPrice());
                     accActivationGenerator.generateAccActivationDocument(idul, basicPassDto.term().termCode());
                     return pass;
-                }).map(Pass.class::cast).toList();
+
+                })
+                .map(Pass.class::cast)
+                .toList();
+
         passWallet.addPass(passes);
         basicPassOrderDtos.clear();
     }

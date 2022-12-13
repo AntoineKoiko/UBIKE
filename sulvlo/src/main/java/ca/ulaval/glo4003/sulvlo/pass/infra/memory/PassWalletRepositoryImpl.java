@@ -31,12 +31,16 @@ public class PassWalletRepositoryImpl implements PassWalletRepository {
     @Override
     public PassWallet findByIdul(Idul idul) {
         BillingAccount billingAccount = billingAccountRepository.findAnyByIdul(idul);
+
         List<BasicPass> basicPasses = passDao.findBasicPassByIdul(idul).stream()
                 .map(dto -> passMemoryFactory.createBasicPass(dto, billingAccount)).toList();
         List<WhitePass> whitePasses = passMemoryFactory.createWhitePass(passDao.findWhitePassByIdul(idul));
+
         ArrayList<Pass> passes = new ArrayList<>();
+
         passes.addAll(basicPasses);
         passes.addAll(whitePasses);
+
         return new PassWallet(passes, idul);
     }
 
@@ -46,6 +50,7 @@ public class PassWalletRepositoryImpl implements PassWalletRepository {
                 .filter(WhitePass.class::isInstance)
                 .map(WhitePass.class::cast)
                 .forEach(whitePass -> passDao.update(passDtoMemoryAssembler.toDto(whitePass, passWallet.getIdul())));
+
         passWallet.getPasses().stream()
                 .filter(BasicPass.class::isInstance)
                 .map(BasicPass.class::cast)

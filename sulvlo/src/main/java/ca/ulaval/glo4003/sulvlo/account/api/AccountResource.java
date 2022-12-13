@@ -8,15 +8,14 @@ import ca.ulaval.glo4003.sulvlo.account.api.request.AccountLoginRequest;
 import ca.ulaval.glo4003.sulvlo.account.api.request.ClientAccountCreationRequest;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.account.service.AccountService;
-import jakarta.ws.rs.POST;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.Produces;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
-@Path("/api/account")
+@Path("/api/accounts")
 @Register
 @Component(uniqueName = "accountResource")
 public class AccountResource {
@@ -46,5 +45,16 @@ public class AccountResource {
         String idul = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
         String tokenNumber = accountService.login(accountAssembler.toDto(accountLoginRequest), new Idul(idul));
         return Response.ok(accountAssembler.toDto(tokenNumber)).build();
+    }
+
+    @GET
+    @Path("/{accountId}/account")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response accountDetails(@NotEmpty @PathParam("accountId") String accountId) {
+        //todo retourner les details de l'account comme son age
+
+        //un DTO de la couche API =accountService.fetchDetails(new Idul(accountId));
+        //return Response.ok(accountAssembler.toDto(leDTOdeLaCoucheService)).build();
+        return null;
     }
 }

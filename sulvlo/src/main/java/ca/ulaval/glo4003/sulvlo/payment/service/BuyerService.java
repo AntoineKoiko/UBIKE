@@ -4,19 +4,15 @@ import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.pass.domain.BasicPassOrderDto;
-import ca.ulaval.glo4003.sulvlo.payment.domain.billing.BillingAccountRepository;
 import ca.ulaval.glo4003.sulvlo.payment.domain.buyer.PassBuyer;
 import ca.ulaval.glo4003.sulvlo.payment.domain.buyer.PassBuyerRepository;
 import ca.ulaval.glo4003.sulvlo.payment.service.dto.PaymentDto;
 
 @Component(uniqueName = "buyerService")
 public class BuyerService {
-    private final BillingAccountRepository billingAccountRepository;
     private final PassBuyerRepository passBuyerRepository;
 
-    public BuyerService(@Autowired(uniqueName = "billingAccountRepository") BillingAccountRepository billingAccountRepository,
-                        @Autowired(uniqueName = "passBuyerRepository") PassBuyerRepository passBuyerRepository) {
-        this.billingAccountRepository = billingAccountRepository;
+    public BuyerService(@Autowired(uniqueName = "passBuyerRepository") PassBuyerRepository passBuyerRepository) {
         this.passBuyerRepository = passBuyerRepository;
     }
 

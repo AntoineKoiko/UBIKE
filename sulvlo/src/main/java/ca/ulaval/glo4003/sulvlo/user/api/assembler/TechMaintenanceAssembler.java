@@ -18,11 +18,12 @@ public class TechMaintenanceAssembler {
     }
 
     public List<BikeLeaseResponse> toDto(List<String> bikeSerialNumbers) {
-        return bikeSerialNumbers.stream().map(bikeSerialNumber -> {
-            BikeLeaseResponse bikeLeaseResponse = new BikeLeaseResponse();
-            bikeLeaseResponse.setBikeSerialNumber(bikeSerialNumber);
-            return bikeLeaseResponse;
-        }).toList();
+        return bikeSerialNumbers.stream()
+                .map(bikeSerialNumber -> {
+                    BikeLeaseResponse bikeLeaseResponse = new BikeLeaseResponse();
+                    bikeLeaseResponse.setBikeSerialNumber(bikeSerialNumber);
+                    return bikeLeaseResponse;
+                }).toList();
     }
 
 
@@ -30,6 +31,7 @@ public class TechMaintenanceAssembler {
         if (returnBatchBikeRequest.getLocationNumberByBikeSerialNumbers().isEmpty()) {
             throw new InvalidParameterException("Must specify bikes to return");
         }
+
         return new ReturnBatchBikeDto(returnBatchBikeRequest.getLocationNumberByBikeSerialNumbers(), returnBatchBikeRequest.getToStationName());
     }
 }

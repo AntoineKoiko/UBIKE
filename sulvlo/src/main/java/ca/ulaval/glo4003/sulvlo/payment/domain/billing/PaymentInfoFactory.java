@@ -22,9 +22,11 @@ public class PaymentInfoFactory {
     public PaymentInfo createCreditCardPaymentInfo(Idul idul, CreditCardDto creditCardDto) {
         CreditCard creditCard =
                 new CreditCard(creditCardDto.cardNumber(), creditCardDto.cardCvc(), creditCardDto.cardExpiration());
+
         if (!creditCardValidator.isValid(creditCard)) {
             throw new InvalidCreditCardException(creditCard);
         }
+
         return new PaymentInfo(creditCard, UUID.randomUUID().toString(), bank);
     }
 }

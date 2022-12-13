@@ -21,7 +21,7 @@ import jakarta.ws.rs.core.Response;
 
 import static ca.ulaval.glo4003.sulvlo.account.api.AccountResource.ACCOUNT_ID_HEADER;
 
-@Path("/api/bikes")
+@Path("/api/user")
 @Register
 @Component(uniqueName = "leaseResource")
 public class LeaseResource {
@@ -35,7 +35,7 @@ public class LeaseResource {
     }
 
     @GET
-    @Path("/lease/authorize")
+    @Path("/lease:authorize")
     @Produces(MediaType.APPLICATION_JSON)
     public Response generateActivationCode(@Context HttpHeaders httpheaders) {
         String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
@@ -44,7 +44,7 @@ public class LeaseResource {
     }
 
     @POST
-    @Path("/lease")
+    @Path("/bike:lease")
     @Produces(MediaType.APPLICATION_JSON)
     public Response leaseBikeAtStation(@Context HttpHeaders httpheaders, LeaseRequest leaseRequest) {
         String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
@@ -54,7 +54,7 @@ public class LeaseResource {
     }
 
     @POST
-    @Path("/return")
+    @Path("/bike:return")
     @Produces(MediaType.APPLICATION_JSON)
     public Response returnBikeAtStation(ReturnBikeRequest returnBikeRequest) {
         userLeaseService.returnBike(leaseAssembler.toDto(returnBikeRequest));

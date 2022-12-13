@@ -26,6 +26,7 @@ public class BillingAccount {
     public void addInvoice(BillingType billingType, Dollar dollar) {
         Invoice newInvoice = invoiceFactory.createInvoice(billingType, dollar);
         invoices.add(newInvoice);
+
         if (newInvoice.mustBePayed()) {
             Dollar price = newInvoice.getDueSum().getReminder();
             newInvoice.pay();

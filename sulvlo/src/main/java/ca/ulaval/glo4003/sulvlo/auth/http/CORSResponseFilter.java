@@ -10,12 +10,11 @@ import jakarta.ws.rs.core.MultivaluedMap;
 @Register
 @Component(uniqueName = "cORSResponseFilter")
 public class CORSResponseFilter implements ContainerResponseFilter {
-	@Override
-	public void filter(ContainerRequestContext requestContext, ContainerResponseContext responseContext) {
-		MultivaluedMap<String, Object> headers = responseContext.getHeaders();
-
-		headers.add("Access-Control-Allow-Origin", "*");
-		headers.add("Access-Control-Allow-Methods", "GET, POST, DELETE, PUT");
-		headers.add("Access-Control-Allow-Headers", "X-Requested-With, Content-Type");
-	}
+    @Override
+    public void filter(ContainerRequestContext requestContext, ContainerResponseContext responseContext) {
+        MultivaluedMap<String, Object> headers = responseContext.getHeaders();
+        headers.add("Access-Control-Allow-Origin", "*");
+        headers.add("Access-Control-Allow-Methods", "GET, POST, DELETE, PUT");
+        headers.add("Access-Control-Allow-Headers", "X-Requested-With, Content-Type");
+    }
 }

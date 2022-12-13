@@ -46,10 +46,12 @@ public class AccountRepositoryImpl implements AccountRepository {
     }
 
     private List<Account> findAll() {
-        return credentialDao.findAll().stream().map(credentialsDto -> {
-            IdentificationInfraDto identificationInfraDto = identificationDao.findByIdul(credentialsDto.idul());
-            return createAccount(credentialsDto, identificationInfraDto).orElse(null);
-        }).filter(Objects::nonNull).toList();
+        return credentialDao.findAll().stream()
+                .map(credentialsDto -> {
+                    IdentificationInfraDto identificationInfraDto = identificationDao.findByIdul(credentialsDto.idul());
+                    return createAccount(credentialsDto, identificationInfraDto).orElse(null);
+                })
+                .filter(Objects::nonNull).toList();
     }
 
     private Optional<Account> createAccount(CredentialsInfraDto credentialsInfraDto, IdentificationInfraDto identificationInfraDto) {

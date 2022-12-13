@@ -32,10 +32,12 @@ public class StationRepositoryImpl implements StationRepository {
     @Override
     public Optional<Station> findByStationName(String stationName) {
         Optional<StationInfraDto> stationInfraDto = stationDtoDao.findByStationName(stationName);
+
         Optional<Set<BikeLocation>> bikeLocations = stationInfraDto
                 .map(StationInfraDto::bikeRackInfraDto)
                 .map(BikeRackInfraDto::bikeLocationInfraDtos)
                 .map(this::getBikeRack);
+
         return stationMemoryFactory.createStation(stationInfraDto, bikeLocations);
     }
 
@@ -53,6 +55,7 @@ public class StationRepositoryImpl implements StationRepository {
     public void update(Station station) {
         BikeRackInfraDto bikeRackInfraDto = stationMemoryAssembler.toDto(station);
         StationInfraDto stationInfraDto = stationMemoryAssembler.toDto(station, bikeRackInfraDto);
+
         stationDtoDao.update(stationInfraDto);
     }
 

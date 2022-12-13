@@ -14,24 +14,25 @@ public class BikeRack {
 
     public Bike removeBike(int bikeLocationNumber) {
         BikeLocation bikeLocation = getBikeLocationAt(bikeLocationNumber);
-        return bikeLocation.removeBike();
+        Bike bike = bikeLocation.removeBike();
+        bike.validateLease();
+        return bike;
     }
 
     public void addBike(int emplacementNumber, Bike bike) {
         BikeLocation bikeLocation = getBikeLocationAt(emplacementNumber);
+
         if (bikeLocation.hasBike()) {
             throw new StationRackException("Couldn't depose, bikeLocation is not empty");
         }
+
         bikeLocation.addBike(bike);
     }
 
     private BikeLocation getBikeLocationAt(int bikeLocationNumber) {
-        return bikeLocations.stream().filter(bikeLocation -> bikeLocation.getNumber().equals(bikeLocationNumber))
+        return bikeLocations.stream()
+                .filter(bikeLocation -> bikeLocation.getNumber().equals(bikeLocationNumber))
                 .findFirst().orElseThrow(() -> new StationRackException("Nothing can be found at this locationNumber"));
-    }
-
-    public int getCapacity() {
-        return (int) bikeLocations.stream().filter(bikeLocation -> !bikeLocation.hasBike()).count();
     }
 
     public Set<BikeLocation> getBikeLocations() {

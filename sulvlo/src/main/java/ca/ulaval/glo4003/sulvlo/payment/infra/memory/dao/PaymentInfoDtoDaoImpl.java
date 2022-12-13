@@ -25,7 +25,8 @@ public class PaymentInfoDtoDaoImpl implements PaymentInfoDtoDao {
 
     @Override
     public List<PaymentInfoInfraDto> findPaymentInfoDto(Idul idul) {
-        return paymentInfoInfraDtos.stream().filter(paymentInfoInfraDto -> paymentInfoInfraDto.idul().equals(idul)).collect(Collectors.toList());
+        return paymentInfoInfraDtos.stream()
+                .filter(paymentInfoInfraDto -> paymentInfoInfraDto.idul().equals(idul)).collect(Collectors.toList());
     }
 
     @Override

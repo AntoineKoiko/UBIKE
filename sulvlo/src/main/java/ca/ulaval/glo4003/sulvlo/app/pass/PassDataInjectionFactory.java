@@ -25,6 +25,7 @@ public class PassDataInjectionFactory {
         return accounts.stream()
                 .map(Account::getIdentification)
                 .filter(identification -> identification.getRole().equals(Role.TECH))
-                .map(identification -> new WhitePassInfraDto(identification.getIdul(), UUID.randomUUID().toString())).collect(Collectors.toList());
+                .map(identification -> new WhitePassInfraDto(identification.getIdul(), UUID.randomUUID().toString()))
+                .collect(Collectors.toList());
     }
 }

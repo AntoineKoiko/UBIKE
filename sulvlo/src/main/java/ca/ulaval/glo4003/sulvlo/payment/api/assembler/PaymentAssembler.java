@@ -32,11 +32,15 @@ public class PaymentAssembler {
     }
 
     public CreditCardDto toDto(CreditInfoCreationRequest requestData) {
+
         String cardNumber =
                 FieldValidationUtil.validateNotEmptyNotNullString(requestData.getCardNumber(), "cardNumber");
+
         String cardCvc = FieldValidationUtil.validateNotEmptyNotNullString(requestData.getCardCvc(), "cardCvc");
+
         YearMonth cardExpiration =
                 FieldValidationUtil.validateYearMonth(requestData.getCardExpiration(), "cardExpiration");
+
         return new CreditCardDto(cardNumber, cardCvc, cardExpiration);
     }
 

@@ -18,7 +18,8 @@ public class BikeDaoImpl implements BikeDtoDao {
 
     @Override
     public Optional<BikeInfraDto> findBySerialNumber(String serialNumber) {
-        return bikeInfraDtos.stream().filter(bikeInfraDto -> bikeInfraDto.bikeSerialNumber().equals(serialNumber)).findFirst();
+        return bikeInfraDtos.stream()
+                .filter(bikeInfraDto -> bikeInfraDto.bikeSerialNumber().equals(serialNumber)).findFirst();
     }
 
     @Override

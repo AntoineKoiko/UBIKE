@@ -9,6 +9,6 @@ import java.util.List;
 public class AuthValidationPathInjectionFactory {
     @Component(uniqueName = "whitelistRelativePaths")
     public List<String> createWhitelistRelativePaths() {
-        return List.of("api/account/create", "api/account/login", "api/bikes/return");
+        return List.of("api/accounts/create", "api/accounts/login", "api/user/bike:return");
     }
 }

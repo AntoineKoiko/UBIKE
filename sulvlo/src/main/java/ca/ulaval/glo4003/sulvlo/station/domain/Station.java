@@ -25,19 +25,20 @@ public class Station {
         if (stationMode.equals(StationMode.REPAIR)) {
             throw new StationModeException("Cannot lease in repair mode");
         }
-        Bike bike = bikeRack.removeBike(bikeLocationNumber);
-        bike.validateLease();
-        return bike;
+
+        return bikeRack.removeBike(bikeLocationNumber);
     }
 
     public List<Bike> removeBikeForMaintenance(List<Integer> bikeLocationNumbers) {
-        return bikeLocationNumbers.stream().map(bikeRack::removeBike).collect(Collectors.toList());
+        return bikeLocationNumbers.stream()
+                .map(bikeRack::removeBike).collect(Collectors.toList());
     }
 
     public void addBike(int bikeLocationNumber, Bike bike) {
         if (stationMode.equals(StationMode.REPAIR)) {
             throw new StationModeException("Cannot return bike where station is in repair mode");
         }
+
         bikeRack.addBike(bikeLocationNumber, bike);
     }
 
@@ -49,6 +50,7 @@ public class Station {
         if (!accountRole.equals(Role.TECH)) {
             throw new StationModeException("only tech can set station in service");
         }
+
         stationMode = StationMode.OK;
     }
 
