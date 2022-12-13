@@ -10,11 +10,10 @@ import ca.ulaval.glo4003.sulvlo.payment.api.assembler.PaymentAssembler;
 import ca.ulaval.glo4003.sulvlo.payment.api.request.CreditInfoCreationRequest;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfo;
 import ca.ulaval.glo4003.sulvlo.payment.service.BuyerService;
+import ca.ulaval.glo4003.sulvlo.payment.service.PaymentInfoDetailsDto;
 import ca.ulaval.glo4003.sulvlo.payment.service.PaymentInfoService;
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.POST;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.Produces;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
@@ -55,13 +54,23 @@ public class PaymentResource {
     }
 
     @GET
-    @Path("/all")
+    @Path("/")
     @Produces(MediaType.APPLICATION_JSON)
     @LoginRequired
     public Response getAllPaymentInfos(@Context HttpHeaders httpheaders) {
-        //todo des /all devrait pas exister, faire un drill down comme avec tripResource
         String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
-        List<PaymentInfo> paymentInfos = paymentInfoService.fetchAllPaymentInfo(new Idul(accountId));
-        return Response.ok(paymentAssembler.payInfoToResponse(paymentInfos)).build();
+        List<String> paymentInfoNumbers = paymentInfoService.fetchAllPaymentInfoNumbers(new Idul(accountId));
+        return Response.ok(paymentAssembler.payInfoToResponse(paymentInfoNumbers)).build();
+    }
+
+    @GET
+    @Path("/{paymentInfoNumber}")
+    @Produces(MediaType.APPLICATION_JSON)
+    @LoginRequired
+    public Response getAllPaymentInfos(@Context HttpHeaders httpheaders,
+                                       @NotEmpty @PathParam("paymentInfoNumber") String paymentInfoNumber) {
+        String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
+        PaymentInfoDetailsDto paymentInfoDetailsDto = paymentInfoService.fetchPaymentInfoDetails(paymentInfoNumber, new Idul(accountId));
+        return Response.ok(paymentAssembler.payInfoToResponse(paymentInfoDetailsDto)).build();
     }
 }

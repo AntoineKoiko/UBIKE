@@ -7,6 +7,7 @@ import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfo;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfoFactory;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfoRepository;
 import ca.ulaval.glo4003.sulvlo.payment.service.dto.CreditCardDto;
+import jakarta.ws.rs.NotFoundException;
 
 import java.util.List;
 
@@ -27,8 +28,14 @@ public class PaymentInfoService {
         return paymentInfo;
     }
 
-    public List<PaymentInfo> fetchAllPaymentInfo(Idul idul) {
-        //todo ne pas retourner directement des obj du domaine. Voir le todo de PaymentResource
-        return paymentInfoRepository.findPaymentInfo(idul);
+    public List<String> fetchAllPaymentInfoNumbers(Idul idul) {
+        return paymentInfoRepository.findPaymentInfo(idul).stream().map(PaymentInfo::paymentInfoNumber).toList();
+    }
+
+    public PaymentInfoDetailsDto fetchPaymentInfoDetails(String paymentInfoNumber, Idul idul) {
+        return paymentInfoRepository.findPaymentInfo(paymentInfoNumber, idul)
+                .map(paymentInfo -> new PaymentInfoDetailsDto(paymentInfo.paymentInfoNumber(),
+                        paymentInfo.creditCard().getLastCardNumber()))
+                .orElseThrow(() -> new NotFoundException("did not find paymentInfoNumber"));
     }
 }

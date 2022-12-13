@@ -17,8 +17,6 @@ public class AuthRequestFilter implements ContainerRequestFilter {
     private static final String USER_ID_HEADER = "USER_ID";
     private static final String BEARER_TOKEN_SCHEME = "Bearer";
     @Context
-    private TokenValidationService authValidationService;
-    @Context
     private ResourceInfo resourceInfo;
 
     @Override
@@ -26,7 +24,7 @@ public class AuthRequestFilter implements ContainerRequestFilter {
         String token = findToken(requestContext);
         String userId = requestContext.getHeaderString(USER_ID_HEADER);
         if (resourceInfo.getResourceMethod().isAnnotationPresent(LoginRequired.class) &&
-                !authValidationService.validateToken(token, userId)) {
+                !TokenValidationService.getInstance().validateToken(token, userId)) {
             requestContext.abortWith(Response.status(Response.Status.UNAUTHORIZED)
                     .entity(String.format("Cannot access, check 'Authorization' and %s", USER_ID_HEADER))
                     .build());

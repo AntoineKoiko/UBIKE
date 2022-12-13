@@ -35,7 +35,7 @@ public class TripResource {
     }
 
     @GET
-    @Path("")
+    @Path("/")
     @Produces(MediaType.APPLICATION_JSON)
     @LoginRequired
     public Response fetchAllTrips(@Context HttpHeaders httpheaders) {

@@ -30,6 +30,14 @@ public class StationDetailsResource {
     }
 
     @GET
+    @Path("{stationNumber}/bikeRack")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response stationBikeRackDetails(@NotEmpty @PathParam("stationNumber") String stationNumber) {
+        Map<Integer, Boolean> statusByPosition = stationService.fetchStationBikeRackDetails(stationNumber);
+        return Response.ok(stationAssembler.toBikeLocationResponse(statusByPosition)).build();
+    }
+
+    @GET
     @Path("{stationNumber}")
     @Produces(MediaType.APPLICATION_JSON)
     public Response stationDetails(@NotEmpty @PathParam("stationNumber") String stationNumber) {
@@ -38,10 +46,10 @@ public class StationDetailsResource {
     }
 
     @GET
-    @Path("")
+    @Path("/")
     @Produces(MediaType.APPLICATION_JSON)
     public Response fetchAllStations() {
         Map<String, String> allStationNameByNumber = stationService.fetchAllStationNameByNumber();
-        return Response.ok(stationAssembler.toResponse(allStationNameByNumber)).build();
+        return Response.ok(stationAssembler.toStationSimplifiedResponse(allStationNameByNumber)).build();
     }
 }

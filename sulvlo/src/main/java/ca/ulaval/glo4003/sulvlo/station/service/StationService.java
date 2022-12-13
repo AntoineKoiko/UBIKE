@@ -2,6 +2,7 @@ package ca.ulaval.glo4003.sulvlo.station.service;
 
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
+import ca.ulaval.glo4003.sulvlo.station.domain.BikeLocation;
 import ca.ulaval.glo4003.sulvlo.station.domain.Station;
 import ca.ulaval.glo4003.sulvlo.station.domain.StationRepository;
 import jakarta.ws.rs.NotFoundException;
@@ -26,6 +27,14 @@ public class StationService {
         return stationRepository.findByStationNumber(stationNumber)
                 .map(station -> new StationDetailsDto(station.getStationNumber(), station.getName(),
                         station.getStationMode(), station.getLocation()))
+                .orElseThrow(() -> new NotFoundException("Could not find station name"));
+    }
+
+    public Map<Integer, Boolean> fetchStationBikeRackDetails(String stationNumber) {
+        return stationRepository.findByStationNumber(stationNumber)
+                .map(station -> station.getBikeRack().getBikeLocations())
+                .map(bikeLocations -> bikeLocations.stream()
+                        .collect(Collectors.toMap(BikeLocation::getNumber, BikeLocation::hasBike)))
                 .orElseThrow(() -> new NotFoundException("Could not find station name"));
     }
 }

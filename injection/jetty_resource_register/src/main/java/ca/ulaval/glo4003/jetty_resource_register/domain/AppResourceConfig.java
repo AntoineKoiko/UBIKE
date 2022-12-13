@@ -14,6 +14,5 @@ public class AppResourceConfig extends ResourceConfig {
             this.register(object);
             LOGGER.info("JETTY - registed resource for {}", object.getClass());
         });
-        this.getResources();
     }
 }

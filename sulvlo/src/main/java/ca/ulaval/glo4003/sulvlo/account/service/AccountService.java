@@ -1,7 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.account.service;
 
 
-import ca.ulaval.glo4003.jetty_resource_register.domain.Register;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.Account;
@@ -10,16 +9,13 @@ import ca.ulaval.glo4003.sulvlo.account.domain.AccountLoginDto;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountRepository;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.auth.domain.Token;
-import ca.ulaval.glo4003.sulvlo.auth.service.TokenValidationService;
 import jakarta.ws.rs.NotFoundException;
 
 import java.security.InvalidParameterException;
-import java.util.Optional;
 
 
 @Component(uniqueName = "accountService")
-@Register
-public class AccountService implements TokenValidationService {
+public class AccountService {
 
     private final AccountRepository accountRepository;
     private final AccountFactory accountFactory;
@@ -42,15 +38,6 @@ public class AccountService implements TokenValidationService {
                     accountRepository.update(account);
                     return token.tokenNumber();
                 }).orElseThrow(() -> new InvalidParameterException("Could not find account using idul"));
-    }
-
-    @Override
-    public boolean validateToken(String tokenNumber, String userId) {
-        return Optional.ofNullable(userId)
-                .map(id -> accountRepository.findByIdul(new Idul(userId))
-                        .map(account -> account.validateToken(tokenNumber))
-                        .orElse(false)
-                ).orElse(false);
     }
 
     public AccountDetailsDto fetchDetails(Idul idul) {

@@ -2,12 +2,13 @@ package ca.ulaval.glo4003.sulvlo.pass.domain;
 
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.term.domain.Term;
+import jakarta.ws.rs.NotFoundException;
 
 import java.util.List;
 
-public class PassWallet{
-    private final List<Pass> passes;
+public class PassWallet {
     public final Idul idul;
+    private final List<Pass> passes;
 
     public PassWallet(List<Pass> passes, Idul idul) {
         this.passes = passes;
@@ -36,5 +37,10 @@ public class PassWallet{
 
     public List<Pass> getPasses() {
         return passes;
+    }
+
+    public Pass findPass(String passNumber) {
+        return passes.stream().filter(pass -> pass.passNumber().equals(passNumber)).findFirst()
+                .orElseThrow(() -> new NotFoundException("Did not find pass with passNumber"));
     }
 }
