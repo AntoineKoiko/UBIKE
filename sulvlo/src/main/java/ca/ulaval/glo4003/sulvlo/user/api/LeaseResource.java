@@ -5,6 +5,7 @@ import ca.ulaval.glo4003.jetty_resource_register.domain.Register;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.auth.api.LoginRequired;
 import ca.ulaval.glo4003.sulvlo.user.api.assembler.LeaseAssembler;
 import ca.ulaval.glo4003.sulvlo.user.api.request.LeaseRequest;
 import ca.ulaval.glo4003.sulvlo.user.api.request.ReturnBikeRequest;
@@ -19,7 +20,7 @@ import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
-import static ca.ulaval.glo4003.sulvlo.account.api.AccountResource.ACCOUNT_ID_HEADER;
+import static ca.ulaval.glo4003.sulvlo.auth.api.LoginRequired.ACCOUNT_ID_HEADER;
 
 @Path("/api/user")
 @Register
@@ -37,6 +38,7 @@ public class LeaseResource {
     @GET
     @Path("/lease:authorize")
     @Produces(MediaType.APPLICATION_JSON)
+    @LoginRequired
     public Response generateActivationCode(@Context HttpHeaders httpheaders) {
         String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
         userLeaseService.authorizeTravels(new Idul(accountId));
@@ -46,11 +48,12 @@ public class LeaseResource {
     @POST
     @Path("/bike:lease")
     @Produces(MediaType.APPLICATION_JSON)
+    @LoginRequired
     public Response leaseBikeAtStation(@Context HttpHeaders httpheaders, LeaseRequest leaseRequest) {
         String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
         LeaseBikeDto leaseDto = leaseAssembler.toDto(leaseRequest);
         String bikeSerialNumber = userLeaseService.leaseBike(new Idul(accountId), leaseDto);
-        return Response.ok(leaseAssembler.toDto(bikeSerialNumber)).build();
+        return Response.ok(leaseAssembler.toResponse(bikeSerialNumber)).build();
     }
 
     @POST

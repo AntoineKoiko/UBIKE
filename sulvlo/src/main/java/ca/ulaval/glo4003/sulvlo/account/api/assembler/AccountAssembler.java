@@ -4,6 +4,7 @@ import ca.ulaval.glo4003.common.domain.util.FieldValidationUtil;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.api.request.AccountLoginRequest;
 import ca.ulaval.glo4003.sulvlo.account.api.request.ClientAccountCreationRequest;
+import ca.ulaval.glo4003.sulvlo.account.api.response.AccountDetailsResponse;
 import ca.ulaval.glo4003.sulvlo.account.api.response.AccountLoginResponse;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountLoginDto;
 import ca.ulaval.glo4003.sulvlo.account.domain.Email;
@@ -11,6 +12,7 @@ import ca.ulaval.glo4003.sulvlo.account.domain.identification.Gender;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Role;
 import ca.ulaval.glo4003.sulvlo.account.service.AccountCreationDto;
+import ca.ulaval.glo4003.sulvlo.account.service.AccountDetailsDto;
 
 import java.time.LocalDate;
 
@@ -41,9 +43,19 @@ public class AccountAssembler {
         return new AccountLoginDto(email, password);
     }
 
-    public AccountLoginResponse toDto(String tokenNumber) {
+    public AccountLoginResponse toResponse(String tokenNumber) {
         AccountLoginResponse accountLoginResponse = new AccountLoginResponse();
         accountLoginResponse.setToken(tokenNumber);
         return accountLoginResponse;
+    }
+
+    public AccountDetailsResponse toResponse(AccountDetailsDto accountDetailsDto) {
+        AccountDetailsResponse accountDetailsResponse = new AccountDetailsResponse();
+        accountDetailsResponse.setAge(accountDetailsDto.age());
+        accountDetailsResponse.setBirthDate(accountDetailsDto.birthDate().toString());
+        accountDetailsResponse.setGender(accountDetailsDto.gender().name());
+        accountDetailsResponse.setFirstName(accountDetailsDto.firstName());
+        accountDetailsResponse.setLastName(accountDetailsDto.lastName());
+        return accountDetailsResponse;
     }
 }

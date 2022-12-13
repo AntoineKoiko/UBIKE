@@ -4,6 +4,7 @@ import ca.ulaval.glo4003.jetty_resource_register.domain.Register;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.auth.api.LoginRequired;
 import ca.ulaval.glo4003.sulvlo.user.api.assembler.TechMaintenanceAssembler;
 import ca.ulaval.glo4003.sulvlo.user.api.request.MoveBachBikeRequest;
 import ca.ulaval.glo4003.sulvlo.user.api.request.ReturnBatchBikeRequest;
@@ -18,9 +19,9 @@ import jakarta.ws.rs.core.Response;
 
 import java.util.List;
 
-import static ca.ulaval.glo4003.sulvlo.account.api.AccountResource.ACCOUNT_ID_HEADER;
+import static ca.ulaval.glo4003.sulvlo.auth.api.LoginRequired.ACCOUNT_ID_HEADER;
 
-@Path("/api/bikes")
+@Path("/api/user")
 @Register
 @Component(uniqueName = "batchMaintenanceResource")
 public class BatchMaintenanceResource {
@@ -34,17 +35,19 @@ public class BatchMaintenanceResource {
     }
 
     @POST
-    @Path("/batch:remove")
+    @Path("/bikes:remove")
     @Produces(MediaType.APPLICATION_JSON)
+    @LoginRequired
     public Response removeBatchBike(@Context HttpHeaders httpheaders, MoveBachBikeRequest moveBachBikeRequest) {
         String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
         List<String> bikeSerialNumbers = techMaintenanceService.removeBatchBikeFromStation(techMaintenanceAssembler.toDto(moveBachBikeRequest), new Idul(accountId));
-        return Response.ok(techMaintenanceAssembler.toDto(bikeSerialNumbers)).build();
+        return Response.ok(techMaintenanceAssembler.toResponse(bikeSerialNumbers)).build();
     }
 
     @POST
-    @Path("/batch:add")
+    @Path("/bikes:add")
     @Produces(MediaType.APPLICATION_JSON)
+    @LoginRequired
     public Response addBatchBike(@Context HttpHeaders httpheaders, ReturnBatchBikeRequest returnBatchBikeRequest) {
         String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
         techMaintenanceService.addBatchBikeToStation(techMaintenanceAssembler.toDto(returnBatchBikeRequest), new Idul(accountId));

@@ -4,6 +4,7 @@ import ca.ulaval.glo4003.jetty_resource_register.domain.Register;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.auth.api.LoginRequired;
 import ca.ulaval.glo4003.sulvlo.trip.service.HistoryService;
 import ca.ulaval.glo4003.sulvlo.trip.service.HistoryStatsDto;
 import ca.ulaval.glo4003.sulvlo.trip.service.TripDto;
@@ -18,7 +19,7 @@ import jakarta.ws.rs.core.Response;
 
 import java.util.List;
 
-import static ca.ulaval.glo4003.sulvlo.account.api.AccountResource.ACCOUNT_ID_HEADER;
+import static ca.ulaval.glo4003.sulvlo.auth.api.LoginRequired.ACCOUNT_ID_HEADER;
 
 @Path("/api/trips")
 @Component(uniqueName = "tripResource")
@@ -34,30 +35,33 @@ public class TripResource {
     }
 
     @GET
-    @Path("/")
+    @Path("")
     @Produces(MediaType.APPLICATION_JSON)
+    @LoginRequired
     public Response fetchAllTrips(@Context HttpHeaders httpheaders) {
         String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
         List<String> tripNumbers = historyService.fetchAllTripNumbers(new Idul(accountId));
-        return Response.ok(tripAssembler.toDto(tripNumbers)).build();
+        return Response.ok(tripAssembler.toResponse(tripNumbers)).build();
     }
 
     @GET
-    @Path("/{tripNumber}/trip")
+    @Path("/{tripNumber}")
     @Produces(MediaType.APPLICATION_JSON)
+    @LoginRequired
     public Response fetchTripDetails(@Context HttpHeaders httpheaders,
                                      @PathParam("tripNumber") String tripNumber) {
         String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
         TripDto tripDto = historyService.fetchTripDetails(new Idul(accountId), tripNumber);
-        return Response.ok(tripAssembler.toDto(tripDto)).build();
+        return Response.ok(tripAssembler.toResponse(tripDto)).build();
     }
 
     @GET
     @Path("/stats")
     @Produces(MediaType.APPLICATION_JSON)
+    @LoginRequired
     public Response fetchHistoryStats(@Context HttpHeaders httpheaders) {
         String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
         HistoryStatsDto historyStatsDto = historyService.computeHistoryStats(new Idul(accountId));
-        return Response.ok(tripAssembler.toDto(historyStatsDto)).build();
+        return Response.ok(tripAssembler.toResponse(historyStatsDto)).build();
     }
 }

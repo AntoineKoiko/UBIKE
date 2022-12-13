@@ -17,7 +17,7 @@ public class TechMaintenanceAssembler {
         return new MoveBatchBikeDto(moveBachBikeRequest.getBikeLocationNumbers(), moveBachBikeRequest.getStationName());
     }
 
-    public List<BikeLeaseResponse> toDto(List<String> bikeSerialNumbers) {
+    public List<BikeLeaseResponse> toResponse(List<String> bikeSerialNumbers) {
         return bikeSerialNumbers.stream()
                 .map(bikeSerialNumber -> {
                     BikeLeaseResponse bikeLeaseResponse = new BikeLeaseResponse();

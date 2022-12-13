@@ -7,7 +7,9 @@ import ca.ulaval.glo4003.sulvlo.account.api.assembler.AccountAssembler;
 import ca.ulaval.glo4003.sulvlo.account.api.request.AccountLoginRequest;
 import ca.ulaval.glo4003.sulvlo.account.api.request.ClientAccountCreationRequest;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.account.service.AccountDetailsDto;
 import ca.ulaval.glo4003.sulvlo.account.service.AccountService;
+import ca.ulaval.glo4003.sulvlo.auth.api.LoginRequired;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;
@@ -19,8 +21,6 @@ import jakarta.ws.rs.core.Response;
 @Register
 @Component(uniqueName = "accountResource")
 public class AccountResource {
-
-    public static final String ACCOUNT_ID_HEADER = "USER_ID";
     private final AccountService accountService;
     private final AccountAssembler accountAssembler;
 
@@ -39,22 +39,20 @@ public class AccountResource {
     }
 
     @POST
-    @Path("/login")
+    @Path("/{accountId}/login")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response loginAccount(@Context HttpHeaders httpheaders, AccountLoginRequest accountLoginRequest) {
-        String idul = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
-        String tokenNumber = accountService.login(accountAssembler.toDto(accountLoginRequest), new Idul(idul));
-        return Response.ok(accountAssembler.toDto(tokenNumber)).build();
+    public Response loginAccount(@Context HttpHeaders httpheaders, AccountLoginRequest accountLoginRequest,
+                                 @NotEmpty @PathParam("accountId") String accountId) {
+        String tokenNumber = accountService.login(accountAssembler.toDto(accountLoginRequest), new Idul(accountId));
+        return Response.ok(accountAssembler.toResponse(tokenNumber)).build();
     }
 
     @GET
-    @Path("/{accountId}/account")
+    @Path("/{accountId}")
     @Produces(MediaType.APPLICATION_JSON)
+    @LoginRequired
     public Response accountDetails(@NotEmpty @PathParam("accountId") String accountId) {
-        //todo retourner les details de l'account comme son age
-
-        //un DTO de la couche API =accountService.fetchDetails(new Idul(accountId));
-        //return Response.ok(accountAssembler.toDto(leDTOdeLaCoucheService)).build();
-        return null;
+        AccountDetailsDto accountDetailsDto = accountService.fetchDetails(new Idul(accountId));
+        return Response.ok(accountAssembler.toResponse(accountDetailsDto)).build();
     }
 }

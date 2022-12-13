@@ -11,16 +11,17 @@ import java.util.stream.Collectors;
 
 public class Station implements BikeMaintenanceDepot, BikeLeaseDepot {
     private final BikeRack bikeRack;
-
     private final String location;
     private final String name;
+    private final String stationNumber;
     private StationMode stationMode;
 
-    public Station(BikeRack bikeRack, String location, String name, StationMode stationMode) {
+    public Station(BikeRack bikeRack, String location, String name, StationMode stationMode, String stationNumber) {
         this.bikeRack = bikeRack;
         this.location = location;
         this.name = name;
         this.stationMode = stationMode;
+        this.stationNumber = stationNumber;
     }
 
     public Bike removeBikeForLease(int bikeLocationNumber) {
@@ -70,5 +71,9 @@ public class Station implements BikeMaintenanceDepot, BikeLeaseDepot {
 
     public StationMode getStationMode() {
         return stationMode;
+    }
+
+    public String getStationNumber() {
+        return stationNumber;
     }
 }

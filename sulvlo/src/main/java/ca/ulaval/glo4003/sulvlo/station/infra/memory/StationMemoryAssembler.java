@@ -21,7 +21,7 @@ public class StationMemoryAssembler {
     }
 
     public StationInfraDto toDto(Station station, BikeRackInfraDto bikeRackInfraDto) {
-        return new StationInfraDto(bikeRackInfraDto, station.getLocation(), station.getName(), station.getStationMode());
+        return new StationInfraDto(bikeRackInfraDto, station.getLocation(), station.getName(), station.getStationMode(), station.getStationNumber());
     }
 
     public BikeLocation fromDto(BikeLocationInfraDto bikeLocationInfraDto, Optional<Bike> bike) {

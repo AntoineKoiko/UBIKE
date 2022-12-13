@@ -15,6 +15,6 @@ public class StationMemoryFactory {
                                            Optional<Set<BikeLocation>> bikeLocations) {
         return stationInfraDto.flatMap(infraDto -> bikeLocations
                 .map(locations -> new Station(new BikeRack(locations), infraDto.location(),
-                        infraDto.name(), infraDto.stationMode())));
+                        infraDto.name(), infraDto.stationMode(), stationInfraDto.get().stationNumber())));
     }
 }

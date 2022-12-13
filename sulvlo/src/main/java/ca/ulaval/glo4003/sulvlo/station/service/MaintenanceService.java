@@ -26,22 +26,22 @@ public class MaintenanceService {
         this.accountRepository = accountRepository;
     }
 
-    public void markNeedRepair(String stationName) {
-        Station station = stationRepository.findByStationName(stationName)
+    public void markNeedRepair(String stationNumber) {
+        Station station = stationRepository.findByStationNumber(stationNumber)
                 .orElseThrow(() -> new NotFoundException("Invalid station name"));
 
         station.setInRepairMode();
 
         userRepository.findUserByType(TechUser.class)
-                .forEach(techUser -> techUser.notifyMaintenance(stationName));
+                .forEach(techUser -> techUser.notifyMaintenance(station.getName()));
 
         stationRepository.update(station);
     }
 
-    public void markOk(String stationName, Idul idul) {
+    public void markOk(String stationNumber, Idul idul) {
         Role role = accountRepository.findByIdul(idul).map(account -> account.getIdentification().getRole()).orElseThrow();
 
-        Station station = stationRepository.findByStationName(stationName)
+        Station station = stationRepository.findByStationNumber(stationNumber)
                 .orElseThrow(() -> new NotFoundException("Invalid station name"));
 
         station.setInService(role);

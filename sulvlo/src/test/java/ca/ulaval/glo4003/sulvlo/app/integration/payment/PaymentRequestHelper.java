@@ -22,7 +22,7 @@ public class PaymentRequestHelper {
                 .header(ACCOUNT_ID_HEADER, userId)
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
                 .port(IT_TEST_PORT)
-                .body(new ObjectMapper().writeValueAsString(passCreationRequest)).post("/api/order/add/pass");
+                .body(new ObjectMapper().writeValueAsString(passCreationRequest)).urlEncodingEnabled(false).post("/api/order/pass:add");
     }
 
     public static Response payOrder(String paymentNumber, String userId, String token)
@@ -34,7 +34,8 @@ public class PaymentRequestHelper {
                 .header(ACCOUNT_ID_HEADER, userId)
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
                 .port(IT_TEST_PORT)
-                .body(new ObjectMapper().writeValueAsString(orderPaymentRequest)).post("/api/payment/pay");
+                .urlEncodingEnabled(false)
+                .body(new ObjectMapper().writeValueAsString(orderPaymentRequest)).post("/api/order:pay");
     }
 
     public static Response createPaymentInfo(
@@ -46,7 +47,7 @@ public class PaymentRequestHelper {
                 .header(ACCOUNT_ID_HEADER, userId)
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
                 .port(IT_TEST_PORT)
-                .body(new ObjectMapper().writeValueAsString(creditInfoCreationRequest)).post("/api/payment/create");
+                .body(new ObjectMapper().writeValueAsString(creditInfoCreationRequest)).post("/api/payments/create");
     }
 
     public static PassCreationRequest getPassCreationRequest() {

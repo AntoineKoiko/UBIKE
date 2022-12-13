@@ -9,6 +9,7 @@ import ca.ulaval.glo4003.sulvlo.station.infra.BikeRackInfraDto;
 import ca.ulaval.glo4003.sulvlo.station.infra.StationDtoDao;
 import ca.ulaval.glo4003.sulvlo.station.infra.StationInfraDto;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -32,6 +33,27 @@ public class StationRepositoryImpl implements StationRepository {
     @Override
     public Optional<Station> findByStationName(String stationName) {
         Optional<StationInfraDto> stationInfraDto = stationDtoDao.findByStationName(stationName);
+
+        Optional<Set<BikeLocation>> bikeLocations = stationInfraDto
+                .map(StationInfraDto::bikeRackInfraDto)
+                .map(BikeRackInfraDto::bikeLocationInfraDtos)
+                .map(this::getBikeRack);
+
+        return stationMemoryFactory.createStation(stationInfraDto, bikeLocations);
+    }
+
+    @Override
+    public List<Station> findAll() {
+        return stationDtoDao.findAll().stream()
+                .map(stationInfraDto -> findByStationNumber(stationInfraDto.stationNumber()))
+                .filter(Optional::isPresent)
+                .map(Optional::get)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public Optional<Station> findByStationNumber(String stationNumber) {
+        Optional<StationInfraDto> stationInfraDto = stationDtoDao.findByStationNumber(stationNumber);
 
         Optional<Set<BikeLocation>> bikeLocations = stationInfraDto
                 .map(StationInfraDto::bikeRackInfraDto)

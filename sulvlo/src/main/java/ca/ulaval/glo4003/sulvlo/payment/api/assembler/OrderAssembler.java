@@ -8,7 +8,9 @@ import ca.ulaval.glo4003.sulvlo.pass.domain.BasicPassOrderDto;
 import ca.ulaval.glo4003.sulvlo.pass.domain.params.BillingType;
 import ca.ulaval.glo4003.sulvlo.pass.domain.params.Frequency;
 import ca.ulaval.glo4003.sulvlo.pass.domain.params.PassTimeDuration;
+import ca.ulaval.glo4003.sulvlo.payment.api.request.OrderPaymentRequest;
 import ca.ulaval.glo4003.sulvlo.payment.api.request.PassCreationRequest;
+import ca.ulaval.glo4003.sulvlo.payment.service.dto.PaymentDto;
 import ca.ulaval.glo4003.sulvlo.term.domain.Term;
 import ca.ulaval.glo4003.sulvlo.term.domain.TermCode;
 import ca.ulaval.glo4003.sulvlo.term.service.TermService;
@@ -37,5 +39,11 @@ public class OrderAssembler {
                         "passTimeDuration", PassTimeDuration.values());
 
         return new BasicPassOrderDto(term, passTimeDuration, frequency, billingType);
+    }
+
+    public PaymentDto toDto(OrderPaymentRequest orderPaymentRequest) {
+        return new PaymentDto(
+                FieldValidationUtil.validateNotEmptyNotNullString(orderPaymentRequest.getPaymentInfoNumber(),
+                        "paymentInfoNumber"));
     }
 }

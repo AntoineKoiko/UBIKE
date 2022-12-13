@@ -4,6 +4,7 @@ import ca.ulaval.glo4003.sulvlo.account.domain.AccountException;
 import ca.ulaval.glo4003.sulvlo.account.domain.ContactInfo;
 
 import java.time.LocalDate;
+import java.time.Period;
 import java.util.regex.Pattern;
 
 public class Identification {
@@ -75,5 +76,9 @@ public class Identification {
 
     public LocalDate getBirthDate() {
         return birthDate;
+    }
+
+    public int computeAge() {
+        return Period.between(birthDate, LocalDate.now()).getYears();
     }
 }

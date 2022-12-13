@@ -35,14 +35,14 @@ public class StationMaintenanceTestIT extends ServerTestIT {
         //given
         //when
         //then
-        markRepair("Entrée PEPS #3", createdAccount.getiDUL(), token)
+        markRepair("Entrée PEPS #3", sulvloApp, createdAccount.getiDUL(), token)
                 .then().statusCode(204);
     }
 
     @Test
     void givenNeedRepairStation_whenLeaseBike_thenException() throws JsonProcessingException {
         //given
-        markRepair("Entrée PEPS #3", createdAccount.getiDUL(), token);
+        markRepair("Entrée PEPS #3", sulvloApp, createdAccount.getiDUL(), token);
         String leaseTokenNumber = payPassAndAuthorizeLease(createdAccount.getiDUL(), token, sulvloApp);
         //when
         String exceptionName = lease(createdAccount.getiDUL(), token, getLeaseRequest("Entrée PEPS #3",
@@ -55,10 +55,10 @@ public class StationMaintenanceTestIT extends ServerTestIT {
     @Test
     void givenNeedRepairStation_whenNeedRepairStation_thenStationIsStillInRepair() throws JsonProcessingException {
         //given
-        markRepair("Entrée PEPS #3", createdAccount.getiDUL(), token);
+        markRepair("Entrée PEPS #3", sulvloApp, createdAccount.getiDUL(), token);
         //when
         //then
-        markRepair("Entrée PEPS #3", createdAccount.getiDUL(), token)
+        markRepair("Entrée PEPS #3", sulvloApp, createdAccount.getiDUL(), token)
                 .then().statusCode(204);
     }
 
@@ -67,19 +67,19 @@ public class StationMaintenanceTestIT extends ServerTestIT {
         //given
         String techIdul = "SEBEY";
         String techToken = loginAccount(new AccountLoginRequest("tech@tech.com", "pwd"), techIdul).as(AccountLoginResponse.class).getToken();
-        markRepair("Entrée PEPS #3", techIdul, techToken);
+        markRepair("Entrée PEPS #3", sulvloApp, techIdul, techToken);
         //when
         //then
-        markOk("Entrée PEPS #3", techIdul, techToken)
+        markOk("Entrée PEPS #3", sulvloApp, techIdul, techToken)
                 .then().statusCode(204);
     }
 
     @Test
     void givenNeedRepairStationAndUser_whenMarkOk_thenException() throws JsonProcessingException {
         //given
-        markRepair("Entrée PEPS #3", createdAccount.getiDUL(), token);
+        markRepair("Entrée PEPS #3", sulvloApp, createdAccount.getiDUL(), token);
         //when
-        String exceptionName = markOk("Entrée PEPS #3", createdAccount.getiDUL(), token)
+        String exceptionName = markOk("Entrée PEPS #3", sulvloApp, createdAccount.getiDUL(), token)
                 .as(ErrorExceptionResponse.class).getExceptionName();
         //then
         Assertions.assertEquals(StationModeException.class.getSimpleName(), exceptionName);
@@ -90,8 +90,8 @@ public class StationMaintenanceTestIT extends ServerTestIT {
         //given
         String techIdul = "SEBEY";
         String techToken = loginAccount(new AccountLoginRequest("tech@tech.com", "pwd"), techIdul).as(AccountLoginResponse.class).getToken();
-        markRepair("Entrée PEPS #3", techIdul, techToken);
-        markOk("Entrée PEPS #3", techIdul, techToken);
+        markRepair("Entrée PEPS #3", sulvloApp, techIdul, techToken);
+        markOk("Entrée PEPS #3", sulvloApp, techIdul, techToken);
         String leaseTokenNumber = payPassAndAuthorizeLease(createdAccount.getiDUL(), token, sulvloApp);
         //when
         //then
@@ -106,7 +106,7 @@ public class StationMaintenanceTestIT extends ServerTestIT {
         String leaseTokenNumber = payPassAndAuthorizeLease(createdAccount.getiDUL(), token, sulvloApp);
         String bikeSerialNumber = lease(createdAccount.getiDUL(), token, getLeaseRequest("Entrée PEPS #3",
                 locationNumber, leaseTokenNumber)).as(BikeLeaseResponse.class).getBikeSerialNumber();
-        markRepair("Entrée PEPS #3", createdAccount.getiDUL(), token);
+        markRepair("Entrée PEPS #3", sulvloApp, createdAccount.getiDUL(), token);
         //when
         String exceptionName = returnBike(getReturnBikeRequest("Entrée PEPS #3", locationNumber, bikeSerialNumber)).as(ErrorExceptionResponse.class).getExceptionName();
         //then
@@ -119,7 +119,7 @@ public class StationMaintenanceTestIT extends ServerTestIT {
         String leaseTokenNumber = payPassAndAuthorizeLease(createdAccount.getiDUL(), token, sulvloApp);
         String bikeSerialNumber = lease(createdAccount.getiDUL(), token, getLeaseRequest("Entrée PEPS #3",
                 1, leaseTokenNumber)).as(BikeLeaseResponse.class).getBikeSerialNumber();
-        markRepair("Entrée PEPS #3", createdAccount.getiDUL(), token);
+        markRepair("Entrée PEPS #3", sulvloApp, createdAccount.getiDUL(), token);
         returnBike(getReturnBikeRequest("Entrée PEPS #3", 1, bikeSerialNumber));
         //when
         //then

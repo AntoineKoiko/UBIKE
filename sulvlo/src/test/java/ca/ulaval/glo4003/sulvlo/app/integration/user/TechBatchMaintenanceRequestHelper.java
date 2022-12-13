@@ -23,7 +23,7 @@ public class TechBatchMaintenanceRequestHelper {
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
                 .body(new ObjectMapper().writeValueAsString(moveBachBikeRequest))
                 .urlEncodingEnabled(false)
-                .post("/api/bikes/batch:remove");
+                .post("/api/user/bikes:remove");
     }
 
     public static MoveBachBikeRequest createMoveBachBikeRequest(String stationName, List<Integer> bikeLocationNumbers) {
@@ -42,7 +42,7 @@ public class TechBatchMaintenanceRequestHelper {
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
                 .body(new ObjectMapper().writeValueAsString(returnBatchBikeRequest))
                 .urlEncodingEnabled(false)
-                .post("/api/bikes/batch:add");
+                .post("/api/user/bikes:add");
     }
 
     public static ReturnBatchBikeRequest createReturnBatchBikeRequest(String stationName, Map<String, Integer> locationNumberByBikeSerialNumbers) {

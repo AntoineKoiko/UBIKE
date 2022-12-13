@@ -1,8 +1,8 @@
 package ca.ulaval.glo4003.sulvlo.app.integration.station;
 
-import ca.ulaval.glo4003.sulvlo.station.api.request.MarkStationRequest;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import ca.ulaval.glo4003.sulvlo.app.SulvloApp;
+import ca.ulaval.glo4003.sulvlo.station.infra.StationDtoDao;
+import ca.ulaval.glo4003.sulvlo.station.infra.StationInfraDto;
 import io.restassured.RestAssured;
 import jakarta.ws.rs.core.HttpHeaders;
 
@@ -11,31 +11,27 @@ import static ca.ulaval.glo4003.sulvlo.app.integration.account.AccountRequestHel
 
 public class StationMaintenanceRequestHelper {
 
-    public static io.restassured.response.Response markRepair(String stationName,
-                                                              String userId, String token)
-            throws JsonProcessingException {
-        MarkStationRequest markStationRequest = new MarkStationRequest();
-        markStationRequest.setStationName(stationName);
+    public static io.restassured.response.Response markRepair(String stationName, SulvloApp sulvloApp,
+                                                              String userId, String token) {
+        String stationNumber = sulvloApp.getServiceLocator().dependencyFor(StationDtoDao.class)
+                .findByStationName(stationName).map(StationInfraDto::stationNumber).orElse("");
         return RestAssured.given()
                 .header("Content-Type", "application/json")
                 .header(ACCOUNT_ID_HEADER, userId)
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
                 .port(IT_TEST_PORT)
-                .body(new ObjectMapper().writeValueAsString(markStationRequest))
-                .urlEncodingEnabled(false).post("/api/station/mark:repair");
+                .urlEncodingEnabled(false).post(String.format("/api/stations/%s/mark:repair", stationNumber));
     }
 
-    public static io.restassured.response.Response markOk(String stationName,
-                                                          String userId, String token)
-            throws JsonProcessingException {
-        MarkStationRequest markStationRequest = new MarkStationRequest();
-        markStationRequest.setStationName(stationName);
+    public static io.restassured.response.Response markOk(String stationName, SulvloApp sulvloApp,
+                                                          String userId, String token) {
+        String stationNumber = sulvloApp.getServiceLocator().dependencyFor(StationDtoDao.class)
+                .findByStationName(stationName).map(StationInfraDto::stationNumber).orElse("");
         return RestAssured.given()
                 .header("Content-Type", "application/json")
                 .header(ACCOUNT_ID_HEADER, userId)
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
                 .port(IT_TEST_PORT)
-                .body(new ObjectMapper().writeValueAsString(markStationRequest))
-                .urlEncodingEnabled(false).post("/api/station/mark:ok");
+                .urlEncodingEnabled(false).post(String.format("/api/stations/%s/mark:ok", stationNumber));
     }
 }

@@ -34,4 +34,16 @@ public class StationDtoDaoImpl implements StationDtoDao {
     public void save(StationInfraDto stationInfraDto) {
         stationInfraDtos.add(stationInfraDto);
     }
+
+    @Override
+    public Optional<StationInfraDto> findByStationNumber(String stationNumber) {
+        return stationInfraDtos.stream()
+                .filter(stationInfraDto -> stationInfraDto.stationNumber().equalsIgnoreCase(stationNumber))
+                .findFirst();
+    }
+
+    @Override
+    public List<StationInfraDto> findAll() {
+        return stationInfraDtos;
+    }
 }

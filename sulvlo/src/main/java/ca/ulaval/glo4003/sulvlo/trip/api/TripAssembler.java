@@ -11,13 +11,13 @@ import java.util.List;
 
 @Component(uniqueName = "tripAssembler")
 public class TripAssembler {
-    public TripsResponse toDto(List<String> tripNumbers) {
+    public TripsResponse toResponse(List<String> tripNumbers) {
         TripsResponse tripsResponse = new TripsResponse();
         tripsResponse.setTripNumbers(tripNumbers);
         return tripsResponse;
     }
 
-    public TripDetailedResponse toDto(TripDto tripDto) {
+    public TripDetailedResponse toResponse(TripDto tripDto) {
         TripDetailedResponse tripDetailedResponse = new TripDetailedResponse();
         tripDetailedResponse.setEnd(tripDto.end());
         tripDetailedResponse.setStart(tripDto.start());
@@ -27,7 +27,7 @@ public class TripAssembler {
         return tripDetailedResponse;
     }
 
-    public HistoryStatsResponse toDto(HistoryStatsDto historyStatsDto) {
+    public HistoryStatsResponse toResponse(HistoryStatsDto historyStatsDto) {
         HistoryStatsResponse historyStatsResponse = new HistoryStatsResponse();
         historyStatsResponse.setAverageTripTime(historyStatsResponse.getAverageTripTime());
         historyStatsResponse.setNumberOfTrips(historyStatsDto.numberOfTrips());

@@ -3,12 +3,10 @@ package ca.ulaval.glo4003.sulvlo.payment.api.assembler;
 import ca.ulaval.glo4003.common.domain.util.FieldValidationUtil;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.payment.api.request.CreditInfoCreationRequest;
-import ca.ulaval.glo4003.sulvlo.payment.api.request.OrderPaymentRequest;
 import ca.ulaval.glo4003.sulvlo.payment.api.response.NewPaymentResponse;
 import ca.ulaval.glo4003.sulvlo.payment.api.response.PaymentInfoResponse;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfo;
 import ca.ulaval.glo4003.sulvlo.payment.service.dto.CreditCardDto;
-import ca.ulaval.glo4003.sulvlo.payment.service.dto.PaymentDto;
 
 import java.time.YearMonth;
 import java.util.List;
@@ -44,9 +42,5 @@ public class PaymentAssembler {
         return new CreditCardDto(cardNumber, cardCvc, cardExpiration);
     }
 
-    public PaymentDto toDto(OrderPaymentRequest orderPaymentRequest) {
-        return new PaymentDto(
-                FieldValidationUtil.validateNotEmptyNotNullString(orderPaymentRequest.getPaymentInfoNumber(),
-                        "paymentInfoNumber"));
-    }
+
 }

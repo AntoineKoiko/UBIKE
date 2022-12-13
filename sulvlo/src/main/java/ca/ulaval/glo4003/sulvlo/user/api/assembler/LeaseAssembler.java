@@ -21,7 +21,7 @@ public class LeaseAssembler {
                 FieldValidationUtil.validateNotNullInteger(returnBikeRequest.getLocationNumber(), "locationNumber"));
     }
 
-    public BikeLeaseResponse toDto(String bikeSerialNumber) {
+    public BikeLeaseResponse toResponse(String bikeSerialNumber) {
         BikeLeaseResponse bikeLeaseResponse = new BikeLeaseResponse();
         bikeLeaseResponse.setBikeSerialNumber(bikeSerialNumber);
         return bikeLeaseResponse;

@@ -1,6 +1,7 @@
 package ca.ulaval.glo4003.sulvlo.account.service;
 
 
+import ca.ulaval.glo4003.jetty_resource_register.domain.Register;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.Account;
@@ -10,12 +11,14 @@ import ca.ulaval.glo4003.sulvlo.account.domain.AccountRepository;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.auth.domain.Token;
 import ca.ulaval.glo4003.sulvlo.auth.service.TokenValidationService;
+import jakarta.ws.rs.NotFoundException;
 
 import java.security.InvalidParameterException;
 import java.util.Optional;
 
 
 @Component(uniqueName = "accountService")
+@Register
 public class AccountService implements TokenValidationService {
 
     private final AccountRepository accountRepository;
@@ -48,5 +51,13 @@ public class AccountService implements TokenValidationService {
                         .map(account -> account.validateToken(tokenNumber))
                         .orElse(false)
                 ).orElse(false);
+    }
+
+    public AccountDetailsDto fetchDetails(Idul idul) {
+        return accountRepository.findByIdul(idul)
+                .map(Account::getIdentification)
+                .map(identification -> new AccountDetailsDto(identification.getLastName(), identification.getFirstName(),
+                        identification.getBirthDate(), identification.computeAge(), identification.getGender()))
+                .orElseThrow(() -> new NotFoundException("Could not find user"));
     }
 }

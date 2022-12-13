@@ -8,6 +8,7 @@ import ca.ulaval.glo4003.sulvlo.station.service.StationCreationDto;
 import java.util.LinkedHashSet;
 import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 
 @Component(uniqueName = "stationFactory")
 public class StationFactory {
@@ -30,6 +31,6 @@ public class StationFactory {
             }
         }
 
-        return new Station(new BikeRack(bikeLocations), stationDto.location(), stationDto.name(), StationMode.OK);
+        return new Station(new BikeRack(bikeLocations), stationDto.location(), stationDto.name(), StationMode.OK, UUID.randomUUID().toString());
     }
 }

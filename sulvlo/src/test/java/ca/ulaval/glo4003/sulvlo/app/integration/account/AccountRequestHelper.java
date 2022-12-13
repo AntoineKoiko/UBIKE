@@ -37,8 +37,7 @@ public class AccountRequestHelper {
         return RestAssured.given()
                 .header("Content-Type", "application/json")
                 .port(IT_TEST_PORT)
-                .header(ACCOUNT_ID_HEADER, idul)
-                .body(new ObjectMapper().writeValueAsString(accountLoginRequest)).post("/api/accounts/login");
+                .body(new ObjectMapper().writeValueAsString(accountLoginRequest)).post(String.format("/api/accounts/%s/login", idul));
     }
 
 }
