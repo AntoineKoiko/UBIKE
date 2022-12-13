@@ -1,8 +1,8 @@
 package ca.ulaval.glo4003.sulvlo.account.domain.identification;
 
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountException;
 import ca.ulaval.glo4003.sulvlo.account.domain.ContactInfo;
 
-import java.security.InvalidParameterException;
 import java.time.LocalDate;
 import java.util.regex.Pattern;
 
@@ -32,14 +32,14 @@ public class Identification {
 
     private void validateFirstName(String firstName) {
         if (!nameValidator.matcher(firstName).matches()) {
-            throw new InvalidParameterException(
+            throw new AccountException(
                     String.format("Invalid firstName use this format %s", nameValidator.pattern()));
         }
     }
 
     private void validateLastName(String lastName) {
         if (!nameValidator.matcher(lastName).matches()) {
-            throw new InvalidParameterException(
+            throw new AccountException(
                     String.format("Invalid lastName use this format %s", nameValidator.pattern()));
         }
     }

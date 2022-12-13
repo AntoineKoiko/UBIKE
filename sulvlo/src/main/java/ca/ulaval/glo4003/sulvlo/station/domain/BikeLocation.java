@@ -1,6 +1,7 @@
 package ca.ulaval.glo4003.sulvlo.station.domain;
 
 import ca.ulaval.glo4003.sulvlo.bike.domain.Bike;
+import ca.ulaval.glo4003.sulvlo.station.domain.exception.BikeLocationException;
 import org.apache.commons.lang.builder.EqualsBuilder;
 import org.apache.commons.lang.builder.HashCodeBuilder;
 
@@ -40,7 +41,7 @@ public class BikeLocation {
 
     public Bike removeBike() {
         if (!hasBike()) {
-            throw new RuntimeException("Couldn't remove bike, emplacement is empty");
+            throw new BikeLocationException("Couldn't remove bike, emplacement is empty");
         }
         Bike tempBike = bike.get();
         bike = Optional.empty();
@@ -53,7 +54,7 @@ public class BikeLocation {
 
     public void addBike(Bike bike) {
         if (hasBike()) {
-            throw new RuntimeException("Couldn't add bike, emplacement is not empty");
+            throw new BikeLocationException("Couldn't add bike, emplacement is not empty");
         }
         this.bike = Optional.of(bike);
     }

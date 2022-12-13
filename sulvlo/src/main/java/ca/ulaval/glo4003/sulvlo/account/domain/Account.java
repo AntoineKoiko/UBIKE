@@ -3,8 +3,6 @@ package ca.ulaval.glo4003.sulvlo.account.domain;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Identification;
 import ca.ulaval.glo4003.sulvlo.auth.domain.Token;
 
-import java.security.InvalidParameterException;
-
 public class Account {
     private final Identification identification;
     private final Credentials credentials;
@@ -16,14 +14,14 @@ public class Account {
 
     public Token generateToken(AccountLoginDto accountLoginDto) {
         if (!credentials.compare(accountLoginDto)) {
-            throw new InvalidParameterException("Invalid credentials");
+            throw new AccountException("Invalid credentials");
         }
         return credentials.generateToken();
     }
 
     public void validateDuplicate(Account otherAccount) {
         if (identification.compare(otherAccount.identification)) {
-            throw new InvalidParameterException("Duplicate account found !");
+            throw new AccountException("Duplicate account found !");
         }
     }
 

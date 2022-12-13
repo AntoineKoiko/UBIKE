@@ -2,7 +2,6 @@ package ca.ulaval.glo4003.sulvlo.trip.domain;
 
 import ca.ulaval.glo4003.sulvlo.pass.domain.PassUsageDto;
 
-import java.security.InvalidParameterException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -21,7 +20,7 @@ public class History {
         Trip trip = tripFactory.createTrip(bikeSerialNumber, fromStation, reason);
 
         if (trips.stream().anyMatch(otherTrip -> otherTrip.isDuplicate(trip))) {
-            throw new RuntimeException("Duplicate trip found");
+            throw new TripException("Duplicate trip found");
         }
 
         trips.add(trip);
@@ -43,7 +42,7 @@ public class History {
     public Trip findTripById(String tripId) {
         return trips.stream()
                 .filter(trip -> trip.getTripNumber().equals(tripId)).findFirst()
-                .orElseThrow(() -> new InvalidParameterException("Not a valid tripId for history"));
+                .orElseThrow(() -> new TripException("Not a valid tripId for history"));
     }
 
     public List<String> getTripNumbers() {

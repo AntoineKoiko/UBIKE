@@ -5,7 +5,6 @@ import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Identification;
 import ca.ulaval.glo4003.sulvlo.account.service.AccountCreationDto;
 
-import java.security.InvalidParameterException;
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.Optional;
@@ -34,11 +33,11 @@ public class AccountFactory {
 
     private LocalDate validateBirthDay(LocalDate birthDate) {
         if (Period.between(birthDate, LocalDate.now()).getYears() > MAXIMAL_AGE) {
-            throw new InvalidParameterException(
+            throw new AccountException(
                     String.format("Failed to meet maximal age: %s years old", MAXIMAL_AGE));
         }
         if (Period.between(birthDate, LocalDate.now()).getYears() < MINIMAL_AGE) {
-            throw new InvalidParameterException(
+            throw new AccountException(
                     String.format("Failed to meet minimum age: %s years old", MINIMAL_AGE));
         }
         return birthDate;

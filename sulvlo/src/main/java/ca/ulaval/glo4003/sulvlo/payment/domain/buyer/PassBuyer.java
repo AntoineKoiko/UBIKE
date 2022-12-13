@@ -8,8 +8,8 @@ import ca.ulaval.glo4003.sulvlo.pass.domain.PassFactory;
 import ca.ulaval.glo4003.sulvlo.pass.domain.PassWallet;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.BillingAccount;
 import ca.ulaval.glo4003.sulvlo.payment.domain.exception.DuplicatePassOrderException;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.OrderParamException;
 
-import java.security.InvalidParameterException;
 import java.util.List;
 
 public class PassBuyer {
@@ -39,7 +39,7 @@ public class PassBuyer {
             throw new DuplicatePassOrderException("Already an active pass for this term");
 
         } else if (passDto.term().isPassed()) {
-            throw new InvalidParameterException("Selected term must be now or in the future");
+            throw new OrderParamException("Selected term must be now or in the future");
         }
 
         basicPassOrderDtos.add(passDto);

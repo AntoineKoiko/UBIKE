@@ -23,7 +23,8 @@ public class TechUser extends User implements BikeMaintainer {
         this.maintenanceGenerator = maintenanceGenerator;
     }
 
-    public List<String> maintenanceBike(BikeMaintenanceDepot bikeMaintenanceDepot, String fromStationName, List<Integer> bikeLocations) {
+    public List<String> maintenanceBike(BikeMaintenanceDepot bikeMaintenanceDepot, String fromStationName,
+                                        List<Integer> bikeLocations) {
         List<Bike> bikes = bikeMaintenanceDepot.removeBikeForMaintenance(bikeLocations);
         bikes.forEach(bike -> {
             history.addTrip(bike.getBikeSerialNumber(), fromStationName, Reason.MAINTENANCE);

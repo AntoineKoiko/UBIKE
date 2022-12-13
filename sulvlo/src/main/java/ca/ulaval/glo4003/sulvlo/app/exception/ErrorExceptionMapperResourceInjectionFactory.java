@@ -12,23 +12,38 @@ import java.util.List;
 
 @InjectionFactory
 public class ErrorExceptionMapperResourceInjectionFactory {
-	@Component(uniqueName = "errorExceptionAssembler")
-	public ErrorExceptionAssembler createErrorExceptionAssembler() {
-		return new ErrorExceptionAssembler();
-	}
+    @Component(uniqueName = "errorExceptionAssembler")
+    public ErrorExceptionAssembler createErrorExceptionAssembler() {
+        return new ErrorExceptionAssembler();
+    }
 
-	@Component(uniqueName = "errorExceptionMapperServiceComposite")
-	public ErrorExceptionMapperServiceComposite createErrorExceptionMapperServiceComposite(
-			@Autowired(uniqueName = "appErrorExceptionMapperService") ErrorExceptionMapperService errorExceptionMapperService) {
-		return new ErrorExceptionMapperServiceComposite(List.of(errorExceptionMapperService));
-	}
+    @Component(uniqueName = "errorExceptionMapperServiceComposite")
+    public ErrorExceptionMapperServiceComposite createErrorExceptionMapperServiceComposite(
+            @Autowired(uniqueName = "apiMappingErrorExceptionMapper") ErrorExceptionMapperService apiMappingErrorExceptionMapper,
+            @Autowired(uniqueName = "accountExceptionMapper") ErrorExceptionMapperService accountExceptionMapper,
+            @Autowired(uniqueName = "bikeExceptionMapper") ErrorExceptionMapperService bikeExceptionMapper,
+            @Autowired(uniqueName = "paymentExceptionMapper") ErrorExceptionMapperService paymentExceptionMapper,
+            @Autowired(uniqueName = "stationExceptionMapper") ErrorExceptionMapperService stationExceptionMapper,
+            @Autowired(uniqueName = "tripExceptionMapper") ErrorExceptionMapperService tripExceptionMapper,
+            @Autowired(uniqueName = "userExceptionMapper") ErrorExceptionMapperService userExceptionMapper) {
+        return new ErrorExceptionMapperServiceComposite(
+                List.of(
+                        apiMappingErrorExceptionMapper,
+                        accountExceptionMapper,
+                        bikeExceptionMapper,
+                        paymentExceptionMapper,
+                        stationExceptionMapper,
+                        tripExceptionMapper,
+                        userExceptionMapper)
+        );
+    }
 
 
-	@Register
-	@Component(uniqueName = "errorExceptionMapperResource")
-	public ErrorExceptionMapperResource createErrorExceptionMapperResource(
-			@Autowired(uniqueName = "errorExceptionMapperServiceComposite") ErrorExceptionMapperService errorExceptionMapperService,
-			@Autowired(uniqueName = "errorExceptionAssembler") ErrorExceptionAssembler errorExceptionAssembler) {
-		return new ErrorExceptionMapperResource(errorExceptionAssembler, errorExceptionMapperService);
-	}
+    @Register
+    @Component(uniqueName = "errorExceptionMapperResource")
+    public ErrorExceptionMapperResource createErrorExceptionMapperResource(
+            @Autowired(uniqueName = "errorExceptionMapperServiceComposite") ErrorExceptionMapperService errorExceptionMapperService,
+            @Autowired(uniqueName = "errorExceptionAssembler") ErrorExceptionAssembler errorExceptionAssembler) {
+        return new ErrorExceptionMapperResource(errorExceptionAssembler, errorExceptionMapperService);
+    }
 }

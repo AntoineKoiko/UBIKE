@@ -12,7 +12,6 @@ import ca.ulaval.glo4003.sulvlo.trip.domain.Reason;
 import ca.ulaval.glo4003.sulvlo.user.domain.exception.LeaseException;
 import jakarta.ws.rs.NotFoundException;
 
-import java.security.InvalidParameterException;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -65,7 +64,7 @@ public class User implements BikeLeaser {
 
     public void validateLeaseToken(String tokenNumber) {
         if (leaseToken.map(token -> !token.isValid(tokenNumber)).orElse(true)) {
-            throw new InvalidParameterException("Invalid lease token");
+            throw new LeaseException("Invalid lease token");
         }
     }
 
