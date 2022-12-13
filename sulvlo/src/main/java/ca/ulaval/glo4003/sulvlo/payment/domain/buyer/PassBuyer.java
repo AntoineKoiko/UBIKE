@@ -31,7 +31,7 @@ public class PassBuyer {
         this.billingAccount = billingAccount;
     }
 
-    public void addPass(BasicPassOrderDto passDto) {
+    public void addPassOrder(BasicPassOrderDto passDto) {
         if (basicPassOrderDtos.stream().anyMatch(basicPassDto -> basicPassDto.term().equals(passDto.term()))) {
             throw new DuplicatePassOrderException("Duplicate pass on term");
 

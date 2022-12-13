@@ -24,7 +24,7 @@ public class BuyerService {
 
     public void addToOrder(Idul idul, BasicPassOrderDto basicPassOrderDto) {
         PassBuyer passBuyer = passBuyerRepository.findByIdul(idul);
-        passBuyer.addPass(basicPassOrderDto);
+        passBuyer.addPassOrder(basicPassOrderDto);
         passBuyerRepository.update(passBuyer);
     }
 }
