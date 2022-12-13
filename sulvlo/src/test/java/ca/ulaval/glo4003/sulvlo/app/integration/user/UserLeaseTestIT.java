@@ -78,6 +78,16 @@ public class UserLeaseTestIT extends ServerTestIT {
                 .statusCode(200);
     }
 
+
+    @Test
+    void givenPayedPassWithLeaseTokenWithNoStationName_whenLease_thenException() throws JsonProcessingException {
+        //given
+        String leaseTokenNumber = payPassAndAuthorizeLease(createdAccount.getiDUL(), token, sulvloApp);
+        //when
+        //then
+        lease(createdAccount.getiDUL(), token, getLeaseRequest(null, 1, leaseTokenNumber)).then().statusCode(400);
+    }
+
     @Test
     void givenLeasedBike_whenReturn_thenBikeIsReturned() throws JsonProcessingException {
         //given

@@ -11,6 +11,7 @@ import ca.ulaval.glo4003.sulvlo.user.api.request.LeaseRequest;
 import ca.ulaval.glo4003.sulvlo.user.api.request.ReturnBikeRequest;
 import ca.ulaval.glo4003.sulvlo.user.service.UserLeaseService;
 import ca.ulaval.glo4003.sulvlo.user.service.dto.LeaseBikeDto;
+import jakarta.validation.Valid;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
@@ -49,7 +50,7 @@ public class LeaseResource {
     @Path("/bike:lease")
     @Produces(MediaType.APPLICATION_JSON)
     @LoginRequired
-    public Response leaseBikeAtStation(@Context HttpHeaders httpheaders, LeaseRequest leaseRequest) {
+    public Response leaseBikeAtStation(@Context HttpHeaders httpheaders, @Valid LeaseRequest leaseRequest) {
         String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
         LeaseBikeDto leaseDto = leaseAssembler.toDto(leaseRequest);
         String bikeSerialNumber = userLeaseService.leaseBike(new Idul(accountId), leaseDto);

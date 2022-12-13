@@ -6,14 +6,14 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 public class LeaseRequest {
-
+    @NotEmpty
     private String stationName;
-
+    @NotNull
+    @Positive
     private Integer locationNumber;
-
+    @NotEmpty
     private String leaseTokenNumber;
 
-    @NotEmpty
     public String getStationName() {
         return stationName;
     }
@@ -22,8 +22,7 @@ public class LeaseRequest {
         this.stationName = stationName;
     }
 
-    @NotNull
-    @Positive
+
     public Integer getLocationNumber() {
         return locationNumber;
     }
@@ -32,7 +31,7 @@ public class LeaseRequest {
         this.locationNumber = locationNumber;
     }
 
-    @NotEmpty
+
     public String getLeaseTokenNumber() {
         return leaseTokenNumber;
     }
