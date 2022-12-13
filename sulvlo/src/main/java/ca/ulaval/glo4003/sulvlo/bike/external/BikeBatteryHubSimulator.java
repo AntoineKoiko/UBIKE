@@ -7,6 +7,8 @@ import ca.ulaval.glo4003.sulvlo.bike.domain.BikeBatteryHub;
 @Component(uniqueName = "bikeBatteryHub")
 public class BikeBatteryHubSimulator implements BikeBatteryHub {
     private static final double INITIAL_CHARGE_PERCENT = 0.8;
+    private static final double DISCHARGE_MINUTE_FACTOR = 0.5;
+    private static final double CHARGE_MINUTE_FACTOR = 0.2;
     private final BikeInteractionRepository bikeInteractionRepository;
 
 
@@ -24,7 +26,7 @@ public class BikeBatteryHubSimulator implements BikeBatteryHub {
     }
 
     private double computeMaximumDischarge(BikeInteraction interaction, double computedCharge) {
-        double discharge = (interaction.computeDischargeTimeMinutes() * 0.5) / 100; //todo mettre 0.5 dans attribute private static final
+        double discharge = (interaction.computeDischargeTimeMinutes() * DISCHARGE_MINUTE_FACTOR) / 100;
         if (computedCharge - discharge <= 0) {
             return computedCharge;
         } else {
@@ -33,7 +35,7 @@ public class BikeBatteryHubSimulator implements BikeBatteryHub {
     }
 
     private double computeMaximumCharge(BikeInteraction interaction, double computedCharge) {
-        double charge = (interaction.computeChargeTimeMinutes() * 0.2) / 100; //todo mettre 0.2 dans attribute private static final
+        double charge = (interaction.computeChargeTimeMinutes() * CHARGE_MINUTE_FACTOR) / 100;
         if (charge + computedCharge >= 1) {
             return 1 - computedCharge;
         } else {
