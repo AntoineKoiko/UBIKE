@@ -1,7 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.account.domain;
 
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Identification;
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.auth.domain.Token;
 
 import java.security.InvalidParameterException;
@@ -29,11 +28,7 @@ public class Account {
     }
 
     public boolean validateToken(String tokenNumber) {
-        return !credentials.isValidToken(tokenNumber);
-    }
-
-    public boolean isUsingIdul(Idul idul) {
-        return identification.getIdul().equals(idul);
+        return credentials.isValidToken(tokenNumber);
     }
 
     public Identification getIdentification() {

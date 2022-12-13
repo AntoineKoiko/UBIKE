@@ -17,16 +17,17 @@ public class AccountMemoryAssembler {
         this.loginTokenFactory = loginTokenFactory;
     }
 
-    public IdentificationInfraDto toIdentificationDto(Account account){
+    public IdentificationInfraDto toIdentificationDto(Account account) {
         Identification identification = account.getIdentification();
         return new IdentificationInfraDto(identification.getFirstName(), identification.getLastName(),
                 identification.getGender(), identification.getContactInfo(), identification.getIdul(),
-                identification.getRole(),identification.getBirthDate());
+                identification.getRole(), identification.getBirthDate());
     }
 
     public CredentialsInfraDto toCredentialDto(Account account) {
         Credentials credentials = account.getCredentials();
-        return new CredentialsInfraDto(account.getIdentification().getIdul(), credentials.getPassword(), credentials.getEmail(), credentials.generateToken());
+        return new CredentialsInfraDto(account.getIdentification().getIdul(), credentials.getPassword(),
+                credentials.getEmail(), credentials.getActiveToken());
     }
 
     public Account toAccount(IdentificationInfraDto identificationInfraDto, CredentialsInfraDto credentialsInfraDto) {
@@ -34,7 +35,7 @@ public class AccountMemoryAssembler {
     }
 
     private Credentials getCredentials(CredentialsInfraDto credentialsInfraDto) {
-        return new Credentials(credentialsInfraDto.password(), credentialsInfraDto.email(), loginTokenFactory,  credentialsInfraDto.token());
+        return new Credentials(credentialsInfraDto.password(), credentialsInfraDto.email(), loginTokenFactory, credentialsInfraDto.token());
     }
 
     private Identification getIdentification(IdentificationInfraDto dto) {

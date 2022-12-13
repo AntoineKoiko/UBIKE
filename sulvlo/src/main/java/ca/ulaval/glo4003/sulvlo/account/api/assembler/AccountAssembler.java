@@ -11,7 +11,6 @@ import ca.ulaval.glo4003.sulvlo.account.domain.identification.Gender;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Role;
 import ca.ulaval.glo4003.sulvlo.account.service.AccountCreationDto;
-import ca.ulaval.glo4003.sulvlo.auth.domain.Token;
 
 import java.time.LocalDate;
 
@@ -42,9 +41,9 @@ public class AccountAssembler {
         return new AccountLoginDto(email, password);
     }
 
-    public AccountLoginResponse toDto(Token token) {
+    public AccountLoginResponse toDto(String tokenNumber) {
         AccountLoginResponse accountLoginResponse = new AccountLoginResponse();
-        accountLoginResponse.setToken(token.tokenNumber());
+        accountLoginResponse.setToken(tokenNumber);
         return accountLoginResponse;
     }
 }

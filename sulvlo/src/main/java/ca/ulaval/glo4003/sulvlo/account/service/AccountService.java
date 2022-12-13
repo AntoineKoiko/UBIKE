@@ -12,6 +12,7 @@ import ca.ulaval.glo4003.sulvlo.auth.domain.Token;
 import ca.ulaval.glo4003.sulvlo.auth.service.TokenValidationService;
 
 import java.security.InvalidParameterException;
+import java.util.Optional;
 
 
 @Component(uniqueName = "accountService")
@@ -31,20 +32,22 @@ public class AccountService implements TokenValidationService {
         accountRepository.save(account);
     }
 
-    public Token login(AccountLoginDto accountLoginDto, Idul idul) {
+    public String login(AccountLoginDto accountLoginDto, Idul idul) {
         return accountRepository.findByIdul(idul)
                 .map(account -> {
                     Token token = account.validateCredentials(accountLoginDto);
                     accountRepository.update(account);
-                    return token;
+                    return token.tokenNumber();
                 }).orElseThrow(() -> new InvalidParameterException("Could not find account using idul"));
-        //todo retourner un dto de token
     }
 
     @Override
     public boolean validateToken(String tokenNumber, String userId) {
-        return accountRepository.findByIdul(new Idul(userId))
-                .map(account -> account.validateToken(tokenNumber))
+        return Optional.ofNullable(userId)
+                .map(id -> accountRepository.findByIdul(new Idul(userId))
+                        .map(account -> account.validateToken(tokenNumber))
+                        .orElse(false)
+                )
                 .orElse(false);
     }
 }

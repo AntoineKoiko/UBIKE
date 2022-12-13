@@ -8,7 +8,6 @@ import ca.ulaval.glo4003.sulvlo.account.api.request.AccountLoginRequest;
 import ca.ulaval.glo4003.sulvlo.account.api.request.ClientAccountCreationRequest;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.account.service.AccountService;
-import ca.ulaval.glo4003.sulvlo.auth.domain.Token;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
@@ -45,7 +44,7 @@ public class AccountResource {
     @Produces(MediaType.APPLICATION_JSON)
     public Response loginAccount(@Context HttpHeaders httpheaders, AccountLoginRequest accountLoginRequest) {
         String idul = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
-        Token token = accountService.login(accountAssembler.toDto(accountLoginRequest), new Idul(idul));
-        return Response.ok(accountAssembler.toDto(token)).build();
+        String tokenNumber = accountService.login(accountAssembler.toDto(accountLoginRequest), new Idul(idul));
+        return Response.ok(accountAssembler.toDto(tokenNumber)).build();
     }
 }
