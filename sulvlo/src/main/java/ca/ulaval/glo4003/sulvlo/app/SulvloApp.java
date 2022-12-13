@@ -50,7 +50,6 @@ public class SulvloApp implements Runnable {
             serviceLocator.loadDependencies();
             ResourceConfig resourceConfig =
                     new AppResourceConfigFactory().createResourceConfig(serviceLocator, new ResourceFinder());
-            resourceConfig.getResources();
             server = JettyHttpContainerFactory.createServer(appConfig.httpConfig().createUri(), resourceConfig);
             shutdownHook(server);
             if (joinThreads) {
