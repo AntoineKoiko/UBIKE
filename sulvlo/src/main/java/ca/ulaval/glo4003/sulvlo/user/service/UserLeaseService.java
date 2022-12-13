@@ -3,7 +3,6 @@ package ca.ulaval.glo4003.sulvlo.user.service;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
-import ca.ulaval.glo4003.sulvlo.bike.domain.Bike;
 import ca.ulaval.glo4003.sulvlo.station.domain.Station;
 import ca.ulaval.glo4003.sulvlo.station.domain.StationRepository;
 import ca.ulaval.glo4003.sulvlo.user.domain.LeaseUserBikeDto;
@@ -35,26 +34,25 @@ public class UserLeaseService {
 
         Station station = stationRepository.findByStationName(leaseBikeDto.fromStationName())
                 .orElseThrow(() -> new NotFoundException("Invalid station name"));
-        Bike bike = station.removeBikeForLease(leaseBikeDto.bikeLocationNumber());
-
         User user = userRepository.findUserByIdul(idul);
-        user.leaseBike(bike, new LeaseUserBikeDto(leaseBikeDto.leaseTokenNumber(), leaseBikeDto.fromStationName()));
+
+        String bikeSerialNumber = user.leaseBike(station, new LeaseUserBikeDto(leaseBikeDto.leaseTokenNumber(),
+                station.getName(), leaseBikeDto.bikeLocationNumber()));
 
         stationRepository.update(station);
         userRepository.update(user);
-        return bike.getBikeSerialNumber();
+        return bikeSerialNumber;
     }
 
     public void returnBike(ReturnBikeDto returnBikeDto) {
 
         User user = userRepository.findUserByOwnedBike(returnBikeDto.bikeSerialNumber())
                 .orElseThrow(() -> new NotFoundException("This bike cannot be found in lease"));
-        Bike bike = user.returnBike(new ReturnUserBikeDto(returnBikeDto.bikeSerialNumber(), returnBikeDto.toStationName()));
-
         Station station = stationRepository.findByStationName(returnBikeDto.toStationName())
                 .orElseThrow(() -> new NotFoundException("Invalid station name"));
 
-        station.addBike(returnBikeDto.bikeLocationNumber(), bike);
+        user.returnBike(station, new ReturnUserBikeDto(returnBikeDto.bikeSerialNumber(),
+                station.getName(), returnBikeDto.bikeLocationNumber()));
 
         stationRepository.update(station);
         userRepository.update(user);

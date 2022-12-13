@@ -6,6 +6,7 @@ import ca.ulaval.glo4003.sulvlo.bike.domain.Bike;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.BikeActivationGenerator;
 import ca.ulaval.glo4003.sulvlo.pass.domain.PassUsageDto;
 import ca.ulaval.glo4003.sulvlo.pass.domain.PassWallet;
+import ca.ulaval.glo4003.sulvlo.station.domain.BikeLeaser;
 import ca.ulaval.glo4003.sulvlo.trip.domain.History;
 import ca.ulaval.glo4003.sulvlo.trip.domain.Reason;
 import ca.ulaval.glo4003.sulvlo.user.domain.exception.LeaseException;
@@ -16,7 +17,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-public class User {
+public class User implements BikeLeaser {
     protected final List<Bike> bikes;
     protected final History history;
 
@@ -37,11 +38,14 @@ public class User {
         this.bikeActivationGenerator = bikeActivationGenerator;
     }
 
-    public void leaseBike(Bike bike, LeaseUserBikeDto leaseUserBikeDto) {
+    public String leaseBike(BikeLeaseDepot bikeLeaseDepot, LeaseUserBikeDto leaseUserBikeDto) {
+        Bike bike = bikeLeaseDepot.removeBikeForLease(leaseUserBikeDto.bikeLocationNumber());
+
         validateLeaseToken(leaseUserBikeDto.leaseTokenNumber());
 
         history.addTrip(bike.getBikeSerialNumber(), leaseUserBikeDto.fromStationName(), Reason.LEASE);
         bikes.add(bike);
+        return bike.getBikeSerialNumber();
     }
 
     public void validateUserLease() {
@@ -65,7 +69,7 @@ public class User {
         }
     }
 
-    public Bike returnBike(ReturnUserBikeDto returnUserBikeDto) {
+    public Bike returnBike(BikeDepot bikeDepot, ReturnUserBikeDto returnUserBikeDto) {
         Bike bike = bikes.stream()
                 .filter(value -> value.isBikeSerialNumber(returnUserBikeDto.bikeSerialNumber()))
                 .findFirst().orElseThrow(() -> new NotFoundException("User doesn't own this bike"));
@@ -73,6 +77,7 @@ public class User {
         PassUsageDto passUsageDto = history.endTrip(bike.getBikeSerialNumber(), returnUserBikeDto.toStationName());
         passWallet.useValidPass(passUsageDto);
 
+        bikeDepot.addBike(bike, returnUserBikeDto.locationNumber());
         return bike;
     }
 

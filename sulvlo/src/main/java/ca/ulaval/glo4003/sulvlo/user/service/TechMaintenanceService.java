@@ -3,7 +3,6 @@ package ca.ulaval.glo4003.sulvlo.user.service;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
-import ca.ulaval.glo4003.sulvlo.bike.domain.Bike;
 import ca.ulaval.glo4003.sulvlo.station.domain.Station;
 import ca.ulaval.glo4003.sulvlo.station.domain.StationRepository;
 import ca.ulaval.glo4003.sulvlo.user.domain.ReturnUserBikeDto;
@@ -33,27 +32,24 @@ public class TechMaintenanceService {
         Station station = stationRepository.findByStationName(batchBikeDto.stationName())
                 .orElseThrow(() -> new NotFoundException("Cannot find station"));
 
-        List<Bike> bikes = station.removeBikeForMaintenance(batchBikeDto.bikeLocationNumbers());
-        bikes.forEach(bike -> techUser.maintenanceBike(bike, batchBikeDto.stationName()));
+        List<String> bikeSerialNumbers =
+                techUser.maintenanceBike(station, station.getName(), batchBikeDto.bikeLocationNumbers());
 
         stationRepository.update(station);
         userRepository.update(techUser);
 
-        return bikes.stream().map(Bike::getBikeSerialNumber).toList();
+        return bikeSerialNumbers;
     }
 
     public void addBatchBikeToStation(ReturnBatchBikeDto returnBatchBikeDto, Idul idul) {
 
         TechUser techUser = findTechUser(idul);
-
         Station station = stationRepository.findByStationName(returnBatchBikeDto.toStationName())
                 .orElseThrow(() -> new NotFoundException("Cannot find station"));
 
-        List<Bike> bikes = returnBatchBikeDto.locationNumberByBikeSerialNumbers().keySet().stream()
-                .map(bikeSerialNumber -> techUser.returnBike(
-                        new ReturnUserBikeDto(bikeSerialNumber, returnBatchBikeDto.toStationName()))).toList();
-        bikes.forEach(bike -> station
-                .addBike(returnBatchBikeDto.locationNumberByBikeSerialNumbers().get(bike.getBikeSerialNumber()), bike));
+        returnBatchBikeDto.locationNumberByBikeSerialNumbers().entrySet()
+                .forEach(entry -> techUser.returnBike(station,
+                        new ReturnUserBikeDto(entry.getKey(), station.getName(), entry.getValue())));
 
         stationRepository.update(station);
         userRepository.update(techUser);

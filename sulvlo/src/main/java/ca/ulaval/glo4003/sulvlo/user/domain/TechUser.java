@@ -6,13 +6,14 @@ import ca.ulaval.glo4003.sulvlo.bike.domain.Bike;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.BikeActivationGenerator;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.MaintenanceGenerator;
 import ca.ulaval.glo4003.sulvlo.pass.domain.PassWallet;
+import ca.ulaval.glo4003.sulvlo.station.domain.BikeMaintainer;
 import ca.ulaval.glo4003.sulvlo.trip.domain.History;
 import ca.ulaval.glo4003.sulvlo.trip.domain.Reason;
 
 import java.util.List;
 import java.util.Optional;
 
-public class TechUser extends User {
+public class TechUser extends User implements BikeMaintainer {
     private final MaintenanceGenerator maintenanceGenerator;
 
     public TechUser(Idul idul, List<Bike> bikes, History history, LeaseTokenFactory leaseTokenFactory,
@@ -22,9 +23,13 @@ public class TechUser extends User {
         this.maintenanceGenerator = maintenanceGenerator;
     }
 
-    public void maintenanceBike(Bike bike, String fromStationName) {
-        history.addTrip(bike.getBikeSerialNumber(), fromStationName, Reason.MAINTENANCE);
-        bikes.add(bike);
+    public List<String> maintenanceBike(BikeMaintenanceDepot bikeMaintenanceDepot, String fromStationName, List<Integer> bikeLocations) {
+        List<Bike> bikes = bikeMaintenanceDepot.removeBikeForMaintenance(bikeLocations);
+        bikes.forEach(bike -> {
+            history.addTrip(bike.getBikeSerialNumber(), fromStationName, Reason.MAINTENANCE);
+            this.bikes.add(bike);
+        });
+        return bikes.stream().map(Bike::getBikeSerialNumber).toList();
     }
 
 
