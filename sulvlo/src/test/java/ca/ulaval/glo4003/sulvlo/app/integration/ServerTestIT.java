@@ -8,6 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 
 public abstract class ServerTestIT {
     public static final int IT_TEST_PORT = 8181;
+    private static final String LOCAL_HOST = "http://0.0.0.0:%s/";
     protected SulvloApp sulvloApp;
 
     @BeforeEach
@@ -18,7 +19,7 @@ public abstract class ServerTestIT {
     }
 
     private AppConfig getAppConfig() {
-        return new AppConfig(new HttpConfigDto(IT_TEST_PORT));
+        return new AppConfig(new HttpConfigDto(IT_TEST_PORT, LOCAL_HOST));
     }
 
     @AfterEach
