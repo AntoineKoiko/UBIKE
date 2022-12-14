@@ -6,7 +6,8 @@ import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.station.api.assembler.StationAssembler;
 import ca.ulaval.glo4003.sulvlo.station.service.StationDetailsDto;
 import ca.ulaval.glo4003.sulvlo.station.service.StationService;
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
@@ -20,36 +21,36 @@ import java.util.Map;
 @Register
 @Component(uniqueName = "stationDetailsResource")
 public class StationDetailsResource {
-    private final StationService stationService;
-    private final StationAssembler stationAssembler;
+	private final StationService stationService;
+	private final StationAssembler stationAssembler;
 
-    public StationDetailsResource(@Autowired(uniqueName = "stationService") StationService stationService,
-                                  @Autowired(uniqueName = "stationAssembler") StationAssembler stationAssembler) {
-        this.stationService = stationService;
-        this.stationAssembler = stationAssembler;
-    }
+	public StationDetailsResource(@Autowired(uniqueName = "stationService") StationService stationService,
+	                              @Autowired(uniqueName = "stationAssembler") StationAssembler stationAssembler) {
+		this.stationService = stationService;
+		this.stationAssembler = stationAssembler;
+	}
 
-    @GET
-    @Path("{stationNumber}/bikeRack")
-    @Produces(MediaType.APPLICATION_JSON)
-    public Response stationBikeRackDetails(@NotEmpty @PathParam("stationNumber") String stationNumber) {
-        Map<Integer, Boolean> statusByPosition = stationService.fetchStationBikeRackDetails(stationNumber);
-        return Response.ok(stationAssembler.toBikeLocationResponse(statusByPosition)).build();
-    }
+	@GET
+	@Path("{stationNumber}/bikeRack")
+	@Produces(MediaType.APPLICATION_JSON)
+	public Response stationBikeRackDetails(@Valid @NotBlank @PathParam("stationNumber") String stationNumber) {
+		Map<Integer, Boolean> statusByPosition = stationService.fetchStationBikeRackDetails(stationNumber);
+		return Response.ok(stationAssembler.toBikeLocationResponse(statusByPosition)).build();
+	}
 
-    @GET
-    @Path("{stationNumber}")
-    @Produces(MediaType.APPLICATION_JSON)
-    public Response stationDetails(@NotEmpty @PathParam("stationNumber") String stationNumber) {
-        StationDetailsDto stationDetailsDto = stationService.fetchStationDetails(stationNumber);
-        return Response.ok(stationAssembler.toResponse(stationDetailsDto)).build();
-    }
+	@GET
+	@Path("{stationNumber}")
+	@Produces(MediaType.APPLICATION_JSON)
+	public Response stationDetails(@PathParam("stationNumber") String stationNumber) {
+		StationDetailsDto stationDetailsDto = stationService.fetchStationDetails(stationNumber);
+		return Response.ok(stationAssembler.toResponse(stationDetailsDto)).build();
+	}
 
-    @GET
-    @Path("/")
-    @Produces(MediaType.APPLICATION_JSON)
-    public Response fetchAllStations() {
-        Map<String, String> allStationNameByNumber = stationService.fetchAllStationNameByNumber();
-        return Response.ok(stationAssembler.toStationSimplifiedResponse(allStationNameByNumber)).build();
-    }
+	@GET
+	@Path("/")
+	@Produces(MediaType.APPLICATION_JSON)
+	public Response fetchAllStations() {
+		Map<String, String> allStationNameByNumber = stationService.fetchAllStationNameByNumber();
+		return Response.ok(stationAssembler.toStationSimplifiedResponse(allStationNameByNumber)).build();
+	}
 }

@@ -10,6 +10,7 @@ public class Dollar {
 	public Dollar(float can) {
 		DecimalFormat decimalFormat = new DecimalFormat();
 		decimalFormat.setMaximumFractionDigits(2);
+		decimalFormat.setGroupingUsed(false);
 		this.can = Float.valueOf(decimalFormat.format(can));
 	}
 
