@@ -10,7 +10,7 @@ import java.util.UUID;
 class TokenTest {
 
 	@Test
-	void givenExpiredToken_whenIsExpired_thenTrue() {
+	void givenExpiredToken_whenIsExpired_thenTokenIsExpired() {
 		//given
 		Token token = new Token(UUID.randomUUID().toString(), 15, LocalDateTime.now().minus(30, ChronoUnit.MINUTES));
 		//when
@@ -20,7 +20,7 @@ class TokenTest {
 	}
 
 	@Test
-	void givenNotExpiredToken_whenIsExpired_thenFalse() {
+	void givenNotExpiredToken_whenIsExpired_thenTokenIsNotExpired() {
 		//given
 		Token token = new Token(UUID.randomUUID().toString(), 15, LocalDateTime.now().minus(10, ChronoUnit.MINUTES));
 		//when
@@ -30,7 +30,7 @@ class TokenTest {
 	}
 
 	@Test
-	void givenExpiredToken_whenIsValid_thenFalse() {
+	void givenExpiredToken_whenIsValid_thenTokenIsNotValid() {
 		//given
 		String tokenNumber = UUID.randomUUID().toString();
 		Token token = new Token(tokenNumber, 15, LocalDateTime.now().minus(30, ChronoUnit.MINUTES));
@@ -41,7 +41,7 @@ class TokenTest {
 	}
 
 	@Test
-	void givenNotExpiredToken_whenIsValid_thenTrue() {
+	void givenNotExpiredToken_whenIsValid_thenTokenIsNotValid() {
 		//given
 		String tokenNumber = UUID.randomUUID().toString();
 		Token token = new Token(tokenNumber, 15, LocalDateTime.now().minus(10, ChronoUnit.MINUTES));
@@ -52,7 +52,7 @@ class TokenTest {
 	}
 
 	@Test
-	void givenNotExpiredToken_whenIsValidWithDifferentTokenNumber_thenFalse() {
+	void givenNotExpiredToken_whenIsValidWithDifferentTokenNumber_thenTokenIsNotValid() {
 		//given
 		String tokenNumber = UUID.randomUUID().toString();
 		Token token = new Token(tokenNumber, 15, LocalDateTime.now().minus(10, ChronoUnit.MINUTES));

@@ -11,7 +11,6 @@ class TermTest {
 
 	private TermCode termCode;
 
-
 	@BeforeEach
 	void setUp() {
 		termCode = new TermCode("A2022");

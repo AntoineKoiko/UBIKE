@@ -1,15 +1,10 @@
 package ca.ulaval.glo4003.sulvlo.term.domain;
 
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
 
 class TermCodeTest {
-
-	@BeforeEach
-	void setUp() {
-	}
 
 	@Test
 	void givenInvalidTermSeason_whenNewInstance_thenTermException() {
