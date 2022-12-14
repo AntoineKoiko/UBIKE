@@ -1,8 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.account.service;
 
 
-import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
-import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.Account;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountFactory;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountLoginDto;
@@ -14,14 +12,13 @@ import jakarta.ws.rs.NotFoundException;
 import java.security.InvalidParameterException;
 
 
-@Component(uniqueName = "accountService")
 public class AccountService {
 
     private final AccountRepository accountRepository;
     private final AccountFactory accountFactory;
 
-    public AccountService(@Autowired(uniqueName = "accountRepository") AccountRepository accountRepository,
-                          @Autowired(uniqueName = "accountFactory") AccountFactory accountFactory) {
+    public AccountService(AccountRepository accountRepository,
+                          AccountFactory accountFactory) {
         this.accountRepository = accountRepository;
         this.accountFactory = accountFactory;
     }

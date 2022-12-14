@@ -10,10 +10,9 @@ import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.account.service.AccountDetailsDto;
 import ca.ulaval.glo4003.sulvlo.account.service.AccountService;
 import ca.ulaval.glo4003.sulvlo.auth.api.LoginRequired;
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.ws.rs.*;
-import jakarta.ws.rs.core.Context;
-import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
@@ -33,7 +32,7 @@ public class AccountResource {
     @POST
     @Path("/create")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response createAccount(ClientAccountCreationRequest clientAccountCreationRequest) {
+    public Response createAccount(@Valid ClientAccountCreationRequest clientAccountCreationRequest) {
         accountService.createAccount(accountAssembler.toDto(clientAccountCreationRequest));
         return Response.noContent().build();
     }
@@ -41,8 +40,8 @@ public class AccountResource {
     @POST
     @Path("/{accountId}/login")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response loginAccount(@Context HttpHeaders httpheaders, AccountLoginRequest accountLoginRequest,
-                                 @NotEmpty @PathParam("accountId") String accountId) {
+    public Response loginAccount(@Valid AccountLoginRequest accountLoginRequest,
+                                 @NotBlank @PathParam("accountId") String accountId) {
         String tokenNumber = accountService.login(accountAssembler.toDto(accountLoginRequest), new Idul(accountId));
         return Response.ok(accountAssembler.toResponse(tokenNumber)).build();
     }
@@ -51,7 +50,7 @@ public class AccountResource {
     @Path("/{accountId}")
     @Produces(MediaType.APPLICATION_JSON)
     @LoginRequired
-    public Response accountDetails(@NotEmpty @PathParam("accountId") String accountId) {
+    public Response accountDetails(@PathParam("accountId") String accountId) {
         AccountDetailsDto accountDetailsDto = accountService.fetchDetails(new Idul(accountId));
         return Response.ok(accountAssembler.toResponse(accountDetailsDto)).build();
     }

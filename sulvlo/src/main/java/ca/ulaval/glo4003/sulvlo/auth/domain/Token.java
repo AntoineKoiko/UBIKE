@@ -26,4 +26,8 @@ public class Token {
         return !isExpired()
                 && tokenNumber.equals(otherTokenNumber);
     }
+
+    public int getMinutes() {
+        return minutes;
+    }
 }
