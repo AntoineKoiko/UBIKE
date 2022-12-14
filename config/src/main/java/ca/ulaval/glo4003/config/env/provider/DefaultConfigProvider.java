@@ -9,12 +9,13 @@ import java.security.InvalidParameterException;
 
 public class DefaultConfigProvider {
 
-	private static final int DEFAULT_PORT = 8080;
-	private static final Logger LOGGER = LoggerFactory.getLogger(DefaultConfigProvider.class);
+    private static final int DEFAULT_PORT = 8080;
+    private static final String LOCAL_HOST = "http://0.0.0.0:%s/";
+    private static final Logger LOGGER = LoggerFactory.getLogger(DefaultConfigProvider.class);
 
-	public AppConfig resolveEnvVariables() throws InvalidParameterException {
-		HttpConfigDto httpConfigDto = new HttpConfigDto(DEFAULT_PORT);
-		LOGGER.info("Default config resolved - port:{}", httpConfigDto.port());
-		return new AppConfig(httpConfigDto);
-	}
+    public AppConfig resolveEnvVariables() throws InvalidParameterException {
+        HttpConfigDto httpConfigDto = new HttpConfigDto(DEFAULT_PORT, LOCAL_HOST);
+        LOGGER.info("Default config resolved - port:{}", httpConfigDto.port());
+        return new AppConfig(httpConfigDto);
+    }
 }

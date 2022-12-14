@@ -1,0 +1,39 @@
+package ca.ulaval.glo4003.sulvlo.account.domain;
+
+import ca.ulaval.glo4003.sulvlo.account.domain.identification.Identification;
+import ca.ulaval.glo4003.sulvlo.auth.domain.Token;
+
+public class Account {
+    private final Identification identification;
+    private final Credentials credentials;
+
+    public Account(Identification identification, Credentials credentials) {
+        this.identification = identification;
+        this.credentials = credentials;
+    }
+
+    public Token generateToken(AccountLoginDto accountLoginDto) {
+        if (!credentials.compare(accountLoginDto)) {
+            throw new AccountException("Invalid credentials");
+        }
+        return credentials.generateToken();
+    }
+
+    public void validateDuplicate(Account otherAccount) {
+        if (identification.compare(otherAccount.identification)) {
+            throw new AccountException("Duplicate account found !");
+        }
+    }
+
+    public boolean validateToken(String tokenNumber) {
+        return credentials.isValidToken(tokenNumber);
+    }
+
+    public Identification getIdentification() {
+        return identification;
+    }
+
+    public Credentials getCredentials() {
+        return credentials;
+    }
+}
