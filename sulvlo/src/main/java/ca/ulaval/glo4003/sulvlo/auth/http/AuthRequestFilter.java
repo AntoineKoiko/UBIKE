@@ -12,9 +12,10 @@ import jakarta.ws.rs.ext.Provider;
 
 import java.util.Optional;
 
+import static ca.ulaval.glo4003.sulvlo.auth.api.LoginRequired.ACCOUNT_ID_HEADER;
+
 @Provider
 public class AuthRequestFilter implements ContainerRequestFilter {
-    private static final String USER_ID_HEADER = "USER_ID";
     private static final String BEARER_TOKEN_SCHEME = "Bearer";
     @Context
     private ResourceInfo resourceInfo;
@@ -22,11 +23,11 @@ public class AuthRequestFilter implements ContainerRequestFilter {
     @Override
     public void filter(ContainerRequestContext requestContext) {
         String token = findToken(requestContext);
-        String userId = requestContext.getHeaderString(USER_ID_HEADER);
+        String userId = requestContext.getHeaderString(ACCOUNT_ID_HEADER);
         if (resourceInfo.getResourceMethod().isAnnotationPresent(LoginRequired.class) &&
                 !TokenValidationService.getInstance().validateToken(token, userId)) {
             requestContext.abortWith(Response.status(Response.Status.UNAUTHORIZED)
-                    .entity(String.format("Cannot access, check 'Authorization' and %s", USER_ID_HEADER))
+                    .entity(String.format("Cannot access, check 'Authorization' and %s", ACCOUNT_ID_HEADER))
                     .build());
         }
     }
