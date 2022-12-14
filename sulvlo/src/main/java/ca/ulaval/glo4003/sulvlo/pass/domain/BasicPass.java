@@ -33,7 +33,7 @@ public record BasicPass(Term term, Integer freeTimeDurationMinutes, Frequency fr
 
     @Override
     public boolean isValidFor(Term term) {
-        return billingAccount.hasMustBePayedInvoices() && this.term.equals(term);
+        return !billingAccount.hasMustBePayedInvoices() && this.term.equals(term);
     }
 
     @Override
