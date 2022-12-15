@@ -14,7 +14,7 @@ public class Token {
         this.createdOn = createdOn;
     }
 
-    public boolean isExpired() {
+    private boolean isExpired() {
         return ChronoUnit.MINUTES.between(createdOn, LocalDateTime.now()) > minutes;
     }
 
@@ -25,5 +25,9 @@ public class Token {
     public boolean isValid(String otherTokenNumber) {
         return !isExpired()
                 && tokenNumber.equals(otherTokenNumber);
+    }
+
+    public int getMinutes() {
+        return minutes;
     }
 }

@@ -1,7 +1,5 @@
 package ca.ulaval.glo4003.sulvlo.account.infra.memory;
 
-import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
-import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.Account;
 import ca.ulaval.glo4003.sulvlo.account.domain.Credentials;
 import ca.ulaval.glo4003.sulvlo.account.domain.LoginTokenFactory;
@@ -9,11 +7,11 @@ import ca.ulaval.glo4003.sulvlo.account.domain.identification.Identification;
 import ca.ulaval.glo4003.sulvlo.account.infra.CredentialsInfraDto;
 import ca.ulaval.glo4003.sulvlo.account.infra.IdentificationInfraDto;
 
-@Component(uniqueName = "accountMemoryAssembler")
+
 public class AccountMemoryAssembler {
     private final LoginTokenFactory loginTokenFactory;
 
-    public AccountMemoryAssembler(@Autowired(uniqueName = "loginTokenFactory") LoginTokenFactory loginTokenFactory) {
+    public AccountMemoryAssembler(LoginTokenFactory loginTokenFactory) {
         this.loginTokenFactory = loginTokenFactory;
     }
 

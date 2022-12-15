@@ -28,7 +28,7 @@ public class AccountCreateTestIT extends ServerTestIT {
 
         ErrorExceptionResponse errorException = createAccount(userCreationRequest).as(ErrorExceptionResponse.class);
 
-        Assertions.assertEquals("field 'email' is empty or null. Update your request.",
+        Assertions.assertEquals("invalid email format, use '{domain@host}'",
                 errorException.getDescription());
     }
 

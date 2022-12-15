@@ -1,18 +1,16 @@
 package ca.ulaval.glo4003.sulvlo.payment.infra.memory.factory;
 
-import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
-import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.Bank;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.CreditCard;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfo;
 import ca.ulaval.glo4003.sulvlo.payment.infra.CreditCardDto;
 import ca.ulaval.glo4003.sulvlo.payment.infra.PaymentInfoInfraDto;
 
-@Component(uniqueName = "paymentInfoMemoryFactory")
+
 public class PaymentInfoMemoryFactory {
     private final Bank bank;
 
-    public PaymentInfoMemoryFactory(@Autowired(uniqueName = "instaCash") Bank bank) {
+    public PaymentInfoMemoryFactory(Bank bank) {
         this.bank = bank;
     }
 

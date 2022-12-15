@@ -1,40 +1,50 @@
 package ca.ulaval.glo4003.sulvlo.payment.api.request;
 
+import ca.ulaval.glo4003.sulvlo.pass.domain.params.BillingType;
+import ca.ulaval.glo4003.sulvlo.pass.domain.params.Frequency;
+import ca.ulaval.glo4003.sulvlo.pass.domain.params.PassTimeDuration;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 public class PassCreationRequest {
-    private String term;
-    private String passTimeDuration;
-    private String frequency;
-    private String billingType;
+	@NotBlank
+	private String term;
+	@NotNull
+	private PassTimeDuration passTimeDuration;
+	@NotNull
+	private Frequency frequency;
+	@NotNull
+	private BillingType billingType;
 
-    public String getPassTimeDuration() {
-        return passTimeDuration;
-    }
+	public String getTerm() {
+		return term;
+	}
 
-    public void setPassTimeDuration(String passTimeDuration) {
-        this.passTimeDuration = passTimeDuration;
-    }
+	public void setTerm(String term) {
+		this.term = term;
+	}
 
-    public String getTerm() {
-        return term;
-    }
+	public PassTimeDuration getPassTimeDuration() {
+		return passTimeDuration;
+	}
 
-    public void setTerm(String term) {
-        this.term = term;
-    }
+	public void setPassTimeDuration(PassTimeDuration passTimeDuration) {
+		this.passTimeDuration = passTimeDuration;
+	}
 
-    public String getFrequency() {
-        return frequency;
-    }
+	public Frequency getFrequency() {
+		return frequency;
+	}
 
-    public void setFrequency(String frequency) {
-        this.frequency = frequency;
-    }
+	public void setFrequency(Frequency frequency) {
+		this.frequency = frequency;
+	}
 
-    public String getBillingType() {
-        return billingType;
-    }
+	public BillingType getBillingType() {
+		return billingType;
+	}
 
-    public void setBillingType(String billingType) {
-        this.billingType = billingType;
-    }
+	public void setBillingType(BillingType billingType) {
+		this.billingType = billingType;
+	}
 }

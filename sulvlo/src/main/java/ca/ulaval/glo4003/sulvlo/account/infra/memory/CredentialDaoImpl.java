@@ -1,20 +1,17 @@
 package ca.ulaval.glo4003.sulvlo.account.infra.memory;
 
-import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
-import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.account.infra.CredentialDao;
 import ca.ulaval.glo4003.sulvlo.account.infra.CredentialsInfraDto;
 
 import java.util.List;
 
-@Component(uniqueName = "credentialDao")
 public class CredentialDaoImpl implements CredentialDao {
     private final List<CredentialsInfraDto> credentialsInfraDtos;
     private final AccountMemoryAssembler accountMemoryAssembler;
 
-    public CredentialDaoImpl(@Autowired(uniqueName = "credentialsInfraDtos") List<CredentialsInfraDto> credentialsInfraDtos,
-                             @Autowired(uniqueName = "accountMemoryAssembler") AccountMemoryAssembler accountMemoryAssembler) {
+    public CredentialDaoImpl(List<CredentialsInfraDto> credentialsInfraDtos,
+                             AccountMemoryAssembler accountMemoryAssembler) {
         this.credentialsInfraDtos = credentialsInfraDtos;
         this.accountMemoryAssembler = accountMemoryAssembler;
     }

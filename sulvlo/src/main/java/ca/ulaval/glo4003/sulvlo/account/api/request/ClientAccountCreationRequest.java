@@ -1,71 +1,82 @@
 package ca.ulaval.glo4003.sulvlo.account.api.request;
 
 
+import ca.ulaval.glo4003.sulvlo.account.domain.identification.Gender;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+import java.time.LocalDate;
 
 public class ClientAccountCreationRequest {
-	private String lastName;
-	private String firstName;
-	private String birthDate;
-	private String gender;
-	private String iDUL;
+    @NotBlank
+    private String lastName;
+    @NotBlank
+    private String firstName;
+    @NotNull
+    private LocalDate birthDate;
+    @NotNull
+    private Gender gender;
+    @NotBlank
+    private String iDUL;
+    @Email
+    private String email;
+    @NotBlank
+    private String password;
 
-	private String email;
+    public String getLastName() {
+        return lastName;
+    }
 
-	private String password;
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
 
-	public String getLastName() {
-		return lastName;
-	}
+    public String getFirstName() {
+        return firstName;
+    }
 
-	public void setLastName(String lastName) {
-		this.lastName = lastName;
-	}
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
 
-	public String getFirstName() {
-		return firstName;
-	}
+    public LocalDate getBirthDate() {
+        return birthDate;
+    }
 
-	public void setFirstName(String firstName) {
-		this.firstName = firstName;
-	}
+    public void setBirthDate(LocalDate birthDate) {
+        this.birthDate = birthDate;
+    }
 
-	public String getBirthDate() {
-		return birthDate;
-	}
+    public Gender getGender() {
+        return gender;
+    }
 
-	public void setBirthDate(String birthDate) {
-		this.birthDate = birthDate;
-	}
+    public void setGender(Gender gender) {
+        this.gender = gender;
+    }
 
-	public String getGender() {
-		return gender;
-	}
+    public String getiDUL() {
+        return iDUL;
+    }
 
-	public void setGender(String gender) {
-		this.gender = gender;
-	}
+    public void setiDUL(String iDUL) {
+        this.iDUL = iDUL;
+    }
 
-	public String getiDUL() {
-		return iDUL;
-	}
+    public String getEmail() {
+        return email;
+    }
 
-	public void setiDUL(String iDUL) {
-		this.iDUL = iDUL;
-	}
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
-	public String getEmail() {
-		return email;
-	}
+    public String getPassword() {
+        return password;
+    }
 
-	public void setEmail(String email) {
-		this.email = email;
-	}
-
-	public String getPassword() {
-		return password;
-	}
-
-	public void setPassword(String password) {
-		this.password = password;
-	}
+    public void setPassword(String password) {
+        this.password = password;
+    }
 }

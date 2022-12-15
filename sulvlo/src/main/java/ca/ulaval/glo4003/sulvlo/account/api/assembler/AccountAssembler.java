@@ -1,6 +1,5 @@
 package ca.ulaval.glo4003.sulvlo.account.api.assembler;
 
-import ca.ulaval.glo4003.common.domain.util.FieldValidationUtil;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.api.request.AccountLoginRequest;
 import ca.ulaval.glo4003.sulvlo.account.api.request.ClientAccountCreationRequest;
@@ -19,27 +18,22 @@ import java.time.LocalDate;
 @Component(uniqueName = "accountAssembler")
 public class AccountAssembler {
     public AccountCreationDto toDto(ClientAccountCreationRequest clientAccountCreationRequest) {
-        LocalDate birthDate = FieldValidationUtil.validateDate(clientAccountCreationRequest.getBirthDate(), "birthDate");
-        String firstName =
-                FieldValidationUtil.validateNotEmptyNotNullString(clientAccountCreationRequest.getFirstName(), "firstName");
-        String lastName =
-                FieldValidationUtil.validateNotEmptyNotNullString(clientAccountCreationRequest.getLastName(), "lastName");
-        Gender gender =
-                (Gender) FieldValidationUtil.validateEnum(clientAccountCreationRequest.getGender(), "gender",
-                        Gender.values());
-        String iDUL = FieldValidationUtil.validateNotEmptyNotNullString(clientAccountCreationRequest.getiDUL(), "iDUL");
-        Email email = new Email(
-                FieldValidationUtil.validateNotEmptyNotNullString(clientAccountCreationRequest.getEmail(), "email"));
+        LocalDate birthDate = clientAccountCreationRequest.getBirthDate();
+        String firstName = clientAccountCreationRequest.getFirstName();
+        String lastName = clientAccountCreationRequest.getLastName();
+        Gender gender = clientAccountCreationRequest.getGender();
+        Idul iDUL = new Idul(clientAccountCreationRequest.getiDUL());
+        Email email = new Email(clientAccountCreationRequest.getEmail());
         String password =
-                FieldValidationUtil.validateNotEmptyNotNullString(clientAccountCreationRequest.getPassword(), "password");
-        return new AccountCreationDto(firstName, lastName, birthDate, gender, new Idul(iDUL), email, password,
+                clientAccountCreationRequest.getPassword();
+        return new AccountCreationDto(firstName, lastName, birthDate, gender, iDUL, email, password,
                 Role.CLIENT);
     }
 
     public AccountLoginDto toDto(AccountLoginRequest accountLoginRequest) {
         Email email =
-                new Email(FieldValidationUtil.validateNotEmptyNotNullString(accountLoginRequest.getEmail(), "email"));
-        String password = FieldValidationUtil.validateNotEmptyNotNullString(accountLoginRequest.getPassword(), "password");
+                new Email(accountLoginRequest.getEmail());
+        String password = accountLoginRequest.getPassword();
         return new AccountLoginDto(email, password);
     }
 

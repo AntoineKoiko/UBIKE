@@ -1,7 +1,5 @@
 package ca.ulaval.glo4003.sulvlo.payment.infra.memory.repository;
 
-import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
-import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.pass.domain.PassWalletRepository;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.BillingAccount;
@@ -15,7 +13,7 @@ import ca.ulaval.glo4003.sulvlo.payment.infra.memory.factory.PassBuyerMemoryFact
 import java.util.List;
 import java.util.stream.Collectors;
 
-@Component(uniqueName = "passBuyerRepository")
+
 public class PassBuyerRepositoryImpl implements PassBuyerRepository {
     private final PassBuyerMemoryFactory passBuyerMemoryFactory;
     private final PassWalletRepository passWalletRepository;
@@ -23,10 +21,10 @@ public class PassBuyerRepositoryImpl implements PassBuyerRepository {
 
     private final BillingAccountRepository billingAccountRepository;
 
-    public PassBuyerRepositoryImpl(@Autowired(uniqueName = "passBuyerMemoryFactory") PassBuyerMemoryFactory passBuyerMemoryFactory,
-                                   @Autowired(uniqueName = "passWalletRepository") PassWalletRepository passWalletRepository,
-                                   @Autowired(uniqueName = "basicPassOrderDtoDao") BasicPassOrderDtoDao basicPassOrderDtoDao,
-                                   @Autowired(uniqueName = "billingAccountRepository") BillingAccountRepository billingAccountRepository) {
+    public PassBuyerRepositoryImpl(PassBuyerMemoryFactory passBuyerMemoryFactory,
+                                   PassWalletRepository passWalletRepository,
+                                   BasicPassOrderDtoDao basicPassOrderDtoDao,
+                                   BillingAccountRepository billingAccountRepository) {
         this.passBuyerMemoryFactory = passBuyerMemoryFactory;
         this.passWalletRepository = passWalletRepository;
         this.basicPassOrderDtoDao = basicPassOrderDtoDao;

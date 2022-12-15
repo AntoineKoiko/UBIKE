@@ -1,7 +1,5 @@
 package ca.ulaval.glo4003.sulvlo.account.domain;
 
-import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
-import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Identification;
 import ca.ulaval.glo4003.sulvlo.account.service.AccountCreationDto;
 
@@ -9,13 +7,12 @@ import java.time.LocalDate;
 import java.time.Period;
 import java.util.Optional;
 
-@Component(uniqueName = "accountFactory")
 public class AccountFactory {
     private static final int MINIMAL_AGE = 1;
     private static final int MAXIMAL_AGE = 130;
     private final LoginTokenFactory loginTokenFactory;
 
-    public AccountFactory(@Autowired(uniqueName = "loginTokenFactory") LoginTokenFactory loginTokenFactory) {
+    public AccountFactory(LoginTokenFactory loginTokenFactory) {
         this.loginTokenFactory = loginTokenFactory;
     }
 
