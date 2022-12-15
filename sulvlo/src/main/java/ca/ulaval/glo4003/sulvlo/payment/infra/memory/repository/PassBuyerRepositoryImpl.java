@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.payment.infra.memory.repository;
 
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.pass.domain.PassWalletRepository;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.BillingAccount;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.BillingAccountRepository;
@@ -15,57 +15,64 @@ import java.util.stream.Collectors;
 
 
 public class PassBuyerRepositoryImpl implements PassBuyerRepository {
-    private final PassBuyerMemoryFactory passBuyerMemoryFactory;
-    private final PassWalletRepository passWalletRepository;
-    private final BasicPassOrderDtoDao basicPassOrderDtoDao;
+	private final PassBuyerMemoryFactory passBuyerMemoryFactory;
+	private final PassWalletRepository passWalletRepository;
+	private final BasicPassOrderDtoDao basicPassOrderDtoDao;
 
-    private final BillingAccountRepository billingAccountRepository;
+	private final BillingAccountRepository billingAccountRepository;
 
-    public PassBuyerRepositoryImpl(PassBuyerMemoryFactory passBuyerMemoryFactory,
-                                   PassWalletRepository passWalletRepository,
-                                   BasicPassOrderDtoDao basicPassOrderDtoDao,
-                                   BillingAccountRepository billingAccountRepository) {
-        this.passBuyerMemoryFactory = passBuyerMemoryFactory;
-        this.passWalletRepository = passWalletRepository;
-        this.basicPassOrderDtoDao = basicPassOrderDtoDao;
-        this.billingAccountRepository = billingAccountRepository;
-    }
+	public PassBuyerRepositoryImpl(PassBuyerMemoryFactory passBuyerMemoryFactory,
+	                               PassWalletRepository passWalletRepository,
+	                               BasicPassOrderDtoDao basicPassOrderDtoDao,
+	                               BillingAccountRepository billingAccountRepository) {
+		this.passBuyerMemoryFactory = passBuyerMemoryFactory;
+		this.passWalletRepository = passWalletRepository;
+		this.basicPassOrderDtoDao = basicPassOrderDtoDao;
+		this.billingAccountRepository = billingAccountRepository;
+	}
 
-    @Override
-    public PassBuyer findByIdul(Idul idul) {
-        List<BasicPassOrderInfraDto> basicPassOrderInfraDtos = basicPassOrderDtoDao.findByIdul(idul);
-        BillingAccount billingAccount = billingAccountRepository.findAnyByIdul(idul);
+	@Override
+	public PassBuyer findByAccountId(AccountId accountId) {
+		List<BasicPassOrderInfraDto> basicPassOrderInfraDtos =
+				basicPassOrderDtoDao.findByAccountIdUniqueId(accountId);
+		BillingAccount billingAccount = billingAccountRepository.findAnyByAccountId(accountId);
 
-        return passBuyerMemoryFactory.createPassBuyer(idul, basicPassOrderInfraDtos, passWalletRepository.findByIdul(idul), billingAccount);
-    }
+		return passBuyerMemoryFactory.createPassBuyer(accountId, basicPassOrderInfraDtos,
+				passWalletRepository.findByAccountId(accountId), billingAccount);
+	}
 
-    @Override
-    public PassBuyer findByIdulAndPaymentInfoNumber(Idul idul, String paymentInfoNumber) {
-        List<BasicPassOrderInfraDto> basicPassOrderInfraDtos = basicPassOrderDtoDao.findByIdul(idul);
-        BillingAccount billingAccount = billingAccountRepository.findByIdulWithPaymentInfoNumber(idul, paymentInfoNumber);
+	@Override
+	public PassBuyer findByIdulAndPaymentInfoNumber(AccountId accountId, String paymentInfoNumber) {
+		List<BasicPassOrderInfraDto> basicPassOrderInfraDtos =
+				basicPassOrderDtoDao.findByAccountIdUniqueId(accountId);
+		BillingAccount billingAccount =
+				billingAccountRepository.findByAccountIdWithPaymentInfoNumber(accountId, paymentInfoNumber);
 
-        return passBuyerMemoryFactory.createPassBuyer(idul, basicPassOrderInfraDtos, passWalletRepository.findByIdul(idul), billingAccount);
-    }
+		return passBuyerMemoryFactory.createPassBuyer(accountId, basicPassOrderInfraDtos,
+				passWalletRepository.findByAccountId(accountId), billingAccount);
+	}
 
-    @Override
-    public void save(PassBuyer passBuyer) {
-        basicPassOrderDtoDao.save(passBuyer.getBasicPassOrderDtos().stream()
-                .map(dto -> new BasicPassOrderInfraDto(passBuyer.getIdul(), dto.term(), dto.passTimeDuration(),
-                        dto.frequency(), dto.billingType())).collect(Collectors.toList()));
+	@Override
+	public void save(PassBuyer passBuyer) {
+		basicPassOrderDtoDao.save(passBuyer.getBasicPassOrderDtos().stream()
+				.map(dto -> new BasicPassOrderInfraDto(passBuyer.getAccountId(), dto.term(),
+						dto.passTimeDuration(),
+						dto.frequency(), dto.billingType())).collect(Collectors.toList()));
 
-        passWalletRepository.update(passBuyer.getPassWallet());
+		passWalletRepository.update(passBuyer.getPassWallet());
 
-        billingAccountRepository.update(passBuyer.getBillingAccount());
-    }
+		billingAccountRepository.update(passBuyer.getBillingAccount());
+	}
 
-    @Override
-    public void update(PassBuyer passBuyer) {
-        basicPassOrderDtoDao.update(passBuyer.getBasicPassOrderDtos().stream()
-                .map(dto -> new BasicPassOrderInfraDto(passBuyer.getIdul(), dto.term(), dto.passTimeDuration(),
-                        dto.frequency(), dto.billingType())).collect(Collectors.toList()));
+	@Override
+	public void update(PassBuyer passBuyer) {
+		basicPassOrderDtoDao.update(passBuyer.getBasicPassOrderDtos().stream()
+				.map(dto -> new BasicPassOrderInfraDto(passBuyer.getAccountId(), dto.term(),
+						dto.passTimeDuration(),
+						dto.frequency(), dto.billingType())).collect(Collectors.toList()));
 
-        passWalletRepository.update(passBuyer.getPassWallet());
+		passWalletRepository.update(passBuyer.getPassWallet());
 
-        billingAccountRepository.update(passBuyer.getBillingAccount());
-    }
+		billingAccountRepository.update(passBuyer.getBillingAccount());
+	}
 }

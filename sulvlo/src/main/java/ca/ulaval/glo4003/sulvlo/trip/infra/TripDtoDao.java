@@ -1,13 +1,11 @@
 package ca.ulaval.glo4003.sulvlo.trip.infra;
 
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
-
 import java.util.List;
 
 public interface TripDtoDao {
-    List<TripInfraDto> findByBikeSerialNumber(String bikeSerialNumber);
+	List<TripInfraDto> findByBikeSerialNumber(String bikeSerialNumber);
 
-    List<TripInfraDto> findByIdul(Idul idul);
+	List<TripInfraDto> findByUniqueAccountId(String uniqueAccountId);
 
-    void update(TripInfraDto tripInfraDto);
+	void update(TripInfraDto tripInfraDto);
 }

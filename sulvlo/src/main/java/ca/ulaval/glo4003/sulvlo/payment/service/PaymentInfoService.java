@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.payment.service;
 
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfo;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfoFactory;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfoRepository;
@@ -20,18 +20,18 @@ public class PaymentInfoService {
 		this.paymentInfoFactory = paymentInfoFactory;
 	}
 
-	public PaymentInfo addPaymentInfo(Idul idul, CreditCardDto creditCardDto) {
+	public PaymentInfo addPaymentInfo(AccountId accountId, CreditCardDto creditCardDto) {
 		PaymentInfo paymentInfo = paymentInfoFactory.createCreditCardPaymentInfo(creditCardDto);
-		paymentInfoRepository.save(paymentInfo, idul);
+		paymentInfoRepository.save(paymentInfo, accountId);
 		return paymentInfo;
 	}
 
-	public List<String> fetchAllPaymentInfoNumbers(Idul idul) {
-		return paymentInfoRepository.findPaymentInfo(idul).stream().map(PaymentInfo::paymentInfoNumber).toList();
+	public List<String> fetchAllPaymentInfoNumbers(AccountId accountId) {
+		return paymentInfoRepository.findPaymentInfo(accountId).stream().map(PaymentInfo::paymentInfoNumber).toList();
 	}
 
-	public PaymentInfoDetailsDto fetchPaymentInfoDetails(String paymentInfoNumber, Idul idul) {
-		return paymentInfoRepository.findPaymentInfo(paymentInfoNumber, idul)
+	public PaymentInfoDetailsDto fetchPaymentInfoDetails(String paymentInfoNumber, AccountId accountId) {
+		return paymentInfoRepository.findPaymentInfo(paymentInfoNumber, accountId)
 				.map(paymentInfo -> new PaymentInfoDetailsDto(paymentInfo.paymentInfoNumber(),
 						paymentInfo.creditCard().getLastCardNumber()))
 				.orElseThrow(() -> new NotFoundException("did not find paymentInfoNumber"));

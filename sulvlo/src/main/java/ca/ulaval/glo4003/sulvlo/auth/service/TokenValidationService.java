@@ -1,7 +1,7 @@
 package ca.ulaval.glo4003.sulvlo.auth.service;
 
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountRepository;
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 
 import java.util.Optional;
 
@@ -24,7 +24,7 @@ public class TokenValidationService {
 
 	public boolean validateToken(String tokenNumber, String userId) {
 		return Optional.ofNullable(userId)
-				.map(id -> accountRepository.findByIdul(new Idul(userId))
+				.map(id -> accountRepository.findByAccountId(new AccountId(userId))
 						.map(account -> account.validateToken(tokenNumber))
 						.orElse(false)
 				).orElse(false);

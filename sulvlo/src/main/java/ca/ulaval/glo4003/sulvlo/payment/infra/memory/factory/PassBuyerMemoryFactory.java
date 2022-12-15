@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.payment.infra.memory.factory;
 
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.AccActivationGenerator;
 import ca.ulaval.glo4003.sulvlo.pass.domain.BasicPassOrderDto;
 import ca.ulaval.glo4003.sulvlo.pass.domain.PassFactory;
@@ -13,24 +13,24 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class PassBuyerMemoryFactory {
-    public final PassFactory passFactory;
-    private final AccActivationGenerator accActivationGenerator;
+	public final PassFactory passFactory;
+	private final AccActivationGenerator accActivationGenerator;
 
-    public PassBuyerMemoryFactory(AccActivationGenerator accActivationGenerator,
-                                  PassFactory passFactory) {
-        this.accActivationGenerator = accActivationGenerator;
-        this.passFactory = passFactory;
-    }
+	public PassBuyerMemoryFactory(AccActivationGenerator accActivationGenerator,
+	                              PassFactory passFactory) {
+		this.accActivationGenerator = accActivationGenerator;
+		this.passFactory = passFactory;
+	}
 
-    public PassBuyer createPassBuyer(Idul idul, List<BasicPassOrderInfraDto> basicPassOrderDtos,
-                                     PassWallet passWallet, BillingAccount billingAccount) {
-        return new PassBuyer(idul, fromInfra(basicPassOrderDtos), passWallet,
-                passFactory, accActivationGenerator, billingAccount);
-    }
+	public PassBuyer createPassBuyer(AccountId accountId, List<BasicPassOrderInfraDto> basicPassOrderDtos,
+	                                 PassWallet passWallet, BillingAccount billingAccount) {
+		return new PassBuyer(accountId, fromInfra(basicPassOrderDtos), passWallet,
+				passFactory, accActivationGenerator, billingAccount);
+	}
 
-    private List<BasicPassOrderDto> fromInfra(List<BasicPassOrderInfraDto> basicPassOrderInfraDtos) {
-        return basicPassOrderInfraDtos.stream()
-                .map(dto -> new BasicPassOrderDto(dto.term(), dto.passTimeDuration(), dto.frequency(),
-                        dto.billingType())).collect(Collectors.toList());
-    }
+	private List<BasicPassOrderDto> fromInfra(List<BasicPassOrderInfraDto> basicPassOrderInfraDtos) {
+		return basicPassOrderInfraDtos.stream()
+				.map(dto -> new BasicPassOrderDto(dto.term(), dto.passTimeDuration(), dto.frequency(),
+						dto.billingType())).collect(Collectors.toList());
+	}
 }

@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.pass.infra.memory;
 
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.pass.domain.*;
 import ca.ulaval.glo4003.sulvlo.pass.infra.PassDao;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.BillingAccount;
@@ -27,19 +27,20 @@ public class PassWalletRepositoryImpl implements PassWalletRepository {
 	}
 
 	@Override
-	public PassWallet findByIdul(Idul idul) {
-		BillingAccount billingAccount = billingAccountRepository.findAnyByIdul(idul);
+	public PassWallet findByAccountId(AccountId accountId) {
+		BillingAccount billingAccount = billingAccountRepository.findAnyByAccountId(accountId);
 
-		List<BasicPass> basicPasses = passDao.findBasicPassByIdul(idul).stream()
+		List<BasicPass> basicPasses = passDao.findBasicPassByAccoundUniqueId(accountId).stream()
 				.map(dto -> passMemoryFactory.createBasicPass(dto, billingAccount)).toList();
-		List<WhitePass> whitePasses = passMemoryFactory.createWhitePass(passDao.findWhitePassByIdul(idul));
+		List<WhitePass> whitePasses = passMemoryFactory.createWhitePass(passDao.findWhitePassByAccountUniqueId(
+				accountId));
 
 		ArrayList<Pass> passes = new ArrayList<>();
 
 		passes.addAll(basicPasses);
 		passes.addAll(whitePasses);
 
-		return new PassWallet(passes, idul);
+		return new PassWallet(passes, accountId);
 	}
 
 	@Override
@@ -47,11 +48,13 @@ public class PassWalletRepositoryImpl implements PassWalletRepository {
 		passWallet.getPasses().stream()
 				.filter(WhitePass.class::isInstance)
 				.map(WhitePass.class::cast)
-				.forEach(whitePass -> passDao.update(passDtoMemoryAssembler.toDto(whitePass, passWallet.getIdul())));
+				.forEach(whitePass -> passDao.update(
+						passDtoMemoryAssembler.toDto(whitePass, passWallet.getAccountId())));
 
 		passWallet.getPasses().stream()
 				.filter(BasicPass.class::isInstance)
 				.map(BasicPass.class::cast)
-				.forEach(basicPass -> passDao.update(passDtoMemoryAssembler.toDto(basicPass, passWallet.getIdul())));
+				.forEach(basicPass -> passDao.update(
+						passDtoMemoryAssembler.toDto(basicPass, passWallet.getAccountId())));
 	}
 }

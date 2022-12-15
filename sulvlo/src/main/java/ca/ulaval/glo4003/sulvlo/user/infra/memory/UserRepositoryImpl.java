@@ -2,8 +2,8 @@ package ca.ulaval.glo4003.sulvlo.user.infra.memory;
 
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
-import ca.ulaval.glo4003.sulvlo.account.infra.IdentificationDao;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
+import ca.ulaval.glo4003.sulvlo.account.infra.IdentificationDtoDao;
 import ca.ulaval.glo4003.sulvlo.account.infra.IdentificationInfraDto;
 import ca.ulaval.glo4003.sulvlo.auth.domain.Token;
 import ca.ulaval.glo4003.sulvlo.bike.domain.Bike;
@@ -22,81 +22,86 @@ import java.util.stream.Collectors;
 
 @Component(uniqueName = "userRepository")
 public class UserRepositoryImpl implements UserRepository {
-    private final HistoryRepository historyRepository;
-    private final PassWalletRepository passWalletRepository;
-    private final BikeRepository bikeRepository;
-    private final IdentificationDao identificationDao;
-    private final UserMemoryFactory userMemoryFactory;
-    private final UserDtoDao userDtoDao;
+	private final HistoryRepository historyRepository;
+	private final PassWalletRepository passWalletRepository;
+	private final BikeRepository bikeRepository;
+	private final IdentificationDtoDao identificationDtoDao;
+	private final UserMemoryFactory userMemoryFactory;
+	private final UserDtoDao userDtoDao;
 
-    public UserRepositoryImpl(@Autowired(uniqueName = "historyRepository") HistoryRepository historyRepository,
-                              @Autowired(uniqueName = "passWalletRepository") PassWalletRepository passWalletRepository,
-                              @Autowired(uniqueName = "bikeRepository") BikeRepository bikeRepository,
-                              @Autowired(uniqueName = "identificationDao") IdentificationDao identificationDao,
-                              @Autowired(uniqueName = "userMemoryFactory") UserMemoryFactory userMemoryFactory,
-                              @Autowired(uniqueName = "userDtoDao") UserDtoDao userDtoDao) {
-        this.historyRepository = historyRepository;
-        this.passWalletRepository = passWalletRepository;
-        this.bikeRepository = bikeRepository;
-        this.identificationDao = identificationDao;
-        this.userMemoryFactory = userMemoryFactory;
-        this.userDtoDao = userDtoDao;
-    }
-
-
-    @Override
-    public User findUserByIdul(Idul idul) {
-        Optional<UserInfraDto> userInfraDto = userDtoDao.findByIdul(idul);
-        return userMemoryFactory.createUser(identificationDao.findByIdul(idul).role(), idul, getBikes(userInfraDto),
-                historyRepository.findByIdul(idul), getToken(userInfraDto),
-                passWalletRepository.findByIdul(idul));
-    }
+	public UserRepositoryImpl(@Autowired(uniqueName = "historyRepository") HistoryRepository historyRepository,
+	                          @Autowired(uniqueName = "passWalletRepository") PassWalletRepository passWalletRepository,
+	                          @Autowired(uniqueName = "bikeRepository") BikeRepository bikeRepository,
+	                          @Autowired(uniqueName = "identificationDtoDao") IdentificationDtoDao identificationDtoDao,
+	                          @Autowired(uniqueName = "userMemoryFactory") UserMemoryFactory userMemoryFactory,
+	                          @Autowired(uniqueName = "userDtoDao") UserDtoDao userDtoDao) {
+		this.historyRepository = historyRepository;
+		this.passWalletRepository = passWalletRepository;
+		this.bikeRepository = bikeRepository;
+		this.identificationDtoDao = identificationDtoDao;
+		this.userMemoryFactory = userMemoryFactory;
+		this.userDtoDao = userDtoDao;
+	}
 
 
-    @Override
-    public void update(User user) {
-        userDtoDao.update(new UserInfraDto(user.getIdul(), user.getActiveBikeSerialNumbers(), user.getLeaseToken()));
+	@Override
+	public User findUserByAccountId(AccountId accountId) {
+		Optional<UserInfraDto> userInfraDto = userDtoDao.findByAccountUniqueId(accountId.getUniqueId());
+		return userMemoryFactory.createUser(identificationDtoDao.findByAccountId(accountId).role(),
+				accountId,
+				getBikes(userInfraDto),
+				historyRepository.findByAccountId(accountId), getToken(userInfraDto),
+				passWalletRepository.findByAccountId(accountId));
+	}
 
-        historyRepository.update(user.getHistory(), user.getIdul());
 
-        passWalletRepository.update(user.getPassWallet());
-    }
+	@Override
+	public void update(User user) {
+		userDtoDao.update(new UserInfraDto(user.getAccountId().getUniqueId(), user.getActiveBikeSerialNumbers(),
+				user.getLeaseToken()));
 
-    @Override
-    public Optional<User> findUserByOwnedBike(String bikeSerialNumber) {
-        return userDtoDao.findByBikeSerialNumber(bikeSerialNumber)
-                .map(UserInfraDto::idul)
-                .map(this::findUserByIdul);
-    }
+		historyRepository.update(user.getHistory(), user.getAccountId());
 
-    @Override
-    public <E extends User> List<E> findUserByType(Class<E> clazz) {
-        return identificationDao.findAll().stream().map(IdentificationInfraDto::idul)
-                .map(this::findUserByIdul).filter(clazz::isInstance).map(clazz::cast).collect(Collectors.toList());
-    }
+		passWalletRepository.update(user.getPassWallet());
+	}
 
-    @Override
-    public <E extends User> Optional<E> findUserByTypeAndIdul(Class<E> clazz, Idul idul) {
-        return findUserByType(clazz).stream().filter(user -> user.getIdul().equals(idul)).findFirst();
-    }
+	@Override
+	public Optional<User> findUserByOwnedBike(String bikeSerialNumber) {
+		return userDtoDao.findByBikeSerialNumber(bikeSerialNumber)
+				.map(UserInfraDto::accountUniqueId)
+				.map(accountUniqueId -> findUserByAccountId(new AccountId(accountUniqueId)));
+	}
 
-    private List<Bike> getBikes(Optional<UserInfraDto> userInfraDto) {
-        return userInfraDto.map(dto ->
-                dto.ownedBikeSerialNumbers().stream()
-                        .map(bikeRepository::findBySerialNumber)
-                        .filter(Optional::isPresent)
-                        .map(Optional::get)
-                        .collect(Collectors.toList())).orElse(new ArrayList<>());
-    }
+	@Override
+	public <E extends User> List<E> findUserByType(Class<E> clazz) {
+		return identificationDtoDao.findAll().stream().map(IdentificationInfraDto::accountId)
+				.map(this::findUserByAccountId)
+				.filter(clazz::isInstance).map(clazz::cast)
+				.collect(Collectors.toList());
+	}
 
-    private Optional<Token> getToken(Optional<UserInfraDto> userInfraDto) {
-        Optional<Token> token;
-        if (userInfraDto.isPresent()) {
-            token = userInfraDto.get().token();
-        } else {
-            token = Optional.empty();
-        }
-        return token;
-    }
+	@Override
+	public <E extends User> Optional<E> findUserByTypeAndAccountId(Class<E> clazz, AccountId accountId) {
+		return findUserByType(clazz).stream().filter(user -> user.getAccountId().equals(accountId)).findFirst();
+	}
+
+	private List<Bike> getBikes(Optional<UserInfraDto> userInfraDto) {
+		return userInfraDto.map(dto ->
+				dto.ownedBikeSerialNumbers().stream()
+						.map(bikeRepository::findBySerialNumber)
+						.filter(Optional::isPresent)
+						.map(Optional::get)
+						.collect(Collectors.toList())).orElse(new ArrayList<>());
+	}
+
+	private Optional<Token> getToken(Optional<UserInfraDto> userInfraDto) {
+		Optional<Token> token;
+		if (userInfraDto.isPresent()) {
+			token = userInfraDto.get().token();
+		} else {
+			token = Optional.empty();
+		}
+		return token;
+	}
 
 }

@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.user.domain;
 
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.auth.domain.Token;
 import ca.ulaval.glo4003.sulvlo.bike.domain.Bike;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.BikeActivationGenerator;
@@ -17,86 +17,86 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 public class User implements BikeLeaser {
-    protected final List<Bike> bikes;
-    protected final History history;
+	protected final List<Bike> bikes;
+	protected final History history;
 
-    protected final Idul idul;
-    private final LeaseTokenFactory leaseTokenFactory;
-    private final PassWallet passWallet;
-    private final BikeActivationGenerator bikeActivationGenerator;
-    private Optional<Token> leaseToken;
+	protected final AccountId accountId;
+	private final LeaseTokenFactory leaseTokenFactory;
+	private final PassWallet passWallet;
+	private final BikeActivationGenerator bikeActivationGenerator;
+	private Optional<Token> leaseToken;
 
-    public User(Idul idul, List<Bike> bikes, History history, LeaseTokenFactory leaseTokenFactory,
-                Optional<Token> leaseToken, PassWallet passWallet, BikeActivationGenerator bikeActivationGenerator) {
-        this.idul = idul;
-        this.bikes = bikes;
-        this.history = history;
-        this.leaseTokenFactory = leaseTokenFactory;
-        this.leaseToken = leaseToken;
-        this.passWallet = passWallet;
-        this.bikeActivationGenerator = bikeActivationGenerator;
-    }
+	public User(AccountId accountId, List<Bike> bikes, History history, LeaseTokenFactory leaseTokenFactory,
+	            Optional<Token> leaseToken, PassWallet passWallet, BikeActivationGenerator bikeActivationGenerator) {
+		this.accountId = accountId;
+		this.bikes = bikes;
+		this.history = history;
+		this.leaseTokenFactory = leaseTokenFactory;
+		this.leaseToken = leaseToken;
+		this.passWallet = passWallet;
+		this.bikeActivationGenerator = bikeActivationGenerator;
+	}
 
-    public String leaseBike(BikeLeaseDepot bikeLeaseDepot, LeaseUserBikeDto leaseUserBikeDto) {
-        Bike bike = bikeLeaseDepot.removeBikeForLease(leaseUserBikeDto.bikeLocationNumber());
+	public String leaseBike(BikeLeaseDepot bikeLeaseDepot, LeaseUserBikeDto leaseUserBikeDto) {
+		Bike bike = bikeLeaseDepot.removeBikeForLease(leaseUserBikeDto.bikeLocationNumber());
 
-        validateLeaseToken(leaseUserBikeDto.leaseTokenNumber());
+		validateLeaseToken(leaseUserBikeDto.leaseTokenNumber());
 
-        history.addTrip(bike.getBikeSerialNumber(), leaseUserBikeDto.fromStationName(), Reason.LEASE);
-        bikes.add(bike);
-        return bike.getBikeSerialNumber();
-    }
+		history.addTrip(bike.getBikeSerialNumber(), leaseUserBikeDto.fromStationName(), Reason.LEASE);
+		bikes.add(bike);
+		return bike.getBikeSerialNumber();
+	}
 
-    public void validateUserLease() {
-        if (!passWallet.hasValidPass()) {
-            throw new LeaseException("No valid pass found");
-        }
-    }
+	public void validateLeaseToken(String tokenNumber) {
+		if (leaseToken.map(token -> !token.isValid(tokenNumber)).orElse(true)) {
+			throw new LeaseException("Invalid lease token");
+		}
+	}
 
-    public void generateLeaseToken() {
-        validateUserLease();
+	public void generateLeaseToken() {
+		validateUserLease();
 
-        Token token = leaseTokenFactory.createLeaseToken();
-        leaseToken = Optional.of(token);
+		Token token = leaseTokenFactory.createLeaseToken();
+		leaseToken = Optional.of(token);
 
-        bikeActivationGenerator.generateBikeActivationDocument(idul, token.tokenNumber());
-    }
+		bikeActivationGenerator.generateBikeActivationDocument(accountId, token.tokenNumber());
+	}
 
-    public void validateLeaseToken(String tokenNumber) {
-        if (leaseToken.map(token -> !token.isValid(tokenNumber)).orElse(true)) {
-            throw new LeaseException("Invalid lease token");
-        }
-    }
+	public void validateUserLease() {
+		if (!passWallet.hasValidPass()) {
+			throw new LeaseException("No valid pass found");
+		}
+	}
 
-    public Bike returnBike(BikeDepot bikeDepot, ReturnUserBikeDto returnUserBikeDto) {
-        Bike bike = bikes.stream()
-                .filter(value -> value.isBikeSerialNumber(returnUserBikeDto.bikeSerialNumber()))
-                .findFirst().orElseThrow(() -> new NotFoundException("User doesn't own this bike"));
+	public Bike returnBike(BikeDepot bikeDepot, ReturnUserBikeDto returnUserBikeDto) {
+		Bike bike = bikes.stream()
+				.filter(value -> value.isBikeSerialNumber(returnUserBikeDto.bikeSerialNumber()))
+				.findFirst().orElseThrow(() -> new NotFoundException("User doesn't own this bike"));
 
-        PassUsageDto passUsageDto = history.endTrip(bike.getBikeSerialNumber(), returnUserBikeDto.toStationName());
-        passWallet.useValidPass(passUsageDto);
+		PassUsageDto passUsageDto = history.endTrip(bike.getBikeSerialNumber(), returnUserBikeDto.toStationName());
+		passWallet.useValidPass(passUsageDto);
 
-        bikeDepot.addBike(bike, returnUserBikeDto.locationNumber());
-        return bike;
-    }
+		bikeDepot.addBike(bike, returnUserBikeDto.locationNumber());
+		return bike;
+	}
 
-    public History getHistory() {
-        return history;
-    }
+	public History getHistory() {
+		return history;
+	}
 
-    public Idul getIdul() {
-        return idul;
-    }
+	public AccountId getAccountId() {
+		return accountId;
+	}
 
-    public PassWallet getPassWallet() {
-        return passWallet;
-    }
+	public PassWallet getPassWallet() {
+		return passWallet;
+	}
 
-    public Optional<Token> getLeaseToken() {
-        return leaseToken;
-    }
+	public Optional<Token> getLeaseToken() {
+		return leaseToken;
+	}
 
-    public List<String> getActiveBikeSerialNumbers() {
-        return bikes.stream().map(Bike::getBikeSerialNumber).collect(Collectors.toList());
-    }
+	public List<String> getActiveBikeSerialNumbers() {
+		return bikes.stream().map(Bike::getBikeSerialNumber).collect(Collectors.toList());
+	}
 }
