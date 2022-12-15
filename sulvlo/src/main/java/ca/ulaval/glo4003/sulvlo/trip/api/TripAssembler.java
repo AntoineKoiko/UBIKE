@@ -29,7 +29,7 @@ public class TripAssembler {
 
 	public HistoryStatsResponse toResponse(HistoryStatsDto historyStatsDto) {
 		HistoryStatsResponse historyStatsResponse = new HistoryStatsResponse();
-		historyStatsResponse.setAverageTripTimeSeconds(historyStatsResponse.getAverageTripTimeSeconds());
+		historyStatsResponse.setAverageTripTimeSeconds(historyStatsDto.averageTripTime());
 		historyStatsResponse.setNumberOfTrips(historyStatsDto.numberOfTrips());
 		historyStatsResponse.setFavoriteStation(historyStatsDto.favoriteStation());
 		historyStatsResponse.setTotalTripTimeSeconds(historyStatsDto.totalTripTime());
