@@ -9,6 +9,7 @@ import ca.ulaval.glo4003.sulvlo.user.api.assembler.TechMaintenanceAssembler;
 import ca.ulaval.glo4003.sulvlo.user.api.request.MoveBachBikeRequest;
 import ca.ulaval.glo4003.sulvlo.user.api.request.ReturnBatchBikeRequest;
 import ca.ulaval.glo4003.sulvlo.user.service.TechMaintenanceService;
+import jakarta.validation.Valid;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
@@ -39,7 +40,7 @@ public class BatchMaintenanceResource {
 	@Path("/bikes:remove")
 	@Produces(MediaType.APPLICATION_JSON)
 	@LoginRequired
-	public Response removeBatchBike(@Context HttpHeaders httpheaders, MoveBachBikeRequest moveBachBikeRequest) {
+	public Response removeBatchBike(@Context HttpHeaders httpheaders, @Valid MoveBachBikeRequest moveBachBikeRequest) {
 		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
 		List<String> bikeSerialNumbers =
 				techMaintenanceService.removeBatchBikeFromStation(techMaintenanceAssembler.toDto(moveBachBikeRequest),
@@ -51,7 +52,8 @@ public class BatchMaintenanceResource {
 	@Path("/bikes:add")
 	@Produces(MediaType.APPLICATION_JSON)
 	@LoginRequired
-	public Response addBatchBike(@Context HttpHeaders httpheaders, ReturnBatchBikeRequest returnBatchBikeRequest) {
+	public Response addBatchBike(@Context HttpHeaders httpheaders,
+	                             @Valid ReturnBatchBikeRequest returnBatchBikeRequest) {
 		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
 		techMaintenanceService.addBatchBikeToStation(techMaintenanceAssembler.toDto(returnBatchBikeRequest),
 				new AccountId(accountId));

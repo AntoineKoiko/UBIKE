@@ -1,7 +1,5 @@
 package ca.ulaval.glo4003.sulvlo.user.infra.memory;
 
-import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
-import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.account.infra.IdentificationDtoDao;
 import ca.ulaval.glo4003.sulvlo.account.infra.IdentificationInfraDto;
@@ -20,7 +18,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-@Component(uniqueName = "userRepository")
 public class UserRepositoryImpl implements UserRepository {
 	private final HistoryRepository historyRepository;
 	private final PassWalletRepository passWalletRepository;
@@ -29,12 +26,9 @@ public class UserRepositoryImpl implements UserRepository {
 	private final UserMemoryFactory userMemoryFactory;
 	private final UserDtoDao userDtoDao;
 
-	public UserRepositoryImpl(@Autowired(uniqueName = "historyRepository") HistoryRepository historyRepository,
-	                          @Autowired(uniqueName = "passWalletRepository") PassWalletRepository passWalletRepository,
-	                          @Autowired(uniqueName = "bikeRepository") BikeRepository bikeRepository,
-	                          @Autowired(uniqueName = "identificationDtoDao") IdentificationDtoDao identificationDtoDao,
-	                          @Autowired(uniqueName = "userMemoryFactory") UserMemoryFactory userMemoryFactory,
-	                          @Autowired(uniqueName = "userDtoDao") UserDtoDao userDtoDao) {
+	public UserRepositoryImpl(HistoryRepository historyRepository, PassWalletRepository passWalletRepository,
+	                          BikeRepository bikeRepository, IdentificationDtoDao identificationDtoDao,
+	                          UserMemoryFactory userMemoryFactory, UserDtoDao userDtoDao) {
 		this.historyRepository = historyRepository;
 		this.passWalletRepository = passWalletRepository;
 		this.bikeRepository = bikeRepository;

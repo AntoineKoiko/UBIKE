@@ -60,7 +60,7 @@ public class LeaseResource {
 	@POST
 	@Path("/bike:return")
 	@Produces(MediaType.APPLICATION_JSON)
-	public Response returnBikeAtStation(ReturnBikeRequest returnBikeRequest) {
+	public Response returnBikeAtStation(@Valid ReturnBikeRequest returnBikeRequest) {
 		userLeaseService.returnBike(leaseAssembler.toDto(returnBikeRequest));
 		return Response.status(Response.Status.NO_CONTENT).build();
 	}

@@ -1,7 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.user.infra.memory;
 
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
-import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Role;
 import ca.ulaval.glo4003.sulvlo.auth.domain.Token;
@@ -17,7 +16,6 @@ import ca.ulaval.glo4003.sulvlo.user.domain.User;
 import java.util.List;
 import java.util.Optional;
 
-@Component(uniqueName = "userMemoryFactory")
 public class UserMemoryFactory {
 	private final LeaseTokenFactory leaseTokenFactory;
 	private final BikeActivationGenerator bikeActivationGenerator;
