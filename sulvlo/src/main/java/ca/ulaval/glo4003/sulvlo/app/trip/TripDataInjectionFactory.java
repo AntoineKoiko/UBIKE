@@ -1,5 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.app.trip;
 
+import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.locator.domain.annotation.InjectionFactory;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
@@ -23,7 +24,8 @@ public class TripDataInjectionFactory {
 	}
 
 	@Component(uniqueName = "jews")
-	public List<TripInfraDto> createTrip(HistoryRepository historyRepository) {
+	public List<TripInfraDto> createTrip(
+			@Autowired(uniqueName = "historyRepository") HistoryRepository historyRepository) {
 		History history = historyRepository.findByIdul(new Idul("SEBEY"));
 		history.getTrips().add(new Trip("Entrée PEPS #3", LocalDateTime.now().minusMinutes(4),
 				UUID.randomUUID().toString(), Optional.of("Entrée PEPS #3"),
