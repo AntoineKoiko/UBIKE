@@ -25,43 +25,43 @@ import static ca.ulaval.glo4003.sulvlo.auth.api.LoginRequired.ACCOUNT_ID_HEADER;
 @Component(uniqueName = "tripResource")
 @Register
 public class TripResource {
-    private final HistoryService historyService;
-    private final TripAssembler tripAssembler;
+	private final HistoryService historyService;
+	private final TripAssembler tripAssembler;
 
-    public TripResource(@Autowired(uniqueName = "historyService") HistoryService historyService,
-                        @Autowired(uniqueName = "tripAssembler") TripAssembler tripAssembler) {
-        this.historyService = historyService;
-        this.tripAssembler = tripAssembler;
-    }
+	public TripResource(@Autowired(uniqueName = "historyService") HistoryService historyService,
+	                    @Autowired(uniqueName = "tripAssembler") TripAssembler tripAssembler) {
+		this.historyService = historyService;
+		this.tripAssembler = tripAssembler;
+	}
 
-    @GET
-    @Path("/")
-    @Produces(MediaType.APPLICATION_JSON)
-    @LoginRequired
-    public Response fetchAllTrips(@Context HttpHeaders httpheaders) {
-        String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
-        List<String> tripNumbers = historyService.fetchAllTripNumbers(new Idul(accountId));
-        return Response.ok(tripAssembler.toResponse(tripNumbers)).build();
-    }
+	@GET
+	@Path("/")
+	@Produces(MediaType.APPLICATION_JSON)
+	@LoginRequired
+	public Response fetchAllTrips(@Context HttpHeaders httpheaders) {
+		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
+		List<String> tripNumbers = historyService.fetchAllTripNumbers(new Idul(accountId));
+		return Response.ok(tripAssembler.toResponse(tripNumbers)).build();
+	}
 
-    @GET
-    @Path("/{tripNumber}")
-    @Produces(MediaType.APPLICATION_JSON)
-    @LoginRequired
-    public Response fetchTripDetails(@Context HttpHeaders httpheaders,
-                                     @PathParam("tripNumber") String tripNumber) {
-        String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
-        TripDto tripDto = historyService.fetchTripDetails(new Idul(accountId), tripNumber);
-        return Response.ok(tripAssembler.toResponse(tripDto)).build();
-    }
+	@GET
+	@Path("/{tripNumber}")
+	@Produces(MediaType.APPLICATION_JSON)
+	@LoginRequired
+	public Response fetchTripDetails(@Context HttpHeaders httpheaders,
+	                                 @PathParam("tripNumber") String tripNumber) {
+		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
+		TripDto tripDto = historyService.fetchTripDetails(new Idul(accountId), tripNumber);
+		return Response.ok(tripAssembler.toResponse(tripDto)).build();
+	}
 
-    @GET
-    @Path("/stats")
-    @Produces(MediaType.APPLICATION_JSON)
-    @LoginRequired
-    public Response fetchHistoryStats(@Context HttpHeaders httpheaders) {
-        String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
-        HistoryStatsDto historyStatsDto = historyService.computeHistoryStats(new Idul(accountId));
-        return Response.ok(tripAssembler.toResponse(historyStatsDto)).build();
-    }
+	@GET
+	@Path("/stats")
+	@Produces(MediaType.APPLICATION_JSON)
+	@LoginRequired
+	public Response fetchHistoryStats(@Context HttpHeaders httpheaders) {
+		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
+		HistoryStatsDto historyStatsDto = historyService.computeHistoryStats(new Idul(accountId));
+		return Response.ok(tripAssembler.toResponse(historyStatsDto)).build();
+	}
 }

@@ -1,7 +1,5 @@
 package ca.ulaval.glo4003.sulvlo.payment.infra.memory.repository;
 
-import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
-import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfo;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfoRepository;
@@ -14,16 +12,15 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-@Component(uniqueName = "paymentInfoRepository")
 public class PaymentInfoRepositoryImpl implements PaymentInfoRepository {
 
     private final PaymentInfoDtoDao paymentInfoDtoDao;
     private final PaymentInfoMemoryAssembler paymentInfoMemoryAssembler;
     private final PaymentInfoMemoryFactory paymentInfoMemoryFactory;
 
-    public PaymentInfoRepositoryImpl(@Autowired(uniqueName = "paymentInfoDtoDao") PaymentInfoDtoDao paymentInfoDtoDao,
-                                     @Autowired(uniqueName = "paymentInfoMemoryAssembler") PaymentInfoMemoryAssembler paymentInfoMemoryAssembler,
-                                     @Autowired(uniqueName = "paymentInfoMemoryFactory") PaymentInfoMemoryFactory paymentInfoMemoryFactory) {
+    public PaymentInfoRepositoryImpl(PaymentInfoDtoDao paymentInfoDtoDao,
+                                     PaymentInfoMemoryAssembler paymentInfoMemoryAssembler,
+                                     PaymentInfoMemoryFactory paymentInfoMemoryFactory) {
         this.paymentInfoDtoDao = paymentInfoDtoDao;
         this.paymentInfoMemoryAssembler = paymentInfoMemoryAssembler;
         this.paymentInfoMemoryFactory = paymentInfoMemoryFactory;

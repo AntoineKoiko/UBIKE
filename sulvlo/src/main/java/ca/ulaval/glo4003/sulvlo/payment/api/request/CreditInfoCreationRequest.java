@@ -1,9 +1,14 @@
 package ca.ulaval.glo4003.sulvlo.payment.api.request;
 
 
+import jakarta.validation.constraints.NotBlank;
+
 public class CreditInfoCreationRequest {
+	@NotBlank
 	private String cardNumber;
+	@NotBlank
 	private String cardCvc;
+	@NotBlank
 	private String cardExpiration;
 
 

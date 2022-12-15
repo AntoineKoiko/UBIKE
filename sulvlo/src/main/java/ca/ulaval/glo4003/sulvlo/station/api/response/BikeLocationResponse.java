@@ -1,22 +1,22 @@
 package ca.ulaval.glo4003.sulvlo.station.api.response;
 
 public class BikeLocationResponse {
-    private Integer position;
-    private Boolean isAvailable;
+	private Integer position;
+	private Boolean hasBike;
 
-    public Integer getPosition() {
-        return position;
-    }
+	public Integer getPosition() {
+		return position;
+	}
 
-    public void setPosition(Integer position) {
-        this.position = position;
-    }
+	public void setPosition(Integer position) {
+		this.position = position;
+	}
 
-    public Boolean getAvailable() {
-        return isAvailable;
-    }
+	public Boolean getHasBike() {
+		return hasBike;
+	}
 
-    public void setAvailable(Boolean available) {
-        isAvailable = available;
-    }
+	public void setHasBike(Boolean hasBike) {
+		this.hasBike = hasBike;
+	}
 }

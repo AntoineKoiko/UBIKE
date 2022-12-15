@@ -1,7 +1,5 @@
 package ca.ulaval.glo4003.sulvlo.payment.infra.memory.factory;
 
-import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
-import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.AccActivationGenerator;
 import ca.ulaval.glo4003.sulvlo.pass.domain.BasicPassOrderDto;
@@ -14,13 +12,12 @@ import ca.ulaval.glo4003.sulvlo.payment.infra.BasicPassOrderInfraDto;
 import java.util.List;
 import java.util.stream.Collectors;
 
-@Component(uniqueName = "passBuyerMemoryFactory")
 public class PassBuyerMemoryFactory {
     public final PassFactory passFactory;
     private final AccActivationGenerator accActivationGenerator;
 
-    public PassBuyerMemoryFactory(@Autowired(uniqueName = "accActivationGenerator") AccActivationGenerator accActivationGenerator,
-                                  @Autowired(uniqueName = "passFactory") PassFactory passFactory) {
+    public PassBuyerMemoryFactory(AccActivationGenerator accActivationGenerator,
+                                  PassFactory passFactory) {
         this.accActivationGenerator = accActivationGenerator;
         this.passFactory = passFactory;
     }

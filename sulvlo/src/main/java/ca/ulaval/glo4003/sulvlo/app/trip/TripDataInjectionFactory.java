@@ -9,8 +9,8 @@ import java.util.List;
 
 @InjectionFactory
 public class TripDataInjectionFactory {
-    @Component(uniqueName = "tripInfraDtos")
-    public List<TripInfraDto> createTrips() {
-        return new ArrayList<>();
-    }
+	@Component(uniqueName = "tripInfraDtos")
+	public List<TripInfraDto> createTrips() {
+		return new ArrayList<>();
+	}
 }

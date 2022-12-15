@@ -1,25 +1,25 @@
 package ca.ulaval.glo4003.sulvlo.trip.api.response;
 
 public class HistoryStatsResponse {
-    private Long totalTripTime;
-    private Double averageTripTime;
+    private Long totalTripTimeSeconds;
+    private Double averageTripTimeSeconds;
     private Long numberOfTrips;
     private String favoriteStation;
 
-    public Long getTotalTripTime() {
-        return totalTripTime;
+    public Long getTotalTripTimeSeconds() {
+        return totalTripTimeSeconds;
     }
 
-    public void setTotalTripTime(Long totalTripTime) {
-        this.totalTripTime = totalTripTime;
+    public void setTotalTripTimeSeconds(Long totalTripTimeSeconds) {
+        this.totalTripTimeSeconds = totalTripTimeSeconds;
     }
 
-    public Double getAverageTripTime() {
-        return averageTripTime;
+    public Double getAverageTripTimeSeconds() {
+        return averageTripTimeSeconds;
     }
 
-    public void setAverageTripTime(Double averageTripTime) {
-        this.averageTripTime = averageTripTime;
+    public void setAverageTripTimeSeconds(Double averageTripTimeSeconds) {
+        this.averageTripTimeSeconds = averageTripTimeSeconds;
     }
 
     public Long getNumberOfTrips() {

@@ -1,7 +1,5 @@
 package ca.ulaval.glo4003.sulvlo.payment.infra.memory.repository;
 
-import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
-import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.*;
 import ca.ulaval.glo4003.sulvlo.payment.infra.InvoiceDtoDao;
@@ -12,18 +10,17 @@ import ca.ulaval.glo4003.sulvlo.payment.infra.memory.factory.BillingAccountMemor
 import java.util.List;
 import java.util.Optional;
 
-@Component(uniqueName = "billingAccountRepository")
+
 public class BillingAccountRepositoryImpl implements BillingAccountRepository {
     private final BillingAccountMemoryFactory billingAccountMemoryFactory;
     private final InvoiceDtoDao invoiceDtoDao;
     private final PaymentInfoRepository paymentInfoRepository;
     private final InvoiceMemoryAssembler invoiceMemoryAssembler;
 
-    public BillingAccountRepositoryImpl(
-            @Autowired(uniqueName = "billingAccountMemoryFactory") BillingAccountMemoryFactory billingAccountMemoryFactory,
-            @Autowired(uniqueName = "invoiceDtoDao") InvoiceDtoDao invoiceDtoDao,
-            @Autowired(uniqueName = "paymentInfoRepository") PaymentInfoRepository paymentInfoRepository,
-            @Autowired(uniqueName = "invoiceMemoryAssembler") InvoiceMemoryAssembler invoiceMemoryAssembler) {
+    public BillingAccountRepositoryImpl(BillingAccountMemoryFactory billingAccountMemoryFactory,
+                                        InvoiceDtoDao invoiceDtoDao,
+                                        PaymentInfoRepository paymentInfoRepository,
+                                        InvoiceMemoryAssembler invoiceMemoryAssembler) {
         this.billingAccountMemoryFactory = billingAccountMemoryFactory;
         this.invoiceDtoDao = invoiceDtoDao;
         this.paymentInfoRepository = paymentInfoRepository;

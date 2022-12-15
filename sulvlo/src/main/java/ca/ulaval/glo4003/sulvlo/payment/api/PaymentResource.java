@@ -9,10 +9,10 @@ import ca.ulaval.glo4003.sulvlo.auth.api.LoginRequired;
 import ca.ulaval.glo4003.sulvlo.payment.api.assembler.PaymentAssembler;
 import ca.ulaval.glo4003.sulvlo.payment.api.request.CreditInfoCreationRequest;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfo;
-import ca.ulaval.glo4003.sulvlo.payment.service.BuyerService;
 import ca.ulaval.glo4003.sulvlo.payment.service.PaymentInfoDetailsDto;
 import ca.ulaval.glo4003.sulvlo.payment.service.PaymentInfoService;
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.HttpHeaders;
@@ -28,49 +28,48 @@ import static ca.ulaval.glo4003.sulvlo.auth.api.LoginRequired.ACCOUNT_ID_HEADER;
 @Register
 public class PaymentResource {
 
-    private final PaymentAssembler paymentAssembler;
-    private final PaymentInfoService paymentInfoService;
-    private final BuyerService buyerService;
+	private final PaymentAssembler paymentAssembler;
+	private final PaymentInfoService paymentInfoService;
 
-    public PaymentResource(
-            @Autowired(uniqueName = "paymentAssembler") PaymentAssembler paymentAssembler,
-            @Autowired(uniqueName = "paymentInfoService") PaymentInfoService paymentInfoService,
-            @Autowired(uniqueName = "buyerService") BuyerService buyerService) {
-        this.paymentAssembler = paymentAssembler;
-        this.paymentInfoService = paymentInfoService;
-        this.buyerService = buyerService;
-    }
+	public PaymentResource(
+			@Autowired(uniqueName = "paymentAssembler") PaymentAssembler paymentAssembler,
+			@Autowired(uniqueName = "paymentInfoService") PaymentInfoService paymentInfoService) {
+		this.paymentAssembler = paymentAssembler;
+		this.paymentInfoService = paymentInfoService;
+	}
 
-    @POST
-    @Path("/create")
-    @Produces(MediaType.APPLICATION_JSON)
-    @LoginRequired
-    public Response createPaymentInfo(CreditInfoCreationRequest creditInfoCreationRequest,
-                                      @Context HttpHeaders httpheaders) {
-        String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
-        PaymentInfo paymentInfo =
-                paymentInfoService.addPaymentInfo(new Idul(accountId), paymentAssembler.toDto(creditInfoCreationRequest));
-        return Response.ok(paymentAssembler.toResponse(paymentInfo)).build();
-    }
+	@POST
+	@Path("/create")
+	@Produces(MediaType.APPLICATION_JSON)
+	@LoginRequired
+	public Response createPaymentInfo(@Valid CreditInfoCreationRequest creditInfoCreationRequest,
+	                                  @Context HttpHeaders httpheaders) {
+		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
+		PaymentInfo paymentInfo =
+				paymentInfoService.addPaymentInfo(new Idul(accountId),
+						paymentAssembler.toDto(creditInfoCreationRequest));
+		return Response.ok(paymentAssembler.toResponse(paymentInfo)).build();
+	}
 
-    @GET
-    @Path("/")
-    @Produces(MediaType.APPLICATION_JSON)
-    @LoginRequired
-    public Response getAllPaymentInfos(@Context HttpHeaders httpheaders) {
-        String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
-        List<String> paymentInfoNumbers = paymentInfoService.fetchAllPaymentInfoNumbers(new Idul(accountId));
-        return Response.ok(paymentAssembler.payInfoToResponse(paymentInfoNumbers)).build();
-    }
+	@GET
+	@Path("/")
+	@Produces(MediaType.APPLICATION_JSON)
+	@LoginRequired
+	public Response getAllPaymentInfos(@Context HttpHeaders httpheaders) {
+		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
+		List<String> paymentInfoNumbers = paymentInfoService.fetchAllPaymentInfoNumbers(new Idul(accountId));
+		return Response.ok(paymentAssembler.payInfoToResponse(paymentInfoNumbers)).build();
+	}
 
-    @GET
-    @Path("/{paymentInfoNumber}")
-    @Produces(MediaType.APPLICATION_JSON)
-    @LoginRequired
-    public Response getAllPaymentInfos(@Context HttpHeaders httpheaders,
-                                       @NotEmpty @PathParam("paymentInfoNumber") String paymentInfoNumber) {
-        String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
-        PaymentInfoDetailsDto paymentInfoDetailsDto = paymentInfoService.fetchPaymentInfoDetails(paymentInfoNumber, new Idul(accountId));
-        return Response.ok(paymentAssembler.payInfoToResponse(paymentInfoDetailsDto)).build();
-    }
+	@GET
+	@Path("/{paymentInfoNumber}")
+	@Produces(MediaType.APPLICATION_JSON)
+	@LoginRequired
+	public Response getAllPaymentInfos(@Context HttpHeaders httpheaders,
+	                                   @Valid @NotBlank @PathParam("paymentInfoNumber") String paymentInfoNumber) {
+		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
+		PaymentInfoDetailsDto paymentInfoDetailsDto =
+				paymentInfoService.fetchPaymentInfoDetails(paymentInfoNumber, new Idul(accountId));
+		return Response.ok(paymentAssembler.payInfoToResponse(paymentInfoDetailsDto)).build();
+	}
 }

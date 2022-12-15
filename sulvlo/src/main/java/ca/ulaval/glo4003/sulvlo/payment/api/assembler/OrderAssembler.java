@@ -1,7 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.payment.api.assembler;
 
 
-import ca.ulaval.glo4003.common.domain.util.FieldValidationUtil;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.pass.domain.BasicPassOrderDto;
@@ -26,24 +25,14 @@ public class OrderAssembler {
     public BasicPassOrderDto toDto(PassCreationRequest buyableItemRequest) {
         Term term = termService.fetchSession(new TermCode(buyableItemRequest.getTerm()));
 
-        Frequency frequency =
-                (Frequency) FieldValidationUtil.validateEnum(buyableItemRequest.getFrequency(), "Frequency",
-                        Frequency.values());
-
-        BillingType billingType =
-                (BillingType) FieldValidationUtil.validateEnum(buyableItemRequest.getBillingType(), "billingType",
-                        BillingType.values());
-
-        PassTimeDuration passTimeDuration =
-                (PassTimeDuration) FieldValidationUtil.validateEnum(buyableItemRequest.getPassTimeDuration(),
-                        "passTimeDuration", PassTimeDuration.values());
+        Frequency frequency = buyableItemRequest.getFrequency();
+        BillingType billingType = buyableItemRequest.getBillingType();
+        PassTimeDuration passTimeDuration = buyableItemRequest.getPassTimeDuration();
 
         return new BasicPassOrderDto(term, passTimeDuration, frequency, billingType);
     }
 
     public PaymentDto toDto(OrderPaymentRequest orderPaymentRequest) {
-        return new PaymentDto(
-                FieldValidationUtil.validateNotEmptyNotNullString(orderPaymentRequest.getPaymentInfoNumber(),
-                        "paymentInfoNumber"));
+        return new PaymentDto(orderPaymentRequest.getPaymentInfoNumber());
     }
 }
