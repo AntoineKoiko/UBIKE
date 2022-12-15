@@ -25,7 +25,8 @@ public class Trip {
         this.tripNumber = tripNumber;
     }
 
-    public Trip(String fromStationName, LocalDateTime start, String bikeSerialNumber, Reason reason, String tripNumber) {
+    public Trip(String fromStationName, LocalDateTime start, String bikeSerialNumber, Reason reason,
+                String tripNumber) {
         this.fromStationName = fromStationName;
         this.start = start;
         this.bikeSerialNumber = bikeSerialNumber;
@@ -54,6 +55,10 @@ public class Trip {
 
     public Long computeTimeMinutes() {
         return end.map(value -> ChronoUnit.MINUTES.between(start, value)).orElse(null);
+    }
+
+    public Long computeTimeSecondes() {
+        return end.map(value -> ChronoUnit.SECONDS.between(start, value)).orElse(null);
     }
 
     public boolean isDuplicate(Trip trip) {

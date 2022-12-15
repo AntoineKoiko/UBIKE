@@ -23,7 +23,7 @@ public class HistoryService {
 		Trip trip = history.findTripById(tripId);
 
 		return new TripDto(trip.getFromStationName(), trip.getStart(),
-				trip.getToStationName().orElse(null), trip.getEnd().orElse(null), trip.computeTimeMinutes());
+				trip.getToStationName().orElse(null), trip.getEnd().orElse(null), trip.computeTimeSecondes());
 	}
 
 	public List<String> fetchAllTripNumbers(Idul idul) {
