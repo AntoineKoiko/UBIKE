@@ -77,13 +77,13 @@ public class History {
 
 	public long computeTotalTripTime() {
 		return trips.stream().filter(Trip::hasEnded).filter(Trip::isLease)
-				.mapToLong(Trip::computeTimeMinutes)
+				.mapToLong(Trip::computeTimeSecondes)
 				.sum();
 	}
 
 	public Double computeAverageTripTime() {
 		return trips.stream().filter(Trip::hasEnded).filter(Trip::isLease)
-				.mapToLong(Trip::computeTimeMinutes)
+				.mapToLong(Trip::computeTimeSecondes)
 				.average().orElse(0);
 	}
 
