@@ -2,16 +2,14 @@ package ca.ulaval.glo4003.sulvlo.payment.domain.billing;
 
 import com.google.common.base.Objects;
 
-import java.text.DecimalFormat;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 public class Dollar {
 	private final float can;
 
 	public Dollar(float can) {
-		DecimalFormat decimalFormat = new DecimalFormat();
-		decimalFormat.setMaximumFractionDigits(2);
-		decimalFormat.setGroupingUsed(false);
-		this.can = Float.valueOf(decimalFormat.format(can));
+		this.can = BigDecimal.valueOf(can).setScale(2, RoundingMode.HALF_DOWN).floatValue();
 	}
 
 	public Dollar minus(Dollar dollar) {
