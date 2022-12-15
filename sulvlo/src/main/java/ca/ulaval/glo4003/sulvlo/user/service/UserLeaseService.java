@@ -37,7 +37,7 @@ public class UserLeaseService {
 		User user = userRepository.findUserByAccountId(accountId);
 
 		String bikeSerialNumber = user.leaseBike(station, new LeaseUserBikeDto(leaseBikeDto.leaseTokenNumber(),
-				station.getName(), leaseBikeDto.bikeLocationNumber()));
+				leaseBikeDto.fromStationName(), leaseBikeDto.bikeLocationNumber()));
 
 		stationRepository.update(station);
 		userRepository.update(user);
@@ -52,7 +52,7 @@ public class UserLeaseService {
 				.orElseThrow(() -> new NotFoundException("Invalid station name"));
 
 		user.returnBike(station, new ReturnUserBikeDto(returnBikeDto.bikeSerialNumber(),
-				station.getName(), returnBikeDto.bikeLocationNumber()));
+				returnBikeDto.toStationName(), returnBikeDto.bikeLocationNumber()));
 
 		stationRepository.update(station);
 		userRepository.update(user);

@@ -24,8 +24,6 @@ import java.util.ArrayList;
 import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.IDUL;
 import static ca.ulaval.glo4003.sulvlo.payment.domain.PaymentValidDataHelper.INVOICE;
 import static ca.ulaval.glo4003.sulvlo.payment.domain.PaymentValidDataHelper.getPaymentInfo;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.lenient;
 
 @ExtendWith(MockitoExtension.class)
 class BillingAccountRepositoryMemorySmokeTest {
@@ -38,20 +36,20 @@ class BillingAccountRepositoryMemorySmokeTest {
 
 	@BeforeEach
 	void setUpInMemoryBillingAccountRepository() {
-		lenient().when(bank.chargeCreditCardFor(any(), any())).thenReturn(true);
-		PaymentInfoDtoDao paymentInfoDtoDao = new PaymentInfoDtoDaoImpl(new ArrayList<>());
-		PaymentInfoMemoryAssembler paymentInfoMemoryAssembler = new PaymentInfoMemoryAssembler();
-		PaymentInfoMemoryFactory paymentInfoMemoryFactory = new PaymentInfoMemoryFactory(bank);
-
 		paymentInfoRepository =
-				new PaymentInfoRepositoryImpl(paymentInfoDtoDao, paymentInfoMemoryAssembler, paymentInfoMemoryFactory);
+				new PaymentInfoRepositoryImpl(new PaymentInfoDtoDaoImpl(new ArrayList<>()),
+						new PaymentInfoMemoryAssembler(), new PaymentInfoMemoryFactory(bank));
+		billingAccountRepository = getBillingAccountRepository(bank, paymentInfoRepository, receiptGenerator);
+	}
 
+	public static BillingAccountRepositoryImpl getBillingAccountRepository(Bank bank,
+	                                                                       PaymentInfoRepository paymentInfoRepository,
+	                                                                       ReceiptGenerator receiptGenerator) {
 		BillingAccountMemoryFactory billingAccountMemoryFactory =
-				new BillingAccountMemoryFactory(paymentInfoMemoryFactory, receiptGenerator);
+				new BillingAccountMemoryFactory(new PaymentInfoMemoryFactory(bank), receiptGenerator);
 		InvoiceDtoDao invoiceDtoDao = new InvoiceDtoDaoImpl(new ArrayList<>());
-
-		billingAccountRepository = new BillingAccountRepositoryImpl(billingAccountMemoryFactory, invoiceDtoDao,
-				paymentInfoRepository, new InvoiceMemoryAssembler(paymentInfoMemoryAssembler));
+		return new BillingAccountRepositoryImpl(billingAccountMemoryFactory, invoiceDtoDao,
+				paymentInfoRepository, new InvoiceMemoryAssembler(new PaymentInfoMemoryAssembler()));
 	}
 
 	@Test

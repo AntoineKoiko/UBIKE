@@ -35,7 +35,7 @@ class InvoiceTest {
 		//given
 		Invoice invoice = new Invoice(LocalDate.now(), anySum, Optional.empty(), ANY_INVOICE_NUMBER);
 		//when
-		Executable pay = () -> invoice.pay();
+		Executable pay = invoice::pay;
 		//then
 		Assertions.assertThrows(NoPaymentInfoFound.class, pay);
 	}
@@ -61,5 +61,18 @@ class InvoiceTest {
 		boolean mustBePayed = invoice.mustBePayed();
 		//then
 		Assertions.assertTrue(mustBePayed);
+	}
+
+	@Test
+	void givenPayedInvoice_whenMustBePayed_thenInvoiceMustNotBePayed() {
+		//given
+		when(bank.chargeCreditCardFor(any(), any())).thenReturn(true);
+		Invoice invoice =
+				new Invoice(LocalDate.now(), anySum, Optional.of(getPaymentInfo(bank)), ANY_INVOICE_NUMBER);
+		invoice.pay();
+		//when
+		boolean mustBePayed = invoice.mustBePayed();
+		//then
+		Assertions.assertFalse(mustBePayed);
 	}
 }
