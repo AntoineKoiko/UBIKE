@@ -3,7 +3,7 @@ package ca.ulaval.glo4003.sulvlo.payment.api;
 import ca.ulaval.glo4003.jetty_resource_register.domain.Register;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.auth.api.LoginRequired;
 import ca.ulaval.glo4003.sulvlo.payment.api.assembler.OrderAssembler;
 import ca.ulaval.glo4003.sulvlo.payment.api.request.OrderPaymentRequest;
@@ -42,7 +42,7 @@ public class OrderResource {
 	public Response createPaymentInfo(@Valid PassCreationRequest passCreationRequest,
 	                                  @Context HttpHeaders httpheaders) {
 		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
-		buyerService.addToOrder(new Idul(accountId), orderAssembler.toDto(passCreationRequest));
+		buyerService.addToOrder(new AccountId(accountId), orderAssembler.toDto(passCreationRequest));
 		return Response.ok().build();
 	}
 
@@ -53,7 +53,7 @@ public class OrderResource {
 	public Response payOrder(@Valid OrderPaymentRequest orderPaymentRequest,
 	                         @Context HttpHeaders httpheaders) {
 		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
-		buyerService.payForOrder(new Idul(accountId), orderAssembler.toDto(orderPaymentRequest));
+		buyerService.payForOrder(new AccountId(accountId), orderAssembler.toDto(orderPaymentRequest));
 		return Response.status(Response.Status.NO_CONTENT).build();
 	}
 

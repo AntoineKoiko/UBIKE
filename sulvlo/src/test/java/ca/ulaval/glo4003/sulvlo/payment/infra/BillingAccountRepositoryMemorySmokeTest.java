@@ -1,5 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.payment.infra;
 
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.ReceiptGenerator;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.*;
@@ -58,22 +59,23 @@ class BillingAccountRepositoryMemorySmokeTest {
 		//given
 		Idul idul = IDUL;
 		//when
-		BillingAccount billingAccount = billingAccountRepository.findAnyByIdul(idul);
+		BillingAccount billingAccount = billingAccountRepository.findAnyByAccountId(new AccountId(idul));
 		//then
-		Assertions.assertEquals(idul, billingAccount.getIdul());
+		Assertions.assertEquals(idul, billingAccount.getAccountId().getIdul().get());
 	}
 
 	@Test
 	void givenBillingAccountWithUpdatedInvoices_whenUpdate_thenBillingAccountIsUpdated() {
 		//given
 		Idul idul = IDUL;
-		BillingAccount billingAccount = billingAccountRepository.findAnyByIdul(idul);
+		BillingAccount billingAccount = billingAccountRepository.findAnyByAccountId(new AccountId(idul));
 		int size = billingAccount.getInvoices().size();
 		billingAccount.getInvoices().add(INVOICE);
 		//when
 		billingAccountRepository.update(billingAccount);
 		//then
-		Assertions.assertEquals(size + 1, billingAccountRepository.findAnyByIdul(idul).getInvoices().size());
+		Assertions.assertEquals(size + 1,
+				billingAccountRepository.findAnyByAccountId(new AccountId(idul)).getInvoices().size());
 	}
 
 	@Test
@@ -81,10 +83,11 @@ class BillingAccountRepositoryMemorySmokeTest {
 		//given
 		Idul idul = IDUL;
 		PaymentInfo paymentInfo = getPaymentInfo(bank);
-		paymentInfoRepository.save(paymentInfo, idul);
+		paymentInfoRepository.save(paymentInfo, new AccountId(idul));
 		//when
 		BillingAccount billingAccount =
-				billingAccountRepository.findByIdulWithPaymentInfoNumber(idul, paymentInfo.paymentInfoNumber());
+				billingAccountRepository.findByAccountIdWithPaymentInfoNumber(new AccountId(idul),
+						paymentInfo.paymentInfoNumber());
 		//then
 		Assertions.assertNotNull(billingAccount);
 	}

@@ -2,7 +2,6 @@ package ca.ulaval.glo4003.sulvlo.payment.infra.memory.dao;
 
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.payment.infra.InvoiceDtoDao;
 import ca.ulaval.glo4003.sulvlo.payment.infra.InvoiceInfraDto;
 
@@ -19,9 +18,10 @@ public class InvoiceDtoDaoImpl implements InvoiceDtoDao {
 	}
 
 	@Override
-	public List<InvoiceInfraDto> findByIdul(Idul idul) {
+	public List<InvoiceInfraDto> findByAccountUniqueId(String accountUniqueId) {
 		return invoiceInfraDtos.stream()
-				.filter(invoiceInfraDto -> invoiceInfraDto.idul().equals(idul)).collect(Collectors.toList());
+				.filter(invoiceInfraDto -> invoiceInfraDto.accountUniqueId().equals(accountUniqueId))
+				.collect(Collectors.toList());
 	}
 
 	@Override

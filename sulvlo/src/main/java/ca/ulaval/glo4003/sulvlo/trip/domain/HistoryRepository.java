@@ -1,9 +1,9 @@
 package ca.ulaval.glo4003.sulvlo.trip.domain;
 
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 
 public interface HistoryRepository {
-    History findByIdul(Idul idul);
+	History findByAccountId(AccountId accountId);
 
-    void update(History history, Idul idul);
+	void update(History history, AccountId accountId);
 }

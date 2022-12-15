@@ -21,55 +21,58 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class AccountServiceTest {
-    @Mock
-    private AccountFactory accountFactory;
-    @Mock
-    private AccountRepository accountRepository;
-    @InjectMocks
-    private AccountService accountService;
+	@Mock
+	private AccountFactory accountFactory;
+	@Mock
+	private AccountRepository accountRepository;
+	@InjectMocks
+	private AccountService accountService;
 
-    private static Optional<Account> getAccount(AccountLoginDto accountLoginDto) {
-        Optional<Account> loginAccount = Optional.of(mock(Account.class));
-        Token token = mock(Token.class);
-        when(token.tokenNumber()).thenReturn(UUID.randomUUID().toString());
-        when(loginAccount.get().generateToken(accountLoginDto)).thenReturn(token);
-        return loginAccount;
-    }
+	@Test
+	void givenAccountCreationDto_whenCreateAccount_thenNewAccountFromFactoryIsSaved() {
+		//given
+		AccountCreationDto accountCreationDto =
+				new AccountCreationDto(FIRST_NAME, LAST_NAME, BIRTH_DATE, Gender.MALE, IDUL, EMAIL, PASSWORD,
+						Role.TECH);
+		Account newAcount = mock(Account.class);
+		when(newAcount.getAccountId()).thenReturn(ACCOUNT_ID);
+		when(accountFactory.createAccount(accountCreationDto)).thenReturn(newAcount);
+		//when
+		accountService.createAccount(accountCreationDto);
+		//then
+		verify(accountRepository).save(newAcount);
+	}
 
-    @Test
-    void givenAccountCreationDto_whenCreateAccount_thenNewAccountFromFactoryIsSaved() {
-        //given
-        AccountCreationDto accountCreationDto = new AccountCreationDto(FIRST_NAME, LAST_NAME, BIRTH_DATE, Gender.MALE, IDUL, EMAIL, PASSWORD, Role.TECH);
-        Account newAcount = mock(Account.class);
-        when(accountFactory.createAccount(accountCreationDto)).thenReturn(newAcount);
-        //when
-        accountService.createAccount(accountCreationDto);
-        //then
-        verify(accountRepository).save(newAcount);
-    }
+	@Test
+	void givenValidAccountLoginDto_whenCreateAccount_thenLoginAccountIsUpdated() {
+		//given
+		AccountLoginDto accountLoginDto = new AccountLoginDto(EMAIL, PASSWORD);
+		Optional<Account> loginAccount = getAccount(accountLoginDto);
+		when(accountRepository.findByAccountId(ACCOUNT_ID)).thenReturn(loginAccount);
+		//when
+		accountService.login(accountLoginDto, ACCOUNT_ID);
+		//then
+		verify(accountRepository).update(loginAccount.get());
+	}
 
-    @Test
-    void givenValidAccountLoginDto_whenCreateAccount_thenLoginAccountIsUpdated() {
-        //given
-        AccountLoginDto accountLoginDto = new AccountLoginDto(EMAIL, PASSWORD);
-        Optional<Account> loginAccount = getAccount(accountLoginDto);
-        when(accountRepository.findByIdul(IDUL)).thenReturn(loginAccount);
-        //when
-        accountService.login(accountLoginDto, IDUL);
-        //then
-        verify(accountRepository).update(loginAccount.get());
-    }
+	private static Optional<Account> getAccount(AccountLoginDto accountLoginDto) {
+		Optional<Account> loginAccount = Optional.of(mock(Account.class));
+		Token token = mock(Token.class);
+		when(token.tokenNumber()).thenReturn(UUID.randomUUID().toString());
+		when(loginAccount.get().generateToken(accountLoginDto)).thenReturn(token);
+		return loginAccount;
+	}
 
-    @Test
-    void givenValidAccountLoginDto_whenCreateAccount_thenTokenIsGenerated() {
-        //given
-        AccountLoginDto accountLoginDto = new AccountLoginDto(EMAIL, PASSWORD);
-        Optional<Account> loginAccount = getAccount(accountLoginDto);
-        when(accountRepository.findByIdul(IDUL)).thenReturn(loginAccount);
+	@Test
+	void givenValidAccountLoginDto_whenCreateAccount_thenTokenIsGenerated() {
+		//given
+		AccountLoginDto accountLoginDto = new AccountLoginDto(EMAIL, PASSWORD);
+		Optional<Account> loginAccount = getAccount(accountLoginDto);
+		when(accountRepository.findByAccountId(ACCOUNT_ID)).thenReturn(loginAccount);
 
-        //when
-        accountService.login(accountLoginDto, IDUL);
-        //then
-        verify(loginAccount.get()).generateToken(accountLoginDto);
-    }
+		//when
+		accountService.login(accountLoginDto, ACCOUNT_ID);
+		//then
+		verify(loginAccount.get()).generateToken(accountLoginDto);
+	}
 }

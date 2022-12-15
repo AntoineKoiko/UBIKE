@@ -12,7 +12,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.ArrayList;
 import java.util.List;
 
-import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.IDUL;
+import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.ACCOUNT_ID;
 import static ca.ulaval.glo4003.sulvlo.payment.domain.PaymentValidDataHelper.getInvoiceMock;
 import static org.mockito.Mockito.*;
 
@@ -23,15 +23,13 @@ class BillingAccountTest {
 	private InvoiceFactory invoiceFactory;
 	@Mock
 	private ReceiptGenerator receiptGenerator;
-	@Mock
-	private Bank bank;
 
 	private BillingAccount billingAccount;
 
 	@BeforeEach
 	void setUp() {
 		invoices = new ArrayList<>();
-		billingAccount = new BillingAccount(invoices, IDUL, invoiceFactory, receiptGenerator);
+		billingAccount = new BillingAccount(invoices, ACCOUNT_ID, invoiceFactory, receiptGenerator);
 	}
 
 	@Test
@@ -94,6 +92,6 @@ class BillingAccountTest {
 		//when
 		billingAccount.payFor(amount);
 		//then
-		verify(receiptGenerator).generateReceiptDocument(IDUL, amount);
+		verify(receiptGenerator).generateReceiptDocument(ACCOUNT_ID, amount);
 	}
 }

@@ -2,7 +2,7 @@ package ca.ulaval.glo4003.sulvlo.trip.service;
 
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.trip.domain.History;
 import ca.ulaval.glo4003.sulvlo.trip.domain.HistoryRepository;
 import ca.ulaval.glo4003.sulvlo.trip.domain.Trip;
@@ -17,8 +17,8 @@ public class HistoryService {
 		this.historyRepository = historyRepository;
 	}
 
-	public TripDto fetchTripDetails(Idul idul, String tripId) {
-		History history = historyRepository.findByIdul(idul);
+	public TripDto fetchTripDetails(AccountId accountId, String tripId) {
+		History history = historyRepository.findByAccountId(accountId);
 
 		Trip trip = history.findTripById(tripId);
 
@@ -26,13 +26,13 @@ public class HistoryService {
 				trip.getToStationName().orElse(null), trip.getEnd().orElse(null), trip.computeTimeSecondes());
 	}
 
-	public List<String> fetchAllTripNumbers(Idul idul) {
-		History history = historyRepository.findByIdul(idul);
+	public List<String> fetchAllTripNumbers(AccountId accountId) {
+		History history = historyRepository.findByAccountId(accountId);
 		return history.getTripNumbers();
 	}
 
-	public HistoryStatsDto computeHistoryStats(Idul idul) {
-		History history = historyRepository.findByIdul(idul);
+	public HistoryStatsDto computeHistoryStats(AccountId accountId) {
+		History history = historyRepository.findByAccountId(accountId);
 
 		String favoriteStationName = history.computeFavoriteStationName();
 		long totalTripTime = history.computeTotalTripTime();
