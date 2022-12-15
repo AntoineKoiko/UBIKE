@@ -11,34 +11,34 @@ import java.util.List;
 
 @Component(uniqueName = "historyService")
 public class HistoryService {
-    private final HistoryRepository historyRepository;
+	private final HistoryRepository historyRepository;
 
-    public HistoryService(@Autowired(uniqueName = "historyRepository") HistoryRepository historyRepository) {
-        this.historyRepository = historyRepository;
-    }
+	public HistoryService(@Autowired(uniqueName = "historyRepository") HistoryRepository historyRepository) {
+		this.historyRepository = historyRepository;
+	}
 
-    public TripDto fetchTripDetails(Idul idul, String tripId) {
-        History history = historyRepository.findByIdul(idul);
+	public TripDto fetchTripDetails(Idul idul, String tripId) {
+		History history = historyRepository.findByIdul(idul);
 
-        Trip trip = history.findTripById(tripId);
+		Trip trip = history.findTripById(tripId);
 
-        return new TripDto(trip.getFromStationName(), trip.getStart(),
-                trip.getToStationName().orElse(null), trip.getEnd().orElse(null), trip.computeTimeMinutes());
-    }
+		return new TripDto(trip.getFromStationName(), trip.getStart(),
+				trip.getToStationName().orElse(null), trip.getEnd().orElse(null), trip.computeTimeMinutes());
+	}
 
-    public List<String> fetchAllTripNumbers(Idul idul) {
-        History history = historyRepository.findByIdul(idul);
-        return history.getTripNumbers();
-    }
+	public List<String> fetchAllTripNumbers(Idul idul) {
+		History history = historyRepository.findByIdul(idul);
+		return history.getTripNumbers();
+	}
 
-    public HistoryStatsDto computeHistoryStats(Idul idul) {
-        History history = historyRepository.findByIdul(idul);
+	public HistoryStatsDto computeHistoryStats(Idul idul) {
+		History history = historyRepository.findByIdul(idul);
 
-        String favoriteStationName = history.computeFavoriteStationName();
-        long totalTripTime = history.computeTotalTripTime();
-        double averageTripTime = history.computeAverageTripTime();
-        long numberOfTrips = history.computeNumberOfTrips();
+		String favoriteStationName = history.computeFavoriteStationName();
+		long totalTripTime = history.computeTotalTripTime();
+		Double averageTripTime = history.computeAverageTripTime();
+		long numberOfTrips = history.computeNumberOfTrips();
 
-        return new HistoryStatsDto(totalTripTime, averageTripTime, numberOfTrips, favoriteStationName);
-    }
+		return new HistoryStatsDto(totalTripTime, averageTripTime, numberOfTrips, favoriteStationName);
+	}
 }
