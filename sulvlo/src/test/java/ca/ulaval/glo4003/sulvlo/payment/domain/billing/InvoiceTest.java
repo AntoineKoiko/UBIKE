@@ -51,4 +51,15 @@ class InvoiceTest {
 		//then
 		Assertions.assertTrue(anySum.isZero());
 	}
+
+	@Test
+	void givenInvoiceWithDueSum_whenMustBePayed_thenInvoiceMustBePayed() {
+		//given
+		Invoice invoice =
+				new Invoice(LocalDate.now(), anySum, Optional.empty(), ANY_INVOICE_NUMBER);
+		//when
+		boolean mustBePayed = invoice.mustBePayed();
+		//then
+		Assertions.assertTrue(mustBePayed);
+	}
 }
