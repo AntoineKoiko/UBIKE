@@ -28,7 +28,7 @@ public class MaintenanceService {
 
     public void markNeedRepair(String stationNumber) {
         Station station = stationRepository.findByStationNumber(stationNumber)
-                .orElseThrow(() -> new NotFoundException("Invalid station name"));
+                .orElseThrow(() -> new NotFoundException("Invalid station number"));
 
         station.setInRepairMode();
 
@@ -42,7 +42,7 @@ public class MaintenanceService {
         Role role = accountRepository.findByIdul(idul).map(account -> account.getIdentification().getRole()).orElseThrow();
 
         Station station = stationRepository.findByStationNumber(stationNumber)
-                .orElseThrow(() -> new NotFoundException("Invalid station name"));
+                .orElseThrow(() -> new NotFoundException("Invalid station number"));
 
         station.setInService(role);
 
