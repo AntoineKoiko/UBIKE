@@ -5,6 +5,7 @@ import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.auth.api.LoginRequired;
+import ca.ulaval.glo4003.sulvlo.trip.domain.TripException;
 import ca.ulaval.glo4003.sulvlo.trip.service.HistoryService;
 import ca.ulaval.glo4003.sulvlo.trip.service.HistoryStatsDto;
 import ca.ulaval.glo4003.sulvlo.trip.service.TripDto;
@@ -49,7 +50,7 @@ public class TripResource {
 	@Produces(MediaType.APPLICATION_JSON)
 	@LoginRequired
 	public Response fetchTripDetails(@Context HttpHeaders httpheaders,
-	                                 @PathParam("tripNumber") String tripNumber) {
+	                                 @PathParam("tripNumber") String tripNumber) throws TripException {
 		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
 		TripDto tripDto = historyService.fetchTripDetails(new AccountId(accountId), tripNumber);
 		return Response.ok(tripAssembler.toResponse(tripDto)).build();

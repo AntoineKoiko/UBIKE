@@ -1,9 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.account.service;
 
-import ca.ulaval.glo4003.sulvlo.account.domain.Account;
-import ca.ulaval.glo4003.sulvlo.account.domain.AccountFactory;
-import ca.ulaval.glo4003.sulvlo.account.domain.AccountLoginDto;
-import ca.ulaval.glo4003.sulvlo.account.domain.AccountRepository;
+import ca.ulaval.glo4003.sulvlo.account.domain.*;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Gender;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Role;
 import ca.ulaval.glo4003.sulvlo.auth.domain.Token;
@@ -29,13 +26,13 @@ class AccountServiceTest {
 	private AccountService accountService;
 
 	@Test
-	void givenAccountCreationDto_whenCreateAccount_thenNewAccountFromFactoryIsSaved() {
+	void givenAccountCreationDto_whenCreateAccount_thenNewAccountFromFactoryIsSaved() throws AccountException {
 		//given
 		AccountCreationDto accountCreationDto =
-				new AccountCreationDto(FIRST_NAME, LAST_NAME, BIRTH_DATE, Gender.MALE, IDUL, EMAIL, PASSWORD,
+				new AccountCreationDto(FIRST_NAME, LAST_NAME, BIRTH_DATE, Gender.MALE, getIDUL(), getEmail(), PASSWORD,
 						Role.TECH);
 		Account newAcount = mock(Account.class);
-		when(newAcount.getAccountId()).thenReturn(ACCOUNT_ID);
+		when(newAcount.getAccountId()).thenReturn(getAccountId());
 		when(accountFactory.createAccount(accountCreationDto)).thenReturn(newAcount);
 		//when
 		accountService.createAccount(accountCreationDto);
@@ -44,18 +41,18 @@ class AccountServiceTest {
 	}
 
 	@Test
-	void givenValidAccountLoginDto_whenCreateAccount_thenLoginAccountIsUpdated() {
+	void givenValidAccountLoginDto_whenCreateAccount_thenLoginAccountIsUpdated() throws AccountException {
 		//given
-		AccountLoginDto accountLoginDto = new AccountLoginDto(EMAIL, PASSWORD);
+		AccountLoginDto accountLoginDto = new AccountLoginDto(getEmail(), PASSWORD);
 		Optional<Account> loginAccount = getAccount(accountLoginDto);
-		when(accountRepository.findByAccountId(ACCOUNT_ID)).thenReturn(loginAccount);
+		when(accountRepository.findByAccountId(getAccountId())).thenReturn(loginAccount);
 		//when
-		accountService.login(accountLoginDto, ACCOUNT_ID);
+		accountService.login(accountLoginDto, getAccountId());
 		//then
 		verify(accountRepository).update(loginAccount.get());
 	}
 
-	private static Optional<Account> getAccount(AccountLoginDto accountLoginDto) {
+	private static Optional<Account> getAccount(AccountLoginDto accountLoginDto) throws AccountException {
 		Optional<Account> loginAccount = Optional.of(mock(Account.class));
 		Token token = mock(Token.class);
 		when(token.tokenNumber()).thenReturn(UUID.randomUUID().toString());
@@ -64,14 +61,14 @@ class AccountServiceTest {
 	}
 
 	@Test
-	void givenValidAccountLoginDto_whenCreateAccount_thenTokenIsGenerated() {
+	void givenValidAccountLoginDto_whenCreateAccount_thenTokenIsGenerated() throws AccountException {
 		//given
-		AccountLoginDto accountLoginDto = new AccountLoginDto(EMAIL, PASSWORD);
+		AccountLoginDto accountLoginDto = new AccountLoginDto(getEmail(), PASSWORD);
 		Optional<Account> loginAccount = getAccount(accountLoginDto);
-		when(accountRepository.findByAccountId(ACCOUNT_ID)).thenReturn(loginAccount);
+		when(accountRepository.findByAccountId(getAccountId())).thenReturn(loginAccount);
 
 		//when
-		accountService.login(accountLoginDto, ACCOUNT_ID);
+		accountService.login(accountLoginDto, getAccountId());
 		//then
 		verify(loginAccount.get()).generateToken(accountLoginDto);
 	}

@@ -1,5 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.docgen.domain.documents;
 
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountException;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -7,7 +8,8 @@ import org.junit.jupiter.api.Test;
 class BikeActivationDocumentTest {
 
 	@Test
-	void givenValidIdualAndValidTokenNumber_whenGetToPrintableFormat_thenGetStringWithIdulAndTokenNumberCorrespondingToBikeActivation() {
+	void givenValidIdualAndValidTokenNumber_whenGetToPrintableFormat_thenGetStringWithIdulAndTokenNumberCorrespondingToBikeActivation()
+			throws AccountException {
 
 		//given
 		Idul idul = new Idul("ANCOU264");

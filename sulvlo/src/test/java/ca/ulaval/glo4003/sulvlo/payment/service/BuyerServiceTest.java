@@ -7,6 +7,10 @@ import ca.ulaval.glo4003.sulvlo.pass.domain.params.Frequency;
 import ca.ulaval.glo4003.sulvlo.pass.domain.params.PassTimeDuration;
 import ca.ulaval.glo4003.sulvlo.payment.domain.buyer.PassBuyer;
 import ca.ulaval.glo4003.sulvlo.payment.domain.buyer.PassBuyerRepository;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.DuplicatePassOrderException;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.NoPaymentInfoFound;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.OrderParamException;
 import ca.ulaval.glo4003.sulvlo.payment.service.dto.PaymentDto;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -16,8 +20,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.UUID;
 
-import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.ACCOUNT_ID;
-import static ca.ulaval.glo4003.sulvlo.term.domain.TermValidDataHelper.TERM;
+import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.getAccountId;
+import static ca.ulaval.glo4003.sulvlo.term.domain.TermValidDataHelper.getTerm;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -31,11 +35,12 @@ class BuyerServiceTest {
 	private PassBuyer passBuyer;
 
 	@Test
-	void givenBasicPassOrderDto_whenAddToOrder_thenOrderIsAddedToPassBuyer() {
+	void givenBasicPassOrderDto_whenAddToOrder_thenOrderIsAddedToPassBuyer()
+			throws InvalidCreditCardException, OrderParamException, DuplicatePassOrderException {
 		//given
-		AccountId accountId = ACCOUNT_ID;
+		AccountId accountId = getAccountId();
 		BasicPassOrderDto basicPassOrderDto =
-				new BasicPassOrderDto(TERM, PassTimeDuration.OPTION_10_MINUTES, Frequency.UNLIMITED,
+				new BasicPassOrderDto(getTerm(), PassTimeDuration.OPTION_10_MINUTES, Frequency.UNLIMITED,
 						BillingType.AFTER_EACH_USE);
 		when(passBuyerRepository.findByAccountId(accountId)).thenReturn(passBuyer);
 		//when
@@ -46,11 +51,12 @@ class BuyerServiceTest {
 
 
 	@Test
-	void givenBasicPassOrderDto_whenAddToOrder_thenPassBuyerIsUpdated() {
+	void givenBasicPassOrderDto_whenAddToOrder_thenPassBuyerIsUpdated()
+			throws InvalidCreditCardException, OrderParamException, DuplicatePassOrderException {
 		//given
-		AccountId accountId = ACCOUNT_ID;
+		AccountId accountId = getAccountId();
 		BasicPassOrderDto basicPassOrderDto =
-				new BasicPassOrderDto(TERM, PassTimeDuration.OPTION_10_MINUTES, Frequency.UNLIMITED,
+				new BasicPassOrderDto(getTerm(), PassTimeDuration.OPTION_10_MINUTES, Frequency.UNLIMITED,
 						BillingType.AFTER_EACH_USE);
 		when(passBuyerRepository.findByAccountId(accountId)).thenReturn(passBuyer);
 		//when
@@ -60,9 +66,9 @@ class BuyerServiceTest {
 	}
 
 	@Test
-	void givenPaymentDto_whenPayForOrder_thenBuyAllPasses() {
+	void givenPaymentDto_whenPayForOrder_thenBuyAllPasses() throws NoPaymentInfoFound, InvalidCreditCardException {
 		//given
-		AccountId accountId = ACCOUNT_ID;
+		AccountId accountId = getAccountId();
 		PaymentDto paymentDto =
 				new PaymentDto(UUID.randomUUID().toString());
 		when(passBuyerRepository.findByIdulAndPaymentInfoNumber(accountId, paymentDto.paymentInfoNumber())).thenReturn(
@@ -75,9 +81,9 @@ class BuyerServiceTest {
 
 
 	@Test
-	void givenPaymentDto_whenPayForOrder_thenBuyerIsUpdated() {
+	void givenPaymentDto_whenPayForOrder_thenBuyerIsUpdated() throws NoPaymentInfoFound, InvalidCreditCardException {
 		//given
-		AccountId accountId = ACCOUNT_ID;
+		AccountId accountId = getAccountId();
 		PaymentDto paymentDto =
 				new PaymentDto(UUID.randomUUID().toString());
 		when(passBuyerRepository.findByIdulAndPaymentInfoNumber(accountId, paymentDto.paymentInfoNumber())).thenReturn(

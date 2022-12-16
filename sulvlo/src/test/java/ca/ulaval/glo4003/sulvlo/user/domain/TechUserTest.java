@@ -3,11 +3,15 @@ package ca.ulaval.glo4003.sulvlo.user.domain;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.auth.domain.Token;
 import ca.ulaval.glo4003.sulvlo.bike.domain.Bike;
+import ca.ulaval.glo4003.sulvlo.bike.domain.exception.BikeBatteryException;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.BikeActivationGenerator;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.MaintenanceGenerator;
 import ca.ulaval.glo4003.sulvlo.pass.domain.PassWallet;
+import ca.ulaval.glo4003.sulvlo.station.domain.exception.BikeLocationException;
+import ca.ulaval.glo4003.sulvlo.station.domain.exception.StationRackException;
 import ca.ulaval.glo4003.sulvlo.trip.domain.History;
 import ca.ulaval.glo4003.sulvlo.trip.domain.Reason;
+import ca.ulaval.glo4003.sulvlo.trip.domain.TripException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -20,7 +24,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.ACCOUNT_ID;
+import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.getAccountId;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -42,7 +46,7 @@ class TechUserTest {
 
 	@BeforeEach
 	void setUp() {
-		accountId = ACCOUNT_ID;
+		accountId = getAccountId();
 		bikes = new ArrayList<>();
 		leaseToken = Optional.empty();
 		techUser = new TechUser(accountId, bikes, history, leaseTokenFactory, leaseToken, passWallet,
@@ -60,7 +64,8 @@ class TechUserTest {
 	}
 
 	@Test
-	void givenBikeMaintenanceDepot_whenMaintenanceBike_thenRemoveBikeForMaintenance() {
+	void givenBikeMaintenanceDepot_whenMaintenanceBike_thenRemoveBikeForMaintenance()
+			throws BikeLocationException, StationRackException, BikeBatteryException, TripException {
 		//given
 		String stationName = UUID.randomUUID().toString();
 		BikeMaintenanceDepot bikeMaintenanceDepot = mock(BikeMaintenanceDepot.class);
@@ -72,7 +77,8 @@ class TechUserTest {
 	}
 
 	@Test
-	void givenBikeMaintenanceDepotWithBikes_whenMaintenanceBike_thenBikesAreAddedToUser() {
+	void givenBikeMaintenanceDepotWithBikes_whenMaintenanceBike_thenBikesAreAddedToUser()
+			throws BikeLocationException, StationRackException, BikeBatteryException, TripException {
 		//given
 		String stationName = UUID.randomUUID().toString();
 		BikeMaintenanceDepot bikeMaintenanceDepot = mock(BikeMaintenanceDepot.class);
@@ -85,7 +91,8 @@ class TechUserTest {
 	}
 
 	@Test
-	void givenBikeMaintenanceDepotWithBikes_whenMaintenanceBike_thenTripIsStartedForEachBike() {
+	void givenBikeMaintenanceDepotWithBikes_whenMaintenanceBike_thenTripIsStartedForEachBike()
+			throws BikeLocationException, StationRackException, BikeBatteryException, TripException {
 		//given
 		String stationName = UUID.randomUUID().toString();
 		BikeMaintenanceDepot bikeMaintenanceDepot = mock(BikeMaintenanceDepot.class);

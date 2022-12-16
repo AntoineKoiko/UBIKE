@@ -3,14 +3,15 @@ package ca.ulaval.glo4003.sulvlo.payment.infra.memory.repository;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfo;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfoRepository;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
 import ca.ulaval.glo4003.sulvlo.payment.infra.PaymentInfoDtoDao;
 import ca.ulaval.glo4003.sulvlo.payment.infra.PaymentInfoInfraDto;
 import ca.ulaval.glo4003.sulvlo.payment.infra.memory.assembler.PaymentInfoMemoryAssembler;
 import ca.ulaval.glo4003.sulvlo.payment.infra.memory.factory.PaymentInfoMemoryFactory;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 public class PaymentInfoRepositoryImpl implements PaymentInfoRepository {
 
@@ -32,15 +33,23 @@ public class PaymentInfoRepositoryImpl implements PaymentInfoRepository {
 	}
 
 	@Override
-	public List<PaymentInfo> findPaymentInfo(AccountId accountId) {
-		return paymentInfoDtoDao.findPaymentInfoDto(accountId.getUniqueId()).stream()
-				.map(paymentInfoMemoryFactory::createPaymentInfo).collect(Collectors.toList());
+	public List<PaymentInfo> findPaymentInfo(AccountId accountId) throws InvalidCreditCardException {
+		List<PaymentInfo> list = new ArrayList<>();
+		for (PaymentInfoInfraDto paymentInfoInfraDto : paymentInfoDtoDao.findPaymentInfoDto(accountId.getUniqueId())) {
+			PaymentInfo paymentInfo = paymentInfoMemoryFactory.createPaymentInfo(paymentInfoInfraDto);
+			list.add(paymentInfo);
+		}
+		return list;
 	}
 
 	@Override
-	public Optional<PaymentInfo> findPaymentInfo(String paymentInfoNumber, AccountId accountId) {
+	public Optional<PaymentInfo> findPaymentInfo(String paymentInfoNumber, AccountId accountId)
+			throws InvalidCreditCardException {
 		Optional<PaymentInfoInfraDto> paymentInfoDto =
 				paymentInfoDtoDao.findPaymentInfoDto(paymentInfoNumber, accountId.getUniqueId());
-		return paymentInfoDto.map(paymentInfoMemoryFactory::createPaymentInfo);
+		if (paymentInfoDto.isPresent()) {
+			return Optional.ofNullable(paymentInfoMemoryFactory.createPaymentInfo(paymentInfoDto.get()));
+		}
+		return Optional.empty();
 	}
 }

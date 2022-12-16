@@ -11,7 +11,11 @@ public class AccountId {
 
 	public AccountId(String accoundId) {
 		if (Idul.isValidIdul(accoundId)) {
-			idul = Optional.of(new Idul(accoundId));
+			try {
+				idul = Optional.of(new Idul(accoundId));
+			} catch (AccountException e) {
+				throw new RuntimeException(e);
+			}
 		} else {
 			this.idul = Optional.empty();
 		}

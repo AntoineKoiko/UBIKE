@@ -84,7 +84,7 @@ class BikeRackTest {
 	}
 
 	@Test
-	void givenEmptyLocationIndex_whenRemoveBike_thenThrowStationRackException() {
+	void givenEmptyLocationIndex_whenRemoveBike_thenThrowStationRackException() throws BikeLocationException {
 		//given
 		int index = 1;
 		lenient().when(bikeLocation1.removeBike()).thenThrow(BikeLocationException.class);

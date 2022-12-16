@@ -4,6 +4,7 @@ import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfo;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfoFactory;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfoRepository;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
 import ca.ulaval.glo4003.sulvlo.payment.service.dto.CreditCardDto;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -15,8 +16,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.List;
 import java.util.Optional;
 
-import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.ACCOUNT_ID;
-import static ca.ulaval.glo4003.sulvlo.payment.domain.PaymentValidDataHelper.CREDIT_CARD;
+import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.getAccountId;
+import static ca.ulaval.glo4003.sulvlo.payment.domain.PaymentValidDataHelper.getCreditCard;
 import static ca.ulaval.glo4003.sulvlo.payment.domain.PaymentValidDataHelper.getPaymentInfo;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -31,9 +32,10 @@ class PaymentInfoServiceTest {
 	private PaymentInfoService paymentInfoService;
 
 	@Test
-	void givenPaymentInfos_whenFetchAllPaymentInfoNumbers_thenPaymentInfoNumberAreRetrieved() {
+	void givenPaymentInfos_whenFetchAllPaymentInfoNumbers_thenPaymentInfoNumberAreRetrieved()
+			throws InvalidCreditCardException {
 		//given
-		AccountId accountId = ACCOUNT_ID;
+		AccountId accountId = getAccountId();
 		List<PaymentInfo> paymentInfos = List.of(getPaymentInfo(null));
 		when(paymentInfoRepository.findPaymentInfo(accountId)).thenReturn(paymentInfos);
 		//when
@@ -44,9 +46,10 @@ class PaymentInfoServiceTest {
 
 
 	@Test
-	void givenPaymentInfos_whenFetchAllPaymentInfoNumbers_thenPaymentInfoDetailsDtoIsRetrieved() {
+	void givenPaymentInfos_whenFetchAllPaymentInfoNumbers_thenPaymentInfoDetailsDtoIsRetrieved()
+			throws InvalidCreditCardException {
 		//given
-		AccountId accountId = ACCOUNT_ID;
+		AccountId accountId = getAccountId();
 		PaymentInfo paymentInfo = getPaymentInfo(null);
 		when(paymentInfoRepository.findPaymentInfo(paymentInfo.paymentInfoNumber(), accountId)).thenReturn(
 				Optional.of(paymentInfo));
@@ -58,11 +61,11 @@ class PaymentInfoServiceTest {
 	}
 
 	@Test
-	void givenCreditCardDto_whenAddPaymentInfo_thenNewPaymentInfoIsSaved() {
+	void givenCreditCardDto_whenAddPaymentInfo_thenNewPaymentInfoIsSaved() throws InvalidCreditCardException {
 		//given
-		AccountId accountId = ACCOUNT_ID;
-		CreditCardDto creditCardDto = new CreditCardDto(CREDIT_CARD.getCardNumber(), CREDIT_CARD.getCardCvc(),
-				CREDIT_CARD.getCardExpiration());
+		AccountId accountId = getAccountId();
+		CreditCardDto creditCardDto = new CreditCardDto(getCreditCard().getCardNumber(), getCreditCard().getCardCvc(),
+				getCreditCard().getCardExpiration());
 		PaymentInfo paymentInfo = mockPaymentFactory(creditCardDto);
 		//when
 		paymentInfoService.addPaymentInfo(accountId, creditCardDto);
@@ -70,7 +73,7 @@ class PaymentInfoServiceTest {
 		verify(paymentInfoRepository).save(paymentInfo, accountId);
 	}
 
-	private PaymentInfo mockPaymentFactory(CreditCardDto creditCardDto) {
+	private PaymentInfo mockPaymentFactory(CreditCardDto creditCardDto) throws InvalidCreditCardException {
 		PaymentInfo paymentInfo = getPaymentInfo(null);
 		when(paymentInfoFactory.createCreditCardPaymentInfo(creditCardDto)).thenReturn(paymentInfo);
 		return paymentInfo;

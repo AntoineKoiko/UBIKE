@@ -1,9 +1,11 @@
 package ca.ulaval.glo4003.sulvlo.payment.infra;
 
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountException;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.ReceiptGenerator;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.*;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
 import ca.ulaval.glo4003.sulvlo.payment.infra.memory.assembler.InvoiceMemoryAssembler;
 import ca.ulaval.glo4003.sulvlo.payment.infra.memory.assembler.PaymentInfoMemoryAssembler;
 import ca.ulaval.glo4003.sulvlo.payment.infra.memory.dao.InvoiceDtoDaoImpl;
@@ -21,7 +23,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.ArrayList;
 
-import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.IDUL;
+import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.getIDUL;
 import static ca.ulaval.glo4003.sulvlo.payment.domain.PaymentValidDataHelper.INVOICE;
 import static ca.ulaval.glo4003.sulvlo.payment.domain.PaymentValidDataHelper.getPaymentInfo;
 
@@ -53,9 +55,10 @@ class BillingAccountRepositoryMemorySmokeTest {
 	}
 
 	@Test
-	void givenAnyIdul_whenFindByIdul_thenBillingAccountForIdulIsRetrieved() {
+	void givenAnyIdul_whenFindByIdul_thenBillingAccountForIdulIsRetrieved()
+			throws InvalidCreditCardException, AccountException {
 		//given
-		Idul idul = IDUL;
+		Idul idul = getIDUL();
 		//when
 		BillingAccount billingAccount = billingAccountRepository.findAnyByAccountId(new AccountId(idul));
 		//then
@@ -63,9 +66,10 @@ class BillingAccountRepositoryMemorySmokeTest {
 	}
 
 	@Test
-	void givenBillingAccountWithUpdatedInvoices_whenUpdate_thenBillingAccountIsUpdated() {
+	void givenBillingAccountWithUpdatedInvoices_whenUpdate_thenBillingAccountIsUpdated()
+			throws InvalidCreditCardException, AccountException {
 		//given
-		Idul idul = IDUL;
+		Idul idul = getIDUL();
 		BillingAccount billingAccount = billingAccountRepository.findAnyByAccountId(new AccountId(idul));
 		int size = billingAccount.getInvoices().size();
 		billingAccount.getInvoices().add(INVOICE);
@@ -77,9 +81,10 @@ class BillingAccountRepositoryMemorySmokeTest {
 	}
 
 	@Test
-	void givenPaymentInfoForIdul_whenFindByIdulWithPaymentInfoNumber_thenBillingAccountIsFound() {
+	void givenPaymentInfoForIdul_whenFindByIdulWithPaymentInfoNumber_thenBillingAccountIsFound()
+			throws AccountException, InvalidCreditCardException {
 		//given
-		Idul idul = IDUL;
+		Idul idul = getIDUL();
 		PaymentInfo paymentInfo = getPaymentInfo(bank);
 		paymentInfoRepository.save(paymentInfo, new AccountId(idul));
 		//when

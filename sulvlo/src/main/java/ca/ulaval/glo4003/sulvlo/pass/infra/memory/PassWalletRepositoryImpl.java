@@ -5,6 +5,7 @@ import ca.ulaval.glo4003.sulvlo.pass.domain.*;
 import ca.ulaval.glo4003.sulvlo.pass.infra.PassDao;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.BillingAccount;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.BillingAccountRepository;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,7 +28,7 @@ public class PassWalletRepositoryImpl implements PassWalletRepository {
 	}
 
 	@Override
-	public PassWallet findByAccountId(AccountId accountId) {
+	public PassWallet findByAccountId(AccountId accountId) throws InvalidCreditCardException {
 		BillingAccount billingAccount = billingAccountRepository.findAnyByAccountId(accountId);
 
 		List<BasicPass> basicPasses = passDao.findBasicPassByAccoundUniqueId(accountId).stream()

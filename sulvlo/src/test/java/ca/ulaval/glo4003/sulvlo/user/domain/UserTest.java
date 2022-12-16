@@ -3,10 +3,15 @@ package ca.ulaval.glo4003.sulvlo.user.domain;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.auth.domain.Token;
 import ca.ulaval.glo4003.sulvlo.bike.domain.Bike;
+import ca.ulaval.glo4003.sulvlo.bike.domain.exception.BikeBatteryException;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.BikeActivationGenerator;
 import ca.ulaval.glo4003.sulvlo.pass.domain.PassWallet;
+import ca.ulaval.glo4003.sulvlo.station.domain.exception.BikeLocationException;
+import ca.ulaval.glo4003.sulvlo.station.domain.exception.StationModeException;
+import ca.ulaval.glo4003.sulvlo.station.domain.exception.StationRackException;
 import ca.ulaval.glo4003.sulvlo.trip.domain.History;
 import ca.ulaval.glo4003.sulvlo.trip.domain.Reason;
+import ca.ulaval.glo4003.sulvlo.trip.domain.TripException;
 import ca.ulaval.glo4003.sulvlo.user.domain.exception.LeaseException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -21,7 +26,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.ACCOUNT_ID;
+import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.getAccountId;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -40,14 +45,14 @@ class UserTest {
 
 	@BeforeEach
 	void setUp() {
-		accountId = ACCOUNT_ID;
+		accountId = getAccountId();
 		bikes = new ArrayList<>();
 		leaseToken = Optional.of(mock(Token.class));
 		user = new User(accountId, bikes, history, leaseTokenFactory, leaseToken, passWallet, bikeActivationGenerator);
 	}
 
 	@Test
-	void givenValidPassInPassWallet_whenGenerateLeaseToken_thenUserHasLeaseToken() {
+	void givenValidPassInPassWallet_whenGenerateLeaseToken_thenUserHasLeaseToken() throws LeaseException {
 		//given
 		when(passWallet.hasValidPass()).thenReturn(true);
 		//when
@@ -57,7 +62,7 @@ class UserTest {
 	}
 
 	@Test
-	void givenValidPassInPassWallet_whenGenerateLeaseToken_thenGenerateBikeActivationDocument() {
+	void givenValidPassInPassWallet_whenGenerateLeaseToken_thenGenerateBikeActivationDocument() throws LeaseException {
 		//given
 		when(passWallet.hasValidPass()).thenReturn(true);
 		//when
@@ -98,7 +103,9 @@ class UserTest {
 	}
 
 	@Test
-	void givenValidTokenAndBikeAtDepot_whenLeaseBike_thenGetBikeSerialNumber() {
+	void givenValidTokenAndBikeAtDepot_whenLeaseBike_thenGetBikeSerialNumber()
+			throws TripException, BikeLocationException, LeaseException, StationModeException, StationRackException,
+			       BikeBatteryException {
 		//given
 		when(leaseToken.get().isValid(any())).thenReturn(true);
 		BikeLeaseDepot bikeLeaseDepot = mock(BikeLeaseDepot.class);
@@ -111,7 +118,8 @@ class UserTest {
 		Assertions.assertEquals(bike.getBikeSerialNumber(), leaseBikeNumber);
 	}
 
-	private static Bike mockBikeAtDepot(BikeLeaseDepot bikeLeaseDepot) {
+	private static Bike mockBikeAtDepot(BikeLeaseDepot bikeLeaseDepot)
+			throws BikeLocationException, StationModeException, StationRackException, BikeBatteryException {
 		Bike bike = mock(Bike.class);
 		when(bike.getBikeSerialNumber()).thenReturn(UUID.randomUUID().toString());
 		when(bikeLeaseDepot.removeBikeForLease(anyInt())).thenReturn(bike);
@@ -119,7 +127,9 @@ class UserTest {
 	}
 
 	@Test
-	void givenValidTokenAndBikeAtDepot_whenLeaseBike_thenBikeIsAddedToUserBikes() {
+	void givenValidTokenAndBikeAtDepot_whenLeaseBike_thenBikeIsAddedToUserBikes()
+			throws BikeLocationException, StationModeException, StationRackException, BikeBatteryException,
+			       TripException, LeaseException {
 		//given
 		when(leaseToken.get().isValid(any())).thenReturn(true);
 		BikeLeaseDepot bikeLeaseDepot = mock(BikeLeaseDepot.class);
@@ -133,7 +143,9 @@ class UserTest {
 	}
 
 	@Test
-	void givenValidTokenAndBikeAtDepot_whenLeaseBike_thenTripIsAddedToHistory() {
+	void givenValidTokenAndBikeAtDepot_whenLeaseBike_thenTripIsAddedToHistory()
+			throws BikeLocationException, StationModeException, StationRackException, BikeBatteryException,
+			       TripException, LeaseException {
 		//given
 		when(leaseToken.get().isValid(any())).thenReturn(true);
 		BikeLeaseDepot bikeLeaseDepot = mock(BikeLeaseDepot.class);

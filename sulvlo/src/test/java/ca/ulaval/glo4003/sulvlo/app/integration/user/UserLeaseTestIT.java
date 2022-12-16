@@ -7,6 +7,7 @@ import ca.ulaval.glo4003.sulvlo.account.api.response.AccountLoginResponse;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.app.integration.ServerTestIT;
 import ca.ulaval.glo4003.sulvlo.payment.api.response.NewPaymentResponse;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
 import ca.ulaval.glo4003.sulvlo.user.api.response.BikeLeaseResponse;
 import ca.ulaval.glo4003.sulvlo.user.domain.exception.LeaseException;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -57,7 +58,8 @@ public class UserLeaseTestIT extends ServerTestIT {
 	}
 
 	@Test
-	void givenPayedPass_whenAuthorizeLease_thenLeaseTokenIsGenerated() throws JsonProcessingException {
+	void givenPayedPass_whenAuthorizeLease_thenLeaseTokenIsGenerated() throws JsonProcessingException,
+	                                                                          InvalidCreditCardException {
 		//given
 		createPassOrder(getPassCreationRequest(), createdAccount.getiDUL(), token);
 		String paymentNumber = createPaymentInfo(createCreditInfoRequest(), createdAccount.getiDUL(), token).as(
@@ -72,7 +74,8 @@ public class UserLeaseTestIT extends ServerTestIT {
 	}
 
 	@Test
-	void givenPayedPassWithLeaseToken_whenLease_thenBikeIsLeased() throws JsonProcessingException {
+	void givenPayedPassWithLeaseToken_whenLease_thenBikeIsLeased()
+			throws JsonProcessingException, InvalidCreditCardException {
 		//given
 		String leaseTokenNumber = payPassAndAuthorizeLease(createdAccount.getiDUL(), token, sulvloApp);
 		//when
@@ -83,7 +86,8 @@ public class UserLeaseTestIT extends ServerTestIT {
 
 
 	@Test
-	void givenPayedPassWithLeaseTokenWithNoStationName_whenLease_thenException() throws JsonProcessingException {
+	void givenPayedPassWithLeaseTokenWithNoStationName_whenLease_thenException()
+			throws JsonProcessingException, InvalidCreditCardException {
 		//given
 		String leaseTokenNumber = payPassAndAuthorizeLease(createdAccount.getiDUL(), token, sulvloApp);
 		//when
@@ -92,7 +96,8 @@ public class UserLeaseTestIT extends ServerTestIT {
 	}
 
 	@Test
-	void givenLeasedBike_whenReturn_thenBikeIsReturned() throws JsonProcessingException {
+	void givenLeasedBike_whenReturn_thenBikeIsReturned()
+			throws JsonProcessingException, InvalidCreditCardException {
 		//given
 		String stationName = "Entrée PEPS #3";
 		Integer locationNumber = 1;

@@ -2,6 +2,7 @@ package ca.ulaval.glo4003.sulvlo.payment.domain.billing;
 
 import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.ReceiptGenerator;
 import ca.ulaval.glo4003.sulvlo.pass.domain.params.BillingType;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.NoPaymentInfoFound;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -12,7 +13,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.ArrayList;
 import java.util.List;
 
-import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.ACCOUNT_ID;
+import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.getAccountId;
 import static ca.ulaval.glo4003.sulvlo.payment.domain.PaymentValidDataHelper.getInvoiceMock;
 import static org.mockito.Mockito.*;
 
@@ -29,7 +30,7 @@ class BillingAccountTest {
 	@BeforeEach
 	void setUp() {
 		invoices = new ArrayList<>();
-		billingAccount = new BillingAccount(invoices, ACCOUNT_ID, invoiceFactory, receiptGenerator);
+		billingAccount = new BillingAccount(invoices, getAccountId(), invoiceFactory, receiptGenerator);
 	}
 
 	@Test
@@ -57,7 +58,7 @@ class BillingAccountTest {
 	}
 
 	@Test
-	void givenAmountToPay_whenPayFor_thenInvoiceIsAdded() {
+	void givenAmountToPay_whenPayFor_thenInvoiceIsAdded() throws NoPaymentInfoFound {
 		//given
 		Dollar amount = new Dollar(100);
 		mockInvoiceFactory(amount);
@@ -74,7 +75,7 @@ class BillingAccountTest {
 	}
 
 	@Test
-	void givenAmountToPay_whenPayFor_thenInvoicePayedIsAdded() {
+	void givenAmountToPay_whenPayFor_thenInvoicePayedIsAdded() throws NoPaymentInfoFound {
 		//given
 		Dollar amount = new Dollar(100);
 		Invoice invoice = mockInvoiceFactory(amount);
@@ -85,13 +86,13 @@ class BillingAccountTest {
 	}
 
 	@Test
-	void givenAmountToPay_whenPayFor_thenInvoiceReceiptIsGenerated() {
+	void givenAmountToPay_whenPayFor_thenInvoiceReceiptIsGenerated() throws NoPaymentInfoFound {
 		//given
 		Dollar amount = new Dollar(100);
 		mockInvoiceFactory(amount);
 		//when
 		billingAccount.payFor(amount);
 		//then
-		verify(receiptGenerator).generateReceiptDocument(ACCOUNT_ID, amount);
+		verify(receiptGenerator).generateReceiptDocument(getAccountId(), amount);
 	}
 }

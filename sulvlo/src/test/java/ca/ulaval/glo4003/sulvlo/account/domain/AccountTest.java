@@ -12,8 +12,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.UUID;
 
-import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.ACCOUNT_ID;
-import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.EMAIL;
+import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.getAccountId;
+import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.getEmail;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -26,7 +26,7 @@ class AccountTest {
 	private Account account;
 
 	@Test
-	void givenValidAccountLoginDto_whenGenerateToken_thenValidTokenIsGenerated() {
+	void givenValidAccountLoginDto_whenGenerateToken_thenValidTokenIsGenerated() throws AccountException {
 		//given
 		Token expectedToken = mock(Token.class);
 		AccountLoginDto accountLoginDto = validCredentialFor(expectedToken);
@@ -36,8 +36,8 @@ class AccountTest {
 		Assertions.assertEquals(expectedToken, token);
 	}
 
-	private AccountLoginDto validCredentialFor(Token expectedToken) {
-		AccountLoginDto accountLoginDto = new AccountLoginDto(EMAIL, "pwd");
+	private AccountLoginDto validCredentialFor(Token expectedToken) throws AccountException {
+		AccountLoginDto accountLoginDto = new AccountLoginDto(getEmail(), "pwd");
 		lenient().when(credentials.generateToken()).thenReturn(expectedToken);
 		lenient().when(credentials.compare(accountLoginDto)).thenReturn(true);
 		return accountLoginDto;
@@ -46,7 +46,7 @@ class AccountTest {
 	@Test
 	void givenAccountWithSameIdentification_whenValidateDuplicate_thenAccountAreTheSame() {
 		//given
-		Account otherAccount = new Account(identification, credentials, ACCOUNT_ID);
+		Account otherAccount = new Account(identification, credentials, getAccountId());
 		when(identification.compare(identification)).thenReturn(true);
 		//when
 		Executable validateDuplicate = () -> account.validateDuplicate(otherAccount);
@@ -58,7 +58,7 @@ class AccountTest {
 	void givenAccountWithDifferentIdentification_whenValidateDuplicate_thenAccountAreValid() {
 		//given
 		Identification otherIdentification = mock(Identification.class);
-		Account otherAccount = new Account(otherIdentification, credentials, ACCOUNT_ID);
+		Account otherAccount = new Account(otherIdentification, credentials, getAccountId());
 		when(identification.compare(otherIdentification)).thenReturn(false);
 		//when
 		Executable validateDuplicate = () -> account.validateDuplicate(otherAccount);
@@ -67,13 +67,13 @@ class AccountTest {
 	}
 
 	@Test
-	void givenInvalidAccountLoginDto_whenGenerateToken_thenValidTokenIsGenerated() {
+	void givenInvalidAccountLoginDto_whenGenerateToken_thenValidTokenIsGenerated() throws AccountException {
 		//given
 		Token expectedToken = mock(Token.class);
 		validCredentialFor(expectedToken);
 		//when
 		Executable generateToken =
-				() -> account.generateToken(new AccountLoginDto(EMAIL, UUID.randomUUID().toString()));
+				() -> account.generateToken(new AccountLoginDto(getEmail(), UUID.randomUUID().toString()));
 		//then
 		Assertions.assertThrows(AccountException.class, generateToken);
 	}

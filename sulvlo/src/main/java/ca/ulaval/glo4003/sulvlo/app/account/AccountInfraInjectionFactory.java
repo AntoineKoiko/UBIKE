@@ -3,10 +3,7 @@ package ca.ulaval.glo4003.sulvlo.app.account;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.locator.domain.annotation.InjectionFactory;
-import ca.ulaval.glo4003.sulvlo.account.domain.Account;
-import ca.ulaval.glo4003.sulvlo.account.domain.AccountFactory;
-import ca.ulaval.glo4003.sulvlo.account.domain.AccountRepository;
-import ca.ulaval.glo4003.sulvlo.account.domain.LoginTokenFactory;
+import ca.ulaval.glo4003.sulvlo.account.domain.*;
 import ca.ulaval.glo4003.sulvlo.account.infra.*;
 import ca.ulaval.glo4003.sulvlo.account.infra.memory.AccountMemoryAssembler;
 import ca.ulaval.glo4003.sulvlo.account.infra.memory.AccountRepositoryImpl;
@@ -16,9 +13,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.InputStream;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @InjectionFactory
 public class AccountInfraInjectionFactory {
@@ -27,7 +22,12 @@ public class AccountInfraInjectionFactory {
 		AccountFactory accountFactory = new AccountFactory(new LoginTokenFactory());
 		try (InputStream in = Thread.currentThread().getContextClassLoader().getResourceAsStream("accounts.json")) {
 			AccountCreationDto[] accountCreationDtos = mapper.readValue(in, AccountCreationDto[].class);
-			return Arrays.stream(accountCreationDtos).map(accountFactory::createAccount).collect(Collectors.toList());
+			List<Account> list = new ArrayList<>();
+			for (AccountCreationDto accountCreationDto : accountCreationDtos) {
+				Account account = accountFactory.createAccount(accountCreationDto);
+				list.add(account);
+			}
+			return list;
 		} catch (Exception e) {
 			throw new RuntimeException(e);
 		}
@@ -38,10 +38,12 @@ public class AccountInfraInjectionFactory {
 			@Autowired(uniqueName = "credentialDtoDao") CredentialDtoDao credentialDtoDao,
 			@Autowired(uniqueName = "identificationDtoDao") IdentificationDtoDao identificationDtoDao,
 			@Autowired(uniqueName = "accounts") List<Account> accounts,
-			@Autowired(uniqueName = "accountIdDtoDao") AccountIdDtoDao accountIdDtoDao) {
+			@Autowired(uniqueName = "accountIdDtoDao") AccountIdDtoDao accountIdDtoDao) throws AccountException {
 		AccountRepositoryImpl accountRepository = new AccountRepositoryImpl(credentialDtoDao, identificationDtoDao,
 				new AccountMemoryAssembler(new LoginTokenFactory()), accountIdDtoDao);
-		accounts.forEach(accountRepository::save);
+		for (Account account : accounts) {
+			accountRepository.save(account);
+		}
 		return accountRepository;
 	}
 

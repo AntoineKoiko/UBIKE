@@ -6,6 +6,7 @@ import ca.ulaval.glo4003.sulvlo.pass.domain.params.Frequency;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.BillingAccount;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.Dollar;
 import ca.ulaval.glo4003.sulvlo.payment.domain.buyer.BuyablePass;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.NoPaymentInfoFound;
 import ca.ulaval.glo4003.sulvlo.term.domain.Term;
 
 import java.util.concurrent.TimeUnit;
@@ -21,7 +22,7 @@ public record BasicPass(Term term, Integer freeTimeDurationMinutes, Frequency fr
 		return !billingAccount.hasMustBePayedInvoices() && term.isActive();
 	}
 
-	public void use(PassUsageDto passUsageDto) {
+	public void use(PassUsageDto passUsageDto) throws NoPaymentInfoFound {
 		long totalExtraSeconds = TimeUnit.SECONDS.convert(passUsageDto.duration(), passUsageDto.timeUnit())
 				- TimeUnit.SECONDS.convert(freeTimeDurationMinutes, TimeUnit.MINUTES);
 		if (totalExtraSeconds > 0) {
@@ -37,7 +38,7 @@ public record BasicPass(Term term, Integer freeTimeDurationMinutes, Frequency fr
 	}
 
 	@Override
-	public void charge(Dollar price) {
+	public void charge(Dollar price) throws NoPaymentInfoFound {
 		billingAccount.payFor(price);
 	}
 }

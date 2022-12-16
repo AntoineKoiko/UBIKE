@@ -8,7 +8,12 @@ import ca.ulaval.glo4003.sulvlo.auth.api.LoginRequired;
 import ca.ulaval.glo4003.sulvlo.payment.api.assembler.OrderAssembler;
 import ca.ulaval.glo4003.sulvlo.payment.api.request.OrderPaymentRequest;
 import ca.ulaval.glo4003.sulvlo.payment.api.request.PassCreationRequest;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.DuplicatePassOrderException;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.NoPaymentInfoFound;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.OrderParamException;
 import ca.ulaval.glo4003.sulvlo.payment.service.BuyerService;
+import ca.ulaval.glo4003.sulvlo.term.domain.TermValidationException;
 import jakarta.validation.Valid;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
@@ -40,7 +45,9 @@ public class OrderResource {
 	@Produces(MediaType.APPLICATION_JSON)
 	@LoginRequired
 	public Response createPaymentInfo(@Valid PassCreationRequest passCreationRequest,
-	                                  @Context HttpHeaders httpheaders) {
+	                                  @Context HttpHeaders httpheaders)
+			throws OrderParamException, DuplicatePassOrderException, InvalidCreditCardException,
+			       TermValidationException {
 		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
 		buyerService.addToOrder(new AccountId(accountId), orderAssembler.toDto(passCreationRequest));
 		return Response.ok().build();
@@ -51,7 +58,8 @@ public class OrderResource {
 	@Produces(MediaType.APPLICATION_JSON)
 	@LoginRequired
 	public Response payOrder(@Valid OrderPaymentRequest orderPaymentRequest,
-	                         @Context HttpHeaders httpheaders) {
+	                         @Context HttpHeaders httpheaders)
+			throws NoPaymentInfoFound, InvalidCreditCardException {
 		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
 		buyerService.payForOrder(new AccountId(accountId), orderAssembler.toDto(orderPaymentRequest));
 		return Response.status(Response.Status.NO_CONTENT).build();

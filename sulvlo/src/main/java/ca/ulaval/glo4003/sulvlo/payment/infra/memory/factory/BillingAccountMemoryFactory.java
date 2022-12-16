@@ -5,10 +5,13 @@ import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.ReceiptGenerator;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.BillingAccount;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.Invoice;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.InvoiceFactory;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
 import ca.ulaval.glo4003.sulvlo.payment.infra.InvoiceInfraDto;
+import ca.ulaval.glo4003.sulvlo.payment.infra.PaymentInfoInfraDto;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Optional;
 
 
 public class BillingAccountMemoryFactory {
@@ -22,15 +25,27 @@ public class BillingAccountMemoryFactory {
 	}
 
 	public BillingAccount createBillingAccount(List<InvoiceInfraDto> invoiceInfraDtos, AccountId accountId,
-	                                           InvoiceFactory invoiceFactory) {
-		return new BillingAccount(invoiceInfraDtos.stream()
-				.map(this::fromDto).collect(Collectors.toList()),
+	                                           InvoiceFactory invoiceFactory) throws InvalidCreditCardException {
+		List<Invoice> list = new ArrayList<>();
+		for (InvoiceInfraDto invoiceInfraDto : invoiceInfraDtos) {
+			Invoice invoice = fromDto(invoiceInfraDto);
+			list.add(invoice);
+		}
+		return new BillingAccount(list,
 				accountId, invoiceFactory, receiptGenerator);
 	}
 
-	private Invoice fromDto(InvoiceInfraDto invoiceInfraDto) {
-		return new Invoice(invoiceInfraDto.duDate(), invoiceInfraDto.sum(),
-				invoiceInfraDto.paymentInfoInfraDto().map(paymentInfoMemoryFactory::createPaymentInfo),
-				invoiceInfraDto.invoiceNumber());
+	private Invoice fromDto(InvoiceInfraDto invoiceInfraDto) throws InvalidCreditCardException {
+		Optional<PaymentInfoInfraDto> paymentInfoInfraDto = invoiceInfraDto.paymentInfoInfraDto();
+		if (paymentInfoInfraDto.isPresent()) {
+			return new Invoice(invoiceInfraDto.duDate(), invoiceInfraDto.sum(),
+					Optional.ofNullable(paymentInfoMemoryFactory.createPaymentInfo(paymentInfoInfraDto.get())),
+					invoiceInfraDto.invoiceNumber());
+		} else {
+			return new Invoice(invoiceInfraDto.duDate(), invoiceInfraDto.sum(),
+					Optional.empty(),
+					invoiceInfraDto.invoiceNumber());
+		}
+
 	}
 }

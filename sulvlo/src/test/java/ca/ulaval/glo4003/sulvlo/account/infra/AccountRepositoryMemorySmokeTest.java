@@ -36,7 +36,7 @@ class AccountRepositoryMemorySmokeTest {
 	}
 
 	@Test
-	void givenIdulNotInAnyAccounts_whenFindByIdul_thenNoAccountIsFound() {
+	void givenIdulNotInAnyAccounts_whenFindByIdul_thenNoAccountIsFound() throws AccountException {
 		//given
 		AccountId accountId = new AccountId("SEBEV");
 		//when
@@ -46,29 +46,29 @@ class AccountRepositoryMemorySmokeTest {
 	}
 
 	@Test
-	void givenIdulNotInAnyAccounts_whenSave_thenAccountCanBeRetrieviedAndIsDuplicate() {
+	void givenIdulNotInAnyAccounts_whenSave_thenAccountCanBeRetrieviedAndIsDuplicate() throws AccountException {
 		//given
-		Idul idul = IDUL;
+		Idul idul = getIDUL();
 		Account newAccount = createAccount(idul);
 		//when
 		accountRepository.save(newAccount);
 		//then
-		Optional<Account> retrievedAccount = accountRepository.findByAccountId(new AccountId(idul));
+		Account retrievedAccount = accountRepository.findByAccountId(new AccountId(idul)).orElseThrow();
 		Assertions.assertThrows(AccountException.class,
-				() -> retrievedAccount.ifPresent(account -> account.validateDuplicate(newAccount)));
+				() -> retrievedAccount.validateDuplicate(newAccount));
 	}
 
-	private Account createAccount(Idul idul) {
+	private Account createAccount(Idul idul) throws AccountException {
 		AccountCreationDto accountCreationDto =
-				new AccountCreationDto(FIRST_NAME, LAST_NAME, BIRTH_DATE, Gender.FEMALE, idul, EMAIL, PASSWORD,
+				new AccountCreationDto(FIRST_NAME, LAST_NAME, BIRTH_DATE, Gender.FEMALE, idul, getEmail(), PASSWORD,
 						Role.CLIENT);
 		return accountFactory.createAccount(accountCreationDto);
 	}
 
 	@Test
-	void given2SameAccount_whenSave_thenDuplicateAccountCannotBeSaved() {
+	void given2SameAccount_whenSave_thenDuplicateAccountCannotBeSaved() throws AccountException {
 		//given
-		Idul idul = IDUL;
+		Idul idul = getIDUL();
 		Account newAccount = createAccount(idul);
 		Account duplicateAccount = createAccount(idul);
 		//when
@@ -79,12 +79,12 @@ class AccountRepositoryMemorySmokeTest {
 	}
 
 	@Test
-	void givenSavedAccount_whenUpdate_thenSavedAccountDataIsUpdated() {
+	void givenSavedAccount_whenUpdate_thenSavedAccountDataIsUpdated() throws AccountException {
 		//given
-		Idul idul = IDUL;
+		Idul idul = getIDUL();
 		Account savedAccount = createAccount(idul);
 		accountRepository.save(savedAccount);
-		Token newAccountToken = savedAccount.generateToken(new AccountLoginDto(EMAIL, PASSWORD));
+		Token newAccountToken = savedAccount.generateToken(new AccountLoginDto(getEmail(), PASSWORD));
 		//when
 		accountRepository.update(savedAccount);
 		//then

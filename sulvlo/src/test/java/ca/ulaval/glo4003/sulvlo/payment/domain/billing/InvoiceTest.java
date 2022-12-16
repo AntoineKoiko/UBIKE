@@ -41,7 +41,7 @@ class InvoiceTest {
 	}
 
 	@Test
-	void givenInvoiceWithPaymentInfoThatAcceptPayments_whenPay_thenDueSumIsPayed() {
+	void givenInvoiceWithPaymentInfoThatAcceptPayments_whenPay_thenDueSumIsPayed() throws NoPaymentInfoFound {
 		//given
 		when(bank.chargeCreditCardFor(any(), any())).thenReturn(true);
 		Invoice invoice =
@@ -64,7 +64,7 @@ class InvoiceTest {
 	}
 
 	@Test
-	void givenPayedInvoice_whenMustBePayed_thenInvoiceMustNotBePayed() {
+	void givenPayedInvoice_whenMustBePayed_thenInvoiceMustNotBePayed() throws NoPaymentInfoFound {
 		//given
 		when(bank.chargeCreditCardFor(any(), any())).thenReturn(true);
 		Invoice invoice =

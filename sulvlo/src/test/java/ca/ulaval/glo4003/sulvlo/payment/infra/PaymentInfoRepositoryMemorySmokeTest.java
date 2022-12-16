@@ -1,10 +1,10 @@
 package ca.ulaval.glo4003.sulvlo.payment.infra;
 
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.Bank;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfo;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfoRepository;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
 import ca.ulaval.glo4003.sulvlo.payment.infra.memory.assembler.PaymentInfoMemoryAssembler;
 import ca.ulaval.glo4003.sulvlo.payment.infra.memory.dao.PaymentInfoDtoDaoImpl;
 import ca.ulaval.glo4003.sulvlo.payment.infra.memory.factory.PaymentInfoMemoryFactory;
@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.IDUL;
+import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.getAccountId;
 import static ca.ulaval.glo4003.sulvlo.payment.domain.PaymentValidDataHelper.getPaymentInfo;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.lenient;
@@ -43,26 +43,28 @@ class PaymentInfoRepositoryMemorySmokeTest {
 	}
 
 	@Test
-	void givenSavedPaymentInfoForIdul_whenFindPaymentInfoByIdul_thenAllPaymentInfoForIdulIsFound() {
+	void givenSavedPaymentInfoForIdul_whenFindPaymentInfoByIdul_thenAllPaymentInfoForIdulIsFound()
+			throws InvalidCreditCardException {
 		//given
-		Idul idul = IDUL;
-		paymentInfoRepository.save(getPaymentInfo(bank), new AccountId(idul));
+		AccountId accountId = getAccountId();
+		paymentInfoRepository.save(getPaymentInfo(bank), accountId);
 		//when
-		List<PaymentInfo> paymentInfo = paymentInfoRepository.findPaymentInfo(new AccountId(idul));
+		List<PaymentInfo> paymentInfo = paymentInfoRepository.findPaymentInfo(accountId);
 		//then
 		Assertions.assertEquals(1, paymentInfo.size());
 	}
 
 	@Test
-	void givenSavedPaymentInfoForIdulAndPaymentInfoNumber_whenFindPaymentInfoByIdul_thenPaymentInfoForIdulIsFound() {
+	void givenSavedPaymentInfoForIdulAndPaymentInfoNumber_whenFindPaymentInfoByIdul_thenPaymentInfoForIdulIsFound()
+			throws InvalidCreditCardException {
 		//given
-		Idul idul = IDUL;
+		AccountId accountId = getAccountId();
 		PaymentInfo paymentInfo = getPaymentInfo(bank);
-		paymentInfoRepository.save(paymentInfo, new AccountId(idul));
+		paymentInfoRepository.save(paymentInfo, accountId);
 		//when
 		Optional<PaymentInfo>
 				savedPaymentInfo =
-				paymentInfoRepository.findPaymentInfo(paymentInfo.paymentInfoNumber(), new AccountId(idul));
+				paymentInfoRepository.findPaymentInfo(paymentInfo.paymentInfoNumber(), accountId);
 		//then
 		Assertions.assertTrue(savedPaymentInfo.isPresent());
 	}

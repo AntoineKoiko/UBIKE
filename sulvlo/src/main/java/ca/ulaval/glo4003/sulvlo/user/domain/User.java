@@ -3,12 +3,18 @@ package ca.ulaval.glo4003.sulvlo.user.domain;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.auth.domain.Token;
 import ca.ulaval.glo4003.sulvlo.bike.domain.Bike;
+import ca.ulaval.glo4003.sulvlo.bike.domain.exception.BikeBatteryException;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.BikeActivationGenerator;
 import ca.ulaval.glo4003.sulvlo.pass.domain.PassUsageDto;
 import ca.ulaval.glo4003.sulvlo.pass.domain.PassWallet;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.NoPaymentInfoFound;
 import ca.ulaval.glo4003.sulvlo.station.domain.BikeLeaser;
+import ca.ulaval.glo4003.sulvlo.station.domain.exception.BikeLocationException;
+import ca.ulaval.glo4003.sulvlo.station.domain.exception.StationModeException;
+import ca.ulaval.glo4003.sulvlo.station.domain.exception.StationRackException;
 import ca.ulaval.glo4003.sulvlo.trip.domain.History;
 import ca.ulaval.glo4003.sulvlo.trip.domain.Reason;
+import ca.ulaval.glo4003.sulvlo.trip.domain.TripException;
 import ca.ulaval.glo4003.sulvlo.user.domain.exception.LeaseException;
 import jakarta.ws.rs.NotFoundException;
 
@@ -37,7 +43,9 @@ public class User implements BikeLeaser {
 		this.bikeActivationGenerator = bikeActivationGenerator;
 	}
 
-	public String leaseBike(BikeLeaseDepot bikeLeaseDepot, LeaseUserBikeDto leaseUserBikeDto) {
+	public String leaseBike(BikeLeaseDepot bikeLeaseDepot, LeaseUserBikeDto leaseUserBikeDto)
+			throws BikeLocationException, StationModeException, StationRackException, BikeBatteryException,
+			       LeaseException, TripException {
 		Bike bike = bikeLeaseDepot.removeBikeForLease(leaseUserBikeDto.bikeLocationNumber());
 
 		validateLeaseToken(leaseUserBikeDto.leaseTokenNumber());
@@ -47,13 +55,13 @@ public class User implements BikeLeaser {
 		return bike.getBikeSerialNumber();
 	}
 
-	public void validateLeaseToken(String tokenNumber) {
+	public void validateLeaseToken(String tokenNumber) throws LeaseException {
 		if (leaseToken.map(token -> !token.isValid(tokenNumber)).orElse(true)) {
 			throw new LeaseException("Invalid lease token");
 		}
 	}
 
-	public void generateLeaseToken() {
+	public void generateLeaseToken() throws LeaseException {
 		validateUserLease();
 
 		Token token = leaseTokenFactory.createLeaseToken();
@@ -62,13 +70,14 @@ public class User implements BikeLeaser {
 		bikeActivationGenerator.generateBikeActivationDocument(accountId, token.tokenNumber());
 	}
 
-	public void validateUserLease() {
+	public void validateUserLease() throws LeaseException {
 		if (!passWallet.hasValidPass()) {
 			throw new LeaseException("No valid pass found");
 		}
 	}
 
-	public Bike returnBike(BikeDepot bikeDepot, ReturnUserBikeDto returnUserBikeDto) {
+	public Bike returnBike(BikeDepot bikeDepot, ReturnUserBikeDto returnUserBikeDto)
+			throws BikeLocationException, StationRackException, StationModeException, NoPaymentInfoFound {
 		Bike bike = bikes.stream()
 				.filter(value -> value.isBikeSerialNumber(returnUserBikeDto.bikeSerialNumber()))
 				.findFirst().orElseThrow(() -> new NotFoundException("User doesn't own this bike"));

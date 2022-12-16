@@ -2,6 +2,7 @@ package ca.ulaval.glo4003.sulvlo.term.infra;
 
 import ca.ulaval.glo4003.sulvlo.term.domain.Term;
 import ca.ulaval.glo4003.sulvlo.term.domain.TermCode;
+import ca.ulaval.glo4003.sulvlo.term.domain.TermValidationException;
 
 import java.security.InvalidParameterException;
 import java.time.LocalDate;
@@ -10,7 +11,7 @@ import java.time.format.DateTimeParseException;
 import java.util.Optional;
 
 public class TermAssembler {
-	public Term toTerm(TermDto termDto) {
+	public Term toTerm(TermDto termDto) throws TermValidationException {
 		return new Term(validateDate(termDto.getEnd(), "end"),
 				validateDate(termDto.getStart(), "start"),
 				new TermCode(termDto.getCode()));

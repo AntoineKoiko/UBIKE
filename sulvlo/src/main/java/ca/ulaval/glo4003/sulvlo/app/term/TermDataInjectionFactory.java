@@ -9,9 +9,8 @@ import ca.ulaval.glo4003.sulvlo.term.infra.TermDto;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.InputStream;
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @InjectionFactory
 public class TermDataInjectionFactory {
@@ -23,9 +22,12 @@ public class TermDataInjectionFactory {
 	public List<Term> createTerms() {
 		try (InputStream in = Thread.currentThread().getContextClassLoader().getResourceAsStream("sessions.json")) {
 			TermDto[] termDtos = mapper.readValue(in, TermDto[].class);
-			return Arrays.stream(termDtos)
-					.map(termAssembler::toTerm)
-					.collect(Collectors.toList());
+			List<Term> list = new ArrayList<>();
+			for (TermDto termDto : termDtos) {
+				Term term = termAssembler.toTerm(termDto);
+				list.add(term);
+			}
+			return list;
 		} catch (Exception e) {
 			throw new RuntimeException(e);
 		}

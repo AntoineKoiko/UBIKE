@@ -12,27 +12,28 @@ import ca.ulaval.glo4003.sulvlo.payment.api.request.PassCreationRequest;
 import ca.ulaval.glo4003.sulvlo.payment.service.dto.PaymentDto;
 import ca.ulaval.glo4003.sulvlo.term.domain.Term;
 import ca.ulaval.glo4003.sulvlo.term.domain.TermCode;
+import ca.ulaval.glo4003.sulvlo.term.domain.TermValidationException;
 import ca.ulaval.glo4003.sulvlo.term.service.TermService;
 
 @Component(uniqueName = "orderAssembler")
 public class OrderAssembler {
-    private final TermService termService;
+	private final TermService termService;
 
-    public OrderAssembler(@Autowired(uniqueName = "termService") TermService termService) {
-        this.termService = termService;
-    }
+	public OrderAssembler(@Autowired(uniqueName = "termService") TermService termService) {
+		this.termService = termService;
+	}
 
-    public BasicPassOrderDto toDto(PassCreationRequest buyableItemRequest) {
-        Term term = termService.fetchSession(new TermCode(buyableItemRequest.getTerm()));
+	public BasicPassOrderDto toDto(PassCreationRequest buyableItemRequest) throws TermValidationException {
+		Term term = termService.fetchSession(new TermCode(buyableItemRequest.getTerm()));
 
-        Frequency frequency = buyableItemRequest.getFrequency();
-        BillingType billingType = buyableItemRequest.getBillingType();
-        PassTimeDuration passTimeDuration = buyableItemRequest.getPassTimeDuration();
+		Frequency frequency = buyableItemRequest.getFrequency();
+		BillingType billingType = buyableItemRequest.getBillingType();
+		PassTimeDuration passTimeDuration = buyableItemRequest.getPassTimeDuration();
 
-        return new BasicPassOrderDto(term, passTimeDuration, frequency, billingType);
-    }
+		return new BasicPassOrderDto(term, passTimeDuration, frequency, billingType);
+	}
 
-    public PaymentDto toDto(OrderPaymentRequest orderPaymentRequest) {
-        return new PaymentDto(orderPaymentRequest.getPaymentInfoNumber());
-    }
+	public PaymentDto toDto(OrderPaymentRequest orderPaymentRequest) {
+		return new PaymentDto(orderPaymentRequest.getPaymentInfoNumber());
+	}
 }

@@ -1,9 +1,8 @@
 package ca.ulaval.glo4003.sulvlo.auth.service;
 
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountException;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountRepository;
-
-import java.util.Optional;
 
 public class TokenValidationService {
 
@@ -23,11 +22,16 @@ public class TokenValidationService {
 	}
 
 	public boolean validateToken(String tokenNumber, String userId) {
-		return Optional.ofNullable(userId)
-				.map(id -> accountRepository.findByAccountId(new AccountId(userId))
+		if (userId != null) {
+			try {
+				return accountRepository.findByAccountId(new AccountId(userId))
 						.map(account -> account.validateToken(tokenNumber))
-						.orElse(false)
-				).orElse(false);
+						.orElse(false);
+			} catch (AccountException e) {
+				throw new RuntimeException(e);
+			}
+		}
+		return false;
 	}
 
 }

@@ -9,7 +9,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
-import static ca.ulaval.glo4003.sulvlo.term.domain.TermValidDataHelper.TERM;
+import static ca.ulaval.glo4003.sulvlo.term.domain.TermValidDataHelper.getTerm;
 
 @ExtendWith(MockitoExtension.class)
 class WhitePassTest {
@@ -30,7 +30,7 @@ class WhitePassTest {
 		//given
 		WhitePass whitePass = new WhitePass(anyPassNumber);
 		//when
-		boolean validForTerm = whitePass.isValidFor(TERM);
+		boolean validForTerm = whitePass.isValidFor(getTerm());
 		//then
 		Assertions.assertTrue(validForTerm);
 	}

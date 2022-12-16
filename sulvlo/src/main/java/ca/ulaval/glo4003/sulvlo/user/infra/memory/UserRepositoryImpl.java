@@ -7,6 +7,7 @@ import ca.ulaval.glo4003.sulvlo.auth.domain.Token;
 import ca.ulaval.glo4003.sulvlo.bike.domain.Bike;
 import ca.ulaval.glo4003.sulvlo.bike.domain.BikeRepository;
 import ca.ulaval.glo4003.sulvlo.pass.domain.PassWalletRepository;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
 import ca.ulaval.glo4003.sulvlo.trip.domain.HistoryRepository;
 import ca.ulaval.glo4003.sulvlo.user.domain.User;
 import ca.ulaval.glo4003.sulvlo.user.domain.UserRepository;
@@ -39,7 +40,7 @@ public class UserRepositoryImpl implements UserRepository {
 
 
 	@Override
-	public User findUserByAccountId(AccountId accountId) {
+	public User findUserByAccountId(AccountId accountId) throws InvalidCreditCardException {
 		Optional<UserInfraDto> userInfraDto = userDtoDao.findByAccountUniqueId(accountId.getUniqueId());
 		return userMemoryFactory.createUser(identificationDtoDao.findByAccountId(accountId).role(),
 				accountId,
@@ -60,22 +61,32 @@ public class UserRepositoryImpl implements UserRepository {
 	}
 
 	@Override
-	public Optional<User> findUserByOwnedBike(String bikeSerialNumber) {
-		return userDtoDao.findByBikeSerialNumber(bikeSerialNumber)
-				.map(UserInfraDto::accountUniqueId)
-				.map(accountUniqueId -> findUserByAccountId(new AccountId(accountUniqueId)));
+	public Optional<User> findUserByOwnedBike(String bikeSerialNumber)
+			throws InvalidCreditCardException {
+		Optional<UserInfraDto> userInfraDto = userDtoDao.findByBikeSerialNumber(bikeSerialNumber);
+		if (userInfraDto.isPresent()) {
+			return Optional.ofNullable(findUserByAccountId(new AccountId(userInfraDto.get().accountUniqueId())));
+		}
+		return Optional.empty();
 	}
 
 	@Override
-	public <E extends User> List<E> findUserByType(Class<E> clazz) {
-		return identificationDtoDao.findAll().stream().map(IdentificationInfraDto::accountId)
-				.map(this::findUserByAccountId)
-				.filter(clazz::isInstance).map(clazz::cast)
-				.collect(Collectors.toList());
+	public <E extends User> List<E> findUserByType(Class<E> clazz) throws InvalidCreditCardException {
+		List<E> list = new ArrayList<>();
+		for (IdentificationInfraDto identificationInfraDto : identificationDtoDao.findAll()) {
+			AccountId accountId = identificationInfraDto.accountId();
+			User userByAccountId = findUserByAccountId(accountId);
+			if (clazz.isInstance(userByAccountId)) {
+				E cast = clazz.cast(userByAccountId);
+				list.add(cast);
+			}
+		}
+		return list;
 	}
 
 	@Override
-	public <E extends User> Optional<E> findUserByTypeAndAccountId(Class<E> clazz, AccountId accountId) {
+	public <E extends User> Optional<E> findUserByTypeAndAccountId(Class<E> clazz, AccountId accountId)
+			throws InvalidCreditCardException {
 		return findUserByType(clazz).stream().filter(user -> user.getAccountId().equals(accountId)).findFirst();
 	}
 

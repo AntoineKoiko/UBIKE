@@ -4,11 +4,20 @@ package ca.ulaval.glo4003.sulvlo.user.api;
 import ca.ulaval.glo4003.jetty_resource_register.domain.Register;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountException;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.auth.api.LoginRequired;
+import ca.ulaval.glo4003.sulvlo.bike.domain.exception.BikeBatteryException;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.NoPaymentInfoFound;
+import ca.ulaval.glo4003.sulvlo.station.domain.exception.BikeLocationException;
+import ca.ulaval.glo4003.sulvlo.station.domain.exception.StationModeException;
+import ca.ulaval.glo4003.sulvlo.station.domain.exception.StationRackException;
+import ca.ulaval.glo4003.sulvlo.trip.domain.TripException;
 import ca.ulaval.glo4003.sulvlo.user.api.assembler.LeaseAssembler;
 import ca.ulaval.glo4003.sulvlo.user.api.request.LeaseRequest;
 import ca.ulaval.glo4003.sulvlo.user.api.request.ReturnBikeRequest;
+import ca.ulaval.glo4003.sulvlo.user.domain.exception.LeaseException;
 import ca.ulaval.glo4003.sulvlo.user.service.UserLeaseService;
 import ca.ulaval.glo4003.sulvlo.user.service.dto.LeaseBikeDto;
 import jakarta.validation.Valid;
@@ -40,7 +49,8 @@ public class LeaseResource {
 	@Path("/lease:authorize")
 	@Produces(MediaType.APPLICATION_JSON)
 	@LoginRequired
-	public Response generateActivationCode(@Context HttpHeaders httpheaders) {
+	public Response generateActivationCode(@Context HttpHeaders httpheaders)
+			throws LeaseException, InvalidCreditCardException {
 		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
 		userLeaseService.authorizeTravels(new AccountId(accountId));
 		return Response.status(Response.Status.NO_CONTENT).build();
@@ -50,7 +60,9 @@ public class LeaseResource {
 	@Path("/bike:lease")
 	@Produces(MediaType.APPLICATION_JSON)
 	@LoginRequired
-	public Response leaseBikeAtStation(@Context HttpHeaders httpheaders, @Valid LeaseRequest leaseRequest) {
+	public Response leaseBikeAtStation(@Context HttpHeaders httpheaders, @Valid LeaseRequest leaseRequest)
+			throws TripException, BikeLocationException, LeaseException, StationModeException,
+			       StationRackException, BikeBatteryException, InvalidCreditCardException {
 		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
 		LeaseBikeDto leaseDto = leaseAssembler.toDto(leaseRequest);
 		String bikeSerialNumber = userLeaseService.leaseBike(new AccountId(accountId), leaseDto);
@@ -60,7 +72,9 @@ public class LeaseResource {
 	@POST
 	@Path("/bike:return")
 	@Produces(MediaType.APPLICATION_JSON)
-	public Response returnBikeAtStation(@Valid ReturnBikeRequest returnBikeRequest) {
+	public Response returnBikeAtStation(@Valid ReturnBikeRequest returnBikeRequest)
+			throws BikeLocationException, NoPaymentInfoFound, AccountException, StationRackException,
+			       StationModeException, InvalidCreditCardException {
 		userLeaseService.returnBike(leaseAssembler.toDto(returnBikeRequest));
 		return Response.status(Response.Status.NO_CONTENT).build();
 	}
