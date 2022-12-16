@@ -29,7 +29,7 @@ class BikeTest {
 	}
 
 	@Test
-	void givenBikeBatteryLow_whenValidateLease_thenBikeBatteryExceptionThrow() {
+	void givenBikeBatteryBelow20Percent_whenValidateLease_thenBikeBatteryExceptionThrow() {
 		//Given
 		when(bikeBatteryHub.computeCharge(bikeSerialNumber)).thenReturn(0.1);
 		//When
@@ -39,7 +39,7 @@ class BikeTest {
 	}
 
 	@Test
-	void givenBikeBatteryHigh_whenValidateLease_thenNoExceptionThrow() {
+	void givenBikeBatteryAbove20Percent_whenValidateLease_thenNoExceptionThrow() {
 		//Given
 		when(bikeBatteryHub.computeCharge(bikeSerialNumber)).thenReturn(0.8);
 		//When
@@ -49,7 +49,7 @@ class BikeTest {
 	}
 
 	@Test
-	void givenBike_whenCompareBikeSerialNumber_thenReturnTrue() {
+	void givenBike_whenCompareBikeSerialNumber_thenBikeAreTheSame() {
 		//Given
 		Bike bike = new Bike(bikeSerialNumber, bikeBatteryHub);
 		//When
@@ -59,7 +59,7 @@ class BikeTest {
 	}
 
 	@Test
-	void givenBike_whenCompareWrongSerialNumber_thenReturnFalse() {
+	void givenBike_whenCompareWrongSerialNumber_thenBikesAreNotTheSame() {
 		//Given
 		String wrongSerialNumber = UUID.randomUUID().toString();
 		//When

@@ -25,7 +25,7 @@ class StationTest {
 	}
 
 	@Test
-	void givenStation_whenSetInRepairMode_thenStationModeIsInRepair() {
+	void givenOkStation_whenSetInRepairMode_thenStationModeIsInRepair() {
 		//given
 		//when
 		station.setInRepairMode();
@@ -54,8 +54,9 @@ class StationTest {
 	}
 
 	@Test
-	void givenStation_whenSetInServiceAsTechnician_thenStationIsInService() {
+	void givenStationInRepairMode_whenSetInServiceAsTechnician_thenStationIsInService() {
 		//given
+		station.setInRepairMode();
 		//when
 		station.setInService(Role.TECH);
 		//then
@@ -63,8 +64,9 @@ class StationTest {
 	}
 
 	@Test
-	void givenStation_whenSetInServiceAsClient_thenStationModeExceptionIsThrown() {
+	void givenStationInRepairMode_whenSetInServiceAsClient_thenStationModeExceptionIsThrown() {
 		//given
+		station.setInRepairMode();
 		//when
 		Executable newInstance = () -> station.setInService(Role.CLIENT);
 		//then
