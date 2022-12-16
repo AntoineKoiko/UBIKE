@@ -1,9 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.account.infra.memory;
 
-import ca.ulaval.glo4003.sulvlo.account.domain.Account;
-import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
-import ca.ulaval.glo4003.sulvlo.account.domain.Credentials;
-import ca.ulaval.glo4003.sulvlo.account.domain.LoginTokenFactory;
+import ca.ulaval.glo4003.sulvlo.account.domain.*;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Identification;
 import ca.ulaval.glo4003.sulvlo.account.infra.AccountIdInfraDto;
 import ca.ulaval.glo4003.sulvlo.account.infra.CredentialsInfraDto;
@@ -33,12 +30,12 @@ public class AccountMemoryAssembler {
 	}
 
 	public Account toAccount(IdentificationInfraDto identificationInfraDto, CredentialsInfraDto credentialsInfraDto,
-	                         AccountIdInfraDto accountIdInfraDto) {
+	                         AccountIdInfraDto accountIdInfraDto) throws AccountException {
 		return new Account(getIdentification(identificationInfraDto), getCredentials(credentialsInfraDto),
 				new AccountId(accountIdInfraDto.uniqueAccountId(), accountIdInfraDto.idul()));
 	}
 
-	private Identification getIdentification(IdentificationInfraDto dto) {
+	private Identification getIdentification(IdentificationInfraDto dto) throws AccountException {
 		return new Identification(dto.firstName(), dto.lastName(), dto.birthDate(), dto.gender(), dto.idul(),
 				dto.contactInfo(), dto.role());
 	}

@@ -8,8 +8,10 @@ import ca.ulaval.glo4003.sulvlo.pass.domain.PassFactory;
 import ca.ulaval.glo4003.sulvlo.pass.domain.PassWallet;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.BillingAccount;
 import ca.ulaval.glo4003.sulvlo.payment.domain.exception.DuplicatePassOrderException;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.NoPaymentInfoFound;
 import ca.ulaval.glo4003.sulvlo.payment.domain.exception.OrderParamException;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class PassBuyer {
@@ -32,7 +34,7 @@ public class PassBuyer {
 		this.billingAccount = billingAccount;
 	}
 
-	public void addPassOrder(BasicPassOrderDto passDto) {
+	public void addPassOrder(BasicPassOrderDto passDto) throws DuplicatePassOrderException, OrderParamException {
 		if (basicPassOrderDtos.stream().anyMatch(basicPassDto -> basicPassDto.term().equals(passDto.term()))) {
 			throw new DuplicatePassOrderException("Duplicate pass on term");
 
@@ -46,20 +48,17 @@ public class PassBuyer {
 		basicPassOrderDtos.add(passDto);
 	}
 
-	public void buyAllPasses() {
-		List<Pass> passes = basicPassOrderDtos.stream()
-				.map(basicPassDto -> {
+	public void buyAllPasses() throws NoPaymentInfoFound {
+		List<Pass> newPasses = new ArrayList<>();
 
-					var pass = passFactory.createBasicPass(basicPassDto, billingAccount);
-					pass.charge(basicPassDto.passTimeDuration().getPrice());
-					accActivationGenerator.generateAccActivationDocument(accountId, basicPassDto.term().termCode());
-					return pass;
+		for (BasicPassOrderDto basicPassDto : basicPassOrderDtos) {
+			var pass = passFactory.createBasicPass(basicPassDto, billingAccount);
+			pass.charge(basicPassDto.passTimeDuration().getPrice());
+			accActivationGenerator.generateAccActivationDocument(accountId, basicPassDto.term().termCode());
+			newPasses.add(pass);
+		}
 
-				})
-				.map(Pass.class::cast)
-				.toList();
-
-		passWallet.addPass(passes);
+		passWallet.addPass(newPasses);
 		basicPassOrderDtos.clear();
 	}
 

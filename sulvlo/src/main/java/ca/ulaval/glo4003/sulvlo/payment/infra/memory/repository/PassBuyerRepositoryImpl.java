@@ -6,6 +6,7 @@ import ca.ulaval.glo4003.sulvlo.payment.domain.billing.BillingAccount;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.BillingAccountRepository;
 import ca.ulaval.glo4003.sulvlo.payment.domain.buyer.PassBuyer;
 import ca.ulaval.glo4003.sulvlo.payment.domain.buyer.PassBuyerRepository;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
 import ca.ulaval.glo4003.sulvlo.payment.infra.BasicPassOrderDtoDao;
 import ca.ulaval.glo4003.sulvlo.payment.infra.BasicPassOrderInfraDto;
 import ca.ulaval.glo4003.sulvlo.payment.infra.memory.factory.PassBuyerMemoryFactory;
@@ -32,7 +33,7 @@ public class PassBuyerRepositoryImpl implements PassBuyerRepository {
 	}
 
 	@Override
-	public PassBuyer findByAccountId(AccountId accountId) {
+	public PassBuyer findByAccountId(AccountId accountId) throws InvalidCreditCardException {
 		List<BasicPassOrderInfraDto> basicPassOrderInfraDtos =
 				basicPassOrderDtoDao.findByAccountIdUniqueId(accountId);
 		BillingAccount billingAccount = billingAccountRepository.findAnyByAccountId(accountId);
@@ -42,7 +43,8 @@ public class PassBuyerRepositoryImpl implements PassBuyerRepository {
 	}
 
 	@Override
-	public PassBuyer findByIdulAndPaymentInfoNumber(AccountId accountId, String paymentInfoNumber) {
+	public PassBuyer findByIdulAndPaymentInfoNumber(AccountId accountId, String paymentInfoNumber)
+			throws InvalidCreditCardException {
 		List<BasicPassOrderInfraDto> basicPassOrderInfraDtos =
 				basicPassOrderDtoDao.findByAccountIdUniqueId(accountId);
 		BillingAccount billingAccount =

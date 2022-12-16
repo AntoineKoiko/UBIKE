@@ -6,6 +6,7 @@ import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.auth.api.LoginRequired;
 import ca.ulaval.glo4003.sulvlo.pass.service.PassService;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
@@ -35,7 +36,7 @@ public class PassDetailsResource {
 	@Path("/")
 	@Produces(MediaType.APPLICATION_JSON)
 	@LoginRequired
-	public Response fetchAllPasses(@Context HttpHeaders httpheaders) {
+	public Response fetchAllPasses(@Context HttpHeaders httpheaders) throws InvalidCreditCardException {
 		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
 		Map<String, Boolean> passesStatusByPassNumber =
 				passService.fetchAllPassesStatusByPassNumber(new AccountId(accountId));

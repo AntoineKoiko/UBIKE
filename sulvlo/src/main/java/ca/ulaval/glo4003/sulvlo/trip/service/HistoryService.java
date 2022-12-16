@@ -6,6 +6,7 @@ import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.trip.domain.History;
 import ca.ulaval.glo4003.sulvlo.trip.domain.HistoryRepository;
 import ca.ulaval.glo4003.sulvlo.trip.domain.Trip;
+import ca.ulaval.glo4003.sulvlo.trip.domain.TripException;
 
 import java.util.List;
 
@@ -17,7 +18,7 @@ public class HistoryService {
 		this.historyRepository = historyRepository;
 	}
 
-	public TripDto fetchTripDetails(AccountId accountId, String tripId) {
+	public TripDto fetchTripDetails(AccountId accountId, String tripId) throws TripException {
 		History history = historyRepository.findByAccountId(accountId);
 
 		Trip trip = history.findTripById(tripId);

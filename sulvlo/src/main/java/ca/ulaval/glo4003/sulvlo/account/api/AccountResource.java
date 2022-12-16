@@ -6,6 +6,7 @@ import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.sulvlo.account.api.assembler.AccountAssembler;
 import ca.ulaval.glo4003.sulvlo.account.api.request.AccountLoginRequest;
 import ca.ulaval.glo4003.sulvlo.account.api.request.ClientAccountCreationRequest;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountException;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.account.service.AccountDetailsDto;
 import ca.ulaval.glo4003.sulvlo.account.service.AccountService;
@@ -32,7 +33,8 @@ public class AccountResource {
 	@POST
 	@Path("/create")
 	@Produces(MediaType.APPLICATION_JSON)
-	public Response createAccount(@Valid ClientAccountCreationRequest clientAccountCreationRequest) {
+	public Response createAccount(@Valid ClientAccountCreationRequest clientAccountCreationRequest)
+			throws AccountException {
 		String accountId = accountService.createAccount(accountAssembler.toDto(clientAccountCreationRequest));
 		return Response.ok(accountAssembler.toAccountIdResponse(accountId)).build();
 	}
@@ -41,7 +43,7 @@ public class AccountResource {
 	@Path("/{accountId}/login")
 	@Produces(MediaType.APPLICATION_JSON)
 	public Response loginAccount(@Valid AccountLoginRequest accountLoginRequest,
-	                             @NotBlank @PathParam("accountId") String accountId) {
+	                             @NotBlank @PathParam("accountId") String accountId) throws AccountException {
 		String tokenNumber =
 				accountService.login(accountAssembler.toDto(accountLoginRequest), new AccountId(accountId));
 		return Response.ok(accountAssembler.toResponse(tokenNumber)).build();
@@ -51,7 +53,7 @@ public class AccountResource {
 	@Path("/{accountId}")
 	@Produces(MediaType.APPLICATION_JSON)
 	@LoginRequired
-	public Response accountDetails(@PathParam("accountId") String accountId) {
+	public Response accountDetails(@PathParam("accountId") String accountId) throws AccountException {
 		AccountDetailsDto accountDetailsDto = accountService.fetchDetails(new AccountId(accountId));
 		return Response.ok(accountAssembler.toResponse(accountDetailsDto)).build();
 	}

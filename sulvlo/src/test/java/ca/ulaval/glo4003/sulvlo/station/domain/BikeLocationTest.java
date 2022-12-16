@@ -29,7 +29,7 @@ class BikeLocationTest {
 	}
 
 	@Test
-	void givenBikeLocationWithBike_whenRemoveBike_thenBikeLocationHasNoBike() {
+	void givenBikeLocationWithBike_whenRemoveBike_thenBikeLocationHasNoBike() throws BikeLocationException {
 		//given
 		BikeLocation bikeLocation = new BikeLocation(1, Optional.of(bike));
 		//when
@@ -43,13 +43,13 @@ class BikeLocationTest {
 		//given
 		BikeLocation bikeLocation = new BikeLocation(1);
 		//when
-		Executable newInstance = () -> bikeLocation.removeBike();
+		Executable newInstance = bikeLocation::removeBike;
 		//then
 		Assertions.assertThrows(BikeLocationException.class, newInstance);
 	}
 
 	@Test
-	void givenBikeLocationWithBike_whenRemove_thenBikeIsReturn() {
+	void givenBikeLocationWithBike_whenRemove_thenBikeIsReturn() throws BikeLocationException {
 		//given
 		BikeLocation bikeLocation = new BikeLocation(1, Optional.of(bike));
 		when(bike.getBikeSerialNumber()).thenReturn(bikeSerialNumber);
@@ -80,7 +80,7 @@ class BikeLocationTest {
 	}
 
 	@Test
-	void givenBikeLocationWithNoBike_whenAddBike_thenBikeLocationHasBike() {
+	void givenBikeLocationWithNoBike_whenAddBike_thenBikeLocationHasBike() throws BikeLocationException {
 		//given
 		BikeLocation bikeLocation = new BikeLocation(1);
 		//when
@@ -90,7 +90,7 @@ class BikeLocationTest {
 	}
 
 	@Test
-	void givenBikeLocationWithNoBike_whenAddBike_thenSameBikeIsAdded() {
+	void givenBikeLocationWithNoBike_whenAddBike_thenSameBikeIsAdded() throws BikeLocationException {
 		//given
 		BikeLocation bikeLocation = new BikeLocation(1);
 		when(bike.getBikeSerialNumber()).thenReturn(bikeSerialNumber);

@@ -18,7 +18,7 @@ public class CreditCard {
 	private final String cardCvc;
 	private final YearMonth cardExpiration;
 
-	public CreditCard(String cardNumber, String cardCvc, YearMonth cardExpiration) {
+	public CreditCard(String cardNumber, String cardCvc, YearMonth cardExpiration) throws InvalidCreditCardException {
 		validateCardNumber(cardNumber);
 		this.cardNumber = cardNumber;
 		validateCvc(cardCvc);
@@ -26,7 +26,7 @@ public class CreditCard {
 		this.cardExpiration = cardExpiration;
 	}
 
-	private void validateCardNumber(String cardNumber) {
+	private void validateCardNumber(String cardNumber) throws InvalidCreditCardException {
 		if (!mastercardValidator.matcher(cardNumber).matches() &&
 				!visaValidator.matcher(cardNumber).matches() &&
 				!visaMastercardValidator.matcher(cardNumber).matches()

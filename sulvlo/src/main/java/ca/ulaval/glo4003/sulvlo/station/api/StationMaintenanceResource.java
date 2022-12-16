@@ -3,8 +3,11 @@ package ca.ulaval.glo4003.sulvlo.station.api;
 import ca.ulaval.glo4003.jetty_resource_register.domain.Register;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountException;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.auth.api.LoginRequired;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
+import ca.ulaval.glo4003.sulvlo.station.domain.exception.StationModeException;
 import ca.ulaval.glo4003.sulvlo.station.service.MaintenanceService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -35,7 +38,8 @@ public class StationMaintenanceResource {
 	@Path("{stationNumber}/mark:repair")
 	@Produces(MediaType.APPLICATION_JSON)
 	@LoginRequired
-	public Response markNeedRepair(@Valid @NotBlank @PathParam("stationNumber") String stationNumber) {
+	public Response markNeedRepair(@Valid @NotBlank @PathParam("stationNumber") String stationNumber)
+			throws InvalidCreditCardException {
 		maintenanceService.markNeedRepair(stationNumber);
 		return Response.status(Response.Status.NO_CONTENT).build();
 	}
@@ -45,9 +49,10 @@ public class StationMaintenanceResource {
 	@Produces(MediaType.APPLICATION_JSON)
 	@LoginRequired
 	public Response markForRepair(@Context HttpHeaders httpheaders,
-	                              @Valid @NotBlank @PathParam("stationNumber") String stationNumber) {
+	                              @Valid @NotBlank @PathParam("stationNumber") String stationNumber)
+			throws AccountException, StationModeException {
 		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
-		maintenanceService.markOk(stationNumber, new Idul(accountId));
+		maintenanceService.markOk(stationNumber, new AccountId(accountId));
 		return Response.status(Response.Status.NO_CONTENT).build();
 	}
 }

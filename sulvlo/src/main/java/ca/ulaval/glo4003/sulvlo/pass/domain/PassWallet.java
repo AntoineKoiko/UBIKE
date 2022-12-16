@@ -1,6 +1,7 @@
 package ca.ulaval.glo4003.sulvlo.pass.domain;
 
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.NoPaymentInfoFound;
 import ca.ulaval.glo4003.sulvlo.term.domain.Term;
 import jakarta.ws.rs.NotFoundException;
 
@@ -31,8 +32,13 @@ public class PassWallet {
 		this.passes.addAll(passes);
 	}
 
-	public void useValidPass(PassUsageDto passUsageDto) {
-		passes.stream().filter(Pass::isValid).findFirst().ifPresent(pass -> pass.use(passUsageDto));
+	public void useValidPass(PassUsageDto passUsageDto) throws NoPaymentInfoFound {
+		for (Pass pass1 : passes) {
+			if (pass1.isValid()) {
+				pass1.use(passUsageDto);
+				break;
+			}
+		}
 	}
 
 	public List<Pass> getPasses() {

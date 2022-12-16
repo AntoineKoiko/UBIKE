@@ -9,6 +9,7 @@ import ca.ulaval.glo4003.sulvlo.auth.api.LoginRequired;
 import ca.ulaval.glo4003.sulvlo.payment.api.assembler.PaymentAssembler;
 import ca.ulaval.glo4003.sulvlo.payment.api.request.CreditInfoCreationRequest;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfo;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
 import ca.ulaval.glo4003.sulvlo.payment.service.PaymentInfoDetailsDto;
 import ca.ulaval.glo4003.sulvlo.payment.service.PaymentInfoService;
 import jakarta.validation.Valid;
@@ -43,7 +44,8 @@ public class PaymentResource {
 	@Produces(MediaType.APPLICATION_JSON)
 	@LoginRequired
 	public Response createPaymentInfo(@Valid CreditInfoCreationRequest creditInfoCreationRequest,
-	                                  @Context HttpHeaders httpheaders) {
+	                                  @Context HttpHeaders httpheaders)
+			throws InvalidCreditCardException {
 		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
 		PaymentInfo paymentInfo =
 				paymentInfoService.addPaymentInfo(new AccountId(accountId),
@@ -55,7 +57,8 @@ public class PaymentResource {
 	@Path("/")
 	@Produces(MediaType.APPLICATION_JSON)
 	@LoginRequired
-	public Response getAllPaymentInfos(@Context HttpHeaders httpheaders) {
+	public Response getAllPaymentInfos(@Context HttpHeaders httpheaders)
+			throws InvalidCreditCardException {
 		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
 		List<String> paymentInfoNumbers = paymentInfoService.fetchAllPaymentInfoNumbers(new AccountId(accountId));
 		return Response.ok(paymentAssembler.payInfoToResponse(paymentInfoNumbers)).build();
@@ -66,7 +69,8 @@ public class PaymentResource {
 	@Produces(MediaType.APPLICATION_JSON)
 	@LoginRequired
 	public Response getAllPaymentInfos(@Context HttpHeaders httpheaders,
-	                                   @Valid @NotBlank @PathParam("paymentInfoNumber") String paymentInfoNumber) {
+	                                   @Valid @NotBlank @PathParam("paymentInfoNumber") String paymentInfoNumber)
+			throws InvalidCreditCardException {
 		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
 		PaymentInfoDetailsDto paymentInfoDetailsDto =
 				paymentInfoService.fetchPaymentInfoDetails(paymentInfoNumber, new AccountId(accountId));

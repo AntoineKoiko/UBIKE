@@ -16,7 +16,7 @@ public class PaymentInfoFactory {
 		this.bank = bank;
 	}
 
-	public PaymentInfo createCreditCardPaymentInfo(CreditCardDto creditCardDto) {
+	public PaymentInfo createCreditCardPaymentInfo(CreditCardDto creditCardDto) throws InvalidCreditCardException {
 		CreditCard creditCard =
 				new CreditCard(creditCardDto.cardNumber(), creditCardDto.cardCvc(), creditCardDto.cardExpiration());
 

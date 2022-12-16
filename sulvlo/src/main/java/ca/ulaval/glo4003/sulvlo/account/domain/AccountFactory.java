@@ -17,7 +17,7 @@ public class AccountFactory {
 		this.loginTokenFactory = loginTokenFactory;
 	}
 
-	public Account createAccount(AccountCreationDto accountCreationDto) {
+	public Account createAccount(AccountCreationDto accountCreationDto) throws AccountException {
 		Credentials credentials = new Credentials(accountCreationDto.password(), accountCreationDto.email(),
 				loginTokenFactory, Optional.empty());
 		Idul idul = accountCreationDto.idul();
@@ -30,7 +30,7 @@ public class AccountFactory {
 		return new Account(identification, credentials, new AccountId(idul));
 	}
 
-	private LocalDate validateBirthDay(LocalDate birthDate) {
+	private LocalDate validateBirthDay(LocalDate birthDate) throws AccountException {
 		if (Period.between(birthDate, LocalDate.now()).getYears() > MAXIMAL_AGE) {
 			throw new AccountException(
 					String.format("Failed to meet maximal age: %s years old", MAXIMAL_AGE));

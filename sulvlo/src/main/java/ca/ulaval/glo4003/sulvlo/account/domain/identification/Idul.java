@@ -12,7 +12,7 @@ public class Idul {
 	private final String value;
 
 	@JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
-	public Idul(@JsonProperty("value") String value) {
+	public Idul(@JsonProperty("value") String value) throws AccountException {
 		if (!isValidIdul(value)) {
 			throw new AccountException(
 					String.format("Invalid IDUL use this format %s", iDULValidator.pattern()));

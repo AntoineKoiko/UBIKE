@@ -2,6 +2,7 @@ package ca.ulaval.glo4003.sulvlo.payment.infra.memory.repository;
 
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.*;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
 import ca.ulaval.glo4003.sulvlo.payment.infra.InvoiceDtoDao;
 import ca.ulaval.glo4003.sulvlo.payment.infra.InvoiceInfraDto;
 import ca.ulaval.glo4003.sulvlo.payment.infra.memory.assembler.InvoiceMemoryAssembler;
@@ -28,7 +29,8 @@ public class BillingAccountRepositoryImpl implements BillingAccountRepository {
 	}
 
 	@Override
-	public BillingAccount findByAccountIdWithPaymentInfoNumber(AccountId accountId, String paymentInfoNumber) {
+	public BillingAccount findByAccountIdWithPaymentInfoNumber(AccountId accountId, String paymentInfoNumber)
+			throws InvalidCreditCardException {
 		List<InvoiceInfraDto> invoiceInfraDtos = invoiceDtoDao.findByAccountUniqueId(accountId.getUniqueId());
 		Optional<PaymentInfo> paymentInfo = paymentInfoRepository.findPaymentInfo(paymentInfoNumber, accountId);
 
@@ -37,7 +39,7 @@ public class BillingAccountRepositoryImpl implements BillingAccountRepository {
 	}
 
 	@Override
-	public BillingAccount findAnyByAccountId(AccountId accountId) {
+	public BillingAccount findAnyByAccountId(AccountId accountId) throws InvalidCreditCardException {
 		List<InvoiceInfraDto> invoiceInfraDtos = invoiceDtoDao.findByAccountUniqueId(accountId.getUniqueId());
 		Optional<PaymentInfo> paymentInfo = paymentInfoRepository.findPaymentInfo(accountId).stream().findAny();
 

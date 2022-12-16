@@ -1,7 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.pass.infra;
 
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.ReceiptGenerator;
 import ca.ulaval.glo4003.sulvlo.pass.domain.Pass;
 import ca.ulaval.glo4003.sulvlo.pass.domain.PassWallet;
@@ -14,6 +13,7 @@ import ca.ulaval.glo4003.sulvlo.pass.infra.memory.PassWalletRepositoryImpl;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.Bank;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.BillingAccountRepository;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfoRepository;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
 import ca.ulaval.glo4003.sulvlo.payment.infra.InvoiceDtoDao;
 import ca.ulaval.glo4003.sulvlo.payment.infra.PaymentInfoDtoDao;
 import ca.ulaval.glo4003.sulvlo.payment.infra.memory.assembler.InvoiceMemoryAssembler;
@@ -34,7 +34,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.IDUL;
+import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.getAccountId;
 import static org.mockito.Mockito.mock;
 
 @ExtendWith(MockitoExtension.class)
@@ -68,20 +68,21 @@ class PassWalletRepositoryMemorySmokeTest {
 
 
 	@Test
-	void givenIdulWithNoPassWallet_whenFindByIdul_thenAValidPassWalletIsFoundWithNoValidPasses() {
+	void givenIdulWithNoPassWallet_whenFindByIdul_thenAValidPassWalletIsFoundWithNoValidPasses()
+			throws InvalidCreditCardException {
 		//given
-		Idul idul = IDUL;
+		AccountId accountId = getAccountId();
 		//when
-		PassWallet passWallet = passWalletRepository.findByAccountId(new AccountId(idul));
+		PassWallet passWallet = passWalletRepository.findByAccountId(accountId);
 		//then
 		Assertions.assertFalse(passWallet.hasValidPass());
 	}
 
 	@Test
-	void givenPassWalletWithAddedPass_whenUpdate_thenPassWalletHasAddedPass() {
+	void givenPassWalletWithAddedPass_whenUpdate_thenPassWalletHasAddedPass() throws InvalidCreditCardException {
 		//given
-		Idul idul = IDUL;
-		PassWallet passWallet = passWalletRepository.findByAccountId(new AccountId(idul));
+		AccountId accountId = getAccountId();
+		PassWallet passWallet = passWalletRepository.findByAccountId(accountId);
 		int oldPassWalletSize = passWallet.getPasses().size();
 		List<Pass> addedPasses = List.of(new WhitePass(UUID.randomUUID().toString()));
 		passWallet.addPass(addedPasses);
@@ -89,6 +90,6 @@ class PassWalletRepositoryMemorySmokeTest {
 		passWalletRepository.update(passWallet);
 		//then
 		Assertions.assertEquals(oldPassWalletSize + addedPasses.size(),
-				passWalletRepository.findByAccountId(new AccountId(idul)).getPasses().size());
+				passWalletRepository.findByAccountId(accountId).getPasses().size());
 	}
 }

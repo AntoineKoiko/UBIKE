@@ -16,7 +16,7 @@ public class History {
 		this.tripFactory = tripFactory;
 	}
 
-	public void addTrip(String bikeSerialNumber, String fromStation, Reason reason) {
+	public void addTrip(String bikeSerialNumber, String fromStation, Reason reason) throws TripException {
 		Trip trip = tripFactory.createTrip(bikeSerialNumber, fromStation, reason);
 
 		if (trips.stream().anyMatch(otherTrip -> otherTrip.isDuplicate(trip))) {
@@ -40,7 +40,7 @@ public class History {
 		return trips;
 	}
 
-	public Trip findTripById(String tripId) {
+	public Trip findTripById(String tripId) throws TripException {
 		return trips.stream()
 				.filter(trip -> trip.getTripNumber().equals(tripId)).findFirst()
 				.orElseThrow(() -> new TripException("Not a valid tripId for history"));

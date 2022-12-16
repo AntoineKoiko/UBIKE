@@ -30,7 +30,7 @@ class StationTest {
 		//when
 		station.setInRepairMode();
 		//then
-		Assertions.assertEquals(station.getStationMode(), StationMode.REPAIR);
+		Assertions.assertEquals(StationMode.REPAIR, station.getStationMode());
 	}
 
 	@Test
@@ -54,7 +54,7 @@ class StationTest {
 	}
 
 	@Test
-	void givenStationInRepairMode_whenSetInServiceAsTechnician_thenStationIsInService() {
+	void givenStationInRepairMode_whenSetInServiceAsTechnician_thenStationIsInService() throws StationModeException {
 		//given
 		station.setInRepairMode();
 		//when

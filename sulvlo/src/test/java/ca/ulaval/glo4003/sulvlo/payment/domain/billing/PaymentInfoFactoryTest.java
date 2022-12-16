@@ -10,7 +10,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import static ca.ulaval.glo4003.sulvlo.payment.domain.PaymentValidDataHelper.CREDIT_CARD;
+import static ca.ulaval.glo4003.sulvlo.payment.domain.PaymentValidDataHelper.getCreditCard;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
@@ -26,8 +26,8 @@ class PaymentInfoFactoryTest {
 	@Test
 	void givenInvalidCreditCard_whenCreateCreditCard_thenInvalidCreditCardException() {
 		//given
-		CreditCardDto creditCardDto = new CreditCardDto(CREDIT_CARD.getCardNumber(), CREDIT_CARD.getCardCvc(),
-				CREDIT_CARD.getCardExpiration());
+		CreditCardDto creditCardDto = new CreditCardDto(getCreditCard().getCardNumber(), getCreditCard().getCardCvc(),
+				getCreditCard().getCardExpiration());
 		when(creditCardValidator.isValid(any())).thenReturn(false);
 		//when
 		Executable createCreditCardPaymentInfo = () -> paymentInfoFactory.createCreditCardPaymentInfo(creditCardDto);
@@ -36,10 +36,11 @@ class PaymentInfoFactoryTest {
 	}
 
 	@Test
-	void givenInvalidCreditCard_whenCreateCreditCard_thePaymentInfoIsCreatedWithBank() {
+	void givenInvalidCreditCard_whenCreateCreditCard_thePaymentInfoIsCreatedWithBank()
+			throws InvalidCreditCardException {
 		//given
-		CreditCardDto creditCardDto = new CreditCardDto(CREDIT_CARD.getCardNumber(), CREDIT_CARD.getCardCvc(),
-				CREDIT_CARD.getCardExpiration());
+		CreditCardDto creditCardDto = new CreditCardDto(getCreditCard().getCardNumber(), getCreditCard().getCardCvc(),
+				getCreditCard().getCardExpiration());
 		when(creditCardValidator.isValid(any())).thenReturn(true);
 		//when
 		PaymentInfo creditCardPaymentInfo = paymentInfoFactory.createCreditCardPaymentInfo(creditCardDto);

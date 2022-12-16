@@ -4,6 +4,7 @@ import ca.ulaval.glo4003.sulvlo.pass.domain.params.BillingType;
 import ca.ulaval.glo4003.sulvlo.pass.domain.params.Frequency;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.BillingAccount;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.Dollar;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.NoPaymentInfoFound;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -13,7 +14,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
-import static ca.ulaval.glo4003.sulvlo.term.domain.TermValidDataHelper.TERM;
+import static ca.ulaval.glo4003.sulvlo.term.domain.TermValidDataHelper.getTerm;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -27,11 +28,11 @@ class BasicPassTest {
 	@Test
 	void givenPassWithNoMustBePayedInvoiceAndCurrentTerm_whenIsValidFor_thenPassIsValid() {
 		//given
-		BasicPass basicPass = new BasicPass(TERM, anyFreeTimeDuration,
+		BasicPass basicPass = new BasicPass(getTerm(), anyFreeTimeDuration,
 				Frequency.UNLIMITED, BillingType.AFTER_EACH_USE, billingAccount, anyPassNumber);
 		when(billingAccount.hasMustBePayedInvoices()).thenReturn(false);
 		//when
-		boolean validForTerm = basicPass.isValidFor(TERM);
+		boolean validForTerm = basicPass.isValidFor(getTerm());
 		//then
 		Assertions.assertTrue(validForTerm);
 	}
@@ -39,11 +40,11 @@ class BasicPassTest {
 	@Test
 	void givenPassWithMustBePayedInvoiceAndCurrentTerm_whenIsValidFor_thenPassIsInvalid() {
 		//given
-		BasicPass basicPass = new BasicPass(TERM, anyFreeTimeDuration,
+		BasicPass basicPass = new BasicPass(getTerm(), anyFreeTimeDuration,
 				Frequency.UNLIMITED, BillingType.AFTER_EACH_USE, billingAccount, anyPassNumber);
 		when(billingAccount.hasMustBePayedInvoices()).thenReturn(true);
 		//when
-		boolean validForTerm = basicPass.isValidFor(TERM);
+		boolean validForTerm = basicPass.isValidFor(getTerm());
 		//then
 		Assertions.assertFalse(validForTerm);
 	}
@@ -51,7 +52,7 @@ class BasicPassTest {
 	@Test
 	void givenPassWithMustBePayedInvoiceAndCurrentTerm_whenIsValid_thenPassIsInvalid() {
 		//given
-		BasicPass basicPass = new BasicPass(TERM, anyFreeTimeDuration,
+		BasicPass basicPass = new BasicPass(getTerm(), anyFreeTimeDuration,
 				Frequency.UNLIMITED, BillingType.AFTER_EACH_USE, billingAccount, anyPassNumber);
 		when(billingAccount.hasMustBePayedInvoices()).thenReturn(true);
 		//when
@@ -63,7 +64,7 @@ class BasicPassTest {
 	@Test
 	void givenPassWithNoMustBePayedInvoiceAndCurrentTerm_whenIsValid_thenPassIsValid() {
 		//given
-		BasicPass basicPass = new BasicPass(TERM, anyFreeTimeDuration,
+		BasicPass basicPass = new BasicPass(getTerm(), anyFreeTimeDuration,
 				Frequency.UNLIMITED, BillingType.AFTER_EACH_USE, billingAccount, anyPassNumber);
 		when(billingAccount.hasMustBePayedInvoices()).thenReturn(false);
 		//when
@@ -73,9 +74,9 @@ class BasicPassTest {
 	}
 
 	@Test
-	void givenDollarAmountToPay_whenCharge_thenBillingAccountIsCharged() {
+	void givenDollarAmountToPay_whenCharge_thenBillingAccountIsCharged() throws NoPaymentInfoFound {
 		//given
-		BasicPass basicPass = new BasicPass(TERM, anyFreeTimeDuration,
+		BasicPass basicPass = new BasicPass(getTerm(), anyFreeTimeDuration,
 				Frequency.UNLIMITED, BillingType.AFTER_EACH_USE, billingAccount, anyPassNumber);
 		Dollar dollar = new Dollar(0);
 		//when
@@ -85,10 +86,10 @@ class BasicPassTest {
 	}
 
 	@Test
-	void givenPassUsageDto_whenUse_thenBillingAccountIsChargedWithUsage() {
+	void givenPassUsageDto_whenUse_thenBillingAccountIsChargedWithUsage() throws NoPaymentInfoFound {
 		//given
 		BillingType billingType = BillingType.AFTER_EACH_USE;
-		BasicPass basicPass = new BasicPass(TERM, anyFreeTimeDuration,
+		BasicPass basicPass = new BasicPass(getTerm(), anyFreeTimeDuration,
 				Frequency.UNLIMITED, billingType, billingAccount, anyPassNumber);
 		PassUsageDto passUsageDto = new PassUsageDto(TimeUnit.MINUTES, 10);
 		//when

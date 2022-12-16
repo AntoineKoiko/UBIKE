@@ -1,12 +1,21 @@
 package ca.ulaval.glo4003.sulvlo.user.service;
 
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountException;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
+import ca.ulaval.glo4003.sulvlo.bike.domain.exception.BikeBatteryException;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.NoPaymentInfoFound;
 import ca.ulaval.glo4003.sulvlo.station.domain.Station;
 import ca.ulaval.glo4003.sulvlo.station.domain.StationRepository;
+import ca.ulaval.glo4003.sulvlo.station.domain.exception.BikeLocationException;
+import ca.ulaval.glo4003.sulvlo.station.domain.exception.StationModeException;
+import ca.ulaval.glo4003.sulvlo.station.domain.exception.StationRackException;
+import ca.ulaval.glo4003.sulvlo.trip.domain.TripException;
 import ca.ulaval.glo4003.sulvlo.user.domain.LeaseUserBikeDto;
 import ca.ulaval.glo4003.sulvlo.user.domain.ReturnUserBikeDto;
 import ca.ulaval.glo4003.sulvlo.user.domain.User;
 import ca.ulaval.glo4003.sulvlo.user.domain.UserRepository;
+import ca.ulaval.glo4003.sulvlo.user.domain.exception.LeaseException;
 import ca.ulaval.glo4003.sulvlo.user.service.dto.LeaseBikeDto;
 import ca.ulaval.glo4003.sulvlo.user.service.dto.ReturnBikeDto;
 import org.junit.jupiter.api.Test;
@@ -18,7 +27,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.Optional;
 import java.util.UUID;
 
-import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.ACCOUNT_ID;
+import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.getAccountId;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -36,9 +45,10 @@ class UserLeaseServiceTest {
 	private Station station;
 
 	@Test
-	void givenExistingAccountId_whenAuthorizeTravels_thenGenerateLeaseToken() {
+	void givenExistingAccountId_whenAuthorizeTravels_thenGenerateLeaseToken()
+			throws LeaseException, InvalidCreditCardException {
 		//given
-		AccountId accountId = ACCOUNT_ID;
+		AccountId accountId = getAccountId();
 		when(userRepository.findUserByAccountId(accountId)).thenReturn(user);
 		//when
 		userLeaseService.authorizeTravels(accountId);
@@ -47,9 +57,11 @@ class UserLeaseServiceTest {
 	}
 
 	@Test
-	void givenLeaseBikeDto_whenLeaseBike_thenUserLeaseBikeAtStation() {
+	void givenLeaseBikeDto_whenLeaseBike_thenUserLeaseBikeAtStation()
+			throws TripException, BikeLocationException, LeaseException, StationModeException, StationRackException,
+			       BikeBatteryException, InvalidCreditCardException {
 		//given
-		AccountId accountId = ACCOUNT_ID;
+		AccountId accountId = getAccountId();
 		LeaseBikeDto leaseBikeDto = new LeaseBikeDto(UUID.randomUUID().toString(), UUID.randomUUID().toString(), 2);
 		when(userRepository.findUserByAccountId(accountId)).thenReturn(user);
 		when(stationRepository.findByStationName(leaseBikeDto.fromStationName())).thenReturn(Optional.of(station));
@@ -61,7 +73,9 @@ class UserLeaseServiceTest {
 	}
 
 	@Test
-	void givenReturnBikeDto_whenReturnBike_thenUserReturnBikeAtStation() {
+	void givenReturnBikeDto_whenReturnBike_thenUserReturnBikeAtStation()
+			throws BikeLocationException, NoPaymentInfoFound, StationRackException, StationModeException,
+			       AccountException, InvalidCreditCardException {
 		//given
 		ReturnBikeDto returnBikeDto = new ReturnBikeDto(UUID.randomUUID().toString(), UUID.randomUUID().toString(), 2);
 		when(userRepository.findUserByOwnedBike(returnBikeDto.bikeSerialNumber())).thenReturn(Optional.of(user));
@@ -74,7 +88,9 @@ class UserLeaseServiceTest {
 	}
 
 	@Test
-	void givenReturnBikeDto_whenReturnBike_thenUserAndStationAreUpdated() {
+	void givenReturnBikeDto_whenReturnBike_thenUserAndStationAreUpdated()
+			throws BikeLocationException, NoPaymentInfoFound, StationRackException, StationModeException,
+			       AccountException, InvalidCreditCardException {
 		//given
 		ReturnBikeDto returnBikeDto = new ReturnBikeDto(UUID.randomUUID().toString(), UUID.randomUUID().toString(), 2);
 		when(userRepository.findUserByOwnedBike(returnBikeDto.bikeSerialNumber())).thenReturn(Optional.of(user));
@@ -87,9 +103,11 @@ class UserLeaseServiceTest {
 	}
 
 	@Test
-	void givenLeaseBikeDto_whenLeaseBike_thenUserAndStationAreUpdated() {
+	void givenLeaseBikeDto_whenLeaseBike_thenUserAndStationAreUpdated()
+			throws TripException, BikeLocationException, LeaseException, StationModeException, StationRackException,
+			       BikeBatteryException, InvalidCreditCardException {
 		//given
-		AccountId accountId = ACCOUNT_ID;
+		AccountId accountId = getAccountId();
 		LeaseBikeDto leaseBikeDto = new LeaseBikeDto(UUID.randomUUID().toString(), UUID.randomUUID().toString(), 2);
 		when(userRepository.findUserByAccountId(accountId)).thenReturn(user);
 		when(stationRepository.findByStationName(leaseBikeDto.fromStationName())).thenReturn(Optional.of(station));
@@ -101,9 +119,10 @@ class UserLeaseServiceTest {
 	}
 
 	@Test
-	void givenExistingAccountId_whenAuthorizeTravels_thenUserIsUpdated() {
+	void givenExistingAccountId_whenAuthorizeTravels_thenUserIsUpdated()
+			throws LeaseException, InvalidCreditCardException {
 		//given
-		AccountId accountId = ACCOUNT_ID;
+		AccountId accountId = getAccountId();
 		when(userRepository.findUserByAccountId(accountId)).thenReturn(user);
 		//when
 		userLeaseService.authorizeTravels(accountId);

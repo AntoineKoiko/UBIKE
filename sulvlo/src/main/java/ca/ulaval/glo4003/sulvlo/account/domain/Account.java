@@ -15,14 +15,14 @@ public class Account {
 		this.accountId = accountId;
 	}
 
-	public Token generateToken(AccountLoginDto accountLoginDto) {
+	public Token generateToken(AccountLoginDto accountLoginDto) throws AccountException {
 		if (!credentials.compare(accountLoginDto)) {
 			throw new AccountException("Invalid credentials");
 		}
 		return credentials.generateToken();
 	}
 
-	public void validateDuplicate(Account otherAccount) {
+	public void validateDuplicate(Account otherAccount) throws AccountException {
 		if (identification.compare(otherAccount.identification)) {
 			throw new AccountException("Duplicate account found !");
 		}

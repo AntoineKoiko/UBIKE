@@ -4,6 +4,7 @@ import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.app.SulvloApp;
 import ca.ulaval.glo4003.sulvlo.auth.domain.Token;
 import ca.ulaval.glo4003.sulvlo.payment.api.response.NewPaymentResponse;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
 import ca.ulaval.glo4003.sulvlo.user.api.request.LeaseRequest;
 import ca.ulaval.glo4003.sulvlo.user.api.request.ReturnBikeRequest;
 import ca.ulaval.glo4003.sulvlo.user.domain.UserRepository;
@@ -59,7 +60,7 @@ public class LeaseRequestHelper {
 	}
 
 	public static String payPassAndAuthorizeLease(String idul, String token, SulvloApp sulvloApp)
-			throws JsonProcessingException {
+			throws JsonProcessingException, InvalidCreditCardException {
 		createPassOrder(getPassCreationRequest(), idul, token);
 		String paymentNumber = createPaymentInfo(createCreditInfoRequest(), idul, token).as(NewPaymentResponse.class)
 				.getPaymentNumber();
@@ -78,7 +79,8 @@ public class LeaseRequestHelper {
 				.get("/api/user/lease:authorize");
 	}
 
-	public static Optional<String> findLeaseTokenNumber(SulvloApp sulvloApp, AccountId accountId) {
+	public static Optional<String> findLeaseTokenNumber(SulvloApp sulvloApp, AccountId accountId)
+			throws InvalidCreditCardException {
 		return sulvloApp.getServiceLocator().dependencyFor(UserRepository.class)
 				.findUserByAccountId(accountId).getLeaseToken().map(Token::tokenNumber);
 	}

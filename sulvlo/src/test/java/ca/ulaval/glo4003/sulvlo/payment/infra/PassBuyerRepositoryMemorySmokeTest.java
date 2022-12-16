@@ -12,6 +12,7 @@ import ca.ulaval.glo4003.sulvlo.pass.infra.memory.PassWalletRepositoryImpl;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.*;
 import ca.ulaval.glo4003.sulvlo.payment.domain.buyer.PassBuyer;
 import ca.ulaval.glo4003.sulvlo.payment.domain.buyer.PassBuyerRepository;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
 import ca.ulaval.glo4003.sulvlo.payment.infra.memory.assembler.PaymentInfoMemoryAssembler;
 import ca.ulaval.glo4003.sulvlo.payment.infra.memory.dao.BasicPassOrderDtoDaoImpl;
 import ca.ulaval.glo4003.sulvlo.payment.infra.memory.dao.PaymentInfoDtoDaoImpl;
@@ -30,7 +31,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.ArrayList;
 import java.util.Optional;
 
-import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.ACCOUNT_ID;
+import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.getAccountId;
 import static ca.ulaval.glo4003.sulvlo.payment.domain.PaymentValidDataHelper.getPaymentInfo;
 import static ca.ulaval.glo4003.sulvlo.payment.infra.BillingAccountRepositoryMemorySmokeTest.getBillingAccountRepository;
 
@@ -64,9 +65,9 @@ class PassBuyerRepositoryMemorySmokeTest {
 	}
 
 	@Test
-	void givenUnSavedPassBuyer_whenSave_thenPassBuyerCanBeRetrieved() {
+	void givenUnSavedPassBuyer_whenSave_thenPassBuyerCanBeRetrieved() throws InvalidCreditCardException {
 		//given
-		AccountId accountId = ACCOUNT_ID;
+		AccountId accountId = getAccountId();
 		PassBuyer passBuyer = getPassBuyer(accountId);
 		//when
 		passBuyerRepository.save(passBuyer);
@@ -83,9 +84,9 @@ class PassBuyerRepositoryMemorySmokeTest {
 	}
 
 	@Test
-	void givenPassBuyerWithPaymentInfo_whenFind_thenPassBuyerCanBeRetrieved() {
+	void givenPassBuyerWithPaymentInfo_whenFind_thenPassBuyerCanBeRetrieved() throws InvalidCreditCardException {
 		//given
-		AccountId accountId = ACCOUNT_ID;
+		AccountId accountId = getAccountId();
 		PassBuyer passBuyer = getPassBuyer(accountId);
 		PaymentInfo paymentInfo = getPaymentInfo(bank);
 		passBuyerRepository.save(passBuyer);

@@ -1,10 +1,12 @@
 package ca.ulaval.glo4003.sulvlo.account.infra.memory;
 
 import ca.ulaval.glo4003.sulvlo.account.domain.Account;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountException;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountRepository;
 import ca.ulaval.glo4003.sulvlo.account.infra.*;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -26,7 +28,7 @@ public class AccountRepositoryImpl implements AccountRepository {
 	}
 
 	@Override
-	public Optional<Account> findByAccountId(AccountId accountId) {
+	public Optional<Account> findByAccountId(AccountId accountId) throws AccountException {
 		Optional<AccountIdInfraDto> accountIdInfraDto = accountIdDtoDao.findByUniqueAccountId(accountId.getUniqueId());
 		if (accountIdInfraDto.isPresent()) {
 			CredentialsInfraDto credentialsInfraDto = credentialDtoDao.findByAccountId(accountId);
@@ -39,8 +41,10 @@ public class AccountRepositoryImpl implements AccountRepository {
 	}
 
 	@Override
-	public void save(Account newAccount) {
-		findAll().forEach(account -> account.validateDuplicate(newAccount));
+	public void save(Account newAccount) throws AccountException {
+		for (Account account : findAll()) {
+			account.validateDuplicate(newAccount);
+		}
 		accountIdDtoDao.save(accountMemoryAssembler.toAccountIdDto(newAccount.getAccountId()));
 		credentialDtoDao.save(accountMemoryAssembler.toCredentialDto(newAccount));
 		identificationDtoDao.save(accountMemoryAssembler.toIdentificationDto(newAccount));
@@ -53,21 +57,21 @@ public class AccountRepositoryImpl implements AccountRepository {
 		identificationDtoDao.update(accountMemoryAssembler.toIdentificationDto(account));
 	}
 
-	private List<Account> findAll() {
-		return credentialDtoDao.findAll().stream()
-				.map(credentialsDto -> {
-					IdentificationInfraDto identificationInfraDto =
-							identificationDtoDao.findByAccountId(credentialsDto.accountId());
-					Optional<AccountIdInfraDto> accountIdInfraDto =
-							accountIdDtoDao.findByUniqueAccountId(credentialsDto.accountId().getUniqueId());
-					return createAccount(credentialsDto, identificationInfraDto, accountIdInfraDto).orElse(null);
-				})
-				.filter(Objects::nonNull).toList();
+	private List<Account> findAll() throws AccountException {
+		List<Account> accounts = new ArrayList<>();
+		for (var credentialsDto : credentialDtoDao.findAll()) {
+			IdentificationInfraDto identificationInfraDto =
+					identificationDtoDao.findByAccountId(credentialsDto.accountId());
+			Optional<AccountIdInfraDto> accountIdInfraDto =
+					accountIdDtoDao.findByUniqueAccountId(credentialsDto.accountId().getUniqueId());
+			createAccount(credentialsDto, identificationInfraDto, accountIdInfraDto).ifPresent(accounts::add);
+		}
+		return accounts;
 	}
 
 	private Optional<Account> createAccount(CredentialsInfraDto credentialsInfraDto,
 	                                        IdentificationInfraDto identificationInfraDto,
-	                                        Optional<AccountIdInfraDto> accountIdInfraDto) {
+	                                        Optional<AccountIdInfraDto> accountIdInfraDto) throws AccountException {
 		if (Objects.isNull(credentialsInfraDto) || Objects.isNull(identificationInfraDto) ||
 				accountIdInfraDto.isEmpty()) {
 			return Optional.empty();

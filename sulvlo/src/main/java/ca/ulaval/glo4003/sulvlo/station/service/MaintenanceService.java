@@ -2,12 +2,14 @@ package ca.ulaval.glo4003.sulvlo.station.service;
 
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountException;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountRepository;
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Role;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
 import ca.ulaval.glo4003.sulvlo.station.domain.Station;
 import ca.ulaval.glo4003.sulvlo.station.domain.StationRepository;
+import ca.ulaval.glo4003.sulvlo.station.domain.exception.StationModeException;
 import ca.ulaval.glo4003.sulvlo.user.domain.TechUser;
 import ca.ulaval.glo4003.sulvlo.user.domain.UserRepository;
 import jakarta.ws.rs.NotFoundException;
@@ -27,7 +29,7 @@ public class MaintenanceService {
 		this.accountRepository = accountRepository;
 	}
 
-	public void markNeedRepair(String stationNumber) {
+	public void markNeedRepair(String stationNumber) throws InvalidCreditCardException {
 		Station station = stationRepository.findByStationNumber(stationNumber)
 				.orElseThrow(() -> new NotFoundException("Invalid station number"));
 
@@ -39,8 +41,8 @@ public class MaintenanceService {
 		stationRepository.update(station);
 	}
 
-	public void markOk(String stationNumber, Idul idul) {
-		Role role = accountRepository.findByAccountId(new AccountId(idul))
+	public void markOk(String stationNumber, AccountId accountId) throws StationModeException, AccountException {
+		Role role = accountRepository.findByAccountId(accountId)
 				.map(account -> account.getIdentification().getRole())
 				.orElseThrow();
 

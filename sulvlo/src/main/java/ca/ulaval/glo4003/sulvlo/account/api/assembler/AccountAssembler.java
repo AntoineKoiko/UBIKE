@@ -6,6 +6,7 @@ import ca.ulaval.glo4003.sulvlo.account.api.request.ClientAccountCreationRequest
 import ca.ulaval.glo4003.sulvlo.account.api.response.AccountDetailsResponse;
 import ca.ulaval.glo4003.sulvlo.account.api.response.AccountIdResponse;
 import ca.ulaval.glo4003.sulvlo.account.api.response.AccountLoginResponse;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountException;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountLoginDto;
 import ca.ulaval.glo4003.sulvlo.account.domain.Email;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Gender;
@@ -18,7 +19,7 @@ import java.time.LocalDate;
 
 @Component(uniqueName = "accountAssembler")
 public class AccountAssembler {
-	public AccountCreationDto toDto(ClientAccountCreationRequest clientAccountCreationRequest) {
+	public AccountCreationDto toDto(ClientAccountCreationRequest clientAccountCreationRequest) throws AccountException {
 		LocalDate birthDate = clientAccountCreationRequest.getBirthDate();
 		String firstName = clientAccountCreationRequest.getFirstName();
 		String lastName = clientAccountCreationRequest.getLastName();
@@ -31,7 +32,7 @@ public class AccountAssembler {
 				Role.CLIENT);
 	}
 
-	public AccountLoginDto toDto(AccountLoginRequest accountLoginRequest) {
+	public AccountLoginDto toDto(AccountLoginRequest accountLoginRequest) throws AccountException {
 		Email email =
 				new Email(accountLoginRequest.getEmail());
 		String password = accountLoginRequest.getPassword();

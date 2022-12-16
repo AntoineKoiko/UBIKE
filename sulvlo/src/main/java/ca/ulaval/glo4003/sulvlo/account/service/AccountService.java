@@ -19,22 +19,21 @@ public class AccountService {
 		this.accountFactory = accountFactory;
 	}
 
-	public String createAccount(AccountCreationDto accountCreationDto) {
+	public String createAccount(AccountCreationDto accountCreationDto) throws AccountException {
 		Account account = accountFactory.createAccount(accountCreationDto);
 		accountRepository.save(account);
 		return account.getAccountId().getUniqueId();
 	}
 
-	public String login(AccountLoginDto accountLoginDto, AccountId accountId) {
-		return accountRepository.findByAccountId(accountId)
-				.map(account -> {
-					Token token = account.generateToken(accountLoginDto);
-					accountRepository.update(account);
-					return token.tokenNumber();
-				}).orElseThrow(() -> new InvalidParameterException("Could not find account using idul"));
+	public String login(AccountLoginDto accountLoginDto, AccountId accountId) throws AccountException {
+		Account account = accountRepository.findByAccountId(accountId)
+				.orElseThrow(() -> new InvalidParameterException("Could not find account using idul"));
+		Token token = account.generateToken(accountLoginDto);
+		accountRepository.update(account);
+		return token.tokenNumber();
 	}
 
-	public AccountDetailsDto fetchDetails(AccountId accountId) {
+	public AccountDetailsDto fetchDetails(AccountId accountId) throws AccountException {
 		return accountRepository.findByAccountId(accountId)
 				.map(Account::getIdentification)
 				.map(identification -> new AccountDetailsDto(identification.getLastName(),

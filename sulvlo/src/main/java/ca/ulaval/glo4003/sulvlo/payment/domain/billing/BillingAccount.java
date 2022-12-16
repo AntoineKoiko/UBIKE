@@ -3,6 +3,7 @@ package ca.ulaval.glo4003.sulvlo.payment.domain.billing;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.ReceiptGenerator;
 import ca.ulaval.glo4003.sulvlo.pass.domain.params.BillingType;
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.NoPaymentInfoFound;
 
 import java.util.List;
 
@@ -24,7 +25,7 @@ public class BillingAccount {
 		return invoices.stream().anyMatch(Invoice::mustBePayed);
 	}
 
-	public void addInvoice(BillingType billingType, Dollar dollar) {
+	public void addInvoice(BillingType billingType, Dollar dollar) throws NoPaymentInfoFound {
 		Invoice newInvoice = invoiceFactory.createInvoice(billingType, dollar);
 		invoices.add(newInvoice);
 
@@ -35,7 +36,7 @@ public class BillingAccount {
 		}
 	}
 
-	public void payFor(Dollar price) {
+	public void payFor(Dollar price) throws NoPaymentInfoFound {
 		Invoice invoice = invoiceFactory.createInvoice(BillingType.AFTER_EACH_USE, price);
 		invoice.pay();
 		receiptGenerator.generateReceiptDocument(accountId, price);

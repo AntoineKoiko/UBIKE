@@ -1,5 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.pass.domain;
 
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.NoPaymentInfoFound;
 import ca.ulaval.glo4003.sulvlo.term.domain.Term;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -12,8 +13,8 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
-import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.ACCOUNT_ID;
-import static ca.ulaval.glo4003.sulvlo.term.domain.TermValidDataHelper.TERM;
+import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.getAccountId;
+import static ca.ulaval.glo4003.sulvlo.term.domain.TermValidDataHelper.getTerm;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -22,7 +23,7 @@ class PassWalletTest {
 	@Test
 	void givenPassWalletWithNoPasses_whenHasValidPass_thenNoValidPassFound() {
 		//given
-		PassWallet passWallet = new PassWallet(new ArrayList<>(), ACCOUNT_ID);
+		PassWallet passWallet = new PassWallet(new ArrayList<>(), getAccountId());
 		//when
 		boolean hasValidPass = passWallet.hasValidPass();
 		//then
@@ -33,7 +34,7 @@ class PassWalletTest {
 	void givenPassWalletWithValidPass_whenHasValidPass_thenValidPassFound() {
 		//given
 		Pass pass = getPass(true);
-		PassWallet passWallet = new PassWallet(List.of(pass), ACCOUNT_ID);
+		PassWallet passWallet = new PassWallet(List.of(pass), getAccountId());
 		//when
 		boolean hasValidPass = passWallet.hasValidPass();
 		//then
@@ -50,7 +51,7 @@ class PassWalletTest {
 	void givenPassWalletWithInvalidValidPass_whenHasValidPass_thenNoValidPassFound() {
 		//given
 		Pass pass = getPass(false);
-		PassWallet passWallet = new PassWallet(List.of(pass), ACCOUNT_ID);
+		PassWallet passWallet = new PassWallet(List.of(pass), getAccountId());
 		//when
 		boolean hasValidPass = passWallet.hasValidPass();
 		//then
@@ -60,9 +61,9 @@ class PassWalletTest {
 	@Test
 	void givenPassWalletWithInvalidTerm_whenHasValidPassForTerm_thenNoValidPassForTerm() {
 		//given
-		Term term = TERM;
+		Term term = getTerm();
 		Pass pass = getPass(term, false);
-		PassWallet passWallet = new PassWallet(List.of(pass), ACCOUNT_ID);
+		PassWallet passWallet = new PassWallet(List.of(pass), getAccountId());
 		//when
 		boolean hasValidPass = passWallet.hasValidPassFor(term);
 		//then
@@ -78,9 +79,9 @@ class PassWalletTest {
 	@Test
 	void givenPassWalletWithTerm_whenHasValidPassForTerm_thenValidPassForTerm() {
 		//given
-		Term term = TERM;
+		Term term = getTerm();
 		Pass pass = getPass(term, true);
-		PassWallet passWallet = new PassWallet(List.of(pass), ACCOUNT_ID);
+		PassWallet passWallet = new PassWallet(List.of(pass), getAccountId());
 		//when
 		boolean hasValidPass = passWallet.hasValidPassFor(term);
 		//then
@@ -88,10 +89,11 @@ class PassWalletTest {
 	}
 
 	@Test
-	void givenPassWalletWithValidPass_whenUseValidPass_thenValidPassIsUsed() {
+	void givenPassWalletWithValidPass_whenUseValidPass_thenValidPassIsUsed() throws
+	                                                                         NoPaymentInfoFound {
 		//given
 		Pass pass = getPass(true);
-		PassWallet passWallet = new PassWallet(List.of(pass), ACCOUNT_ID);
+		PassWallet passWallet = new PassWallet(List.of(pass), getAccountId());
 		PassUsageDto passUsageDto = getPassUsageDto();
 		//when
 		passWallet.useValidPass(passUsageDto);
@@ -104,10 +106,11 @@ class PassWalletTest {
 	}
 
 	@Test
-	void givenPassWalletWithInvalidValidPass_whenUseValidPass_thenPassIsNotUsed() {
+	void givenPassWalletWithInvalidValidPass_whenUseValidPass_thenPassIsNotUsed()
+			throws NoPaymentInfoFound {
 		//given
 		Pass pass = getPass(false);
-		PassWallet passWallet = new PassWallet(List.of(pass), ACCOUNT_ID);
+		PassWallet passWallet = new PassWallet(List.of(pass), getAccountId());
 		PassUsageDto passUsageDto = getPassUsageDto();
 		//when
 		passWallet.useValidPass(passUsageDto);
@@ -121,7 +124,7 @@ class PassWalletTest {
 		String passNumber = UUID.randomUUID().toString();
 		Pass pass = mock(Pass.class);
 		when(pass.passNumber()).thenReturn(passNumber);
-		PassWallet passWallet = new PassWallet(List.of(pass), ACCOUNT_ID);
+		PassWallet passWallet = new PassWallet(List.of(pass), getAccountId());
 		//when
 		Pass foundPass = passWallet.findPass(passNumber);
 		//then

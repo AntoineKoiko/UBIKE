@@ -1,5 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.payment.domain.billing;
 
+import ca.ulaval.glo4003.sulvlo.payment.domain.exception.InvalidCreditCardException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -34,7 +35,7 @@ class CreditCardTest {
 	}
 
 	@Test
-	void givenRightData_whenCreateCard_thencardIsCreated() {
+	void givenRightData_whenCreateCard_thencardIsCreated() throws InvalidCreditCardException {
 		//Given
 		String cvc = "101";
 		String cardNumber = "5444444444444123";
@@ -45,7 +46,7 @@ class CreditCardTest {
 	}
 
 	@Test
-	void givenCreditCard_whenGetLastNumber_thenReturnLastNumber() {
+	void givenCreditCard_whenGetLastNumber_thenReturnLastNumber() throws InvalidCreditCardException {
 		//Given
 		String cvc = "101";
 		String cardNumber = "5444444444444123";

@@ -12,7 +12,7 @@ class TermTest {
 	private TermCode termCode;
 
 	@BeforeEach
-	void setUp() {
+	void setUp() throws TermValidationException {
 		termCode = new TermCode("A2022");
 	}
 
