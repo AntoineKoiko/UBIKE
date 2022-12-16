@@ -86,6 +86,7 @@ public class User implements BikeLeaser {
 		passWallet.useValidPass(passUsageDto);
 
 		bikeDepot.addBike(bike, returnUserBikeDto.locationNumber());
+		bikes.remove(bike);
 		return bike;
 	}
 
