@@ -4,18 +4,11 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
-import java.util.Optional;
 import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class TripTest {
     private static final String bikeSerialNumber = "1234";
     private static final String fromStationName = "PEPS";
-
-    private Trip createTrip(LocalDateTime start, Reason reason) {
-        return new Trip(fromStationName, start, bikeSerialNumber, reason, UUID.randomUUID().toString());
-    }
 
     @Test
     void givenToStationName_whenEndNowAtStation_thenTripEndedAtStation() {
@@ -28,20 +21,21 @@ class TripTest {
         Assertions.assertEquals(toStation, trip.getToStationName().get());
     }
 
+    private Trip createTrip(LocalDateTime start, Reason reason) {
+        return new Trip(fromStationName, start, bikeSerialNumber, reason, UUID.randomUUID().toString());
+    }
+
     @Test
     void givenToStationName_whenEndNowAtStation_thenTripEndedNow() {
         //given
         String toStation = "OUT";
         Trip trip = createTrip(LocalDateTime.now(), Reason.LEASE);
         //when
-        LocalDateTime before = LocalDateTime.now();
         trip.endNowAtStation(toStation);
-        LocalDateTime after = LocalDateTime.now();
         //then
-        Optional<LocalDateTime> end = trip.getEnd();
-        Assertions.assertTrue(end.get().isAfter(before) && end.get().isBefore(after));
+        Assertions.assertTrue(trip.hasEnded());
     }
-    
+
     @Test
     void givenNotEndedTrip_whenComputeTimeSeconds_thenNoTripTime() {
         //given
@@ -90,7 +84,7 @@ class TripTest {
         Trip trip = createTrip(LocalDateTime.now(), Reason.LEASE);
         Trip trip2 = createTrip(LocalDateTime.now(), Reason.LEASE);
         //when
-        boolean isDuplicated  = trip.isDuplicate(trip2);
+        boolean isDuplicated = trip.isDuplicate(trip2);
         //then
         Assertions.assertTrue(isDuplicated);
     }
@@ -102,7 +96,7 @@ class TripTest {
         Trip trip2 = createTrip(LocalDateTime.now(), Reason.LEASE);
         trip2.endNowAtStation("OUT");
         //when
-        boolean isDuplicated  = trip.isDuplicate(trip2);
+        boolean isDuplicated = trip.isDuplicate(trip2);
         //then
         Assertions.assertFalse(isDuplicated);
     }
@@ -112,7 +106,7 @@ class TripTest {
         //given
         Trip trip = createTrip(LocalDateTime.now(), Reason.LEASE);
         //when
-        boolean hasBikeSerialNumber  = trip.hasBikeSerialNumber(bikeSerialNumber);
+        boolean hasBikeSerialNumber = trip.hasBikeSerialNumber(bikeSerialNumber);
         //then
         Assertions.assertTrue(hasBikeSerialNumber);
     }
@@ -122,7 +116,7 @@ class TripTest {
         //given
         Trip trip = createTrip(LocalDateTime.now(), Reason.LEASE);
         //when
-        boolean hasBikeSerialNumber  = trip.hasBikeSerialNumber("4321");
+        boolean hasBikeSerialNumber = trip.hasBikeSerialNumber("4321");
         //then
         Assertions.assertFalse(hasBikeSerialNumber);
     }
@@ -133,7 +127,7 @@ class TripTest {
         Trip trip = createTrip(LocalDateTime.now(), Reason.LEASE);
         trip.endNowAtStation("OUT");
         //when
-        boolean hasEnded  = trip.hasEnded();
+        boolean hasEnded = trip.hasEnded();
         //then
         Assertions.assertTrue(hasEnded);
     }
@@ -143,7 +137,7 @@ class TripTest {
         //given
         Trip trip = createTrip(LocalDateTime.now(), Reason.LEASE);
         //when
-        boolean hasEnded  = trip.hasEnded();
+        boolean hasEnded = trip.hasEnded();
         //then
         Assertions.assertFalse(hasEnded);
     }
@@ -153,7 +147,7 @@ class TripTest {
         //given
         Trip trip = createTrip(LocalDateTime.now(), Reason.LEASE);
         //when
-        boolean isLease  = trip.isLease();
+        boolean isLease = trip.isLease();
         //then
         Assertions.assertTrue(isLease);
     }
@@ -163,7 +157,7 @@ class TripTest {
         //given
         Trip trip = createTrip(LocalDateTime.now(), Reason.MAINTENANCE);
         //when
-        boolean isLease  = trip.isLease();
+        boolean isLease = trip.isLease();
         //then
         Assertions.assertFalse(isLease);
     }
