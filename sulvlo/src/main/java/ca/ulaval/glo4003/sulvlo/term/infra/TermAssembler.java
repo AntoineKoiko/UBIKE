@@ -1,13 +1,35 @@
 package ca.ulaval.glo4003.sulvlo.term.infra;
 
-import ca.ulaval.glo4003.common.domain.util.FieldValidationUtil;
 import ca.ulaval.glo4003.sulvlo.term.domain.Term;
 import ca.ulaval.glo4003.sulvlo.term.domain.TermCode;
 
+import java.security.InvalidParameterException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.Optional;
+
 public class TermAssembler {
 	public Term toTerm(TermDto termDto) {
-		return new Term(FieldValidationUtil.validateDate(termDto.getEnd(), "end"),
-				FieldValidationUtil.validateDate(termDto.getStart(), "start"),
+		return new Term(validateDate(termDto.getEnd(), "end"),
+				validateDate(termDto.getStart(), "start"),
 				new TermCode(termDto.getCode()));
+	}
+
+	private LocalDate validateDate(String value, String fieldName) throws InvalidParameterException {
+		String stringValidatedValue = validateNotEmptyNotNullString(value, fieldName);
+		try {
+			return LocalDate.parse(stringValidatedValue, DateTimeFormatter.ISO_LOCAL_DATE);
+		} catch (DateTimeParseException e) {
+			throw new InvalidParameterException(
+					String.format("field '%s' is not a valid date. Update your request to ISO format.", fieldName));
+		}
+	}
+
+	private String validateNotEmptyNotNullString(String value, String fieldName)
+			throws InvalidParameterException {
+		return Optional.ofNullable(value).filter(v -> !v.isBlank()).orElseThrow(
+				() -> new InvalidParameterException(
+						String.format("field '%s' is empty or null. Update your request.", fieldName)));
 	}
 }
