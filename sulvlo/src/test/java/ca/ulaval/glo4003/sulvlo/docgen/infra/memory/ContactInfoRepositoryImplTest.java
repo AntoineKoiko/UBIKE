@@ -1,5 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.docgen.infra.memory;
 
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountException;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.account.domain.ContactInfo;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
@@ -26,7 +27,7 @@ class ContactInfoRepositoryMemorySmokeTest {
     }
 
     @Test
-    void givenIdulWithNoContactInfo_whenFindByIdul_thenEmptyResult() {
+    void givenIdulWithNoContactInfo_whenFindByIdul_thenEmptyResult() throws AccountException {
         //given
         Idul idul = new Idul("ANCOU264");
         //when

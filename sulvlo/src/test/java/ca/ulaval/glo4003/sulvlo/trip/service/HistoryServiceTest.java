@@ -1,5 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.trip.service;
 
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountException;
 import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.trip.domain.*;
@@ -11,14 +12,13 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 
 @ExtendWith(MockitoExtension.class)
 class HistoryServiceTest {
 
     @Test
-    void givenValidIdulAndValidBikeId_whenFetchTripDetails_thenTripDetails() {
+    void givenValidIdulAndValidBikeId_whenFetchTripDetails_thenTripDetails() throws AccountException, TripException {
         //given
         AccountId accountId = new AccountId(new Idul("ANCOU264"));
         HistoryRepository historyRepository = mock(HistoryRepository.class);
