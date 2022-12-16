@@ -40,7 +40,7 @@ public class TechMaintenanceService {
 		Station station = finStation(batchBikeDto.stationName());
 
 		List<String> bikeSerialNumbers =
-				techUser.maintenanceBike(station, station.getName(), batchBikeDto.bikeLocationNumbers());
+				techUser.maintenanceBike(station, batchBikeDto.stationName(), batchBikeDto.bikeLocationNumbers());
 
 		stationRepository.update(station);
 		userRepository.update(techUser);
