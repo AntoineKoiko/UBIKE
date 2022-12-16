@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.user.domain;
 
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.auth.domain.Token;
 import ca.ulaval.glo4003.sulvlo.bike.domain.Bike;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.BikeActivationGenerator;
@@ -14,27 +14,27 @@ import java.util.List;
 import java.util.Optional;
 
 public class TechUser extends User implements BikeMaintainer {
-    private final MaintenanceGenerator maintenanceGenerator;
+	private final MaintenanceGenerator maintenanceGenerator;
 
-    public TechUser(Idul idul, List<Bike> bikes, History history, LeaseTokenFactory leaseTokenFactory,
-                    Optional<Token> leaseToken, PassWallet passWallet, BikeActivationGenerator bikeActivationGenerator,
-                    MaintenanceGenerator maintenanceGenerator) {
-        super(idul, bikes, history, leaseTokenFactory, leaseToken, passWallet, bikeActivationGenerator);
-        this.maintenanceGenerator = maintenanceGenerator;
-    }
+	public TechUser(AccountId accountId, List<Bike> bikes, History history, LeaseTokenFactory leaseTokenFactory,
+	                Optional<Token> leaseToken, PassWallet passWallet, BikeActivationGenerator bikeActivationGenerator,
+	                MaintenanceGenerator maintenanceGenerator) {
+		super(accountId, bikes, history, leaseTokenFactory, leaseToken, passWallet, bikeActivationGenerator);
+		this.maintenanceGenerator = maintenanceGenerator;
+	}
 
-    public List<String> maintenanceBike(BikeMaintenanceDepot bikeMaintenanceDepot, String fromStationName,
-                                        List<Integer> bikeLocations) {
-        List<Bike> bikes = bikeMaintenanceDepot.removeBikeForMaintenance(bikeLocations);
-        bikes.forEach(bike -> {
-            history.addTrip(bike.getBikeSerialNumber(), fromStationName, Reason.MAINTENANCE);
-            this.bikes.add(bike);
-        });
-        return bikes.stream().map(Bike::getBikeSerialNumber).toList();
-    }
+	public List<String> maintenanceBike(BikeMaintenanceDepot bikeMaintenanceDepot, String fromStationName,
+	                                    List<Integer> bikeLocations) {
+		List<Bike> bikes = bikeMaintenanceDepot.removeBikeForMaintenance(bikeLocations);
+		bikes.forEach(bike -> {
+			history.addTrip(bike.getBikeSerialNumber(), fromStationName, Reason.MAINTENANCE);
+			this.bikes.add(bike);
+		});
+		return bikes.stream().map(Bike::getBikeSerialNumber).toList();
+	}
 
 
-    public void notifyMaintenance(String stationName) {
-        maintenanceGenerator.generateMaintenanceDocument(idul, stationName);
-    }
+	public void notifyMaintenance(String stationName) {
+		maintenanceGenerator.generateMaintenanceDocument(accountId, stationName);
+	}
 }

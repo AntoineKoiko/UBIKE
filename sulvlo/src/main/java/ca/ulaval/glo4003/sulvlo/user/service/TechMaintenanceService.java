@@ -2,7 +2,7 @@ package ca.ulaval.glo4003.sulvlo.user.service;
 
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.station.domain.Station;
 import ca.ulaval.glo4003.sulvlo.station.domain.StationRepository;
 import ca.ulaval.glo4003.sulvlo.user.domain.ReturnUserBikeDto;
@@ -16,47 +16,47 @@ import java.util.List;
 
 @Component(uniqueName = "techMaintenanceService")
 public class TechMaintenanceService {
-    private final UserRepository userRepository;
-    private final StationRepository stationRepository;
+	private final UserRepository userRepository;
+	private final StationRepository stationRepository;
 
-    public TechMaintenanceService(@Autowired(uniqueName = "userRepository") UserRepository userRepository,
-                                  @Autowired(uniqueName = "stationRepository") StationRepository stationRepository) {
-        this.userRepository = userRepository;
-        this.stationRepository = stationRepository;
-    }
+	public TechMaintenanceService(@Autowired(uniqueName = "userRepository") UserRepository userRepository,
+	                              @Autowired(uniqueName = "stationRepository") StationRepository stationRepository) {
+		this.userRepository = userRepository;
+		this.stationRepository = stationRepository;
+	}
 
-    public List<String> removeBatchBikeFromStation(MoveBatchBikeDto batchBikeDto, Idul idul) {
-        TechUser techUser = findTechUser(idul);
-        Station station = finStation(batchBikeDto.stationName());
+	public List<String> removeBatchBikeFromStation(MoveBatchBikeDto batchBikeDto, AccountId accountId) {
+		TechUser techUser = findTechUser(accountId);
+		Station station = finStation(batchBikeDto.stationName());
 
-        List<String> bikeSerialNumbers =
-                techUser.maintenanceBike(station, station.getName(), batchBikeDto.bikeLocationNumbers());
+		List<String> bikeSerialNumbers =
+				techUser.maintenanceBike(station, station.getName(), batchBikeDto.bikeLocationNumbers());
 
-        stationRepository.update(station);
-        userRepository.update(techUser);
+		stationRepository.update(station);
+		userRepository.update(techUser);
 
-        return bikeSerialNumbers;
-    }
+		return bikeSerialNumbers;
+	}
 
-    public void addBatchBikeToStation(ReturnBatchBikeDto returnBatchBikeDto, Idul idul) {
-        TechUser techUser = findTechUser(idul);
-        Station station = finStation(returnBatchBikeDto.toStationName());
+	private TechUser findTechUser(AccountId accountId) {
+		return userRepository.findUserByTypeAndAccountId(TechUser.class, accountId)
+				.orElseThrow(() -> new NotFoundException("You must be a tech user"));
+	}
 
-        returnBatchBikeDto.locationNumberByBikeSerialNumbers().entrySet()
-                .forEach(entry -> techUser.returnBike(station,
-                        new ReturnUserBikeDto(entry.getKey(), station.getName(), entry.getValue())));
+	private Station finStation(String returnBatchBikeDto) {
+		return stationRepository.findByStationName(returnBatchBikeDto)
+				.orElseThrow(() -> new NotFoundException("Cannot find station"));
+	}
 
-        stationRepository.update(station);
-        userRepository.update(techUser);
-    }
+	public void addBatchBikeToStation(ReturnBatchBikeDto returnBatchBikeDto, AccountId accountId) {
+		TechUser techUser = findTechUser(accountId);
+		Station station = finStation(returnBatchBikeDto.toStationName());
 
-    private Station finStation(String returnBatchBikeDto) {
-        return stationRepository.findByStationName(returnBatchBikeDto)
-                .orElseThrow(() -> new NotFoundException("Cannot find station"));
-    }
+		returnBatchBikeDto.locationNumberByBikeSerialNumbers().entrySet()
+				.forEach(entry -> techUser.returnBike(station,
+						new ReturnUserBikeDto(entry.getKey(), station.getName(), entry.getValue())));
 
-    private TechUser findTechUser(Idul idul) {
-        return userRepository.findUserByTypeAndIdul(TechUser.class, idul)
-                .orElseThrow(() -> new NotFoundException("You must be a tech user"));
-    }
+		stationRepository.update(station);
+		userRepository.update(techUser);
+	}
 }

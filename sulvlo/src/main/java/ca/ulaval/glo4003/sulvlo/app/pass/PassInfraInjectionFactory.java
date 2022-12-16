@@ -4,6 +4,7 @@ import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.locator.domain.annotation.InjectionFactory;
 import ca.ulaval.glo4003.sulvlo.account.domain.Account;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Role;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.AccActivationGenerator;
 import ca.ulaval.glo4003.sulvlo.pass.domain.PassFactory;
@@ -38,7 +39,8 @@ public class PassInfraInjectionFactory {
 		return accounts.stream()
 				.map(Account::getIdentification)
 				.filter(identification -> identification.getRole().equals(Role.TECH))
-				.map(identification -> new WhitePassInfraDto(identification.getIdul(), UUID.randomUUID().toString()))
+				.map(identification -> new WhitePassInfraDto(new AccountId(identification.getIdul()),
+						UUID.randomUUID().toString()))
 				.collect(Collectors.toList());
 	}
 

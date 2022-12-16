@@ -1,14 +1,14 @@
 package ca.ulaval.glo4003.sulvlo.payment.domain.billing;
 
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 
 import java.util.List;
 import java.util.Optional;
 
 public interface PaymentInfoRepository {
-    void save(PaymentInfo paymentInfo, Idul idul);
+	void save(PaymentInfo paymentInfo, AccountId accountId);
 
-    List<PaymentInfo> findPaymentInfo(Idul idul);
+	List<PaymentInfo> findPaymentInfo(AccountId accountId);
 
-    Optional<PaymentInfo> findPaymentInfo(String paymentInfoNumber, Idul idul);
+	Optional<PaymentInfo> findPaymentInfo(String paymentInfoNumber, AccountId accountId);
 }

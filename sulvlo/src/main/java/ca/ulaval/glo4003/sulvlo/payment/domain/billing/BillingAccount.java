@@ -1,6 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.payment.domain.billing;
 
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.ReceiptGenerator;
 import ca.ulaval.glo4003.sulvlo.pass.domain.params.BillingType;
 
@@ -8,14 +8,14 @@ import java.util.List;
 
 public class BillingAccount {
 	private final List<Invoice> invoices;
-	private final Idul idul;
+	private final AccountId accountId;
 	private final InvoiceFactory invoiceFactory;
 	private final ReceiptGenerator receiptGenerator;
 
-	public BillingAccount(List<Invoice> invoices, Idul idul, InvoiceFactory invoiceFactory,
+	public BillingAccount(List<Invoice> invoices, AccountId accountId, InvoiceFactory invoiceFactory,
 	                      ReceiptGenerator receiptGenerator) {
 		this.invoices = invoices;
-		this.idul = idul;
+		this.accountId = accountId;
 		this.invoiceFactory = invoiceFactory;
 		this.receiptGenerator = receiptGenerator;
 	}
@@ -31,14 +31,14 @@ public class BillingAccount {
 		if (newInvoice.mustBePayed()) {
 			Dollar price = newInvoice.getDueSum().getReminder();
 			newInvoice.pay();
-			receiptGenerator.generateReceiptDocument(idul, price);
+			receiptGenerator.generateReceiptDocument(accountId, price);
 		}
 	}
 
 	public void payFor(Dollar price) {
 		Invoice invoice = invoiceFactory.createInvoice(BillingType.AFTER_EACH_USE, price);
 		invoice.pay();
-		receiptGenerator.generateReceiptDocument(idul, price);
+		receiptGenerator.generateReceiptDocument(accountId, price);
 		invoices.add(invoice);
 	}
 
@@ -46,7 +46,7 @@ public class BillingAccount {
 		return invoices;
 	}
 
-	public Idul getIdul() {
-		return idul;
+	public AccountId getAccountId() {
+		return accountId;
 	}
 }

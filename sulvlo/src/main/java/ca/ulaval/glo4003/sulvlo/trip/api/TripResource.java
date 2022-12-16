@@ -3,7 +3,7 @@ package ca.ulaval.glo4003.sulvlo.trip.api;
 import ca.ulaval.glo4003.jetty_resource_register.domain.Register;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.auth.api.LoginRequired;
 import ca.ulaval.glo4003.sulvlo.trip.service.HistoryService;
 import ca.ulaval.glo4003.sulvlo.trip.service.HistoryStatsDto;
@@ -40,7 +40,7 @@ public class TripResource {
 	@LoginRequired
 	public Response fetchAllTrips(@Context HttpHeaders httpheaders) {
 		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
-		List<String> tripNumbers = historyService.fetchAllTripNumbers(new Idul(accountId));
+		List<String> tripNumbers = historyService.fetchAllTripNumbers(new AccountId(accountId));
 		return Response.ok(tripAssembler.toResponse(tripNumbers)).build();
 	}
 
@@ -51,7 +51,7 @@ public class TripResource {
 	public Response fetchTripDetails(@Context HttpHeaders httpheaders,
 	                                 @PathParam("tripNumber") String tripNumber) {
 		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
-		TripDto tripDto = historyService.fetchTripDetails(new Idul(accountId), tripNumber);
+		TripDto tripDto = historyService.fetchTripDetails(new AccountId(accountId), tripNumber);
 		return Response.ok(tripAssembler.toResponse(tripDto)).build();
 	}
 
@@ -61,7 +61,7 @@ public class TripResource {
 	@LoginRequired
 	public Response fetchHistoryStats(@Context HttpHeaders httpheaders) {
 		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
-		HistoryStatsDto historyStatsDto = historyService.computeHistoryStats(new Idul(accountId));
+		HistoryStatsDto historyStatsDto = historyService.computeHistoryStats(new AccountId(accountId));
 		return Response.ok(tripAssembler.toResponse(historyStatsDto)).build();
 	}
 }

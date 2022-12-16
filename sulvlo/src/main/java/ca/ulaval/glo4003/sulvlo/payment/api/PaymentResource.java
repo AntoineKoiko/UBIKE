@@ -4,7 +4,7 @@ package ca.ulaval.glo4003.sulvlo.payment.api;
 import ca.ulaval.glo4003.jetty_resource_register.domain.Register;
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.auth.api.LoginRequired;
 import ca.ulaval.glo4003.sulvlo.payment.api.assembler.PaymentAssembler;
 import ca.ulaval.glo4003.sulvlo.payment.api.request.CreditInfoCreationRequest;
@@ -46,7 +46,7 @@ public class PaymentResource {
 	                                  @Context HttpHeaders httpheaders) {
 		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
 		PaymentInfo paymentInfo =
-				paymentInfoService.addPaymentInfo(new Idul(accountId),
+				paymentInfoService.addPaymentInfo(new AccountId(accountId),
 						paymentAssembler.toDto(creditInfoCreationRequest));
 		return Response.ok(paymentAssembler.toResponse(paymentInfo)).build();
 	}
@@ -57,7 +57,7 @@ public class PaymentResource {
 	@LoginRequired
 	public Response getAllPaymentInfos(@Context HttpHeaders httpheaders) {
 		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
-		List<String> paymentInfoNumbers = paymentInfoService.fetchAllPaymentInfoNumbers(new Idul(accountId));
+		List<String> paymentInfoNumbers = paymentInfoService.fetchAllPaymentInfoNumbers(new AccountId(accountId));
 		return Response.ok(paymentAssembler.payInfoToResponse(paymentInfoNumbers)).build();
 	}
 
@@ -69,7 +69,7 @@ public class PaymentResource {
 	                                   @Valid @NotBlank @PathParam("paymentInfoNumber") String paymentInfoNumber) {
 		String accountId = httpheaders.getHeaderString(ACCOUNT_ID_HEADER);
 		PaymentInfoDetailsDto paymentInfoDetailsDto =
-				paymentInfoService.fetchPaymentInfoDetails(paymentInfoNumber, new Idul(accountId));
+				paymentInfoService.fetchPaymentInfoDetails(paymentInfoNumber, new AccountId(accountId));
 		return Response.ok(paymentAssembler.payInfoToResponse(paymentInfoDetailsDto)).build();
 	}
 }

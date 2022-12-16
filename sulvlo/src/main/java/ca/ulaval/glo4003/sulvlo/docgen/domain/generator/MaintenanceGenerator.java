@@ -2,26 +2,26 @@ package ca.ulaval.glo4003.sulvlo.docgen.domain.generator;
 
 import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.account.domain.ContactInfo;
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.ContactInfoRepository;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.Distributor;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.documents.MaintenanceDocument;
 
 @Component(uniqueName = "maintenanceGenerator")
 public class MaintenanceGenerator {
-    private final Distributor distributor;
-    private final ContactInfoRepository contactInfoRepository;
+	private final Distributor distributor;
+	private final ContactInfoRepository contactInfoRepository;
 
-    public MaintenanceGenerator(@Autowired(uniqueName = "distributor") Distributor distributor,
-                                @Autowired(uniqueName = "contactInfoRepository") ContactInfoRepository contactInfoRepository) {
-        this.distributor = distributor;
-        this.contactInfoRepository = contactInfoRepository;
-    }
+	public MaintenanceGenerator(@Autowired(uniqueName = "distributor") Distributor distributor,
+	                            @Autowired(uniqueName = "contactInfoRepository") ContactInfoRepository contactInfoRepository) {
+		this.distributor = distributor;
+		this.contactInfoRepository = contactInfoRepository;
+	}
 
-    public void generateMaintenanceDocument(Idul idul, String stationName) {
-        ContactInfo contactInfo = contactInfoRepository.findByIdul(idul)
-                .orElseThrow(() -> new RuntimeException("Could not find contact info for Idul"));
-        distributor.distribute(new MaintenanceDocument(idul, stationName), contactInfo);
-    }
+	public void generateMaintenanceDocument(AccountId accountId, String stationName) {
+		ContactInfo contactInfo = contactInfoRepository.findByAccountId(accountId)
+				.orElseThrow(() -> new RuntimeException("Could not find contact info for Idul"));
+		distributor.distribute(new MaintenanceDocument(accountId.getIdul().orElseThrow(), stationName), contactInfo);
+	}
 }
