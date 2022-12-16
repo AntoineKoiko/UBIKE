@@ -1,12 +1,12 @@
 package ca.ulaval.glo4003.sulvlo.payment.domain.billing;
 
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 
 public interface BillingAccountRepository {
 
-    BillingAccount findByIdulWithPaymentInfoNumber(Idul idul, String paymentInfoNumber);
+	BillingAccount findByAccountIdWithPaymentInfoNumber(AccountId accountId, String paymentInfoNumber);
 
-    BillingAccount findAnyByIdul(Idul idul);
+	BillingAccount findAnyByAccountId(AccountId accountId);
 
-    void update(BillingAccount billingAccount);
+	void update(BillingAccount billingAccount);
 }

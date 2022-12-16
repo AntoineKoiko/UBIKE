@@ -1,5 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.payment.infra;
 
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.ReceiptGenerator;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.*;
@@ -23,8 +24,6 @@ import java.util.ArrayList;
 import static ca.ulaval.glo4003.sulvlo.account.domain.AccountValidDataHelper.IDUL;
 import static ca.ulaval.glo4003.sulvlo.payment.domain.PaymentValidDataHelper.INVOICE;
 import static ca.ulaval.glo4003.sulvlo.payment.domain.PaymentValidDataHelper.getPaymentInfo;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.lenient;
 
 @ExtendWith(MockitoExtension.class)
 class BillingAccountRepositoryMemorySmokeTest {
@@ -37,20 +36,20 @@ class BillingAccountRepositoryMemorySmokeTest {
 
 	@BeforeEach
 	void setUpInMemoryBillingAccountRepository() {
-		lenient().when(bank.chargeCreditCardFor(any(), any())).thenReturn(true);
-		PaymentInfoDtoDao paymentInfoDtoDao = new PaymentInfoDtoDaoImpl(new ArrayList<>());
-		PaymentInfoMemoryAssembler paymentInfoMemoryAssembler = new PaymentInfoMemoryAssembler();
-		PaymentInfoMemoryFactory paymentInfoMemoryFactory = new PaymentInfoMemoryFactory(bank);
-
 		paymentInfoRepository =
-				new PaymentInfoRepositoryImpl(paymentInfoDtoDao, paymentInfoMemoryAssembler, paymentInfoMemoryFactory);
+				new PaymentInfoRepositoryImpl(new PaymentInfoDtoDaoImpl(new ArrayList<>()),
+						new PaymentInfoMemoryAssembler(), new PaymentInfoMemoryFactory(bank));
+		billingAccountRepository = getBillingAccountRepository(bank, paymentInfoRepository, receiptGenerator);
+	}
 
+	public static BillingAccountRepositoryImpl getBillingAccountRepository(Bank bank,
+	                                                                       PaymentInfoRepository paymentInfoRepository,
+	                                                                       ReceiptGenerator receiptGenerator) {
 		BillingAccountMemoryFactory billingAccountMemoryFactory =
-				new BillingAccountMemoryFactory(paymentInfoMemoryFactory, receiptGenerator);
+				new BillingAccountMemoryFactory(new PaymentInfoMemoryFactory(bank), receiptGenerator);
 		InvoiceDtoDao invoiceDtoDao = new InvoiceDtoDaoImpl(new ArrayList<>());
-
-		billingAccountRepository = new BillingAccountRepositoryImpl(billingAccountMemoryFactory, invoiceDtoDao,
-				paymentInfoRepository, new InvoiceMemoryAssembler(paymentInfoMemoryAssembler));
+		return new BillingAccountRepositoryImpl(billingAccountMemoryFactory, invoiceDtoDao,
+				paymentInfoRepository, new InvoiceMemoryAssembler(new PaymentInfoMemoryAssembler()));
 	}
 
 	@Test
@@ -58,22 +57,23 @@ class BillingAccountRepositoryMemorySmokeTest {
 		//given
 		Idul idul = IDUL;
 		//when
-		BillingAccount billingAccount = billingAccountRepository.findAnyByIdul(idul);
+		BillingAccount billingAccount = billingAccountRepository.findAnyByAccountId(new AccountId(idul));
 		//then
-		Assertions.assertEquals(idul, billingAccount.getIdul());
+		Assertions.assertEquals(idul, billingAccount.getAccountId().getIdul().get());
 	}
 
 	@Test
 	void givenBillingAccountWithUpdatedInvoices_whenUpdate_thenBillingAccountIsUpdated() {
 		//given
 		Idul idul = IDUL;
-		BillingAccount billingAccount = billingAccountRepository.findAnyByIdul(idul);
+		BillingAccount billingAccount = billingAccountRepository.findAnyByAccountId(new AccountId(idul));
 		int size = billingAccount.getInvoices().size();
 		billingAccount.getInvoices().add(INVOICE);
 		//when
 		billingAccountRepository.update(billingAccount);
 		//then
-		Assertions.assertEquals(size + 1, billingAccountRepository.findAnyByIdul(idul).getInvoices().size());
+		Assertions.assertEquals(size + 1,
+				billingAccountRepository.findAnyByAccountId(new AccountId(idul)).getInvoices().size());
 	}
 
 	@Test
@@ -81,10 +81,11 @@ class BillingAccountRepositoryMemorySmokeTest {
 		//given
 		Idul idul = IDUL;
 		PaymentInfo paymentInfo = getPaymentInfo(bank);
-		paymentInfoRepository.save(paymentInfo, idul);
+		paymentInfoRepository.save(paymentInfo, new AccountId(idul));
 		//when
 		BillingAccount billingAccount =
-				billingAccountRepository.findByIdulWithPaymentInfoNumber(idul, paymentInfo.paymentInfoNumber());
+				billingAccountRepository.findByAccountIdWithPaymentInfoNumber(new AccountId(idul),
+						paymentInfo.paymentInfoNumber());
 		//then
 		Assertions.assertNotNull(billingAccount);
 	}

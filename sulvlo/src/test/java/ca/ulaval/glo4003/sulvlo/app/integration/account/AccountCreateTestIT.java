@@ -2,6 +2,7 @@ package ca.ulaval.glo4003.sulvlo.app.integration.account;
 
 import ca.ulaval.glo4003.exception.api.response.ErrorExceptionResponse;
 import ca.ulaval.glo4003.sulvlo.account.api.request.ClientAccountCreationRequest;
+import ca.ulaval.glo4003.sulvlo.account.api.response.AccountIdResponse;
 import ca.ulaval.glo4003.sulvlo.app.integration.ServerTestIT;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import org.junit.jupiter.api.Assertions;
@@ -13,31 +14,33 @@ import static ca.ulaval.glo4003.sulvlo.app.integration.account.AccountRequestHel
 
 public class AccountCreateTestIT extends ServerTestIT {
 
-    @Test
-    void whenCreateUser_thenOk() throws JsonProcessingException {
-        ClientAccountCreationRequest clientAccountCreationRequest = getUserCreationRequest();
+	@Test
+	void whenCreateUser_thenOk() throws JsonProcessingException {
+		ClientAccountCreationRequest clientAccountCreationRequest = getUserCreationRequest();
 
-        createAccount(clientAccountCreationRequest).then()
-                .assertThat().statusCode(204);
-    }
+		String accoundId = createAccount(clientAccountCreationRequest).as(AccountIdResponse.class).getAccoundId();
 
-    @Test
-    void whenCreateBadUserWithEmail_thenException() throws JsonProcessingException {
-        ClientAccountCreationRequest userCreationRequest = getUserCreationRequest();
-        userCreationRequest.setEmail("");
+		Assertions.assertEquals(clientAccountCreationRequest.getiDUL(), accoundId);
+	}
 
-        ErrorExceptionResponse errorException = createAccount(userCreationRequest).as(ErrorExceptionResponse.class);
+	@Test
+	void whenCreateBadUserWithEmail_thenException() throws JsonProcessingException {
+		ClientAccountCreationRequest userCreationRequest = getUserCreationRequest();
+		userCreationRequest.setEmail("");
 
-        Assertions.assertEquals("invalid email format, use '{domain@host}'",
-                errorException.getDescription());
-    }
+		ErrorExceptionResponse errorException = createAccount(userCreationRequest).as(ErrorExceptionResponse.class);
 
-    @Test
-    void whenCreateDuplicateAccount_thenException() throws JsonProcessingException {
-        createAccount(getUserCreationRequest());
-        ErrorExceptionResponse errorException = createAccount(getUserCreationRequest()).as(ErrorExceptionResponse.class);
+		Assertions.assertEquals("invalid email format, use '{domain@host}'",
+				errorException.getDescription());
+	}
 
-        Assertions.assertEquals("Duplicate account found !",
-                errorException.getDescription());
-    }
+	@Test
+	void whenCreateDuplicateAccount_thenException() throws JsonProcessingException {
+		createAccount(getUserCreationRequest());
+		ErrorExceptionResponse errorException =
+				createAccount(getUserCreationRequest()).as(ErrorExceptionResponse.class);
+
+		Assertions.assertEquals("Duplicate account found !",
+				errorException.getDescription());
+	}
 }

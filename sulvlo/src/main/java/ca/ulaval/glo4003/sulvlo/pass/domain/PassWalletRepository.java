@@ -1,10 +1,10 @@
 package ca.ulaval.glo4003.sulvlo.pass.domain;
 
-import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 
 
 public interface PassWalletRepository {
-    PassWallet findByIdul(Idul idul);
+	PassWallet findByAccountId(AccountId accountId);
 
-    void update(PassWallet passWallet);
+	void update(PassWallet passWallet);
 }

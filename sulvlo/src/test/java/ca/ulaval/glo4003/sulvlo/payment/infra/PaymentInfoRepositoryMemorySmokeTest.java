@@ -1,5 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.payment.infra;
 
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.Bank;
 import ca.ulaval.glo4003.sulvlo.payment.domain.billing.PaymentInfo;
@@ -45,9 +46,9 @@ class PaymentInfoRepositoryMemorySmokeTest {
 	void givenSavedPaymentInfoForIdul_whenFindPaymentInfoByIdul_thenAllPaymentInfoForIdulIsFound() {
 		//given
 		Idul idul = IDUL;
-		paymentInfoRepository.save(getPaymentInfo(bank), idul);
+		paymentInfoRepository.save(getPaymentInfo(bank), new AccountId(idul));
 		//when
-		List<PaymentInfo> paymentInfo = paymentInfoRepository.findPaymentInfo(idul);
+		List<PaymentInfo> paymentInfo = paymentInfoRepository.findPaymentInfo(new AccountId(idul));
 		//then
 		Assertions.assertEquals(1, paymentInfo.size());
 	}
@@ -57,10 +58,11 @@ class PaymentInfoRepositoryMemorySmokeTest {
 		//given
 		Idul idul = IDUL;
 		PaymentInfo paymentInfo = getPaymentInfo(bank);
-		paymentInfoRepository.save(paymentInfo, idul);
+		paymentInfoRepository.save(paymentInfo, new AccountId(idul));
 		//when
 		Optional<PaymentInfo>
-				savedPaymentInfo = paymentInfoRepository.findPaymentInfo(paymentInfo.paymentInfoNumber(), idul);
+				savedPaymentInfo =
+				paymentInfoRepository.findPaymentInfo(paymentInfo.paymentInfoNumber(), new AccountId(idul));
 		//then
 		Assertions.assertTrue(savedPaymentInfo.isPresent());
 	}

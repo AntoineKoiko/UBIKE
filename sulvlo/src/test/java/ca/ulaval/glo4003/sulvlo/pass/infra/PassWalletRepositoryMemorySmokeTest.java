@@ -1,5 +1,6 @@
 package ca.ulaval.glo4003.sulvlo.pass.infra;
 
+import ca.ulaval.glo4003.sulvlo.account.domain.AccountId;
 import ca.ulaval.glo4003.sulvlo.account.domain.identification.Idul;
 import ca.ulaval.glo4003.sulvlo.docgen.domain.generator.ReceiptGenerator;
 import ca.ulaval.glo4003.sulvlo.pass.domain.Pass;
@@ -38,48 +39,56 @@ import static org.mockito.Mockito.mock;
 
 @ExtendWith(MockitoExtension.class)
 class PassWalletRepositoryMemorySmokeTest {
-    private PassWalletRepository passWalletRepository;
+	private PassWalletRepository passWalletRepository;
 
 
-    @BeforeEach
-    void setUpInMemoryPassWalletRepository() {
-        PassDao passDao = new PassDaoImpl(new ArrayList<>(), new ArrayList<>());
-        BillingAccountRepository billingAccountRepository = createBillingAccountRepositoryInMemory(mock(Bank.class), mock(ReceiptGenerator.class));
-        passWalletRepository = new PassWalletRepositoryImpl(passDao, new PassDtoMemoryAssembler(), new PassMemoryFactory(), billingAccountRepository);
-    }
+	@BeforeEach
+	void setUpInMemoryPassWalletRepository() {
+		PassDao passDao = new PassDaoImpl(new ArrayList<>(), new ArrayList<>());
+		BillingAccountRepository billingAccountRepository =
+				createBillingAccountRepositoryInMemory(mock(Bank.class), mock(ReceiptGenerator.class));
+		passWalletRepository =
+				new PassWalletRepositoryImpl(passDao, new PassDtoMemoryAssembler(), new PassMemoryFactory(),
+						billingAccountRepository);
+	}
 
-    private BillingAccountRepository createBillingAccountRepositoryInMemory(Bank bank, ReceiptGenerator receiptGenerator) {
-        PaymentInfoMemoryFactory paymentInfoMemoryFactory = new PaymentInfoMemoryFactory(bank);
-        BillingAccountMemoryFactory billingAccountMemoryFactory = new BillingAccountMemoryFactory(paymentInfoMemoryFactory, receiptGenerator);
-        InvoiceDtoDao invoiceDtoDao = new InvoiceDtoDaoImpl(new ArrayList<>());
-        PaymentInfoDtoDao paymentInfoDtoDao = new PaymentInfoDtoDaoImpl(new ArrayList<>());
-        PaymentInfoMemoryAssembler paymentInfoMemoryAssembler = new PaymentInfoMemoryAssembler();
-        PaymentInfoRepository paymentInfoRepository = new PaymentInfoRepositoryImpl(paymentInfoDtoDao, paymentInfoMemoryAssembler, paymentInfoMemoryFactory);
-        return new BillingAccountRepositoryImpl(billingAccountMemoryFactory, invoiceDtoDao, paymentInfoRepository, new InvoiceMemoryAssembler(paymentInfoMemoryAssembler));
-    }
+	private BillingAccountRepository createBillingAccountRepositoryInMemory(Bank bank,
+	                                                                        ReceiptGenerator receiptGenerator) {
+		PaymentInfoMemoryFactory paymentInfoMemoryFactory = new PaymentInfoMemoryFactory(bank);
+		BillingAccountMemoryFactory billingAccountMemoryFactory =
+				new BillingAccountMemoryFactory(paymentInfoMemoryFactory, receiptGenerator);
+		InvoiceDtoDao invoiceDtoDao = new InvoiceDtoDaoImpl(new ArrayList<>());
+		PaymentInfoDtoDao paymentInfoDtoDao = new PaymentInfoDtoDaoImpl(new ArrayList<>());
+		PaymentInfoMemoryAssembler paymentInfoMemoryAssembler = new PaymentInfoMemoryAssembler();
+		PaymentInfoRepository paymentInfoRepository =
+				new PaymentInfoRepositoryImpl(paymentInfoDtoDao, paymentInfoMemoryAssembler, paymentInfoMemoryFactory);
+		return new BillingAccountRepositoryImpl(billingAccountMemoryFactory, invoiceDtoDao, paymentInfoRepository,
+				new InvoiceMemoryAssembler(paymentInfoMemoryAssembler));
+	}
 
 
-    @Test
-    void givenIdulWithNoPassWallet_whenFindByIdul_thenAValidPassWalletIsFoundWithNoValidPasses() {
-        //given
-        Idul idul = IDUL;
-        //when
-        PassWallet passWallet = passWalletRepository.findByIdul(idul);
-        //then
-        Assertions.assertFalse(passWallet.hasValidPass());
-    }
+	@Test
+	void givenIdulWithNoPassWallet_whenFindByIdul_thenAValidPassWalletIsFoundWithNoValidPasses() {
+		//given
+		Idul idul = IDUL;
+		//when
+		PassWallet passWallet = passWalletRepository.findByAccountId(new AccountId(idul));
+		//then
+		Assertions.assertFalse(passWallet.hasValidPass());
+	}
 
-    @Test
-    void givenPassWalletWithAddedPass_whenUpdate_thenPassWalletHasAddedPass() {
-        //given
-        Idul idul = IDUL;
-        PassWallet passWallet = passWalletRepository.findByIdul(idul);
-        int oldPassWalletSize = passWallet.getPasses().size();
-        List<Pass> addedPasses = List.of(new WhitePass(UUID.randomUUID().toString()));
-        passWallet.addPass(addedPasses);
-        //when
-        passWalletRepository.update(passWallet);
-        //then
-        Assertions.assertEquals(oldPassWalletSize + addedPasses.size(), passWalletRepository.findByIdul(idul).getPasses().size());
-    }
+	@Test
+	void givenPassWalletWithAddedPass_whenUpdate_thenPassWalletHasAddedPass() {
+		//given
+		Idul idul = IDUL;
+		PassWallet passWallet = passWalletRepository.findByAccountId(new AccountId(idul));
+		int oldPassWalletSize = passWallet.getPasses().size();
+		List<Pass> addedPasses = List.of(new WhitePass(UUID.randomUUID().toString()));
+		passWallet.addPass(addedPasses);
+		//when
+		passWalletRepository.update(passWallet);
+		//then
+		Assertions.assertEquals(oldPassWalletSize + addedPasses.size(),
+				passWalletRepository.findByAccountId(new AccountId(idul)).getPasses().size());
+	}
 }
