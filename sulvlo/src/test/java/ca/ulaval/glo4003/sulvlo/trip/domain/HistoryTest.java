@@ -31,7 +31,7 @@ class HistoryTest {
     }
 
     @Test
-    void givenNewLeaseTrip_whenAddingTrip_thenTripIsSavedInHistory() {
+    void givenHistoryWithNoTrips_whenAddTrip_thenTripIsSavedInHistory() {
         //given
         String bikeSerialNumber = "1234";
         String fromStation = "PEPS";
@@ -40,10 +40,6 @@ class HistoryTest {
         history.addTrip(bikeSerialNumber, fromStation, reason);
         //then
         Assertions.assertEquals(1, trips.size());
-        Optional<Trip> savedTrip = trips.stream().findFirst();
-        Assertions.assertEquals(bikeSerialNumber, savedTrip.get().getBikeSerialNumber());
-        Assertions.assertEquals(fromStation, savedTrip.get().getFromStationName());
-        Assertions.assertEquals(reason, savedTrip.get().getReason());
     }
 
     @Test
@@ -94,16 +90,7 @@ class HistoryTest {
     }
 
     @Test
-    void givenNothing_whenGetTips_thenGetConcreteTripList() {
-        //given
-        //when
-        List<Trip> tripList = history.getTrips();
-        //then
-        Assertions.assertEquals(trips, tripList);
-    }
-
-    @Test
-    void givenSavedTrip_whenFindTripById_thenGetTripObject() {
+    void givenSavedTrip_whenFindTripById_thenRelatedTripIsRetrieved() {
         //given
         String bikeSerialNumber = "1234";
         String fromStation = "PEPS IN";
@@ -117,7 +104,7 @@ class HistoryTest {
     }
 
     @Test
-    void givenNoSavedTrip_whenFindTripById_thenTripExceptionIsThrow() {
+    void givenNotExistingTripId_whenFindTripById_thenTripExceptionIsThrow() {
         //given
         //when
         Executable findTirp = () -> history.findTripById("1234");
@@ -126,7 +113,7 @@ class HistoryTest {
     }
 
     @Test
-    void givenSavedTrip_whenGetTripNumbers_thenSavedTripNumberInList() {
+    void givenSavedTrip_whenGetTripNumbers_thenSavedTripNumberAreRetrieved() {
         //given
         String bikeSerialNumber = "1234";
         String fromStation = "PEPS IN";
@@ -163,7 +150,7 @@ class HistoryTest {
     }
 
     @Test
-    void givenEndedTrip_whenComputeTotalTripTime_thenGetZeroMinuteDuration() {
+    void givenEndedTrip_whenComputeTotalTripTime_thenTripTimeAreSum() {
         //given
         String bikeSerialNumber = "1234";
         String fromStation = "PEPS";
@@ -186,7 +173,7 @@ class HistoryTest {
     }
 
     @Test
-    void givenEndedTrip_whenComputeAverageTripTime_thenGetZeroMinuteDuration() {
+    void givenEndedTrip_whenComputeAverageTripTime_thenEndedAverageTripTime() {
         //given
         String bikeSerialNumber = "1234";
         String fromStation = "PEPS";
@@ -200,42 +187,21 @@ class HistoryTest {
     }
 
     @Test
-    void givenOneEndedLeasedTrip_whenComputeNumberOfTrips_thenFindOneTrip() {
+    void givenTrips_whenComputeNumberOfTrips_thenCountOnlyEndedAndLeaseTrips() {
         //given
         String bikeSerialNumber = "1234";
         String fromStation = "PEPS";
+        String fromStation2 = "PEPS";
         Reason reason = Reason.LEASE;
         history.addTrip(bikeSerialNumber, fromStation, reason);
         history.endTrip(bikeSerialNumber, fromStation);
+        history.addTrip(bikeSerialNumber, fromStation, Reason.MAINTENANCE);
+        history.endTrip(bikeSerialNumber, fromStation);
+        history.addTrip(bikeSerialNumber, fromStation2, reason);
         //when
         Long numberOfTrips = history.computeNumberOfTrips();
         //then
         Assertions.assertEquals(1, numberOfTrips);
     }
 
-    @Test
-    void givenOneNotEndedLeasedTrip_whenComputeNumberOfTrips_thenFindZeroTrip() {
-        //given
-        String bikeSerialNumber = "1234";
-        String fromStation = "PEPS";
-        Reason reason = Reason.LEASE;
-        history.addTrip(bikeSerialNumber, fromStation, reason);
-        //when
-        Long numberOfTrips = history.computeNumberOfTrips();
-        //then
-        Assertions.assertEquals(0, numberOfTrips);
-    }
-
-    @Test
-    void givenOneEndedMaintenanceTrip_whenComputeNumberOfTrips_thenFindZeroTrip() {
-        //given
-        String bikeSerialNumber = "1234";
-        String fromStation = "PEPS";
-        Reason reason = Reason.MAINTENANCE;
-        history.addTrip(bikeSerialNumber, fromStation, reason);
-        //when
-        Long numberOfTrips = history.computeNumberOfTrips();
-        //then
-        Assertions.assertEquals(0, numberOfTrips);
-    }
 }
