@@ -38,7 +38,6 @@ class AccActivationGeneratorTest {
                 () -> accActivationGenerator.generateAccActivationDocument(accountId, new TermCode("A2022"));
         //then
         Assertions.assertThrows(RuntimeException.class, generateAccActivationDocument);
-
     }
 
     @Test
@@ -57,9 +56,9 @@ class AccActivationGeneratorTest {
         accActivationGenerator.generateAccActivationDocument(accountId, termCode);
         //then
         ArgumentCaptor<AccActivationDocument> documentCaptor = ArgumentCaptor.forClass(AccActivationDocument.class);
-        ArgumentCaptor<ContactInfo> contactInfoCaptorr = ArgumentCaptor.forClass(ContactInfo.class);
+        ArgumentCaptor<ContactInfo> contactInfoCaptor = ArgumentCaptor.forClass(ContactInfo.class);
         Mockito.verify(distributor)
-                .distribute(documentCaptor.capture(), contactInfoCaptorr.capture());
+                .distribute(documentCaptor.capture(), contactInfoCaptor.capture());
     }
     
 }
