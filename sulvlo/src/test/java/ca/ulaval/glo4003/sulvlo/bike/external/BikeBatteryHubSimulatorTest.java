@@ -22,7 +22,6 @@ import ca.ulaval.glo4003.sulvlo.trip.infra.memory.TripDtoDaoImpl;
 public class BikeBatteryHubSimulatorTest {
 
 	private BikeBatteryHubSimulator bikeBatteryHubSimulator;
-
 	private List<TripInfraDto> tripInfraDtos;
 	private TripDtoDao tripDtoDao;
 
@@ -42,10 +41,10 @@ public class BikeBatteryHubSimulatorTest {
 	void givenBikeSerialNumber_whenComputingCharge_thenReturnComputedCharge() {
 		// given
 		String bikeSerialNumber = "1234";
-		//when 
-		
+		// when
+
 		double ComputedCharge = bikeBatteryHubSimulator.computeCharge(bikeSerialNumber);
-		//then
+		// then
 		Assertions.assertNotNull(ComputedCharge);
 	}
 }
