@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
+import java.util.Optional;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -26,11 +27,21 @@ class TripTest {
         //then
         Assertions.assertEquals(toStation, trip.getToStationName().get());
     }
-    
-    
-    
-    //TODO: test end time saved
 
+    @Test
+    void givenToStationName_whenEndNowAtStation_thenTripEndedNow() {
+        //given
+        String toStation = "OUT";
+        Trip trip = createTrip(LocalDateTime.now(), Reason.LEASE);
+        //when
+        LocalDateTime before = LocalDateTime.now();
+        trip.endNowAtStation(toStation);
+        LocalDateTime after = LocalDateTime.now();
+        //then
+        Optional<LocalDateTime> end = trip.getEnd();
+        Assertions.assertTrue(end.get().isAfter(before) && end.get().isBefore(after));
+    }
+    
     @Test
     void givenNotEndedTrip_whenComputeTimeSeconds_thenNoTripTime() {
         //given
@@ -51,9 +62,6 @@ class TripTest {
         //then
         Assertions.assertNotNull(tripTime);
     }
-
-
-
 
     @Test
     void givenNotEndedTrip_whenComputeTimeMinutes_thenNoTripTime() {
