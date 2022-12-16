@@ -5,7 +5,7 @@ import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.locator.domain.annotation.InjectionFactory;
 import ca.ulaval.glo4003.sulvlo.bike.domain.BikeBatteryHub;
 import ca.ulaval.glo4003.sulvlo.bike.domain.BikeFactory;
-import ca.ulaval.glo4003.sulvlo.bike.infra.memory.BikeRepositoryImpl;
+import ca.ulaval.glo4003.sulvlo.bike.domain.BikeRepository;
 import ca.ulaval.glo4003.sulvlo.station.domain.Station;
 import ca.ulaval.glo4003.sulvlo.station.domain.StationFactory;
 import ca.ulaval.glo4003.sulvlo.station.domain.StationRepository;
@@ -42,12 +42,11 @@ public class StationDataInjectionFactory {
 	@Component(uniqueName = "stationRepository")
 	public StationRepository createStationRepository(
 			@Autowired(uniqueName = "stationDtoDao") StationDtoDao stationDtoDao,
-			@Autowired(uniqueName = "bikeRepository") BikeRepositoryImpl bikeRepository,
-			@Autowired(uniqueName = "stationMemoryFactory") StationMemoryFactory stationMemoryFactory,
-			@Autowired(uniqueName = "stationMemoryAssembler") StationMemoryAssembler stationMemoryAssembler,
+			@Autowired(uniqueName = "bikeRepository") BikeRepository bikeRepository,
 			@Autowired(uniqueName = "stations") List<Station> stations) {
 		StationRepository stationRepository =
-				new StationRepositoryImpl(stationDtoDao, bikeRepository, stationMemoryFactory, stationMemoryAssembler);
+				new StationRepositoryImpl(stationDtoDao, bikeRepository, new StationMemoryFactory(),
+						new StationMemoryAssembler());
 		stations.forEach(stationRepository::save);
 		return stationRepository;
 	}
