@@ -42,5 +42,4 @@ class TokenTest {
         //then
         Assertions.assertTrue(isValid);
     }
-
 }
