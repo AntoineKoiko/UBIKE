@@ -1,8 +1,10 @@
 package ca.ulaval.glo4003.sulvlo.app.term;
 
 
+import ca.ulaval.glo4003.locator.domain.annotation.Autowired;
 import ca.ulaval.glo4003.locator.domain.annotation.Component;
 import ca.ulaval.glo4003.locator.domain.annotation.InjectionFactory;
+import ca.ulaval.glo4003.sulvlo.term.domain.RegisteredTerms;
 import ca.ulaval.glo4003.sulvlo.term.domain.Term;
 import ca.ulaval.glo4003.sulvlo.term.infra.TermAssembler;
 import ca.ulaval.glo4003.sulvlo.term.infra.TermDto;
@@ -31,5 +33,10 @@ public class TermDataInjectionFactory {
 		} catch (Exception e) {
 			throw new RuntimeException(e);
 		}
+	}
+
+	@Component(uniqueName = "registeredTerms")
+	public RegisteredTerms createRegisteredTerms(@Autowired(uniqueName = "terms") List<Term> terms) {
+		return new RegisteredTerms(terms);
 	}
 }

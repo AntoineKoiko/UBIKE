@@ -23,7 +23,7 @@ import java.util.Arrays;
 import java.util.List;
 
 @InjectionFactory
-public class StationDataInjectionFactory {
+public class StationInfraInjectionFactory {
 
 	@Component(uniqueName = "stations")
 	public List<Station> createStations(
