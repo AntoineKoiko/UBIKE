@@ -80,7 +80,7 @@ class BikeLocationTest {
 	}
 
 	@Test
-	void givenBikeLocation_whenAddBike_thenBikeLocationHasBike() {
+	void givenBikeLocationWithNoBike_whenAddBike_thenBikeLocationHasBike() {
 		//given
 		BikeLocation bikeLocation = new BikeLocation(1);
 		//when
@@ -90,7 +90,7 @@ class BikeLocationTest {
 	}
 
 	@Test
-	void givenBikeLocation_whenAddBike_theRightBikeIsAdded() {
+	void givenBikeLocationWithNoBike_whenAddBike_thenSameBikeIsAdded() {
 		//given
 		BikeLocation bikeLocation = new BikeLocation(1);
 		when(bike.getBikeSerialNumber()).thenReturn(bikeSerialNumber);
@@ -99,5 +99,5 @@ class BikeLocationTest {
 		//then
 		Assertions.assertEquals(bikeLocation.getBikeSerialNumber(), Optional.of(bikeSerialNumber));
 	}
-	
+
 }

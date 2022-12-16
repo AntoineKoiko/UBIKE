@@ -39,7 +39,7 @@ class BikeRackTest {
 	}
 
 	@Test
-	void givenBikeRack_whenRemoveBikeAtWrongIndex_thenThrowStationRackException() {
+	void givenNotExistingIndexInRack_whenRemoveBike_thenThrowStationRackException() {
 		//given
 		int index = 3;
 		//when
@@ -49,7 +49,7 @@ class BikeRackTest {
 	}
 
 	@Test
-	void givenBikeRack_whenAddBikeAtWrongIndex_thenThrowStationRackException() {
+	void givenNotExistingIndexInRack_whenAddBikeAtWrongIndex_thenThrowStationRackException() {
 		//given
 		Bike bike = null;
 		int index = 3;
@@ -60,7 +60,7 @@ class BikeRackTest {
 	}
 
 	@Test
-	void givenBikeRack_whenAddBikeAtNotEmptyIndex_thenThrowStationRackException() {
+	void givenNotEmptyIndexInRack_whenAddBike_thenThrowStationRackException() {
 		//given
 		Bike bike = null;
 		int index = 1;
@@ -72,7 +72,7 @@ class BikeRackTest {
 	}
 
 	@Test
-	void givenBikeRack_whenAddBikeAtEmptyIndex_thenBikeIsAdded() {
+	void givenEmptyLocationIndex_whenAddBike_thenBikeIsAdded() {
 		//given
 		Bike bike = null;
 		int index = 1;
@@ -84,7 +84,7 @@ class BikeRackTest {
 	}
 
 	@Test
-	void givenBikeRack_whenRemoveBikeAtEmptyIndex_thenThrowStationRackException() {
+	void givenEmptyLocationIndex_whenRemoveBike_thenThrowStationRackException() {
 		//given
 		int index = 1;
 		lenient().when(bikeLocation1.removeBike()).thenThrow(BikeLocationException.class);
