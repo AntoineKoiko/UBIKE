@@ -54,7 +54,7 @@ public class TechMaintenanceService {
 
 		returnBatchBikeDto.locationNumberByBikeSerialNumbers().entrySet()
 				.forEach(entry -> techUser.returnBike(station,
-						new ReturnUserBikeDto(entry.getKey(), station.getName(), entry.getValue())));
+						new ReturnUserBikeDto(entry.getKey(), returnBatchBikeDto.toStationName(), entry.getValue())));
 
 		stationRepository.update(station);
 		userRepository.update(techUser);
