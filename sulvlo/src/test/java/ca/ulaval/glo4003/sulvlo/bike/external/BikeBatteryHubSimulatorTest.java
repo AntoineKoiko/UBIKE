@@ -33,7 +33,7 @@ public class BikeBatteryHubSimulatorTest {
 	}
 
 	@Test
-	void givenBikeSerialNumber_whenComputingCharge_thenReturnComputedCharge() {
+	void givenBikeSerialNumberWithNoUserInteraction_whenComputingCharge_thenInitialComputedCharge() {
 		// given
 		String bikeSerialNumber = "1234";
 		// when
