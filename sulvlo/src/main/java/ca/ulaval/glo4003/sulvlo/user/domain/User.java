@@ -52,6 +52,7 @@ public class User implements BikeLeaser {
 
 		history.addTrip(bike.getBikeSerialNumber(), leaseUserBikeDto.fromStationName(), Reason.LEASE);
 		bikes.add(bike);
+		leaseToken = Optional.empty();
 		return bike.getBikeSerialNumber();
 	}
 
