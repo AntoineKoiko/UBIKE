@@ -154,7 +154,7 @@
                         <manifest>
                             <addClasspath>true</addClasspath>
                             <classpathPrefix>lib/</classpathPrefix>
-                            <mainClass>ca.ulaval.glo4003.sulvlo.SulvloApp</mainClass>
+                            <mainClass>ca.ulaval.glo4003.sulvlo.app.SulvloApp</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
