@@ -1,15 +1,20 @@
 package ca.ulaval.glo4003.sulvlo.term.domain;
 
+import java.time.Clock;
 import java.time.LocalDate;
 
-public record Term(LocalDate end, LocalDate start, TermCode termCode) {
+public record Term(LocalDate end, LocalDate start, TermCode termCode, Clock clock) {
 
-    public boolean isActive() {
-        return start.isBefore(LocalDate.now()) && end.isAfter(LocalDate.now());
+    public Term(LocalDate end, LocalDate start, TermCode termCode) {
+        this(end, start, termCode, Clock.systemDefaultZone());
     }
 
+    public boolean isActive() {
+        LocalDate today = LocalDate.now(clock);
+        return start.isBefore(today) && end.isAfter(today);
+    }
 
     public boolean isPassed() {
-        return LocalDate.now().isAfter(end);
+        return LocalDate.now(clock).isAfter(end);
     }
 }

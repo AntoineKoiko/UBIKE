@@ -5,16 +5,27 @@ import ca.ulaval.glo4003.sulvlo.term.domain.TermCode;
 import ca.ulaval.glo4003.sulvlo.term.domain.TermValidationException;
 
 import java.security.InvalidParameterException;
+import java.time.Clock;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Optional;
 
 public class TermAssembler {
+	private final Clock clock;
+
+	public TermAssembler() {
+		this(Clock.systemDefaultZone());
+	}
+
+	public TermAssembler(Clock clock) {
+		this.clock = clock;
+	}
+
 	public Term toTerm(TermDto termDto) throws TermValidationException {
 		return new Term(validateDate(termDto.getEnd(), "end"),
 				validateDate(termDto.getStart(), "start"),
-				new TermCode(termDto.getCode()));
+				new TermCode(termDto.getCode()), clock);
 	}
 
 	private LocalDate validateDate(String value, String fieldName) throws InvalidParameterException {
