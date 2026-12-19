@@ -90,4 +90,8 @@ The `*Resource.java` classes in `sulvlo/src/main/java/.../api/` are the source o
 
 ## Context
 
-This was a course project done by a team of students. It is shared here as a portfolio piece.
+This was a course project done by a team of students at Université Laval.
+
+## License
+
+Released under the [MIT License](LICENSE).
