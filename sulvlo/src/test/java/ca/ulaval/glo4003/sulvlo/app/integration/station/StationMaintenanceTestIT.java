@@ -67,7 +67,7 @@ public class StationMaintenanceTestIT extends ServerTestIT {
 	@Test
 	void givenNeedRepairStationAndTechUser_whenMarkOk_thenStationIsOk() throws JsonProcessingException {
 		//given
-		String techIdul = "SEBEY";
+		String techIdul = "TECHA";
 		String techToken =
 				loginAccount(new AccountLoginRequest("tech@tech.com", "pwd"), techIdul).as(AccountLoginResponse.class)
 						.getToken();
@@ -93,7 +93,7 @@ public class StationMaintenanceTestIT extends ServerTestIT {
 	void givenReparedSation_whenLeaseBike_thenBikeIsLeased()
 			throws JsonProcessingException, InvalidCreditCardException {
 		//given
-		String techIdul = "SEBEY";
+		String techIdul = "TECHA";
 		String techToken =
 				loginAccount(new AccountLoginRequest("tech@tech.com", "pwd"), techIdul).as(AccountLoginResponse.class)
 						.getToken();

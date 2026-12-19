@@ -31,7 +31,7 @@ public class AccountLoginTestIT extends ServerTestIT {
 
     @Test
     void whenLoginExistingAccount_thenOk() throws JsonProcessingException {
-        loginAccount(new AccountLoginRequest("tech@tech.com", "pwd"), "SEBEY").then()
+        loginAccount(new AccountLoginRequest("tech@tech.com", "pwd"), "TECHA").then()
                 .assertThat().statusCode(200);
     }
 

@@ -47,7 +47,7 @@ class AccActivationGeneratorTest {
 			throws TermValidationException, AccountException {
 		//then
 		AccountId accountId = getAccountId();
-		ContactInfo contactInfo = new ContactInfo(new Email("antoine.couacault.1@ulaval.ca"));
+		ContactInfo contactInfo = new ContactInfo(new Email("jane.doe@example.com"));
 		TermCode termCode = new TermCode("A2022");
 
 		Distributor distributor = mock(Distributor.class);

@@ -24,7 +24,7 @@ public class TechBatchMaintenanceTestIT extends ServerTestIT {
 
     @BeforeEach
     void setup() throws JsonProcessingException {
-        techIdul = "SEBEY";
+        techIdul = "TECHA";
         token = loginAccount(new AccountLoginRequest("tech@tech.com",
                 "pwd"), techIdul)
                 .as(AccountLoginResponse.class).getToken();

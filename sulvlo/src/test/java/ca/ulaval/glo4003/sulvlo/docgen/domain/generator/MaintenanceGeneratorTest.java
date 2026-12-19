@@ -41,7 +41,7 @@ class MaintenanceGeneratorTest {
 	void givenIdulWithContactInfo_whenGenerateMaintenanceDocument_thenDistributeDocument() throws AccountException {
 		//then
 		AccountId accountId = getAccountId();
-		ContactInfo contactInfo = new ContactInfo(new Email("antoine.couacault.1@ulaval.ca"));
+		ContactInfo contactInfo = new ContactInfo(new Email("jane.doe@example.com"));
 
 		Distributor distributor = mock(Distributor.class);
 		ContactInfoRepository contactInfoRepository = mock(ContactInfoRepository.class);
