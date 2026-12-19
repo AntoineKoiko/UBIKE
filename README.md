@@ -37,7 +37,7 @@ The project is a Maven multi-module build. Beyond the application itself, the te
 | `exception` | Maps exceptions to consistent JSON error responses. See [exception/README.md](exception/README.md) |
 | `config` | Builds the HTTP server configuration from the environment. See [config/README.md](config/README.md) |
 
-Design documents (C4 diagrams, class diagram, and the report for each iteration) are in [docs/](docs/).
+Design documents (C4 diagrams and class diagram) are in [docs/](docs/).
 
 ## Getting started
 
@@ -66,6 +66,8 @@ You can also run the `main` method of `SulvloApp`
 `http://localhost:8080`.
 
 ### Try it
+
+> All accounts and credentials in this repository (`accounts.json`, the Postman collection, the tests) are fictional demo data. The seeded technician account is `TECHA` / `tech@tech.com` / `pwd`.
 
 All routes are under `http://localhost:8080/api`. Import `GLO-4003 Sulvlo.postman_collection.json` into Postman for ready-made requests. The main routes are:
 
